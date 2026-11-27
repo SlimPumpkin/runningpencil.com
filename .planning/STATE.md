@@ -346,4 +346,4 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 Last session: 2026-11-27T09:46:56.420Z
 Stopped at: Phase 7 context gathered
-Resume file: /Users/woody/dv/woody/runningpencil.com/.planning/phases/07-privacy-policy-rewrite/07-CONTEXT.md
+Resume file: .planning/phases/07-privacy-policy-rewrite/07-CONTEXT.md
