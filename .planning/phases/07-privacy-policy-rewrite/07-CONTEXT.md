@@ -64,7 +64,7 @@ Requirements: PRIV-01~PRIV-11, BIZ-06.
   1. N1: Android `AndroidManifest.xml`의 `com.facebook.sdk.AutoLogAppEventsEnabled=false`·`com.facebook.sdk.AdvertiserIDCollectionEnabled=false`, iOS `Info.plist`의 `FacebookAutoLogAppEventsEnabled=false`(iOS의 광고 ID 수집 설정은 연구가 확인), Meta 앱 대시보드 토글 끄기
   2. N5: 앱 설정에 분석·오류 보고 끄기 스위치를 더합니다. 끄면 `setAnalyticsCollectionEnabled(false)`·`setCrashlyticsCollectionEnabled(false)`를 부르고, 기본값은 켜짐입니다. 메뉴 이름은 앱에서 정하고 처리방침은 그 이름을 씁니다.
   3. N4: 앱 설정에 「마케팅 정보 수신」 스위치를 더해 `termsAccepted.marketing`을 바꿉니다. 규칙(`termsShape`, version 비감소)이 `marketing`만 바꾸는 쓰기를 허용하는지는 앱 작업에서 확인합니다.
-  4. (D-32로 추가) Firebase Analytics 광고 ID 수집 끄기: Android `AndroidManifest.xml`의 `google_analytics_adid_collection_enabled=false`. iOS는 IDFA를 수집하지 않는지(AdSupport 연결 여부) 앱 작업에서 확인합니다.
+  4. (D-32로 추가) Firebase Analytics 광고 ID 수집 끄기: Android `AndroidManifest.xml`의 `google_analytics_adid_collection_enabled=false`. iOS는 **IDFA를 읽을 수 없음**을 앱 커밋으로 확인합니다(D-37): 최소 iOS 버전 14.5 이상, `Info.plist`에 `NSUserTrackingUsageDescription` 없음, ATT 권한 요청 코드·패키지 없음. 광고 식별자 지원 모듈이 빌드에 연결되는지는 판정 기준이 아닙니다. (2026-11-27 계획 검토 뒤 고침. 이전 문구 「AdSupport 연결 여부」는 Claude가 넣은 괄호였습니다)
   5. (D-33으로 추가) 온보딩 약관 동의의 「개인정보처리방침」 「상세 보기」가 앱 안 임시 개요 대신 사이트 처리방침(`https://runningpencil.com/privacy-policy/`)을 엽니다. 체크 행 문구(동의/확인)는 앱 작업에서 정합니다.
 - **D-08 (N4):** 마케팅 수신 동의는 **처리방침에 선택 동의 목적으로 적습니다**(사용자 결정). 내 권고는 「앱에서 동의 항목을 뺌」이었고, 사용자가 다르게 골랐습니다.
   - 처리 항목은 「마케팅 정보 수신 동의 여부」, 목적은 동의한 경우에만 하는 안내 발송, 철회 방법은 D-07 ③의 앱 설정 스위치입니다.
@@ -161,6 +161,11 @@ Requirements: PRIV-01~PRIV-11, BIZ-06.
 - **D-33 (G6, D-07 넓힘):** 앱 온보딩의 「개인정보처리방침」 「상세 보기」가 앱 안 임시 개요 대신 **사이트 처리방침을 열도록** D-07에 ⑤를 더합니다. 임시 개요의 「(연락처 — 배포 전 기입)」 문구가 없어집니다. 체크 행 문구(동의/확인)는 앱 작업에서 정합니다. 처리 근거 표(대부분 계약 이행)와 앱 화면의 「필수 동의」가 어긋나는 점은 D-28 ⑤ 확인 때 함께 알립니다.
 - **D-34 (F9):** 정보주체의 권익침해 구제방법을 넣습니다(표준 개인정보 보호지침 제19조). 작성지침 예시의 세 기관(개인정보 분쟁조정위원회, 개인정보침해 신고센터, 경찰청)의 이름·전화·누리집을 쓰고, 번호와 주소는 게시 직전에 각 기관 누리집에서 다시 확인합니다(D-28 ⑩). 외부 기관 연락처는 앱 데이터 사실이 아니므로 「데이터 목록의 사실만」 규칙과 따로 봅니다.
 - **D-35 (삭제 안내 보정):** 삭제 안내(`data-deletion/index.html`)의 「공개하지 않은 코스(비공개·검수 대기 등)」에서 앱에 없는 「검수 대기」를 빼고, 제공자 섹션의 Google·Apple·Facebook에 회원번호를 더합니다. 데이터 목록 구간 B를 먼저 고친 뒤, 처리방침 커밋과 나눈 **별도 내용 커밋**(삭제 안내 출력만 바뀜)으로 냅니다. `scripts/check-site.sh` 8번은 계속 통과해야 합니다. 앵커 이름은 바꾸지 않습니다.
+- **D-37 (D-07 ④의 iOS 기준, 계획 검토 뒤 사용자 결정):** iOS에서 「광고 ID 수집 끄기」는 **앱이 IDFA 값을 읽을 수 없는 상태**로 판정합니다. 근거는 모두 앱 커밋에서 기계로 확인되는 사실입니다: 최소 iOS 버전 14.5 이상(앱 기준 커밋 시점 15.6), `Info.plist`에 `NSUserTrackingUsageDescription` 없음, ATT 권한 요청 코드(`ATTrackingManager`, `requestTrackingAuthorization`)와 ATT 패키지 없음. Apple은 iOS 14.5부터 ATT 권한이 없으면 광고 식별자를 모두 0으로 돌려줍니다(계획 단계가 Apple 공식 문서로 다시 확인).
+  - 이유: 앱은 iOS 플러그인을 SPM으로 받고, `firebase_analytics` 12.6.0은 빌드 환경 변수(`FIREBASE_ANALYTICS_WITHOUT_ADID`)가 없으면 광고 식별자 지원 모듈을 연결합니다. 이 스위치는 커밋에 흔적이 남지 않아, 「모듈 연결 여부」를 커밋 근거로 가리려던 계획이 검토 세 번에도 거짓 판정 경로를 남겼습니다.
+  - 데이터 목록에는 「광고 식별자 지원 모듈은 연결되지만 ATT 권한 요청이 없어 값을 받지 못함」으로 적고, 처리방침에는 광고 식별자를 적지 않습니다(D-32 그대로).
+  - 앱에 ATT 요청이나 `NSUserTrackingUsageDescription`이 생기면 이 판정은 깨지므로, 재기준 때 멈추고 사용자에게 다시 묻습니다.
+  - Android는 그대로 매니페스트 키 `google_analytics_adid_collection_enabled=false`로 판정합니다. 「Analytics를 앱에서 뺌」은 D-07 ②·D-09(분석 끄기 스위치)와 부딪치므로 ④를 끝내는 꼴로 받지 않습니다.
 - **D-36 (사실 정정, 선택 아님):** 표준 개인정보 보호지침 제21조가 처리방침을 바꿀 때 변경 전·후 비교 공개를 의무로 둡니다. 그래서 D-16 규칙을 `CLAUDE.md`에 적을 때 「개정할 때 변경 전·후를 비교해 공개한다」를 함께 적습니다. 비교의 모양(표인지 문단인지)만 첫 개정 때 정합니다. 작성지침 2026.4 §24의 이전 버전 공개 요구와 D-18(임시 게시본을 보관하지 않음)의 차이는 비차단 위험으로 기록만 합니다(연구 F10).
 
 ### Claude's Discretion
