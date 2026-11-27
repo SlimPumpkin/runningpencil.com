@@ -349,17 +349,22 @@ Workspace 인증 TXT와 Search Console TXT는 둘 다 `google-site-verification=
 **순서:** 아래 값은 앱 코드에 없고 콘솔이나 앱 계획에만 있어서 Claude가 확인할 수 없습니다. 하나씩 확인합니다.
 1. Google Analytics 데이터 보관 설정: Google Analytics > Admin(관리) > Data settings(데이터 설정) > Data retention(데이터 보관)에서 이벤트 데이터 보관 기간을 봅니다.
 2. 제공자별 동의항목의 필수·선택: 카카오, 네이버, LINE, Meta, Google 콘솔에서 로그인 동의 화면에 어떤 항목을 필수·선택으로 받는지 봅니다.
-3. Facebook SDK의 실제 전송 여부: Meta Events Manager에서 앱 이벤트가 실제로 들어오는지 봅니다.
+3. Facebook SDK 자동 이벤트: Meta 앱 대시보드(앱 설정 또는 Events Manager)의 「자동 이벤트 로깅」 토글을 끕니다(Phase 7 D-06, D-07 ①). 앱 설정과 대시보드 가운데 하나라도 끄면 꺼집니다.
 4. 마케팅 푸시 발송 계획: 마케팅(광고성) 푸시를 보낼 계획이 있는지 정합니다.
 5. 익명 사용자의 탈퇴 경로: 둘러보기(익명 로그인) 사용자가 앱에서 데이터를 지우는 방법이 있는지 앱 화면에서 봅니다.
+6. Analytics 데이터 공유·데이터 처리 약관 (Phase 7 D-28 ⑨): Google Analytics > 관리 > 계정 설정에서 데이터 공유 설정의 「Google 제품 및 서비스」가 꺼져 있는지, 데이터 처리 약관을 수락했는지 봅니다. 공유가 켜져 있으면 처리방침에서 Analytics를 위탁이 아니라 제3자 제공으로 다시 봅니다.
+7. Google 신호 (Phase 7 D-32): Google Analytics > 관리 > 데이터 수집에서 Google 신호 데이터 수집이 꺼져 있는지 봅니다.
+8. Google 계약 법인 (Phase 7 D-28 ⑧): Firebase 콘솔 프로젝트 설정의 개인정보 보호(데이터 처리 약관) 화면이나 Google Cloud 결제 계정 정보에서 계약 당사자가 Google LLC, Google Ireland Limited, Google Asia Pacific Pte. Ltd. 가운데 어느 법인인지와 그 연락 경로를 봅니다.
+
+6~8번의 화면 이름과 메뉴 경로는 위에 적은 것보다 콘솔에 실제로 보이는 표시를 따릅니다.
 
 **레코드 표:** 해당 없음
 
 **변경 전후 dig:** 해당 없음
 
-**끝났는지 확인:** 위 다섯 항목마다 「확인한 값」 또는 「정함/안 정함」이 저장소 밖 메모에 있습니다.
+**끝났는지 확인:** 위 여덟 항목마다 「확인한 값」 또는 「정함/안 정함」이 저장소 밖 메모에 있습니다.
 
-**Claude에게 넘길 것:** 다섯 항목의 확인 결과. 넘기면 데이터 목록(`.planning/baseline/DATA-INVENTORY.md`)의 「미확인」 칸에 반영됩니다. 콘솔의 앱 키, 계정 주소, 화면 캡처는 넘기지 않습니다.
+**Claude에게 넘길 것:** 여덟 항목의 확인 결과. 넘기면 데이터 목록(`.planning/baseline/DATA-INVENTORY.md`)의 「미확인」 칸에 반영됩니다. 콘솔의 앱 키, 계정 주소, 화면 캡처는 넘기지 않습니다.
 
 ## 작업 13 — 삭제 요청 처리 (운영자)
 
