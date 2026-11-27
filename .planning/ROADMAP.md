@@ -353,7 +353,7 @@ Plans:
   4. 사용자는 처리방침에서 열람·정정·삭제·처리정지 요구와 동의 철회·삭제 요청 방법(앱 안 「회원탈퇴」, 지원 이메일), 개인정보 보호책임자와 연락처, 자동 수집 장치(Firebase Analytics·Crashlytics 등)와 거부 방법, 만 14세 미만 정책, 안전성 확보 조치를 찾는다
   5. 처리방침에 시행일과 변경 이력이 있고, 개정할 때 이전 버전을 고정 URL에 남기는 방식이 정해져 `CLAUDE.md`에 적혀 있다
   6. 처리방침의 사업자 정보와 보호책임자 연락처는 `_data/company.yml`에서 읽고 본문에 값을 직접 쓰지 않는다. 전화번호를 `_data`에 넣으면 보호책임자 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
-**Plans**: 2/14 plans executed
+**Plans**: 3/14 plans executed
 
 Plans:
 **Wave 1**
@@ -363,7 +363,7 @@ Plans:
 - [x] 07-02-PLAN.md — ROADMAP 외부 게이트를 D-28로 고치는 첫 문서 커밋(tracer), 결정 목록 U3·U5·U7·P1·N1·N4·N5·N6과 절차서 작업 12
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 07-03-PLAN.md — 게이트 전 데이터 목록 정정: 구간 B 회원번호·코스 공개 범위·14세 확인·prod 리전 전제·위치정보관리책임자(tracer), Analytics 자동 수집·Auth 사용자 에이전트, 구간 I 기술적 조치
+- [x] 07-03-PLAN.md — 게이트 전 데이터 목록 정정: 구간 B 회원번호·코스 공개 범위·14세 확인·prod 리전 전제·위치정보관리책임자(tracer), Analytics 자동 수집·Auth 사용자 에이전트, 구간 I 기술적 조치
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 07-04-PLAN.md — 17개 조항 원고를 게이트 표식과 함께 스크래치에서 끝까지 판정(tracer), 국외 이전 국가·구제기관 조회
@@ -502,7 +502,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. 홈페이지 서비스 소개 정정 (Landing Content Fix) | 13/13 | Complete    | 2026-11-19 |
 | 5. 사업자 정보와 지원 연락 경로 (Business Info & Support Contact) | 15/15 | Complete    | 2026-11-20 |
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
-| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 2/14 | In Progress | - |
+| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 3/14 | In Progress | - |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 0/TBD | Not started | - |
 | 9. 영문판 (English Versions) | 0/TBD | Not started | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
