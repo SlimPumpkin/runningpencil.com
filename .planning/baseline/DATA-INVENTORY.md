@@ -366,6 +366,24 @@ Phase 7 D-11에 따른 추가 전제:
 
 - prod(그리고 stg) Firebase 프로젝트를 dev와 같은 서울 리전(`asia-northeast3`)으로 만들기. 처리방침의 저장·처리 위치 「대한민국(서울)」(Firestore·Storage·Cloud Functions·라우터 VM)과 국외 이전 표가 이 전제로 참이다. 다른 리전에 만들려면 처리방침을 먼저 개정한다 (결정 목록 P1). Cloud Functions 리전은 코드 상수다(`functions/src/shared/region.ts:2`, 앱 `92e986c3`). Firestore·Storage·라우터 VM 리전은 프로젝트를 만들 때 고르는 값이라 코드에 없다 (구간 H, 근거: dev CLI)
 
+## I. 안전성 확보 조치
+
+처리방침 「안전성 확보 조치」 조항의 유일한 사실 근거다 (Phase 7 D-26·D-27). 기술적 조치는 기준 앱 커밋의 코드로, 관리적·물리적 조치는 사용자가 「한다」고 답한 것만(07-06 ④ 뒤 07-07이 더함) 적는다.
+
+| 조치 | 구분 | 사실 | 근거 | 처리방침에 쓰는 표현 |
+|---|---|---|---|---|
+| (가) 본인만 읽고 쓰는 접근 제한 | 기술적 | Firestore 보안 규칙: `users/{uid}` 문서는 본인만 읽고 쓰며 그 아래 `fcmTokens`·`badges`도 본인만 다룸. `runs`는 `userId`가 본인인 문서만 읽고 지움. 코스는 공개한 것 말고는 만든 사람만 읽음. Storage 보안 규칙: `users/{userId}/` 아래는 본인만 읽고, 정식 사용자 본인만 이미지 형식·5MB 이하로 씀. 그 밖의 Storage 경로는 모두 막음 | `firestore.rules:37-39`, `firestore.rules:387-398`, `firestore.rules:418-421`, `firestore.rules:439-442`, `firestore.rules:347-351`, `firestore.rules:320-321`, `storage.rules:12-20` | 저장한 개인정보는 본인만 읽을 수 있도록 접근을 제한 |
+| (나) 서버만 다루는 컬렉션 차단 | 기술적 | `identity_index`·`mail`·`location_use_records`는 보안 규칙이 앱(클라이언트)의 읽기·쓰기를 모두 막고 서버 함수(Admin SDK)만 다룸. `rate_limits`는 규칙에 허용 항목이 없어 앱이 접근할 수 없음 (구간 F) | `firestore.rules:290-291`, `firestore.rules:299-300`, `firestore.rules:364-365` | 서버만 다루는 정보는 앱에서 읽거나 쓸 수 없게 차단 |
+| (다) App Check | 기술적 | 기준 커밋 `functions/src`의 서버 함수(callable) 정의 22곳 모두(시험 푸시 `sendTestPush` 포함)가 `enforceAppCheck: true`로 App Check 토큰이 없는 호출을 거부. Firestore·Storage에 App Check를 강제하는지는 콘솔 설정이라 확인하지 않음 | `functions/src/index.ts:36`, `functions/src/auth/delete_user_account.ts:171`, `functions/src/running_pencil/snap_route.ts:500`, `functions/src/running_pencil/search_places.ts:699`, `functions/src/running_pencil/region/resolve_region.ts:146`, `functions/src/running_pencil/operator/operator_delete_user_data.ts:813` | 정식 앱에서 온 요청인지 확인 |
+| (라) 운영자 권한 | 기술적 | 운영자 삭제 도구 함수는 로그인 + App Check + ID 토큰의 관리자 claim(`admin: true`)이 있어야 돌고, claim은 프로젝트 소유자만 붙임. 운영자 자기 uid는 거부하고, 세기 전에 운영자 Auth 레코드를 다시 읽어 비활성·claim 회수·토큰 폐기를 반영. 기본은 개수만 세는 dry-run이고 실제 삭제는 uid를 한 번 더 받을 때만. 실행 기록은 Cloud Logging에 운영자 uid·대상 uid·범위·건수만 남김 (구간 G) | `functions/src/running_pencil/operator/operator_delete_user_data.ts:23-36`, `functions/src/running_pencil/operator/operator_delete_user_data.ts:44-46`, `functions/src/running_pencil/operator/operator_delete_user_data.ts:813` | 관리 권한을 지정된 운영자 계정으로 제한 |
+| (마) IP·이메일 해시 | 기술적 | 호출 횟수 제한 기록(`rate_limits`)의 문서 ID에 IP와 이메일 원문 대신 SHA-256 값의 앞 32자를 씀. 솔트는 쓰지 않음. IP처럼 값의 범위가 좁으면 되돌려 볼 수 있어 처리방침 표현은 「변환한 값」까지만 씀 (07-RESEARCH 항목 17) | `functions/src/shared/client_ip_hash.ts:13-28`, `functions/src/email/email_hash.ts:11-27` | 원문을 저장하지 않고 변환한 값만 호출 횟수 제한에 씀 |
+| (바) 라우터 접속 기록 가림 | 기술적 | 경로 계산 서버(라우터 VM)의 접속 기록에서 요청 경로의 좌표 구간을 `[coords]`로 바꾸고, 열쇠 헤더를 지우고, 접속 IP는 앞부분만 남김(IPv4 /16, IPv6 /32). 이 접속 IP는 사용자 기기가 아니라 Cloud Functions의 것 (구간 D) | `infra/router/Caddyfile:24-41` | 경로 계산 서버의 접속 기록에서 좌표를 가림 |
+| (사) 비밀번호 | 기술적 | 이메일 가입·로그인의 비밀번호는 앱이 Firebase Authentication에 넘기고(`signInWithEmailAndPassword`·`createUserWithEmailAndPassword`), 회사가 쓰는 Firestore·Storage에는 비밀번호 항목이 없음(앱이 쓸 수 있는 `users/{uid}` 키는 셋뿐, 구간 A). Firebase 공식 문서의 Firebase Authentication 처리 항목에 비밀번호(Passwords)가 있음. 보관 방식(해시 등)은 확인하지 않음 | `lib/features/auth/data/auth_repository.dart:305`, `lib/features/auth/data/auth_repository.dart:368`, `firestore.rules:48-50`, 공식 문서: firebase.google.com/support/privacy (2026-11-28 조회) | 비밀번호는 회사가 직접 보관하지 않고 Firebase Authentication이 보관 |
+| (아) 전송 구간 보호 | 기술적 | Firebase 서비스는 전송 중 데이터를 HTTPS로 보호함. 원문: 「Firebase services encrypt data in transit using HTTPS and logically isolate customer data.」 서버 함수가 부르는 바깥 주소도 HTTPS: 네이버클라우드 지도·검색 API 주소가 코드에 `https://`로 있고, 경로 스냅 함수 머리 주석이 라우터 호출을 HTTPS로 적음(라우터 주소는 배포 설정 값이라 코드에 없음). 앱이 Firebase 밖(네이버 지도 SDK, 로그인 제공자 SDK)과 주고받는 구간은 이 행에 넣지 않음 | 공식 문서: firebase.google.com/support/privacy (2026-11-28 조회), `functions/src/running_pencil/search_places.ts:94-101`, `functions/src/running_pencil/snap_route.ts:3-4` | 앱과 서버(Firebase) 사이, 서버와 외부 API 사이의 송수신은 HTTPS로 암호화 |
+
+- 관리적·물리적 조치 행은 아직 없다. 07-06 ④(관리적 조치 확인 목록 답) 뒤 07-07이 「한다」고 답한 것만 더한다 (D-27).
+- 이 구간의 행 번호는 기준 앱 커밋 `92e986c3` 기준이다. 근거 경로는 모두 「## 근거로 삼은 경로」에 이미 있다.
+
 ## 확인할 것
 
 이 표는 이 문서의 「미확인」과 「CLI 미확인」 칸을 누가 어떻게 채우는지 짝지은 것입니다. CLI 행은 사용자가 `.planning/baseline/USER-TASKS.md`의 작업 11(CLI 재로그인)을 마치면 01-08 계획이 읽기 전용 명령으로 채웁니다. 작업 11을 하지 않으면 그 칸은 「CLI 미확인」으로 남습니다. 사용자 행은 같은 절차서의 작업 12(콘솔에서만 보이는 값 확인)에서 확인합니다.
