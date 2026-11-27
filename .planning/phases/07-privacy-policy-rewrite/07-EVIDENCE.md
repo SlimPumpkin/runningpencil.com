@@ -603,3 +603,24 @@ leak .planning=0 messages=0
 
 - 값 누출 점검은 task 커밋 셋 뒤 HEAD(`4dfae0811fc1`)에서 bash로 돌렸다((a) 종료 코드 1·파일 0, (b) `BASE_SHA..HEAD` 메시지 0건). (c) staged diff 점검은 task 커밋 셋 직전마다 0건이었고, SUMMARY 문서 커밋 직전에도 돌린다.
 - 데이터 목록 머리의 기준 앱 커밋은 `92e986c3` 그대로다(재기준은 07-08).
+
+## 07-03 보충
+
+INV_FIX_SHA=2d91b42970fc
+
+```
+SRC d11-router-zone infra/router/deploy.sh:43 @92e986c3
+SRC u7-anon-mirror lib/core/router/auth_guard.dart:596-601 @92e986c3
+OK appcheck-callables-rerun total=22 enforced=22
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+OK site-clean 07-03-fix 2d91b42970fc
+```
+
+- 완료 뒤 검토에서 고친 것(데이터 목록 한 파일 문서 커밋 `INV_FIX_SHA`, task 커밋 셋 뒤):
+  - D-11 글머리 마지막 문장 「Firestore·Storage·라우터 VM 리전은 … 코드에 없다」는 읽지 않은 파일에 대한 단정이었다. 기준 커밋에서 `infra/router/deploy.sh:43`이 dev 라우터 zone을 적고 있어 틀린 문장이다. 「라우터 VM zone은 배포 스크립트가 dev 프로젝트 값으로 적는다」, 「Firestore·Storage 위치의 dev 값은 CLI로 확인했다」로 고쳤다(배포 스크립트의 호스트·프로젝트 이름은 옮기지 않음).
+  - `정정 C`의 `OK appcheck-callables total=22 enforced=22`는 파일 경로 필터(`test`)로 빠진 `send_test_push.ts`를 손으로 더해 적은 줄이었다. 필터 없이 다시 돌려 찍힌 줄이 위 `OK appcheck-callables-rerun total=22 enforced=22`다. 구간 I (다) 행의 「22곳」은 그대로 맞다.
+  - 구간 A U7 근거의 미러 호출 줄 범위를 596-600에서 596-601로 고쳤다(호출 줄 601).
+  - 「읽는 법」의 「미확인」 표기에 맞춰 사용자 에이전트 보존 기간(구간 H), Firestore·Storage App Check 강제 여부(구간 I (다)), 비밀번호 보관 방식(구간 I (사))을 「미확인」으로 적고 「확인할 것」 표에 세 행을 더했다.
+- Task 1~3 verify를 보충 커밋 뒤 다시 돌려 모두 exit 0이었다(verify는 `INV_A/B/C_SHA` 커밋 내용을 본다).

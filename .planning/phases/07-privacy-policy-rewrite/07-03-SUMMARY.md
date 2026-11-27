@@ -15,7 +15,8 @@ provides:
   - "구간 A U7 글머리(가입 때 만 14세 이상 필수 체크, 저장하지 않음), prod 전제 절의 「Phase 7 D-11에 따른 추가 전제」(서울 리전), 구간 C 위치정보관리책임자·개인위치정보 제3자 제공과 통보 없음(D-30)"
   - "구간 E Analytics 행: 공식 문서의 자동 수집 이벤트, 기본 매개변수, 사용자 차원, 앱 인스턴스 ID, 나이·성별·관심분야의 D-32 조건. 구간 H Firebase Authentication 처리 항목에 사용자 에이전트와 보존 문장 원문 (INV_B_SHA=dbb932ae352f)"
   - "새 구간 「I. 안전성 확보 조치」 기술적 조치 여덟 행(전송 구간 보호 포함, TLS_SRC=doc) (INV_C_SHA=4dfae0811fc1)"
-  - "07-EVIDENCE.md `## 07-03 정정 A`·`정정 B`·`정정 C` 구간과 SRC 줄"
+  - "07-EVIDENCE.md `## 07-03 정정 A`·`정정 B`·`정정 C`·`보충` 구간과 SRC 줄"
+  - "데이터 목록 「확인할 것」 표에 새 미확인 세 행(사용자 에이전트 보존, Firestore·Storage App Check 강제, 비밀번호 보관 방식) (INV_FIX_SHA=2d91b42970fc)"
 affects: [07-04, 07-05, 07-07, 07-08, 07-09, 07-11]
 
 # Actuals (#2632)
@@ -116,7 +117,9 @@ completed: 2026-11-28
 2. **Task 2: Analytics 자동 수집 항목·Authentication 사용자 에이전트** - `dbb932ae352f` (docs)
 3. **Task 3: 구간 I 안전성 확보 조치(기술적)** - `4dfae0811fc1` (docs)
 
-**Plan metadata:** 이 SUMMARY와 `07-EVIDENCE.md`를 담은 문서 커밋 (docs: 07-03 기록)
+**Plan metadata:** `0c753a7fea98` (SUMMARY·EVIDENCE 문서 커밋), `cfb38c9` (STATE·ROADMAP 기록)
+
+**보충:** `2d91b42970fc` (데이터 목록 보충: D-11 리전 문장, U7 줄 범위, 「미확인」 세 칸과 「확인할 것」 세 행), 이어지는 `docs(07-03)` 보충 커밋 (EVIDENCE `## 07-03 보충`, 이 SUMMARY)
 
 세 커밋은 차례로 이어지고(`INV_A_SHA` → `INV_B_SHA` → `INV_C_SHA`) 모두 `.planning/baseline/DATA-INVENTORY.md` 한 파일만 담는다. 커밋 전마다 작업 트리 `scripts/check-site.sh` 통과, staged diff 값 누출 0건, 커밋 뒤 `OK site-clean 07-03-t<n>`을 기록했다.
 
@@ -127,7 +130,7 @@ Task 1은 `type="tracer"`다. `human_verify_mode`가 end-of-phase이고 verify�
 ## Files Created/Modified
 
 - `.planning/baseline/DATA-INVENTORY.md` - 구간 A·B·C·E·G·H, prod 전제 절, 새 구간 I, 「근거로 삼은 경로」 세 줄(`app_terms_confirmations.dart`, `course_visibility.dart`, `firestore_limits.dart`)
-- `.planning/phases/07-privacy-policy-rewrite/07-EVIDENCE.md` - `## 07-03 정정 A`·`B`·`C` 구간, 표식 `INV_A_SHA`·`INV_B_SHA`·`INV_C_SHA`·`TLS_SRC=doc`, SRC 줄, 판정 줄, `NOTE ua-retention unclear`
+- `.planning/phases/07-privacy-policy-rewrite/07-EVIDENCE.md` - `## 07-03 정정 A`·`B`·`C`·`보충` 구간, 표식 `INV_FIX_SHA`, 표식 `INV_A_SHA`·`INV_B_SHA`·`INV_C_SHA`·`TLS_SRC=doc`, SRC 줄, 판정 줄, `NOTE ua-retention unclear`
 
 ## Decisions Made
 
@@ -171,14 +174,16 @@ Task 1은 `type="tracer"`다. `human_verify_mode`가 end-of-phase이고 verify�
 - **Fix:** 「앱과 서버(Firebase) 사이, 서버와 외부 API 사이의 송수신은 HTTPS로 암호화」로 좁히고 사실 칸에 넣지 않은 구간을 적었다.
 - **Committed in:** `4dfae0811fc1`
 
-**6. [Rule 2 - Missing Critical] 구간 I (아) 행 여덟째**
-- **Found during:** Task 3
-- **Issue:** 없음(계획대로). 공식 문서 문장이 있어 일곱 행에 전송 구간 보호를 더해 여덟 행이다.
-- **Fix:** 해당 없음. `TLS_SRC=doc`.
+**6. [Rule 1 - Bug] 완료 뒤 검토에서 찾은 D-11 글머리 오류와 미확인 표기 (보충 커밋)**
+- **Found during:** SUMMARY 커밋 뒤 검토
+- **Issue:** D-11 글머리 마지막 문장 「Firestore·Storage·라우터 VM 리전은 … 코드에 없다」가 읽지 않은 파일에 대한 단정이었고, 기준 커밋 `infra/router/deploy.sh:43`이 dev 라우터 zone을 적고 있어 틀렸다. U7 근거의 미러 호출 줄 범위가 한 줄 짧았다(596-600 → 601). 새로 생긴 모르는 칸 셋(사용자 에이전트 보존, Firestore·Storage App Check 강제, 비밀번호 보관 방식)이 「읽는 법」의 「미확인」 표기를 따르지 않았다. `정정 C`의 callable 수 판정 줄은 경로 필터로 빠진 파일을 손으로 더해 적은 줄이었다.
+- **Fix:** 데이터 목록 한 파일 보충 커밋으로 문장을 코드에 맞추고, 줄 범위를 고치고, 세 칸을 「미확인」으로 적고 「확인할 것」 표에 세 행을 더했다. callable 수는 필터 없이 다시 돌려 찍힌 줄(22/22)을 EVIDENCE `## 07-03 보충`에 적었다. 이력 수정 없이 새 커밋으로 고쳤다.
+- **Files modified:** `.planning/baseline/DATA-INVENTORY.md`, `07-EVIDENCE.md`, 이 SUMMARY
+- **Committed in:** `2d91b42970fc` (데이터 목록), 이어지는 `docs(07-03)` 보충 커밋 (EVIDENCE·SUMMARY)
 
 ---
 
-**Total deviations:** 5 auto-fixed (Rule 1 하나, Rule 2 넷). 6번은 계획의 조건 분기 기록이다.
+**Total deviations:** 6 auto-fixed (Rule 1 둘, Rule 2 넷).
 **Impact on plan:** 모두 「확인하지 않은 사실을 적지 않는다」 금지 조항을 지키려는 정정이다. 범위를 넓히지 않았고 관리적·물리적 조치는 적지 않았다.
 
 ## Issues Encountered
@@ -193,7 +198,7 @@ None - 외부 서비스 설정 없음.
 ## Next Phase Readiness
 
 - 07-04 처리방침 원고가 쓸 데이터 목록 사실(구간 B 회원번호, Analytics 자동 수집 항목, 사용자 에이전트, 구간 I 기술적 조치, U7, 위치정보관리책임자)이 근거와 함께 있다.
-- 열린 것: 사용자 에이전트 보존 기간(`NOTE ua-retention unclear`, 07-05), 관리적·물리적 조치(07-06 ④ → 07-07), Google 로그인 기본 범위(미확인 그대로), 앱 작업 뒤 재기준(07-08).
+- 열린 것: 사용자 에이전트 보존 기간(`NOTE ua-retention unclear`, 「확인할 것」 표, 07-05), 관리적·물리적 조치(07-06 ④ → 07-07), Google 로그인 기본 범위(미확인 그대로), 앱 작업 뒤 재기준(07-08).
 
 ---
 *Phase: 07-privacy-policy-rewrite*
@@ -202,5 +207,5 @@ None - 외부 서비스 설정 없음.
 ## Self-Check: PASSED
 
 - 파일: `.planning/baseline/DATA-INVENTORY.md`, `07-EVIDENCE.md`, 이 SUMMARY 있음
-- 커밋: `f17171eeb4d3`, `dbb932ae352f`, `4dfae0811fc1` 모두 HEAD의 조상
-- Task 1~3 verify exit 0, 데이터 목록 머리의 기준 앱 커밋 `92e986c3` 그대로
+- 커밋: `f17171eeb4d3`, `dbb932ae352f`, `4dfae0811fc1`, `0c753a7fea98`, `cfb38c9`, `2d91b42970fc` 모두 HEAD의 조상
+- Task 1~3 verify exit 0 (보충 커밋 뒤에도 다시 확인), 데이터 목록 머리의 기준 앱 커밋 `92e986c3` 그대로
