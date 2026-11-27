@@ -353,7 +353,50 @@ Plans:
   4. 사용자는 처리방침에서 열람·정정·삭제·처리정지 요구와 동의 철회·삭제 요청 방법(앱 안 「회원탈퇴」, 지원 이메일), 개인정보 보호책임자와 연락처, 자동 수집 장치(Firebase Analytics·Crashlytics 등)와 거부 방법, 만 14세 미만 정책, 안전성 확보 조치를 찾는다
   5. 처리방침에 시행일과 변경 이력이 있고, 개정할 때 이전 버전을 고정 URL에 남기는 방식이 정해져 `CLAUDE.md`에 적혀 있다
   6. 처리방침의 사업자 정보와 보호책임자 연락처는 `_data/company.yml`에서 읽고 본문에 값을 직접 쓰지 않는다. 전화번호를 `_data`에 넣으면 보호책임자 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
-**Plans**: TBD
+**Plans**: 14 plans
+
+Plans:
+**Wave 1**
+- [ ] 07-01-PLAN.md — 기준 커밋·스크래치·판정 도구(tracer), Playwright 사본 복사(설치 없음), p7-check·p7-privacy의 기준·양성·음성 대조, 공통 규칙·원고 구조(앵커 17개)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 07-02-PLAN.md — ROADMAP 외부 게이트를 D-28로 고치는 첫 문서 커밋(tracer), 결정 목록 U3·U5·U7·P1·N1·N4·N5·N6과 절차서 작업 12
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 07-03-PLAN.md — 게이트 전 데이터 목록 정정: 구간 B 회원번호·코스 공개 범위·14세 확인·prod 리전 전제·위치정보관리책임자(tracer), Analytics 자동 수집·Auth 사용자 에이전트, 구간 I 기술적 조치
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 07-04-PLAN.md — 17개 조항 원고를 게이트 표식과 함께 스크래치에서 끝까지 판정(tracer), 국외 이전 국가·구제기관 조회
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 07-05-PLAN.md — 게이트 열 가지 요청서(tracer), 콘솔 값 ②⑧⑨와 네이버클라우드 ③⑦ 사용자 답
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 07-06-PLAN.md — 콘솔·네이버클라우드 답을 목록·원고에 반영(tracer), 처리 근거·법적 구분 ⑤ 결정, 관리적 조치 ④ 답
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 07-07-PLAN.md — ④⑤ 답을 구간 I·U3·원고에 반영(tracer), D-07 앱 작업 ① 보고
+
+**Wave 8** *(blocked on Wave 7 completion)*
+- [ ] 07-08-PLAN.md — 앱 작업 사실을 코드로 확인(tracer), 데이터 목록 재기준(D-10), 원고 마지막 표식(메뉴 이름·D-32)
+
+**Wave 9** *(blocked on Wave 8 completion)*
+- [ ] 07-09-PLAN.md — 승인 후보 판정(tracer), 가짜 값 변형 빌드(BIZ-06), 원고·표·앵커 17개 승인
+
+**Wave 10** *(blocked on Wave 9 completion)*
+- [ ] 07-10-PLAN.md — 게시 직전 재조회·시행일로 재작성 커밋 후보 판정(tracer), SHA 승인, 푸시·라이브 확인
+
+**Wave 11** *(blocked on Wave 10 completion)*
+- [ ] 07-11-PLAN.md — 삭제 안내 보정(D-35) 후보 판정(tracer), SHA 승인, 푸시·라이브 확인
+
+**Wave 12** *(blocked on Wave 11 completion)*
+- [ ] 07-12-PLAN.md — check-site 6번 확장·9번 처리방침 본문 점검 build 커밋(tracer), 훅 경로
+
+**Wave 13** *(blocked on Wave 12 completion)*
+- [ ] 07-13-PLAN.md — 원본 맵(tracer)·두 CLAUDE.md(이전 버전 보관 규칙, 재생성)·PROJECT·README 문서 커밋
+
+**Wave 14** *(blocked on Wave 13 completion)*
+- [ ] 07-14-PLAN.md — 마지막 푸시 후보 판정(tracer), SHA 승인, 푸시·라이브 불변·성공 기준 1~6 재판정
 **UI hint**: no
 **External gates**: 이메일 게이트와 보호책임자 값이 들어온 뒤에 커밋합니다(조항이 통째로 빠진 처리방침을 라이브에 올리지 않음). U3(소상공인 해당 여부, 해당하면 대표자가 보호책임자), U5(Email/Password 가입 노출 여부), U7(14세 미만 정책) 결정이 필요합니다.
 **Research flag**: 예. 개인정보위 「처리방침 작성지침」 2026.4 개정 원문 대조, 국외 이전 기재 형식, 열람 처리 기한(시행령 제41조)을 확인합니다.
@@ -455,7 +498,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. 홈페이지 서비스 소개 정정 (Landing Content Fix) | 13/13 | Complete    | 2026-11-19 |
 | 5. 사업자 정보와 지원 연락 경로 (Business Info & Support Contact) | 15/15 | Complete    | 2026-11-20 |
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
-| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 0/TBD | Not started | - |
+| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 0/14 | Planned | - |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 0/TBD | Not started | - |
 | 9. 영문판 (English Versions) | 0/TBD | Not started | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |

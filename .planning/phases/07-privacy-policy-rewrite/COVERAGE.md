@@ -1,0 +1,1 @@
+No external API integration: Phase 7 rewrites the static page `privacy-policy/index.html`, edits `data-deletion/index.html` wording, adds a check to `scripts/check-site.sh`, and updates planning docs; it calls no external API/SDK (the Facebook SDK and NCP Maps/Geocoding detector hits are prose about the app's existing data processing and user console checks).
