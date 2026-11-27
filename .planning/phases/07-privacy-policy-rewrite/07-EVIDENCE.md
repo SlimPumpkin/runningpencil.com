@@ -624,3 +624,202 @@ OK site-clean 07-03-fix 2d91b42970fc
   - 구간 A U7 근거의 미러 호출 줄 범위를 596-600에서 596-601로 고쳤다(호출 줄 601).
   - 「읽는 법」의 「미확인」 표기에 맞춰 사용자 에이전트 보존 기간(구간 H), Firestore·Storage App Check 강제 여부(구간 I (다)), 비밀번호 보관 방식(구간 I (사))을 「미확인」으로 적고 「확인할 것」 표에 세 행을 더했다.
 - Task 1~3 verify를 보충 커밋 뒤 다시 돌려 모두 exit 0이었다(verify는 `INV_A/B/C_SHA` 커밋 내용을 본다).
+
+## 07-04 원고 골격
+
+DRAFT0_OBJ=ca9a21d4c32e
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷, 복사한 Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh` 있음, `$W/base/TREE`가 `BASE_SHA` 트리와 같음. 다시 만든 것 없음(`REGEN` 없음). `INV_C_SHA`는 HEAD의 조상이다.
+- 원고 `$W/draft/privacy-policy.html`: front matter `title`은 고정값, `updated`는 날짜 표식, 검색 제외 줄과 임시 표시 끝 안내 없음. 본문은 소개 `<p>`(`trade_name`이 있을 때만) + 「원고 구조」 17개 `section`, 표 다섯(항목과 처리 근거, 제공자, 보유 기간, 처리 위탁, 국외 이전) 모두 `figure` 감쌈. 사업자 값과 지원 주소는 모두 `site.data.company.<키>`로 읽는다.
+- 시험 객체 `DRAFT0_OBJ`는 HEAD 위 `mkobj`(처리방침 한 파일만 바꿈)로 만들고 `refs/p7-scratch/07-04-draft0`에 붙였다(gc 방지, 푸시 안 함, 브랜치에는 없음).
+- `build draft`가 `$W/draft`를 통째로 지우므로 빌드 뒤 원고를 시험 객체에서 `git show`로 같은 경로에 되살렸다(내용은 객체 blob과 같다).
+- 판정 명령: `scripts/check-site.sh "$D0"`, `build draft "$D0"`, `bash "$W/p7-check.sh" "$W/draft/site/privacy-policy/index.html" "$W/draft/privacy-policy.html" draft`, `git diff --name-only "$B" "$D0" -- . ':(exclude).planning'`
+
+```
+check-site: 통과 (커밋 ca9a21d4c32e, jekyll 3.10.0)
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=38 date=2 gate-ids=1,2,3,4,5,8,9 src-gates=38 src-date=3 file-gates=38 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+PASS pp draft
+rc=0
+OK diff draft0 only=privacy-policy/index.html
+```
+
+- 화면 판정: `serve draft 4703` 뒤 `$W/pw`에서 `node p7-privacy.mjs http://127.0.0.1:4703 '' --shot "$W/cap/draft0"` (캡처 네 장은 `$W/cap/draft0/`)
+
+```
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+rc=0
+```
+
+```
+OK draft0 gate-ids=1,2,3,4,5,8,9
+OK site-clean 07-04-t1 ee5116a20593
+```
+
+- 게이트 표식 자리(번호별): 1은 항목 표 Analytics 행의 나이·성별·관심분야 자리, 자동 수집 장치의 거부 방법, 권리 조항의 마케팅 수신 철회 경로. 2는 제공자 표의 필수/선택 칸 여섯. 3은 항목 표 「지도 표시」 행의 항목 칸, 보유 기간 표 「네이버클라우드에 보낸 정보」 행, 처리 위탁 표 네이버클라우드 행의 세부, 국외 이전 표 아래 문단(네이버클라우드가 국외로 나가는지). 4는 파기 조항의 종이 문서 문장과 안전성 확보 조치의 관리적·물리적 문단. 5는 항목 표 위 동의/동의 없이 구분 문단과 처리 근거 칸 열다섯, 제3자 제공 조항의 연결 해제·네이버㈜ 문장, 국외 이전의 거부 방법·절차·효과. 8은 국외 이전 표의 이전받는 자 칸 둘. 9는 제3자 제공 조항의 Analytics 문장과 처리 위탁 표 Google 행의 이용 분석 괄호.
+- 날짜 표식은 front matter `updated` 하나와 `history`의 시행 문장·변경 이력 첫 줄 둘이다(본문 `date=2`, 원본 `src-date=3`).
+- 국외 이전 표 그 밖의 Firebase 서비스 행의 국가 칸은 Firebase 개인정보 문서가 가리키는 데이터센터 위치 페이지 링크와 「나라」 한 줄이다. Task 2가 나라 이름으로 바꾼다.
+- 원고에 넣지 않은 것(게이트 번호가 없는 열린 사실, 07-05·07-09가 다룸):
+  - Firebase Authentication 사용자 에이전트의 보존 기간(데이터 목록 구간 H 「미확인」, `NOTE ua-retention unclear`). 항목·국외 이전 표에는 사용자 에이전트를 적었고, 보유 기간 표에는 로그의 접속 IP 「몇 주」만 적었다.
+  - 경로 계산 서버 접속 기록의 보존 기간(구간 D 「미확인」). 접속 IP는 Cloud Functions의 것이라 이용자 항목에는 넣지 않았다.
+  - 둘러보기(익명) 계정의 보유 기간. prod 전제의 자동 정리는 상한이 없다(구간 H). 항목 표는 Analytics의 둘러보기 여부만 적었다.
+  - 개발용 시험 이벤트 `dev_tools_test_event`(출시 빌드 노출 여부 「미확인」).
+  - 지원 이메일로 받은 문의·삭제 요청 메일 자체는 데이터 목록 항목이 아니어서 항목 표에 행을 두지 않았다(처리 목적에는 계획대로 「문의와 삭제 요청 처리」를 적었다).
+- 조문 번호는 계획이 정한 것만 적었다(제28조의8제1항제3호 가목, 위치정보법 제16조제2항, 「위치정보의 관리적·기술적 보호조치 기준」 제6조제5항). 처리 근거 칸은 모두 표식 5다.
+
+## 07-04 조회
+
+조회일 2026-11-28 (KST). 받은 방법은 모두 `curl -sSL`(gsd-executor에는 WebFetch가 없음)이고, 받은 파일은 저장소 밖 스크래치에만 두었다(커밋 안 함).
+
+DC_URL=https://www.google.com/about/datacenters/inside/locations/index.html
+DC_FINAL=https://datacenters.google/locations/
+DC_COUNTRIES=미국,칠레,우루과이,아일랜드,네덜란드,덴마크,핀란드,독일,벨기에,영국,대만,일본,말레이시아,싱가포르
+DC_CHECKED=2026-11-28
+
+```
+OK dc http 200
+```
+
+- `DC_URL`: Firebase 「Privacy and Security in Firebase」(`https://firebase.google.com/support/privacy`, HTTP 200, 「Last updated 2026-11-18 UTC」) HTML의 데이터센터 링크(`href`)가 이 주소 하나다. `.md.txt` 원문 236행의 링크도 같다.
+- `DC_FINAL`: `curl -sSIL`로 따라가면 `DC_URL`이 302로 `DC_FINAL`에 가고 그 주소가 200이다.
+- 나라를 읽은 방법: 받은 정적 HTML(177,881바이트) 안의 지도 데이터 레코드 72개(시설마다 `location`·`inDevelopment`·`continent`). 같은 HTML에 화면 표시 글 「(in development)」가 34번 나온다. `inDevelopment`가 false인 시설이 있는 나라만 모았다. 미국 시설은 주 이름(예: Iowa, Oregon)으로 적혀 있어 미국으로 묶었다. 운영 중인 나라는 14개다(미국 23곳, 네덜란드 3곳, 나머지 12개 나라 각 1곳).
+- 개발 중으로만 표시된 나라(뺌): 인도, 태국, 스웨덴, 오스트리아, 노르웨이. 말레이시아는 개발 중인 곳 셋과 운영 중인 곳 하나(Sungai Buloh, Selangor)가 있어 넣었다.
+- 페이지에 갱신일은 없다. 게시 직전에 다시 조회한다(D-28 ⑩, 07-10).
+
+REMEDY_kopico=found
+REMEDY_kisa=found
+REMEDY_police=found
+
+- 개인정보 분쟁조정위원회: `https://www.kopico.go.kr`가 200으로 `https://kopico.go.kr/`의 스크립트 이동 페이지를 준다. 그 이동 대상 `https://kopico.go.kr/main/main.do`(200)의 바닥글(HTML 주석 밖)에 「전화번호 1833-6972」가 있다.
+- 개인정보침해 신고센터: `https://privacy.kisa.or.kr`가 200으로 스크립트 이동 페이지를 준다. 이동 대상 `https://privacy.kisa.or.kr/main.do`(200)의 바닥글(HTML 주석 밖)에 「개인정보침해 신고센터 TEL. 118」이 있다.
+- 경찰청 사이버범죄 신고시스템: `https://ecrm.police.go.kr`가 200으로 `https://ecrm.police.go.kr/minwon/main`에 가고, 페이지 글(HTML 주석 밖)에 「민원상담 182(유료)」와 「민원대표전화 182(유료)」가 있다.
+- 세 번호 모두 작성지침 값과 같아 `REMEDY_NUMBERS` 표식은 더하지 않았다(p7-check `D-34`는 작성지침 값을 쓴다).
+
+DRAFT1_OBJ=950e9db36cc2
+
+- 원고 `transfer`의 그 밖의 Firebase 서비스 행 국가 칸을 위 14개 나라 전부와 「(Google 데이터센터 위치 페이지 기준, 2026년 11월 28일 조회)」, `DC_URL` 링크로 바꿨다. Firebase Authentication 행은 「미국」 그대로다. 구제기관 구간은 바꾸지 않았다(번호가 같음).
+- `DRAFT1_OBJ`는 HEAD 위 `mkobj`로 만들고 `refs/p7-scratch/07-04-draft1`에 붙였다. 빌드 뒤 원고를 객체에서 되살렸다.
+- 판정: `scripts/check-site.sh "$D1"`, `build draft "$D1"`, `p7-check.sh … draft`, `sect`로 뽑은 `transfer`에서 `DC_COUNTRIES` 나라마다 고정 문자열 찾기와 「~등」 축약 찾기
+
+```
+check-site: 통과 (커밋 950e9db36cc2, jekyll 3.10.0)
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=38 date=2 gate-ids=1,2,3,4,5,8,9 src-gates=38 src-date=3 file-gates=38 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+PASS pp draft
+rc=0
+OK dc countries=14/14
+OK dc abbrev=0
+```
+
+- 계획 밖으로 화면 판정도 한 번 더 돌렸다(`serve draft 4703` 뒤 `node p7-privacy.mjs http://127.0.0.1:4703`, 캡처 없음): 두 엔진 × 두 폭 `OK … overflow=0` 네 줄, 앵커 68줄 ok, `PASS privacy`.
+- 07-10에 넘길 것: `p7-check.sh` `final` 모드의 `D-31` 줄은 `transfer`에서 `DC_CHECKED` 값 글자(`YYYY-MM-DD`) 그대로를 찾는다. 이 계획이 정한 원고 표기는 「YYYY년 M월 D일 조회」라 `final` 모드에서는 지금 꼴로 `D-31`이 FAIL한다. 07-10이 게시 직전 재조회 때 원고 표기나 도구 쪽 비교 꼴을 맞춰야 한다(이 계획은 도구를 고치지 않았다).
+
+```
+OK site-clean 07-04-t2 ee5116a20593
+```
