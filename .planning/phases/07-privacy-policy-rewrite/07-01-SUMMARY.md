@@ -30,7 +30,7 @@ tech-stack:
   patterns:
     - "처리방침 grep 판정은 p7-check.sh 하나로: structure·rules·figures·markers·요구사항(PRIV-01~11, D-30, D-34, D-31)·source 줄, 끝 줄 PASS pp <모드> / FAIL pp <모드>, 종료 코드 0/1. fixture 모드는 structure·rules·figures·markers·PRIV-07·D-30 책임자 줄·source만 보고 나머지는 skip"
     - "처리방침 화면 판정은 p7-privacy.mjs 하나로: 두 엔진 × 375·1280에서 문서 한 줄(title·h1·robots·ids 17 순서·toc 16·figures·overflow)과 앵커 열일곱 줄(ok/ok-end), 끝 줄 PASS privacy / FAIL privacy"
-    - "markers 줄은 `OK pp markers gates=<n> date=<m> gate-ids=<쉼표로 이은 번호>` 한 줄이다(gate-ids를 같은 줄 끝에 둠)"
+    - "markers 줄은 `OK pp markers gates=<본문 수> date=<본문 수> gate-ids=<본문·원본 번호 합집합> src-gates=<n> src-date=<n> file-gates=<n> file-date=<n>` 한 줄이다. front matter `updated`의 날짜 표식은 본문 밖이라 `date`에 들지 않는다(07-08 date=2). final은 여섯 수가 모두 0"
 
 key-files:
   created:
@@ -108,6 +108,8 @@ completed: 2026-11-27
 2. **Task 2: Playwright 사본 복사, 두 도구 작성, 기준 음성 판정** — docs 커밋에 포함
 3. **Task 3: 양성·음성 시험 객체 판정** — docs 커밋에 포함
 
+**Plan metadata:** `b6d3251` (EVIDENCE·SUMMARY docs), `3a2be42` (STATE·ROADMAP 기록. 실행 시작 때 이미 고쳐져 있던 STATE.md의 「Phase 07 execution started」 변경도 같은 파일이라 함께 들어감), 그 뒤 보충 docs 커밋 하나(도구 보정 기록, Deviation 4)
+
 ## Files Created/Modified
 
 - `.planning/phases/07-privacy-policy-rewrite/07-EVIDENCE.md` — Phase 7 판정 기록 (머리 규칙, `## 07-01 기준`, `## 07-01 도구`)
@@ -144,9 +146,17 @@ completed: 2026-11-27
 - **Fix:** scratch_contract 「스크래치 ref」 규칙대로 `refs/p7-scratch/07-01-fix`·`refs/p7-scratch/07-01-neg`에 붙였다(푸시 안 함)
 - **Verification:** `git cat-file -e` 통과
 
+**4. [Rule 1 - Bug] 계획 끝 검토에서 찾은 도구 결함 셋 (docs 커밋 `b6d3251` 뒤 보정)**
+- **Found during:** 계획 끝 검토
+- **Issue:** (가) `p7-check.sh`의 `$(occ …)`가 하위 셸이라 grep 오류(종료 코드 2 이상)가 사라지고 0으로 읽혀 통과 쪽으로 기울었다. (나) markers 줄이 본문과 원본 가운데 큰 수를 찍어, 07-04 원고(front matter `updated`에도 날짜 표식)에서 07-08이 기대하는 `date=2` 대신 3이 나올 수 있었다. (다) `appcheck7`은 경로가 없을 때도 `git grep` 1(없음)을 0으로 읽었다
+- **Fix:** (가) 오류를 스크래치 오류 파일에 남겨 끝에서 `tool-error`로 셈, `extra-elements`·`u10` 둘째 grep도 종료 코드 확인 (나) `gates`·`date`는 본문 블록 수, 원본·출력 파일 전체 수는 `src-*`·`file-*`로 같은 줄 끝에, final은 여섯 수 모두 0 (다) 네 경로가 그 커밋에 있는지 먼저 보고 없으면 `FAIL appcheck7 missing=<경로>`
+- **Files modified:** `$W/p7-check.sh`, `$W/lib.sh` (스크래치)
+- **Verification:** 잘못된 정규식 시험 `occ-test n=0 errlines=1`, 일회 표식 시험 객체 `gates=1 date=2 … src-date=3`·final FAIL, 기준·양성·음성 재실행 판정 그대로, Task 1~3 verify 다시 exit 0. EVIDENCE `### 도구 보정 (계획 끝 검토 뒤)`
+- **Committed in:** 보충 docs 커밋 (EVIDENCE·SUMMARY)
+
 ---
 
-**Total deviations:** 3 auto-fixed (Rule 1 하나, Rule 2 하나, Rule 3 하나)
+**Total deviations:** 4 auto-fixed (Rule 1 둘, Rule 2 하나, Rule 3 하나)
 **Impact on plan:** 모두 스크래치 안의 일이고 저장소 파일·판정 기준은 바뀌지 않았다.
 
 ## Issues Encountered

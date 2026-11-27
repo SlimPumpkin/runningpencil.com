@@ -375,3 +375,77 @@ TOOLS_BASE=OK
 ```
 OK site-clean 07-01-t3 256fa25e26d5
 ```
+
+### 도구 보정 (계획 끝 검토 뒤)
+
+- `p7-check.sh`: 하위 셸 `$(occ …)`에서 난 grep 오류(종료 코드 2 이상)가 사라져 0으로 읽히던 것을 고쳤다. 오류는 스크래치 오류 파일에 남기고 끝에서 `tool-error`로 센다. `extra-elements`·`u10`의 둘째 grep도 종료 코드를 본다. 잘못된 정규식으로 시험해 오류 한 줄이 남는 것을 확인했다(`occ-test n=0 errlines=1`).
+- `p7-check.sh` markers 줄: `gates`·`date`는 본문 블록의 수로 정했다. 07-04 원고는 front matter `updated` 자리에도 날짜 표식을 두는데 그 자리는 본문 밖이라 세지 않는다(07-08이 기대하는 `date=2`). 원본 전체·출력 파일 전체 수를 `src-gates`·`src-date`·`file-gates`·`file-date`로 같은 줄 끝에 더 찍고, `final` 모드는 여섯 수가 모두 0이어야 통과한다. 일회 시험 객체(양성 원고에 `updated`·`purpose`·`history` 표식을 넣은 것, 기록하지 않음)에서 `gates=1 date=2 gate-ids=5 src-gates=1 src-date=3 file-gates=1 file-date=3`, `final`은 FAIL이었다.
+- `lib.sh` `appcheck7`: 경로가 없으면 `git grep`이 1(없음)을 내 0으로 읽히므로, 매니페스트·`Info.plist`·`lib`·`ios`가 그 커밋에 있는지 먼저 보고 없으면 `FAIL appcheck7 missing=<경로>`를 찍는다. `APP_BASE`에서 줄은 위와 같다.
+- 보정 뒤 기준·양성·음성을 다시 돌렸다. markers 줄 끝 필드만 늘었고 나머지 줄과 판정(기준 FAIL, 양성 PASS, 음성 FAIL)은 위와 같다.
+
+```
+appcheck7 86f88157b3dc fb-autolog-android=0 fb-adid-android=0 fb-autolog-ios=0 fb-adid-ios=0 ga-adid-android=0 collection-calls=0 privacy-url=0 ios-min=15.6 ios-tracking-desc=0 ios-att-refs=0
+FAIL pp structure ids=0 order=differs h2first=6 numbered=0 toc=0/0
+FAIL pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=15 robots=1 temp=1 placeholder=0
+FAIL pp figures 0/0
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+FAIL pp PRIV-01 section=missing(items)
+FAIL pp PRIV-02 missing=section=missing(purpose),section=missing(retention),section=missing(destruction)
+FAIL pp PRIV-03 section=missing(processors)
+FAIL pp PRIV-04 section=missing(transfer)
+FAIL pp PRIV-05 section=missing(security)
+FAIL pp PRIV-06 section=missing(rights) mailto=0
+FAIL pp PRIV-07 officer=0 section=missing(officer)
+FAIL pp PRIV-08 section=missing(auto-collection)
+FAIL pp PRIV-09 section=missing(children)
+FAIL pp PRIV-10 section=missing(providers)
+FAIL pp PRIV-11 section=missing(history)
+FAIL pp D-30 locofficer=0 section=missing(location)
+FAIL pp D-34 section=missing(remedies)
+skip pp D-31
+FAIL pp source values=1 refs=0
+FAIL pp draft
+rc=1
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 1/1
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+skip pp PRIV-01
+skip pp PRIV-02
+skip pp PRIV-03
+skip pp PRIV-04
+skip pp PRIV-05
+skip pp PRIV-06
+OK pp PRIV-07 officer=1
+skip pp PRIV-08
+skip pp PRIV-09
+skip pp PRIV-10
+skip pp PRIV-11
+OK pp D-30 locofficer=1
+skip pp D-34
+skip pp D-31
+OK pp source values=0 refs=16
+PASS pp fixture
+rc=0
+FAIL pp structure ids=16 order=differs h2first=16 numbered=15 toc=16/15
+FAIL pp rules class=1 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 1/1
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+skip pp PRIV-01
+skip pp PRIV-02
+skip pp PRIV-03
+skip pp PRIV-04
+skip pp PRIV-05
+skip pp PRIV-06
+OK pp PRIV-07 officer=1
+skip pp PRIV-08
+skip pp PRIV-09
+skip pp PRIV-10
+skip pp PRIV-11
+OK pp D-30 locofficer=1
+skip pp D-34
+skip pp D-31
+OK pp source values=0 refs=16
+FAIL pp fixture
+rc=1
+```
