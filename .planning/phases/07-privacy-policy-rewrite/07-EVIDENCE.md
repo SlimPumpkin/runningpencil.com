@@ -481,3 +481,125 @@ leak .planning=0 messages=0
 ```
 
 - 값 누출 점검은 07-02 문서 커밋 넷 뒤 HEAD에서 bash로 다시 돌렸다((a) 종료 코드 1·파일 0, (b) `BASE_SHA..HEAD` 메시지 0건). (c) staged diff 점검은 SUMMARY 문서 커밋·STATE 기록 커밋·이 보충 커밋 직전마다 0건이었다.
+
+## 07-03 정정 A
+
+기준 앱 커밋 `92e986c3`에서만 읽었다(`git -C "$APP" show`·`grep`). 공식 문서 조회일 2026-11-28.
+
+```
+SRC b-google-signin lib/features/auth/data/auth_repository.dart:545-548 @92e986c3
+SRC b-google-link lib/features/auth/data/auth_repository.dart:492 @92e986c3
+SRC b-apple-signin lib/features/auth/data/auth_repository.dart:723-731 @92e986c3
+SRC b-apple-link lib/features/auth/data/auth_repository.dart:673 @92e986c3
+SRC b-facebook-signin lib/features/auth/data/auth_repository.dart:907-911 @92e986c3
+SRC b-facebook-link lib/features/auth/data/auth_repository.dart:853 @92e986c3
+SRC b-userinfo doc https://firebase.google.com/docs/reference/admin/node/firebase-admin.auth.userinfo 2026-11-28
+SRC c-visibility-enum lib/features/courses/domain/course_visibility.dart:9-17 @92e986c3
+SRC c-visibility-values lib/shared/firestore/firestore_limits.dart:122 @92e986c3
+SRC c-pending-comment firestore.rules:317-318 @92e986c3
+SRC c-cleanup-nonpublic functions/src/running_pencil/user_data_cleanup.ts:198-208 @92e986c3
+SRC u7-confirm-row lib/features/onboarding/presentation/app_terms_confirmations.dart:22-25 @92e986c3
+SRC u7-required-checked lib/features/onboarding/presentation/onboarding_screen.dart:92 @92e986c3
+SRC u7-accept-call lib/features/onboarding/presentation/onboarding_screen.dart:129-130 @92e986c3
+SRC u7-arb lib/l10n/app_ko.arb:606-607 @92e986c3
+SRC u7-router-unauth lib/core/router/auth_guard.dart:196-202 @92e986c3
+SRC u7-router-anon lib/core/router/auth_guard.dart:272-297 @92e986c3
+SRC u7-router-regular lib/core/router/auth_guard.dart:333-352 @92e986c3
+SRC u7-email-gate lib/core/router/auth_guard.dart:160-161 @92e986c3
+SRC u7-terms-shape firestore.rules:54-64 @92e986c3
+SRC d11-functions-region functions/src/shared/region.ts:2 @92e986c3
+SRC d30-recording-only lib/core/location/location_platform.dart:107-190 @92e986c3
+SRC d30-snap-points functions/src/running_pencil/snap_route.ts:32-41 @92e986c3
+SRC d30-officer decision 07-CONTEXT D-30 (키 이름 representative·support_email·phone만)
+OK inv old-state-word=0
+```
+
+- 다섯 정정: (1) 구간 B Google·Apple·Facebook 회원번호, (2) 구간 C 코스 행·구간 G 공개하지 않은 코스 행의 공개 범위 낱말, (3) 구간 A U7 14세 확인 글머리, (4) 「### prod 전제」 아래 「Phase 7 D-11에 따른 추가 전제」, (5) 구간 C 위치정보관리책임자·제3자 제공과 통보 글머리.
+- 옛 상태 이름 낱말 수는 `grep -c` 0이다(정정 뒤 데이터 목록 전체). 새 괄호는 앱의 공개 범위 값 `private`·`public`과 탈퇴 정리가 지우는 「`public`이 아닌 값」(`pending`·값 없음)을 적는다.
+- 위치정보관리책임자는 앱 코드 사실이 아니라 사용자 결정(D-30)이라 근거를 결정으로 적었다. 값은 적지 않고 키 이름만 적었다.
+- 제3자 제공 글머리에 네이버 지도 SDK 전송 항목이 미확인(구간 D, U8)이라는 단서를 붙였다. 「제공하지 않는다」는 D-30 결정이고, 앱 코드로 본 것은 서버 저장이 기록 중 궤적뿐이라는 점과 경로 스냅이 웨이포인트만 보낸다는 점이다.
+- 「Phase 7 D-11에 따른 추가 전제」는 「위 항목은 06-06 사용자 결정…」 문단 뒤에 두었다(그 문단의 「위 항목」이 D-11을 가리키지 않게). 번호 다섯은 고치지 않았다.
+
+INV_A_SHA=f17171eeb4d3
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+OK site-clean 07-03-t1 f17171eeb4d3
+```
+
+- Task 1 verify 명령을 bash로 두 번 돌려 둘 다 exit 0이었다(tracer 확인. `human_verify_mode` end-of-phase, verify가 자동 판정뿐이라 checkpoint 없이 Task 2로 넘어감).
+
+## 07-03 정정 B
+
+공식 문서를 2026-11-28에 `curl -sSL`로 받아 태그를 지운 글로 읽었다(받은 파일은 저장소 밖 스크래치, 커밋 안 함).
+
+```
+SRC ga-auto-events doc https://support.google.com/analytics/answer/9234069 2026-11-28
+SRC ga-user-dims doc https://support.google.com/analytics/answer/9268042 2026-11-28
+SRC fb-privacy-auth doc https://firebase.google.com/support/privacy 2026-11-28
+SRC ga-sdk-deps pubspec.yaml:45-56 @92e986c3
+NOTE ua-retention unclear
+```
+
+- 받은 응답: 세 문서 모두 HTTP 200. Firebase 「Privacy and Security in Firebase」는 「Last updated 2026-11-18 UTC」.
+- 구간 E Analytics 행: 「SDK가 스스로 모으는 기본 이벤트와 기기 정보는 미확인」 문장을 지우고 문서의 앱 이벤트 이름·기본 매개변수·사용자 차원·앱 인스턴스 ID를 적었다. 광고·인앱 결제·Dynamic Links·In-App Messaging이 발생 조건인 이벤트는 따로 묶고, 기준 커밋 `pubspec.yaml` 직접 의존성에 그 SDK가 없다고 적었다(`firebase_messaging`은 있어 알림 이벤트는 앞 묶음에 둠).
+- 07-RESEARCH 인용과의 차이: (1) F5는 나이·성별·관심분야를 「광고 ID·Google 신호에 기댐」으로 읽었으나, 문서 문장은 「iOS 앱은 IDFA를 모아야 이 세 차원을 만든다」와 「Google 신호를 켜면 더 많은 인구통계·관심분야 데이터」뿐이고 Android 광고 ID 의존 문장은 없다. 그래서 행에는 문서 문장대로 적고 D-32 처리 조건은 계획 글 그대로 두었다. (2) 사용자 차원 문서는 F5가 든 것 밖에 앱 스토어, 대륙·하위 대륙, 기기 카테고리, 신규/기존, 운영체제, 플랫폼과 앱 인스턴스 ID를 더 적는다. 문서에 있는 것을 모두 적었다. (3) F6(Firebase Authentication의 User agents, 보안·남용 방지 용도)은 문서와 같다.
+- 구간 H: 「Firebase Authentication 보존」 행을 「Firebase Authentication 처리 항목과 보존」으로 넓혀 사용자 에이전트와 보존 문장 원문 한 줄을 적었다. 보존 문장은 「logged IP addresses」와 「other authentication information」만 이름을 대므로, 사용자 에이전트가 어느 쪽인지 문서로 정할 수 없다(`NOTE ua-retention unclear`, 07-05 요청서가 다룸). 처리 항목 표의 전화번호는 이 앱 사실이 아니어서 옮기지 않았다.
+
+INV_B_SHA=dbb932ae352f
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+OK site-clean 07-03-t2 dbb932ae352f
+```
+
+## 07-03 정정 C
+
+TLS_SRC=doc
+
+```
+SRC i-ga-owner-rules firestore.rules:387-398 @92e986c3
+SRC i-ga-runs-rules firestore.rules:347-351 @92e986c3
+SRC i-ga-courses-rules firestore.rules:320-321 @92e986c3
+SRC i-ga-storage-rules storage.rules:12-20 @92e986c3
+SRC i-na-identity-index firestore.rules:290-291 @92e986c3
+SRC i-na-mail firestore.rules:299-300 @92e986c3
+SRC i-na-location-use-records firestore.rules:364-365 @92e986c3
+SRC i-da-appcheck functions/src/index.ts:36 @92e986c3
+SRC i-ra-operator-claim functions/src/running_pencil/operator/operator_delete_user_data.ts:23-36 @92e986c3
+SRC i-ma-ip-hash functions/src/shared/client_ip_hash.ts:13-28 @92e986c3
+SRC i-ma-email-hash functions/src/email/email_hash.ts:11-27 @92e986c3
+SRC i-ba-router-log infra/router/Caddyfile:24-41 @92e986c3
+SRC i-sa-password lib/features/auth/data/auth_repository.dart:368 @92e986c3
+SRC i-a-tls doc https://firebase.google.com/support/privacy 2026-11-28
+SRC i-a-ncp-https functions/src/running_pencil/search_places.ts:94-101 @92e986c3
+SRC i-a-router-https functions/src/running_pencil/snap_route.ts:3-4 @92e986c3
+OK appcheck-callables total=22 enforced=22
+```
+
+- App Check 행: 기준 커밋 `functions/src`에서 `onCall(` 정의를 찾아 각 정의의 옵션에 `enforceAppCheck: true`가 있는지 봤다. 파일 이름에 `test`가 든 `send_test_push.ts`(시험 푸시, 391행)는 따로 봤고 역시 있다. 그래서 22곳 모두다. Firestore·Storage의 App Check 강제는 콘솔 설정이라 행에서 「확인하지 않음」으로 적었다.
+- 전송 구간 보호 행(아)은 Firebase 문서 「Security information > Data encryption」 문장이 있어 넣었다(`TLS_SRC=doc`). 문서 문장은 Firebase 서비스만 말하므로, 서버 함수의 바깥 호출은 코드의 `https://` 주소와 머리 주석으로 따로 근거를 댔고, 앱이 Firebase 밖과 주고받는 구간(네이버 지도 SDK, 로그인 제공자 SDK)은 행에 넣지 않았다. 처리방침 표현도 그 범위로 좁혔다(계획 글 「인터넷 구간의 송수신은 HTTPS로 암호화」에서 바꿈).
+- 해시 행(마)의 사실·표현 칸에는 보호 수준을 높여 부르는 낱말을 쓰지 않았다(verify 판정과 같은 grep 0건).
+- 관리적·물리적 조치는 적지 않았다(D-27, 07-06 ④ 뒤 07-07).
+- 새 근거 경로는 없다(인용한 경로가 모두 「## 근거로 삼은 경로」에 이미 있음).
+
+INV_C_SHA=4dfae0811fc1
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+OK site-clean 07-03-t3 4dfae0811fc1
+```
+
+```
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+```
+
+- 값 누출 점검은 task 커밋 셋 뒤 HEAD(`4dfae0811fc1`)에서 bash로 돌렸다((a) 종료 코드 1·파일 0, (b) `BASE_SHA..HEAD` 메시지 0건). (c) staged diff 점검은 task 커밋 셋 직전마다 0건이었고, SUMMARY 문서 커밋 직전에도 돌린다.
+- 데이터 목록 머리의 기준 앱 커밋은 `92e986c3` 그대로다(재기준은 07-08).
