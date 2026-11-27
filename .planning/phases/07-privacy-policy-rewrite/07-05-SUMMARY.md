@@ -38,7 +38,7 @@ key-files:
 
 key-decisions:
   - "(사용자) 제공자 필수/선택은 as-is로 적는다. 게시 때 콘솔 값을 그대로 적고, 콘솔을 바꾸면 처리방침을 개정한다"
-  - "(사용자) 콘솔에 항목별 설정이 없는 Google·Apple·Facebook·LINE은 「이용자 선택」 대신 사용자가 고른 필수/선택 값으로 적는다. LINE 이메일은 권한 미신청이라 지금 받지 않는 것으로 기록한다"
+  - "(사용자) Google·Apple·Facebook·LINE은 오케스트레이터가 읽은 콘솔 상태와 제공자 문서를 본 뒤 사용자가 정한 필수/선택 값으로 적는다(Google·Apple 전부 필수는 콘솔에 항목별 설정이 없어 사용자가 고른 값). LINE 이메일은 콘솔의 이메일 권한이 미신청이라 지금 받지 않는 것으로 기록한다"
   - "(사용자) 국외 이전받는 자는 Google LLC, 연락 경로는 Firebase 지원 문의 페이지다"
   - "(사용자) Analytics 데이터 공유 「Google 제품 및 서비스」 꺼짐, Google 신호 꺼짐, 데이터 처리 약관은 2026-11-28에 수락됐다 (dev 프로젝트 기준)"
   - "(사용자) 네이버클라우드는 확인된 것만 쓴다. 처리 위치·지도 SDK 전송 항목·보유 기간·API HUB 처리 위치·네이버㈜ 칸과 위수탁 계약 체결 여부는 처리방침에 쓰지 않는다"
@@ -99,7 +99,7 @@ completed: 2026-11-28
 ## Accomplishments
 
 - 요청서(Task 1, 앞 실행): 게이트 열 가지 표, 앱 작업 ①~⑤의 코드 사실(iOS D-37 세 사실 포함)과 지금 앱 HEAD 탐침 `appcheck7 6374d5e2a7d6 …`, 콘솔 확인, 네이버클라우드 물음, 관리적 조치 목록, 처리 근거 제안 표, 게시 직전 안내. `OK sheet gates=10`.
-- 콘솔 답(Task 2): 표식 열세 줄. 카카오·네이버는 콘솔에서 읽은 값과 사용자가 고른 회원번호 값, Google·Apple·Facebook·LINE은 콘솔에 항목별 설정이 없어 콘솔 상태와 제공자 문서를 본 뒤 사용자가 고른 값이다. 값마다 출처를 (A)~(D) 네 갈래로 나눠 적었다.
+- 콘솔 답(Task 2): 표식 열세 줄. 카카오·네이버는 콘솔에서 읽은 값과 사용자가 고른 회원번호 값, Google·Apple·Facebook·LINE은 오케스트레이터가 사용자 브라우저에서 읽은 콘솔 상태와 제공자 문서를 본 뒤 사용자가 정한 값이다(그 가운데 Google·Apple 전부 필수는 콘솔에 항목별 설정이 없어 사용자가 고른 값, LINE 이메일 제외는 콘솔의 이메일 권한 미신청 상태에 따름). 값마다 출처를 (A)~(D) 네 갈래로 나눠 적었다.
 - 네이버클라우드 답(Task 3): 여섯 칸 모두 unknown, `NCP_ANSWERS=user-directed`, `NCP_DIRECTIVE=확인된 것만 쓰자`와 사용자가 확인한 범위(여섯 칸과 위수탁 계약 체결 여부를 쓰지 않고, Maps·NAVER API HUB 이용과 앱 용도만 씀), 출처 다섯 줄. 오케스트레이터 권고(문의 + hold)와 다른 답이라는 사실도 적었다.
 - 세 task의 verify 명령을 계획 파일에서 그대로 뽑아 bash로 돌려 모두 exit 0. Task 2·3은 표식을 깨뜨린 사본으로 exit 1도 확인했다.
 
@@ -121,7 +121,7 @@ completed: 2026-11-28
 모두 사용자가 정했다. 실행자는 값을 고르거나 짐작하지 않았다.
 
 - 제공자 필수/선택은 as-is(게시 때 콘솔 값, 바꾸면 개정). 오케스트레이터가 의견이라고 밝힌 권고(as-is, 확신 낮음)와 같은 답이다.
-- 콘솔 설정이 없는 제공자는 「이용자 선택」 대신 사용자가 고른 값: Google 네 항목 필수, Apple 세 항목 필수, Facebook 이메일만 선택, LINE 이메일 제외(지금 받지 않음).
+- 콘솔 상태와 문서를 본 뒤 사용자가 정한 값: Google 네 항목 필수, Apple 세 항목 필수(둘 다 콘솔에 항목별 설정 없음), Facebook 이메일만 선택, LINE 이메일 제외(콘솔 이메일 권한 미신청, 지금 받지 않음).
 - 국외 이전받는 자 Google LLC(청구서 판매자는 Google Cloud Korea LLC, 약관 당사자 셋 가운데 사용자가 고름), 연락 경로 Firebase 지원 문의 페이지.
 - Analytics: SlimPumpkin 계정에 dev 프로젝트 속성을 새로 연결, 공유 꺼짐, Google 신호 꺼짐, 데이터 처리 약관 수락(2026-11-28).
 - 네이버클라우드: 확인된 것만 쓴다(사용자 지시, 오케스트레이터 권고와 다름).
@@ -142,7 +142,7 @@ None - 콘솔 확인은 이 계획 안에서 사용자가 끝냈다.
 
 ## Next Phase Readiness
 
-- 07-06: `CONSOLE_ANSWERS=reported`와 `PROV_*` 여섯 줄로 데이터 목록 구간 B의 필수/선택 칸과 원고 표식 2를 채운다. `PROV_STYLE=as-is`이므로 Google·Apple·Facebook·LINE 값은 콘솔 값이 아니라 사용자 선택 값이라는 출처((B)·(C))를 함께 본다.
+- 07-06: `CONSOLE_ANSWERS=reported`와 `PROV_*` 여섯 줄로 데이터 목록 구간 B의 필수/선택 칸과 원고 표식 2를 채운다. `PROV_STYLE=as-is`이므로 값마다 출처 갈래를 함께 본다: Google·Apple 전부 필수는 콘솔 값이 아니라 사용자 선택((C)), Facebook·LINE은 콘솔 상태와 문서를 본 뒤 사용자가 정한 값((B)).
 - 07-06 확인: LINE 줄에는 이메일이 없다(권한 미신청). 데이터 목록 구간 B의 LINE 행은 `email`을 받는 항목으로 적고 있어 어긋난다. 이 계획은 데이터 목록을 고치지 않았다.
 - 07-06: `NCP_ANSWERS=user-directed`, `NCP_DPA=unknown`. 지시 그대로만 옮기고, 처리 위탁·국외 이전 표에서 네이버클라우드를 어떻게 적을지와 ⑤의 `naver=` 물음은 07-06에서 다룬다.
 - 07-06·07-10 다시 확인: Google 범위·청구서·Analytics 값은 모두 dev Firebase 프로젝트 기준이다. 운영 프로젝트가 생기면 다시 본다. Google 신호는 속성 설정이라 새 속성마다 본다.
@@ -153,7 +153,8 @@ None - 콘솔 확인은 이 계획 안에서 사용자가 끝냈다.
 - FOUND: `07-EVIDENCE.md` 구간 `## 07-05 요청서`·`## 07-05 콘솔 답`·`## 07-05 네이버클라우드 답`
 - FOUND: 커밋 `afa6467`(HEAD의 조상)
 - Task 1·2·3 verify bash 실행 exit 0, 두 깨끗함 줄 해시 `afa6467fdbbe`(이 계획 동안 `.planning/` 밖 변경 0)
-- 값 누출 점검 (a)(b): `vals filled=3 emitted=3`, `leak .planning=0 messages=0`. (c)와 로컬 경로·홈 경로·이메일 꼴 점검은 문서 커밋 직전에 돌린다
+- 값 누출 점검: 문서 커밋 `9c8e65a`·`1a2ae41`과 보충 커밋 직전에 `vals filled=3 emitted=3`, `leak .planning=0 messages=0`, `leak(c) staged=0`, `OK localpaths 0`, 홈 경로·이메일 꼴 0 (EVIDENCE `## 07-05 보충`)
+- 완료 뒤 검토에서 출처 갈래 문장 하나를 고쳤다(EVIDENCE `## 07-05 보충`). 표식 줄은 바뀌지 않았다
 
 ---
 *Phase: 07-privacy-policy-rewrite*

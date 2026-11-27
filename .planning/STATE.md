@@ -302,7 +302,7 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-03: 데이터 목록 구간 B·C·G·A·E·H·prod 전제·새 구간 I(기술적 여덟 행)를 기준 앱 커밋 92e986c3과 공식 문서로 정정(INV_A/B/C_SHA). 전송 구간 보호 표현은 Firebase·서버 바깥 호출 범위로 좁힘, 사용자 에이전트 보존은 미정(NOTE ua-retention unclear, 07-05)
 - [Phase 07]: 07-04: 처리방침 원고의 처리 근거 칸과 법적 구분 문장은 모두 게이트 표식 5로 두고 연구 제안 표의 조문 번호를 옮기지 않음. 게이트 번호가 없는 열린 사실(Auth 사용자 에이전트 보존, 라우터 접속 기록 보존, 둘러보기 계정 보유, 개발용 시험 이벤트)은 원고에서 뺌
 - [Phase 07]: 07-04: 국외 이전 국가는 Google 데이터센터 페이지 정적 HTML의 inDevelopment=false 시설이 있는 나라 14개(2026-11-28 조회). 07-10은 p7-check final의 D-31이 DC_CHECKED 값(YYYY-MM-DD)을 글자 그대로 찾는 점과 원고 표기(YYYY년 M월 D일)를 맞춰야 함
-- [Phase 07]: 07-05: 제공자 필수/선택은 as-is로 적고, 콘솔 설정이 없는 Google·Apple·Facebook·LINE은 사용자가 고른 값(LINE 이메일은 지금 받지 않음)으로 적는다
+- [Phase 07]: 07-05: 제공자 필수/선택은 as-is로 적는다. Google·Apple·Facebook·LINE은 콘솔 상태와 문서를 본 뒤 사용자가 정한 값(Google·Apple 전부 필수는 사용자 선택, LINE 이메일은 콘솔 권한 미신청이라 지금 받지 않음)
 - [Phase 07]: 07-05: 국외 이전받는 자 Google LLC·연락 경로 Firebase 지원 문의 페이지, Analytics 공유·Google 신호 꺼짐·데이터 처리 약관 수락 (dev 프로젝트 기준, 운영 프로젝트가 생기면 재확인)
 - [Phase 07]: 07-05: 네이버클라우드는 확인된 것만 쓴다(사용자 지시). 처리 위치·전송 항목·보유 기간·API HUB·네이버㈜ 칸과 위수탁 계약 체결 여부는 쓰지 않음
 
