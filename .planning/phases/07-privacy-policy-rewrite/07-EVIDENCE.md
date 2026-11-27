@@ -879,3 +879,160 @@ OK localpaths 0
 - 07-09에 넘길 것(원고를 고치지 않음):
   - `purpose`의 「지원 이메일로 받은 문의와 계정·데이터 삭제 요청」과 `rights` 끝 문단의 「이의는 지원 이메일로 제기할 수 있습니다」는 `support_email` 조건 밖의 글이다. 변형 `noemail`·`empty`(07-09)에서는 연락 수단이 없는 문장이 남는다. 변형 판정 줄(`mailto` 수)에는 걸리지 않으므로 07-09 원고 승인 때 사람이 본다.
   - 항목 표는 데이터 목록 필드를 범주로 묶어 적었고, 아래 필드는 이름을 따로 적지 않았다: `runs`의 출발 지점 순서(`startCheckpointIndex`)·통과 비율(`checkpointHitRatio`)·정책 버전(`policyVersion`), `courses`의 뱃지 모양 값(`badgeTemplateId`·`badgeRotationDegrees`)과 공개 시각(`publishedAt`), `badges`의 기록 식별자(`runId`)·뱃지 모양 값, `region`의 세부 필드, `fcmTokens`의 갱신·만료 시각, `identity_index`의 마지막 확인 시각(`lastSeenAt`). 07-09 대조표(`$W/draft/trace.md`)가 행마다 대조할 때 넣을지 정한다.
+
+## 07-05 요청서
+
+처리방침(`privacy-policy/index.html`) 커밋을 막는 게이트 열 가지(D-28 ①~⑩)의 할 일을 한 장에 모았다. 선택지는 모두 같은 무게로 적었고, 어느 쪽이 낫다는 표시는 붙이지 않았다. 답은 아래 「답을 받는 계획」의 멈춤에서 받는다.
+
+APP_PRE=6374d5e2a7d6
+
+| 게이트 | 할 일 | 누가·어디서 | 답할 꼴 | 답을 받는 계획 |
+|---|---|---|---|---|
+| ① D-07 앱 작업 묶음(①~⑤)과 D-10 데이터 목록 재기준 | 아래 「앱 작업 요청」 다섯 항목을 앱 저장소에 넣고, Meta 앱 대시보드의 자동 이벤트 로깅 토글을 끈다 | 사용자 또는 앱 쪽 GSD. 앱 저장소(`$APP`)와 Meta 앱 대시보드 | 앱 커밋 해시, ①~⑤ 항목별 주요 파일 경로, `meta=off`, `mkt=added` 또는 `mkt=not-added`, `d32=not-needed`·`include`·`fixed` 가운데 하나 | 07-07 Task 2 (재기준과 코드 판정은 07-07·07-08) |
+| ② 제공자 콘솔의 동의항목 필수/선택 (PRIV-10) | 제공자 여섯마다 받는 항목별 값과 적는 방법(as-is 또는 align-first)을 확인한다 | 사용자. 카카오·네이버·LINE·Meta·Google·Apple 콘솔 | `PROV_<제공자>=<항목>:<필수·선택·이용자 선택>;…`, `PROV_STYLE=as-is` 또는 `PROV_STYLE=align-first` | 07-05 Task 2 |
+| ③ 네이버클라우드 처리 위치·전송 항목·보유 기간 (D-14) | 아래 「네이버클라우드 확인」 (a)~(e)를 확인한다. ⑦과 같은 물음으로 받는다 | 사용자. NCP 콘솔·고객지원 문의·약관 | `NCP_DPA=`·`NCP_LOCATION=`·`NCP_SDK_ITEMS=`·`NCP_RETENTION=`·`NCP_HUB=`(확인하지 못한 칸은 `unknown`과 사용자 지시, 또는 hold) | 07-05 Task 3 |
+| ④ 관리적 조치 확인 목록 답, U3 사실 대조, 「1인 사업장」 전제 (D-27, D-01) | 아래 「관리적 조치 확인 목록」에 한다/하지 않는다로 답한다 | 사용자 | `ADM_1`~`ADM_8=yes·no`, `PHYS_ROOM=`, `PHYS_MEDIA=`, `U3_SMALL=yes·no·unknown`, `ONE_PERSON=yes·no` | 07-06 Task 3 |
+| ⑤ 연결 해제의 법적 구분과 처리 근거 표기 (D-15) | 아래 「처리 근거·법적 구분」의 제안 표와 물음을 보고 답한다 | 사용자 | `basis=`·`disconnect=`·`refusal=`·`loc=`·`naver=`·`ga=` (07-06 resume 꼴) | 07-06 Task 2 |
+| ⑥ 시행일 (D-19) | 푸시하는 날을 그때 정한다 | 사용자 (푸시 승인 때) | 날짜 | 07-10 |
+| ⑦ Maps 약관의 네이버㈜ 저장·활용 (G2) | 아래 「네이버클라우드 확인」 (f)를 확인한다. ③과 같은 물음으로 받는다 | 사용자. NCP 고객지원·약관 | `NAVER_CORP=`(확인하지 못하면 `unknown`과 사용자 지시, 또는 hold) | 07-05 Task 3 |
+| ⑧ 국외 이전받는 자 (Google 법인 이름과 연락처, G4) | 아래 「콘솔 확인」 ⑧을 확인한다 | 사용자. Firebase 콘솔(데이터 처리 약관)·Google Cloud 결제 계정 | `G4_ENTITY=<법인 이름>`, `G4_CONTACT=<연락 경로>` | 07-05 Task 2 |
+| ⑨ Analytics 데이터 공유·데이터 처리 약관·Google 신호 (G5, D-32) | 아래 「콘솔 확인」 ⑨를 확인한다 | 사용자. Google Analytics 관리 화면 | `G5_SHARING=off·on`, `G5_DPA=accepted`, `G5_SIGNALS=off·on` | 07-05 Task 2 |
+| ⑩ 게시 직전 국가 목록(D-31)과 구제기관 연락처(D-34) 재확인 | 푸시 직전에 다시 조회한다 | Claude가 조회하고 사용자가 푸시 승인 때 본다 | 조회 결과 줄 | 07-10 |
+
+지금 모두 시작할 수 있습니다. 답은 차례로 멈추는 자리에서 받습니다.
+
+### 앱 작업 요청 (D-07 ①~⑤)
+
+앱 저장소(`$APP`)는 이 저장소 계획이 읽기만 한다. 작업은 사용자나 앱 쪽 GSD가 하고, 07-07이 보고를 받고 07-08이 그 앱 커밋을 읽어 아래 사실을 판정한다. 요청서는 앱 작업 방법을 고르지 않는다. 항목마다 앱 커밋에서 참이 되어야 할 사실은 이렇다.
+
+- 앱 작업 ① Meta 자동 이벤트·광고 ID 끄기 (D-06, 07-RESEARCH 항목 10)
+  - Android `android/app/src/main/AndroidManifest.xml`의 `com.facebook.sdk.AutoLogAppEventsEnabled` 값 false, `com.facebook.sdk.AdvertiserIDCollectionEnabled` 값 false
+  - iOS `ios/Runner/Info.plist`의 `FacebookAutoLogAppEventsEnabled` 값 false, `FacebookAdvertiserIDCollectionEnabled` 값 false
+  - Meta 앱 대시보드(앱 설정 또는 Events Manager)의 자동 이벤트 로깅 토글 끔 (코드에 흔적이 없으므로 사용자 보고 `meta=off`로 받음. Meta 문서는 둘 가운데 하나라도 끄면 꺼진다고 적지만 결정은 둘 다 끔)
+- 앱 작업 ② 분석·오류 보고 끄기 스위치 (D-09, N5)
+  - 앱 설정에 스위치가 있고, 끄면 `setAnalyticsCollectionEnabled(false)`와 `setCrashlyticsCollectionEnabled(false)`를 부른다
+  - 기본값은 켜짐이고, 바꾼 값이 다음 실행에도 유지되어 그 값으로 다시 부른다
+  - 메뉴 경로와 ARB 키: 처리방침 「자동 수집 장치」 조항이 거부 방법으로 이 메뉴 이름을 그대로 쓴다. 07-08이 앱 ARB에서 직접 읽는다
+- 앱 작업 ③ 「마케팅 정보 수신」 스위치 (D-08, N4)
+  - 앱 설정의 「마케팅 정보 수신」 스위치가 `termsAccepted.marketing`을 바꾼다
+  - `firestore.rules`의 규칙(`termsShape`, version 비감소)이 그 쓰기를 허용한다
+  - 메뉴 경로와 ARB 키: 처리방침 「정보주체의 권리」 조항이 철회 경로로 쓴다
+  - 수신 동의를 바꾼 결과와 날짜를 화면에 보일지는 앱 작업에서 사용자가 정한다. 관련 법 조항: 정보통신망법 제50조⑦과 시행령 제62조의2(수신동의·거부·철회 의사를 표시한 날부터 14일 안에 전송자 명칭, 의사 표시 사실과 날짜, 처리 결과를 알림, 07-RESEARCH 항목 7). 07-07에서 `mkt=added` 또는 `mkt=not-added`로 받는다
+- 앱 작업 ④ Firebase Analytics 광고 ID 수집 끄기 (D-32, D-37)
+  - Android `android/app/src/main/AndroidManifest.xml`의 `google_analytics_adid_collection_enabled` 값 false
+  - iOS는 앱이 IDFA 값을 읽을 수 없는 상태를 지킨다(D-37). 07-08이 앱 작업 커밋에서 기계로 확인하는 사실 셋:
+    - (가) 최소 iOS 버전: `ios/` 안에서 `IPHONEOS_DEPLOYMENT_TARGET`이 든 모든 줄의 값이 14.5 이상 숫자다(`ios/Runner.xcodeproj/project.pbxproj`에 그 줄이 하나 이상 있고, `$(inherited)`·다른 변수·조건부 설정 같은 숫자 아닌 값이 없음)
+    - (나) `ios/` 어디에도 `NSUserTracking`으로 시작하는 키가 없다: `Info.plist`의 `NSUserTrackingUsageDescription`, 빌드 설정 `INFOPLIST_KEY_NSUserTrackingUsageDescription`, EU용 `NSUserTrackingMarkdownUsageDescription`
+    - (다) `ios/`·`lib/`·`packages/`·`pubspec.yaml`·`pubspec.lock`에 ATT 권한 요청 코드(`ATTrackingManager`, `requestTrackingAuthorization`)와 ATT 패키지(`app_tracking_transparency` 등, Dart `Permission.appTrackingTransparency` 포함)가 없다
+  - 근거 (Apple 문서 사실 둘, 07-08 context 「iOS 광고 식별자 판정」에서 옮김): Apple `advertisingIdentifier` 문서는 iOS·iPadOS 14.5 이상 기기에서 앱이 App Tracking Transparency로 추적 권한을 요청하지 않았으면 광고 식별자가 모두 0이라고 적는다. Apple `NSUserTrackingUsageDescription` 문서는 이 키 없이 App Tracking Transparency 프레임워크를 쓰면 앱이 종료된다고 적는다. (가)는 14.5 미만 기기에 설치되지 않게 하고, (나)는 권한을 받을 수 없게 하고, (다)는 앱 저장소 안의 요청 코드를 막는다
+  - 지금 상태: 아래 `appcheck7` 줄의 iOS 세 필드(`ios-min`, `ios-tracking-desc`, `ios-att-refs`)다. 이 셋이 이미 참이면 iOS에서 새로 할 일은 없고, 앱 작업이 셋을 깨지 않으면 된다
+  - 광고 식별자 지원 모듈이 빌드에 연결되는지는 판정 기준이 아니다(D-37)
+  - 앱 작업이 셋 가운데 하나라도 깨면 07-08이 멈추고 깨진 줄을 보여 사용자에게 다시 묻는다
+  - 사용자가 iOS에 대해 따로 보고할 것은 없다(07-07 Task 2)
+  - D-32는 앱에서 광고 ID를 끄는 것을 전제로 처리방침에 광고 식별자를 적지 않는다
+- 앱 작업 ⑤ 온보딩의 처리방침 링크 (D-33)
+  - 온보딩 약관 동의의 「개인정보처리방침」 「상세 보기」가 앱 안 임시 개요 대신 `https://runningpencil.com/privacy-policy/`를 연다
+  - 체크 행 문구(동의/확인)는 앱 작업에서 정한다
+
+지금 상태 (앱 저장소 HEAD 커밋의 탐침, 작업 트리 변경은 보지 않음. 판정은 07-08이 앱 작업 커밋의 코드를 읽어 정한다):
+
+appcheck7 6374d5e2a7d6 fb-autolog-android=0 fb-adid-android=0 fb-autolog-ios=0 fb-adid-ios=0 ga-adid-android=0 collection-calls=6 privacy-url=0 ios-min=15.6 ios-tracking-desc=0 ios-att-refs=0
+
+### 콘솔 확인 (②⑧⑨)
+
+절차서 `.planning/baseline/USER-TASKS.md` 작업 12의 2번(②), 6~8번(⑨·⑧)이다. 메뉴 이름은 실행하는 날 콘솔에 보이는 표시를 따른다. 콘솔의 앱 키·비밀·계정 주소·화면 캡처는 넘기지 않는다.
+
+- ② 제공자 여섯의 동의항목. 데이터 목록 구간 B의 「서버·앱이 읽는 항목」을 제공자마다 나열했다. 항목마다 「필수」·「선택」·「이용자 선택」 가운데 하나로 답한다. 콘솔에 항목별 설정이 없는 제공자(07-RESEARCH는 Google·Apple일 수 있다고 봄, 확인 안 됨)는 「이용자 선택」으로 답할 수 있다. 항목 이름은 콘솔에 보이는 이름을 써도 되고, `:`와 `;`는 넣지 않는다.
+  - 카카오 (OIDC): 회원번호, 이메일(인증 여부 포함), 닉네임, 프로필 사진
+  - 네이버 (프로필 API): 회원번호, 이메일, 별명, 프로필 사진
+  - Google (기본 범위): 회원번호, 이메일, 이름, 프로필 사진
+  - Apple (`email`, `name`): 회원번호, 이메일(가리기 주소일 수 있음), 이름
+  - Facebook (`email`, `public_profile`): 회원번호, 이메일, 이름, 프로필 사진
+  - LINE (`openid`, `profile`, `email`): 회원번호, 이름, 프로필 사진, 이메일
+  - 답 꼴: `PROV_KAKAO=회원번호:필수;이메일:선택;…`처럼 제공자마다 한 줄 (`PROV_KAKAO`·`PROV_NAVER`·`PROV_GOOGLE`·`PROV_APPLE`·`PROV_FACEBOOK`·`PROV_LINE`)
+  - 출시 전과 출시 때 값이 달라질 수 있는 제공자(예: 비즈앱 전환 전이라 일부 항목을 필수로 둘 수 없는 제공자)를 적는 방법 둘 (07-RESEARCH 「필수/선택 쓰는 법 제안」):
+    - as-is: 게시할 때의 콘솔 값을 그대로 적고, 콘솔 값을 바꾸면 처리방침을 개정한다(개정 절차 D-16). 「바뀔 수 있음」은 본문에 쓰지 않는다
+    - align-first: 콘솔을 먼저 출시 때 의도한 값으로 맞추고(가능한 범위에서) 그 값을 적는다. 비즈앱 전환이 끝나지 않은 제공자는 지금 가능한 값을 적는다. 이 방법이면 맞춘 뒤의 값을 `PROV_*`로 넘긴다
+    - 답 꼴: `PROV_STYLE=as-is` 또는 `PROV_STYLE=align-first`
+  - 참고 사실(앱 기준, 07-RESEARCH 항목 16): 이메일이 없어도 가입이 된다.
+- ⑧ Google 계약 법인과 연락 경로 (작업 12의 8번). Firebase 콘솔 프로젝트 설정의 개인정보 보호(데이터 처리 약관) 화면이나 Google Cloud 결제 계정 정보에서 계약 당사자가 어느 법인인지 본다. Firebase 데이터 처리 약관의 당사자 목록은 Google LLC, Google Ireland Limited, Google Asia Pacific Pte. Ltd.이고 어느 법인이 어느 고객과 계약하는지는 약관에 「as applicable」로만 적혀 있다(07-RESEARCH 항목 6). 연락 경로는 콘솔이나 약관에서 본 것을 그대로 넘긴다(연구가 읽은 약관 12.1은 Firebase Data Protection Team 페이지를 가리킨다). 답 꼴: `G4_ENTITY=<법인 이름>`, `G4_CONTACT=<연락 경로>`
+- ⑨ Analytics 설정 (작업 12의 6·7번)
+  - 데이터 공유 설정의 「Google 제품 및 서비스」 꺼짐/켜짐 → `G5_SHARING=off` 또는 `G5_SHARING=on`. 켜져 있으면 그대로 넘긴다. 처리방침에서 Analytics를 위탁이 아니라 제3자 제공으로 볼지는 ⑤에서 묻는다
+  - 데이터 처리 약관 수락 여부 → 기록할 수 있는 값은 `G5_DPA=accepted` 하나다. 수락하지 않았으면 콘솔에서 수락한 뒤 넘기거나 hold로 답한다(수락하지 않은 채로는 Analytics를 수탁자로 적을 근거가 없다)
+  - Google 신호 데이터 수집 꺼짐/켜짐 → `G5_SIGNALS=off` 또는 `G5_SIGNALS=on`. 켜져 있으면 그대로 넘긴다. 연령·성별·관심분야를 어떻게 할지는 07-07에서 `d32=`로 묻는다(D-32)
+
+### 네이버클라우드 확인 (③⑦)
+
+연구는 Maps 서비스 이용약관 원문(§7③④⑤, §10②, §11②)을 읽었지만 처리 위치, 지도 SDK가 보내는 항목, 보유 기간, API HUB 처리 위치는 공식 문서에서 찾지 못했다(07-RESEARCH 항목 12). 확인하는 곳은 NCP 콘솔, NCP 고객지원(문의), 약관이다. 답마다 출처(콘솔 화면 이름, 고객지원 답장 날짜, 약관 조항)를 함께 넘긴다.
+
+- (a) 네이버클라우드와 위수탁 계약(데이터 처리 계약)을 맺었는지 → `NCP_DPA=signed`·`not-signed`·`unknown`
+- (b) Maps(지도 SDK, Geocoding·Reverse Geocoding)의 이용자 데이터 처리 위치(국내 또는 국외 나라 이름) → `NCP_LOCATION=`
+- (c) 지도 SDK가 기기에서 보내는 항목(IP·기기 정보 등) → `NCP_SDK_ITEMS=`
+- (d) 보유 기간 → `NCP_RETENTION=`
+- (e) NAVER API HUB 지역검색의 처리 위치 → `NCP_HUB=`
+- (f) Maps 약관 §7④⑤가 말하는 네이버㈜가 받는 정보와 저장 위치 → `NAVER_CORP=` (§7④는 서비스 이용정보가 「‘회사’와 네이버㈜, 기타 ‘회사’가 지정하는 자」의 서버에 저장·보관되어 운영과 품질 향상에 쓰일 수 있다고 적는다)
+
+확인하지 못한 칸은 처리방침에 쓸 수 없다(D-14). 「미확인」 글자를 원고에 넣지 않는다. 확인하지 못한 칸이 있으면 그 칸을 처리방침에서 어떻게 할지 사용자가 지시하거나(예: 문의 답을 기다림 = hold, 또는 사용자가 정한 다른 방법) hold로 답한다. 실행자는 짐작으로 채우지 않는다.
+
+### 관리적 조치 확인 목록 (④)
+
+07-RESEARCH 「D-27 확인 목록 초안」(「개인정보의 안전성 확보조치 기준」 고시 제2026-9호 조문 기준) 1~8번이다. 9번(위치정보관리책임자)은 D-30이 정했으므로 묻지 않는다. 「한다」고 답한 것만 데이터 목록 구간 I에 넣고 처리방침에 쓴다(D-27).
+
+1. U3 사실 대조: 소상공인(상시 근로자 5명 미만 등) 또는 「개인」에 해당하는가 → 해당하면 내부관리계획 생략 가능(제4조① 단서). 「1인 사업장」 전제 확인(D-01) → `ADM_1`
+2. 내부관리계획을 문서로 두었는가(생략 대상이 아니면 의무) → `ADM_2`
+3. Firebase·GCP·네이버클라우드 콘솔 접근자는 누구인가, 사람마다 계정을 따로 쓰는가(제5조①④) → `ADM_3`
+4. 권한 부여·변경·말소 내역을 기록해 3년 보관하는가(제5조③) → `ADM_4`
+5. 운영자 Google 계정 등 외부 접속에 2단계 인증을 쓰는가(제6조②) → `ADM_5`
+6. 업무용 컴퓨터·휴대폰에 잠금이 있는가(제6조⑤), 보안 업데이트를 하는가(제9조) → `ADM_6`
+7. 운영자의 개인정보처리시스템 접속기록(운영자 삭제 도구 실행 기록, 콘솔 접근 기록)을 1년 이상 남기는가(제8조①). 남기지 않으면 처리방침에 쓰지 않음 → `ADM_7`
+8. 개인정보가 든 종이·외장 저장장치를 따로 두는가(제10조②③) → `ADM_8`
+
+더해 묻는 것:
+- U3 사실 대조(결정 목록 U3): 상시 근로자 수·매출·업종으로 소상공인 또는 개인에 해당하는지 → `U3_SMALL=yes·no·unknown`
+- 「1인 사업장」 전제(D-01): 이 말은 사용자가 준 사실이 아니라 Claude가 둔 전제다. 맞는지 → `ONE_PERSON=yes·no` (no면 보호책임자 표기 꼴 D-02를 07-06에서 다시 묻는다)
+- 물리적 조치: 별도 전산실·서버실이 있는지 → `PHYS_ROOM=no` 또는 `yes:<그 시설의 보호 조치>`. 개인정보가 든 종이·외장 저장장치를 따로 두는지 → `PHYS_MEDIA=no` 또는 `yes:<보관·파기 방법>`
+
+### 처리 근거·법적 구분 (⑤)
+
+07-RESEARCH 「처리 근거 제안 표」를 열 그대로 옮겼다. 법률 판단이고 연구의 제안이며 법률 자문을 거치지 않았다. 「동의를 받아 처리」 칸은 앱 동의 화면 문구와 맞아야 한다. 07-06에서 `basis=proposal` 또는 `basis=custom:<행별 근거>`로 받는다.
+
+| 묶음 | 항목(데이터 목록 근거) | 제안 근거 | 대안 / 메모 |
+|---|---|---|---|
+| 회원 가입·관리 | 회원번호(제공자 고유 ID)·이메일·이름·프로필 사진(제공자에게서 받음, A·B), Firebase uid, 가입 수단, 연결된 로그인 수단·연결 시각, 이메일 사본·인증 여부, `identity_index` | 보호법 제15조①4호(계약 체결·이행) | 작성지침 「간편 로그인」 예시와 같은 꼴. 「정보주체 이외로부터 제공받는 경우」로 따로 적기 |
+| 이메일 가입 | 이메일·비밀번호(Firebase Authentication 보관), 인증·비밀번호 재설정 메일 발송 | ①4호 | D-05 |
+| 약관 동의 기록 | `termsAccepted`(버전·동의 여부·시각) | ①4호 | 동의 사실 입증 목적이면 ①6호도 가능 |
+| 코스·기록·뱃지 | 코스(경로·출발점·지역), 기록(궤적 외 시간·거리 등), 뱃지, 법정동 지역 | ①4호 | — |
+| 위치 기록 | 기록 중 GPS 궤적 `runs.path` | ①4호 + (위치정보법상 개인위치정보 수집 동의: 앱에 아직 없음, Phase 8) | 사용자 결정 필요. 위치정보법 제18조 동의를 근거로 적으려면 앱에 그 동의가 먼저 있어야 함(결정 목록 U2: 「앱에는 이 동의가 아직 없습니다」) |
+| 확인자료 | `location_use_records` | ①2호(법령상 의무) + 위치정보법 제16조② | 보유 기간 근거는 고시 제6조⑤(U2 초안) |
+| 프로필 사진 | 직접 올린 사진, `customPhotoUrl` | ①4호 | 사용자가 고르는 기능이라 ①1호로 볼 수도 있음 |
+| 알림 | FCM 등록 토큰, 플랫폼, 언어, installation ID | ①4호 | 기기 알림 권한은 OS 동의 |
+| 안전한 운영 | App Check 토큰, Auth 로그 IP·사용자 에이전트(F6), Cloud Functions 로그의 uid, `rate_limits`(uid·IP·이메일 해시) | ①4호 | 작성지침 예시 「회원 가입 및 관리 … 서비스 부정이용 방지」가 계약 묶음에 있음. ①6호도 가능 |
+| 서비스 개선·오류 | Analytics(uid, 이벤트, 자동 수집 차원 F5), Crashlytics(uid, 오류·스택) | ①6호(정당한 이익) + 앱 설정 스위치로 거부(D-09) | ①4호로 묶는 안도 흔함. 동의(①1호)로 바꾸려면 앱에 사전 동의 화면이 필요 |
+| 마케팅 | 마케팅 정보 수신 동의 여부 | ①1호(동의) + 정보통신망법 제50조① | D-08. 선택 동의 |
+| 탈퇴 때 연결 해제 | 제공자별 토큰·회원번호를 그 제공자 API로 보냄 | ①4호(계약 해지 과정의 정보주체 요청 조치). 제3자 제공 아님 | D-15 기본 방향과 같음. 받는 쪽이 이미 그 정보를 가진 원 제공자이고 목적이 이용자 요청 처리 |
+| 국외 이전 | 위탁·보관 이전 전부 | 제28조의8①3호 가목(처리방침 공개) | — |
+
+함께 묻는 것 (각 답 꼴은 07-06 Task 2의 resume 꼴):
+- 연결 해제의 구분: 탈퇴 때 제공자 연결을 끊는 요청(데이터 목록 구간 D 「소셜 연결 끊기」)을 이용자 요청에 따른 처리로 볼지(`disconnect=user-request`), 제3자 제공으로 볼지(`disconnect=third-party`, 그 근거를 `tp-basis-disconnect=`로 덧붙임)
+- 국외 이전 거부 방법·효과 문장: D-15 기본 방향은 「국외 이전을 거부하려면 회원탈퇴를 해야 하고, 거부하면 서비스를 이용할 수 없다. 분석·오류 수집은 앱 설정 스위치(D-09)로 끌 수 있다」이다. 작성지침 예시(47쪽)는 「국외 이전을 원치 않을 경우 … 회원 탈퇴를 진행하거나 고객센터 … 를 통하여 회원 탈퇴를 요청할 수 있습니다」 꼴이다. 이 문장을 그대로 쓸지(`refusal=proposal`), 다른 문장을 쓸지(`refusal=custom:<문장>`)
+- 위치 기록 근거: 위 표 「위치 기록」 행. 위치정보법 제18조 동의가 앱에 아직 없다(Phase 8). 처리방침에 적을 근거를 `loc=<근거>`로
+- 네이버㈜ 구분: ③⑦ 답을 받은 뒤 묻는다. Maps 약관 §7④⑤·§11②의 네이버㈜를 재수탁으로 적을지(`naver=subprocessor`), 제3자 제공으로 적을지(`naver=third-party`), 적지 않을지(`naver=not-listed`), 다른 지시(`naver=other:<지시>`)
+- Analytics 구분: ⑨에서 「Google 제품 및 서비스」 공유가 켜져 있으면 Analytics를 위탁으로 둘지(`ga=processor`) 제3자 제공으로 볼지(`ga=third-party`). 꺼져 있으면 `ga=na`
+- D-33 알림: 앱 온보딩은 「개인정보처리방침」을 필수 동의 체크로 받는다. 그런데 위 제안 표는 대부분 계약 이행(①4호) 근거라, 처리방침이 「동의 없이 처리」로 적는 항목과 앱 화면의 「필수 동의」가 어긋난다. 앱 작업 ⑤에서 체크 행 문구(동의/확인)를 정할 때와 이 ⑤ 답을 정할 때 함께 본다
+
+### 게시 직전 (⑥⑩)
+
+- ⑥ 시행일은 푸시하는 날이다(D-19). 07-10이 커밋 직전에 정하고, 변경 이력 첫 줄과 front matter `updated`에 같은 날짜를 쓴다.
+- ⑩ 국외 이전 국가 목록(Google 데이터센터 공식 페이지의 운영 중 국가, D-31)과 구제기관 세 곳의 번호·누리집(D-34)은 07-04에서 조회했고(`DC_CHECKED`, `REMEDY_*`), 07-10이 푸시 직전에 다시 조회한다. 사용자가 따로 할 일은 없고, 바뀐 것이 있으면 푸시 승인 때 보인다.
+
+### 게이트 밖 열린 사실 (참고)
+
+D-28 게이트가 아니어서 처리방침 커밋을 막지 않는다. 07-04가 원고에서 뺐고(`## 07-04 원고 골격`), 07-09 원고 승인 때 다시 본다. 콘솔이나 문의에서 함께 보이면 넘겨 주면 되고, 지금 답할 필요는 없다.
+
+- Firebase Authentication 사용자 에이전트의 보존 기간(데이터 목록 구간 H, `NOTE ua-retention unclear`)
+- 경로 계산 서버 접속 기록의 보존 기간(구간 D)
+- 둘러보기(익명) 계정의 보유 기간(구간 H, prod 자동 정리 상한 없음)
+- 개발용 시험 이벤트 `dev_tools_test_event`가 출시 빌드에 나가는지
+
+OK sheet gates=10
+OK site-clean 07-05-t1 fd2385aaba1f
