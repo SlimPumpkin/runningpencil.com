@@ -811,5 +811,3 @@ bash -c 'f="${1}"; awk "/<div class=\"rp-doc\">/{f=1;next} f && /^              
 
 **Research date:** 2026-11-27
 **Valid until:** 2026-12-27 (법령·작성지침은 안정, 앱은 D-07 커밋 때 재확인 필요)
-</content>
-</invoke>
