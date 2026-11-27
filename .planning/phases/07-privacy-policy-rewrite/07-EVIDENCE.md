@@ -1036,3 +1036,94 @@ D-28 게이트가 아니어서 처리방침 커밋을 막지 않는다. 07-04가
 
 OK sheet gates=10
 OK site-clean 07-05-t1 fd2385aaba1f
+
+## 07-05 콘솔 답
+
+게이트 ②⑧⑨의 답이다. 사용자가 2026-11-28에 오케스트레이터와 물음 하나씩 답했다. 실행자는 값을 고르거나 짐작하지 않았고, 아래 값은 사용자 답을 그대로 옮겼다.
+
+PROV_KAKAO=회원번호:필수;이메일:필수;닉네임:필수;프로필 사진:선택
+PROV_NAVER=회원번호:필수;이메일:필수;별명:필수;프로필 사진:선택
+PROV_GOOGLE=회원번호:필수;이메일:필수;이름:필수;프로필 사진:필수
+PROV_APPLE=회원번호:필수;이메일:필수;이름:필수
+PROV_FACEBOOK=회원번호:필수;이메일:선택;이름:필수;프로필 사진:필수
+PROV_LINE=회원번호:필수;이름:필수;프로필 사진:필수
+PROV_STYLE=as-is
+G4_ENTITY=Google LLC
+G4_CONTACT=Firebase 지원 문의 페이지 https://firebase.google.com/support/troubleshooter/contact
+G5_SHARING=off
+G5_DPA=accepted
+G5_SIGNALS=off
+CONSOLE_ANSWERS=reported
+
+### 값의 출처와 과정
+
+값마다 어디서 왔는지 넷으로 나눠 적는다. 콘솔에서 읽은 값과 사용자가 고른 값을 섞지 않는다.
+
+(A) 사용자가 콘솔에서 읽어 보고한 값
+- 카카오 동의항목: 이메일 필수, 닉네임 필수, 프로필 사진 선택. 회원번호는 「동의항목 목록에 보이지 않음」.
+- 네이버 제공 정보: 이메일 필수, 별명 필수, 프로필 사진 선택(네이버 화면의 「추가」). 회원번호 「보이지 않음」.
+
+(B) 사용자 요청(「브라우저에서 직접 찾아봐」)으로 오케스트레이터가 사용자 브라우저에서 읽고, 그 뒤 사용자가 정한 값
+- Google: dev Firebase 프로젝트의 Google 인증 플랫폼 → 데이터 액세스에 범위 0개, 항목별 필수/선택 설정 없음. 앱은 google_sign_in v7 `authenticate()` 기본 로그인 범위를 쓴다. Google 문서: 로그인 범위(openid·email·profile)에는 세분화 동의가 적용되지 않아 이용자는 로그인 요청 전체를 승인하거나 거부한다(https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions). 이름과 사진은 같은 profile 범위다. 사용자가 「이메일·이름 필수, 프로필 사진 선택」이 가능한지 물었고, 콘솔로는 불가(앱 작업으로만 가능)라는 설명을 들은 뒤 「네 항목 모두 필수」를 골랐다.
+- Apple: 콘솔에 항목별 설정 없음. 앱이 email·name 범위를 요청한다. 이용자는 이름을 공유 전에 고칠 수 있고 이메일을 가리기(전달) 주소로 바꿀 수 있다(https://www.apple.com/legal/privacy/data/en/sign-in-with-apple/). 이름을 비울 수 있는지는 확인하지 못했다. 사용자가 「세 항목 모두 필수」를 골랐다.
+- Facebook: Meta 앱 대시보드 Facebook 로그인 권한 email·public_profile(테스트 준비 완료), public_profile은 「이 권한은 자동으로 모든 앱에 부여됩니다」, 항목별 설정 없음. Meta 문서: public_profile 외 권한은 이용자가 거절할 수 있다(https://developers.facebook.com/documentation/facebook-login/guides/permissions/handle-declined). 사용자가 「이메일만 선택, 나머지 필수」를 골랐다.
+- LINE: LINE Developers 채널(LINE Login, 개발 중) OpenID Connect 「Email address permission」 = Unapplied. 앱은 openid·profile·email을 요청한다. LINE 문서: 동의 화면의 profile·openid는 Required이고, email 범위는 권한 신청·승인 뒤에만 쓸 수 있다(https://developers.line.biz/en/docs/line-login/integrate-line-login/). 사용자가 「이메일 빼고 나머지 필수」를 골랐다. 그래서 LINE 이메일은 지금 받지 않는 것으로 기록한다(권한 미신청, 이메일 권한을 받으면 처리방침 개정). 이것은 콘솔 상태와 문서에 근거한 것이고, 실제 로그인을 관찰한 결과가 아니다.
+- ⑨ Analytics: 사용자가 dev Firebase 프로젝트에서 Google 애널리틱스를 직접 사용 설정했다(이전에는 Analytics 미사용). SlimPumpkin Analytics 계정에 새 속성이 생겨 연결됐다. 오케스트레이터가 읽은 값: 계정 정보 → 데이터 공유 「Google 제품 및 서비스」 체크 안 됨(off). 속성 → 데이터 수집 → Google 신호에 「사용」 버튼(꺼짐, off). 데이터 처리 약관은 처음 「수락되지 않았습니다」였고, 사용자가 직접 수락한 뒤 「이 계정은 2026년 11월 28일에 데이터 처리 약관에 동의했습니다」로 다시 확인했다(accepted). 참고로 같은 화면의 참여 모델링 및 비즈니스 통계·기술 지원·비즈니스를 위한 추천은 켜져 있다(⑨ 대상 아님).
+- ⑧ Google 계약 법인: dev 프로젝트가 연결된 Cloud 결제 계정의 2026-10 청구서 판매자는 Google Cloud Korea LLC(국내 법인)다. 사용자 허락을 받고 청구서를 열어 판매자 이름만 읽었다. Firebase 데이터 처리 약관 당사자(07-RESEARCH 항목 6)는 Google LLC·Google Ireland Limited·Google Asia Pacific Pte. Ltd.(as applicable)다. 법률 판단이라 오케스트레이터는 권고하지 않았고, 사용자가 Google LLC를 골랐다.
+- ⑧ 연락 경로: 약관 12.1이 가리키는 firebase.google.com/support/privacy/dpo는 지금 Firebase 개인정보 도움말 목록이고, 거기서 유일한 연락 수단이 위 지원 문의 페이지임을 확인했다. 사용자가 그것을 골랐다(다른 후보는 고르지 않았다).
+
+(C) 사용자가 고른 값 (콘솔에서 읽은 값이 아님)
+- 카카오·네이버 회원번호: 오케스트레이터가 「동의항목 목록에 없지만 로그인하면 앱이 늘 받는다(데이터 목록 구간 B)」를 알리고 물었고, 사용자가 「필수」로 답했다.
+- Google·Apple 전 항목 필수, Facebook 이메일 선택·나머지 필수, LINE 이메일 제외·나머지 필수: 콘솔에 항목별 설정이 없어 (B)의 콘솔 상태와 문서를 본 뒤 사용자가 고른 값이다. 「이용자 선택」으로 바꿔 적지 않는다.
+- `G4_ENTITY`: 사용자가 골랐다.
+
+(D) 오케스트레이터가 자기 의견이라고 밝힌 권고와 함께 물었고, 사용자가 권고안을 고른 값
+- `PROV_STYLE`: 권고 as-is(확신 낮음이라고 밝힘), 사용자가 as-is를 골랐다.
+- Analytics 계정: 권고 SlimPumpkin, 사용자가 SlimPumpkin 계정을 골랐다.
+
+### 뒤 계획에 넘길 것
+
+- 07-06·07-10 다시 확인 (dev 기준): Google 범위·청구서·Analytics 세 값은 모두 dev Firebase 프로젝트 기준이다. 운영 프로젝트는 아직 없다(앱 prod 설정이 placeholder). as-is는 게시 때 콘솔 값을 적는 방법이므로, 운영 프로젝트가 생기면 다시 확인한다. 특히 Google 신호는 속성 설정이라 새 속성마다 다시 본다(데이터 공유와 데이터 처리 약관은 계정 설정).
+- 07-06 확인 (LINE 이메일): 이 답의 LINE 줄에는 이메일이 없다(권한 미신청, 지금 받지 않음). 데이터 목록 구간 B의 LINE 행은 `email`을 받는 항목으로 적고 있어 서로 어긋난다. 이 계획은 데이터 목록을 고치지 않았다(이 계획의 수정 파일이 아님). 07-06이 구간 B를 옮길 때 이 어긋남을 다룬다.
+- 07-06 참고 (데이터 처리 약관): Analytics 데이터 처리 약관은 2026-11-28에 수락됐다.
+
+```
+OK site-clean 07-05-t2 afa6467fdbbe
+```
+
+## 07-05 네이버클라우드 답
+
+게이트 ③⑦의 답이다. 여섯 칸 모두 확인하지 못했고, 사용자가 그 칸을 어떻게 할지 지시했다.
+
+NCP_DPA=unknown
+NCP_LOCATION=unknown
+NCP_SDK_ITEMS=unknown
+NCP_RETENTION=unknown
+NCP_HUB=unknown
+NAVER_CORP=unknown
+NCP_ANSWERS=user-directed
+NCP_DIRECTIVE=확인된 것만 쓰자
+
+- 지시의 범위 (사용자에게 지시가 무슨 뜻인지 물어 받은 답): 사용자 확인 「여섯 칸 모두 빼고 확인된 것만」 — 처리 위치·지도 SDK 전송 항목·보유 기간·API HUB 처리 위치·네이버㈜ 칸과 위수탁 계약 체결 여부를 처리방침에 쓰지 않고, 네이버클라우드는 확인된 사실(Maps·NAVER API HUB 이용, 앱 용도: 지도 표시·주소↔좌표 변환·지역 검색)만 쓴다.
+- 물을 때 오케스트레이터가 알린 사실: 확인된 것은 NCP 콘솔의 이용 계약(Maps·NAVER API HUB), 데이터 목록 구간 D의 용도, Maps 약관 §7④ 문구뿐이다. 보호법 제26조①상 처리 위탁은 문서로 해야 하고, NCP 「개인정보의 처리와 보호에 관한 합의서」 양식이 그 문서에 해당한다.
+
+### 확인 과정
+
+- (a) 위수탁 계약: 오케스트레이터가 사용자 로그인 뒤 NCP 콘솔 대시보드에서 이용 서비스 Maps(계약 1)·NAVER API HUB(계약 1)만 확인했다. 계정 관리는 재로그인 인증이 필요해 더 보지 못했다. 사용자 답은 unknown.
+- (b)~(f): 연구와 2026-11-28 검색 모두 공식 자료를 찾지 못했다.
+- 사용자가 「다른 사람들은 어떻게 했는지 검색해 봐」를 지시해 조사했다. 지도 용도로 네이버클라우드를 적은 앱 처리방침 사례는 0건이었다. 지도가 아닌 용도의 사례 2건은 「네이버클라우드㈜ | 클라우드 인프라 제공… | 위탁계약 종료 시까지」, 「… | 국내 | 위탁 계약 종료시 까지」 꼴이었다.
+- 오케스트레이터는 「문의 + hold」를 자기 의견으로 권고했고, 사용자는 권고와 다르게 「확인된 것만 쓰자」로 답했다.
+
+출처: NCP 콘솔 대시보드 (2026-11-28)
+출처: https://www.ncloud.com/intro/gdpr (GDPR 고객용 DPA 제공)
+출처: https://privacy.navercloudcorp.com/ko/ncp/PrivacyPolicy/ncp-p (회원에 한해 적용, Maps 항목 없음)
+출처: NCP 「개인정보의 처리와 보호에 관한 합의서」 양식 https://xv-ncloud.pstatic.net/images/faq/개인정보처리와보호에관한합의서_1731034113357_1732524776187.docx
+출처: Maps 서비스 이용약관 §7④ (07-RESEARCH 항목 12에서 읽음)
+
+### 뒤 계획에 넘길 것
+
+- 07-06: `NCP_ANSWERS=user-directed`이므로 지시 그대로만 옮긴다. `NCP_DPA=unknown`과 지시를 함께 보고, 처리방침의 처리 위탁(`processors`)·국외 이전(`transfer`) 표에서 네이버클라우드를 어떻게 적을지는 07-06에서 정한다. 네이버㈜ 구분 물음(⑤의 `naver=`)도 이 답 뒤에 07-06이 묻는다.
+
+```
+OK site-clean 07-05-t3 afa6467fdbbe
+```
