@@ -474,3 +474,10 @@ OK site-clean 07-02-t2 20061a12ad2d
 - 결정 목록 커밋은 `.planning/baseline/DECISIONS.md`·`.planning/baseline/USER-TASKS.md` 두 파일만 담고 ROADMAP 커밋(`ROADMAP_SHA`) 뒤에 있다.
 - 계획이 「막는 단계」 칸을 준 것은 U3뿐이다. U5·U7·P1의 「막는 단계」 칸이 「Phase 7」로 남으면 결정 목록 머리 규칙(정본은 ROADMAP)과 어긋나므로 ROADMAP 새 칸에 맞춰 U5 「없음 (결정됨)」, U7 「Phase 8 (Phase 7은 막지 않음)」, P1 「없음 (결정됨)」으로 고쳤다. P1 주석 줄에 「이미 결정된 항목」으로 옮겨졌다는 한 문장을 더했다.
 - 작업 12의 6~8번 화면 이름은 계획 글 그대로이고, 콘솔 표시를 따른다는 줄을 더했다. 사업자 값은 적지 않았다.
+
+```
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+```
+
+- 값 누출 점검은 07-02 문서 커밋 넷 뒤 HEAD에서 bash로 다시 돌렸다((a) 종료 코드 1·파일 0, (b) `BASE_SHA..HEAD` 메시지 0건). (c) staged diff 점검은 SUMMARY 문서 커밋·STATE 기록 커밋·이 보충 커밋 직전마다 0건이었다.

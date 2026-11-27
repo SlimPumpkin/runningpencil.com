@@ -309,8 +309,9 @@ None yet.
 
 사용자·법률 결정(Phase 1에서 결정 목록으로 넘김):
 - U11 영문 법인명 → Phase 9. 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
-- U3 소상공인 해당, U5 Email/Password 노출 → Phase 7 / U6 탈퇴 후 코스 처리(Phase 6에서 U6-가·U6-나 반영) → 약관은 Phase 8
-- U7 14세 미만 정책 → Phase 7·8 / U2 위치정보법 분류, U8 네이버 지도 고지 → Phase 8
+- U3 보호책임자는 대표자로 결정(Phase 7 D-01). 소상공인 사실 대조만 남아 Phase 7 커밋(D-28 ④)을 막음 / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리(Phase 6에서 U6-가·U6-나 반영) → 약관은 Phase 8
+- U7 14세 미만 정책은 앱 반영됨(`e30e1727`) → Phase 8만 / U2 위치정보법 분류, U8 네이버 지도 고지 → Phase 8
+- Phase 7 커밋을 막는 것은 ROADMAP §Phase 7 External gates의 D-28 ①~⑩ (07-02에서 고침)
 - U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
 
 연구 필요(계획 단계에서 확인): Phase 7 처리방침 작성지침 원문, Phase 8 위치정보법 분류(법률 확인 필수), Phase 10 콘솔별 필드명

@@ -83,7 +83,7 @@ completed: 2026-11-27
 
 - **Duration:** 약 6분
 - **Started:** 2026-11-27T14:50:47Z
-- **Completed:** 2026-11-27T14:56:30Z
+- **Completed:** 2026-11-27T14:55:05Z (Task 2 커밋 시각. 기록 커밋들은 그 뒤)
 - **Tasks:** 2
 - **Files modified:** 4 (+ SUMMARY 1)
 
@@ -97,7 +97,7 @@ completed: 2026-11-27
 1. **Task 1: ROADMAP External gates·External Gates 표 (tracer)** - `8f86a5dbfbbe` (docs). Tracer 게이트: 대화형·end-of-phase·automated만이라 verify를 다시 돌려 통과(rc=0) 뒤 Task 2로 진행
 2. **Task 2: 결정 목록·절차서 작업 12** - `20061a12ad2d` (docs)
 
-**Plan metadata:** 이 SUMMARY·EVIDENCE 문서 커밋과 STATE·ROADMAP 기록 커밋 (07-01과 같은 두 커밋 방식)
+**Plan metadata:** `da032f3` SUMMARY·EVIDENCE 문서 커밋, `b3133fe` STATE·ROADMAP 기록 커밋, 그 뒤 보충 커밋 하나(누출 점검 기록, STATE Blockers 줄 정정. 07-01의 `cb1df19`와 같은 방식)
 
 ## Files Created/Modified
 - `.planning/ROADMAP.md` - §Phase 7 External gates 줄, External Gates 표(U3·U5·U7 행, 새 행 넷), 「이미 결정된 항목」의 P1
@@ -127,10 +127,12 @@ completed: 2026-11-27
 **Impact on plan:** 같은 파일 같은 표 안의 칸 셋. 범위는 늘지 않았다.
 
 ## Issues Encountered
+- STATE.md Blockers의 「사용자·법률 결정」 두 줄이 U5 → Phase 7, U7 → Phase 7·8로 남아 고친 ROADMAP과 어긋났다. 보충 커밋에서 U3(사실 대조만 D-28 ④), U5(결정됨), U7(Phase 8)로 고치고 Phase 7 게이트 정본이 ROADMAP D-28 ①~⑩이라는 줄을 더했다(`state validate` valid)
+- 작업 12의 3번 「앱 설정과 대시보드 가운데 하나라도 끄면 꺼집니다」는 CONTEXT D-06(「대시보드 쪽을 따릅니다」)과 표현이 다르지만 07-RESEARCH 항목 10이 Meta 문서로 「둘 중 하나라도 끄면 꺼짐」이 더 정확하다고 적고 둘 다 끄는 D-06 결론은 그대로라 불일치가 아니다
 - ROADMAP §Phase 7 「Depends on」 줄에 「Phase 5 (이메일 게이트·보호책임자 값)」이 남아 있다. 계획 범위 밖이고 verify도 보지 않아 고치지 않았다. 07-13(원본 맵·문서 커밋) 때 함께 보면 된다
 
 ## 값 누출 점검
-- `vals filled=3 emitted=3`. (a) `git grep -l -F -f` on `.planning` 종료 코드 1·빈 출력, (b) `BASE_SHA..HEAD` 커밋 메시지 0건. (c) 문서 커밋 직전 staged diff는 커밋 때 다시 본다. 사업자 값은 이 계획의 어느 글에도 적지 않았다
+- `vals filled=3 emitted=3`, `leak .planning=0 messages=0` (EVIDENCE `## 07-02 결정 목록`). (a)·(b)는 07-02 커밋 넷 뒤 HEAD에서 bash로 다시 돌렸고, (c) staged diff 점검은 SUMMARY 문서 커밋·STATE 기록 커밋·보충 커밋 직전마다 0건이었다. 사업자 값은 이 계획의 어느 글에도 적지 않았다
 
 ## User Setup Required
 None - 이 계획은 사용자 작업을 만들지 않았다. 작업 12의 새 항목 6~8은 07-05에서 사용자에게 요청한다.
