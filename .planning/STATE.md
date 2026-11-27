@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-04-PLAN.md
-last_updated: "2026-11-27T15:50:15.835Z"
+stopped_at: Completed 07-05-PLAN.md
+last_updated: "2026-11-27T23:30:49.608Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: e35cf99b81e764a6100636fb5d086f97aaab8c49
+state_head: 9c8e65a917c75a4992c604f90ca1e31a5679f509
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 74
+  completed_plans: 75
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 5 of 14
+Plan: 6 of 14
 Status: Ready to execute
 Last activity: 2026-11-28 — Phase 07 execution started
 
@@ -135,6 +135,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P02 | 6 min | 2 tasks | 4 files |
 | Phase 07 P03 | 6 min | 3 tasks | 2 files |
 | Phase 07 P04 | 6 min | 2 tasks | 2 files |
+| Phase 07 P05 | 7h 27m | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -301,6 +302,9 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-03: 데이터 목록 구간 B·C·G·A·E·H·prod 전제·새 구간 I(기술적 여덟 행)를 기준 앱 커밋 92e986c3과 공식 문서로 정정(INV_A/B/C_SHA). 전송 구간 보호 표현은 Firebase·서버 바깥 호출 범위로 좁힘, 사용자 에이전트 보존은 미정(NOTE ua-retention unclear, 07-05)
 - [Phase 07]: 07-04: 처리방침 원고의 처리 근거 칸과 법적 구분 문장은 모두 게이트 표식 5로 두고 연구 제안 표의 조문 번호를 옮기지 않음. 게이트 번호가 없는 열린 사실(Auth 사용자 에이전트 보존, 라우터 접속 기록 보존, 둘러보기 계정 보유, 개발용 시험 이벤트)은 원고에서 뺌
 - [Phase 07]: 07-04: 국외 이전 국가는 Google 데이터센터 페이지 정적 HTML의 inDevelopment=false 시설이 있는 나라 14개(2026-11-28 조회). 07-10은 p7-check final의 D-31이 DC_CHECKED 값(YYYY-MM-DD)을 글자 그대로 찾는 점과 원고 표기(YYYY년 M월 D일)를 맞춰야 함
+- [Phase 07]: 07-05: 제공자 필수/선택은 as-is로 적고, 콘솔 설정이 없는 Google·Apple·Facebook·LINE은 사용자가 고른 값(LINE 이메일은 지금 받지 않음)으로 적는다
+- [Phase 07]: 07-05: 국외 이전받는 자 Google LLC·연락 경로 Firebase 지원 문의 페이지, Analytics 공유·Google 신호 꺼짐·데이터 처리 약관 수락 (dev 프로젝트 기준, 운영 프로젝트가 생기면 재확인)
+- [Phase 07]: 07-05: 네이버클라우드는 확인된 것만 쓴다(사용자 지시). 처리 위치·전송 항목·보유 기간·API HUB·네이버㈜ 칸과 위수탁 계약 체결 여부는 쓰지 않음
 
 ### Pending Todos
 
@@ -356,6 +360,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-27T15:50:14.492Z
-Stopped at: Completed 07-04-PLAN.md
+Last session: 2026-11-27T23:30:48.835Z
+Stopped at: Completed 07-05-PLAN.md
 Resume file: None
