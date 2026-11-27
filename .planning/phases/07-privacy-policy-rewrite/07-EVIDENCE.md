@@ -823,3 +823,59 @@ OK dc abbrev=0
 ```
 OK site-clean 07-04-t2 ee5116a20593
 ```
+
+## 07-04 보충
+
+DRAFT1R_OBJ=3e796c028490
+
+- 완료 뒤 검토에서 원고 문장 둘을 고쳤다(스크래치 원고만. 07-06~07-08은 `$W/draft/privacy-policy.html`을 이어 고치므로 지금 고친다). 고친 원고로 시험 객체 `DRAFT1R_OBJ`를 HEAD 위 `mkobj`로 다시 만들고 `refs/p7-scratch/07-04-draft1r`에 붙였다. 빌드 뒤 원고를 이 객체에서 되살렸다(지금 스크래치 원고 = `DRAFT1R_OBJ` blob). `DRAFT0_OBJ`·`DRAFT1_OBJ`와 그 판정 줄은 그대로 둔다.
+  - `security` 기술적 조치 다섯째 줄: 「IP 주소와 이메일은 원문을 저장하지 않고 변환한 값만 요청 횟수 제한에 씁니다」는 원고 전체에 대한 말로 읽힌다(항목 표는 이메일과 Firebase Authentication 로그의 접속 IP를 처리한다고 적음). 데이터 목록 구간 I (마) 행의 범위대로 「요청 횟수 제한 기록에는 IP 주소와 이메일의 원문을 저장하지 않고 변환한 값만 씁니다」로 좁혔다.
+  - `providers` 표 아래 문단: 「제3자에게 제공하지 않습니다」를 지우고 「제3자 제공에 관한 내용은 개인정보의 제3자 제공에 있습니다」(링크 `#third-party`)로 바꿨다. 탈퇴 때 연결 해제 요청(회원번호·토큰을 제공자에게 보냄)의 법적 구분이 게이트 ⑤라서, 그 답 전에 이 문단이 단정하지 않게 했다.
+- 다시 판정: `scripts/check-site.sh "$DR"`, `build draft "$DR"`, `p7-check.sh … draft`, `transfer` 나라 대조, 그리고 `serve draft 4703` 뒤 `node p7-privacy.mjs http://127.0.0.1:4703`
+
+```
+check-site: 통과 (커밋 3e796c028490, jekyll 3.10.0)
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=38 date=2 gate-ids=1,2,3,4,5,8,9 src-gates=38 src-date=3 file-gates=38 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+PASS pp draft
+rc=0
+OK dc countries=14/14
+OK dc abbrev=0
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+PASS privacy
+OK anchors 68/68 ok
+OK site-clean 07-04-fix 5dce9f78e3c4
+```
+
+- 값 누출 점검(07-01 「값 누출 점검」): 첫 문서 커밋(`e35cf99`) 직전과 STATE·ROADMAP 기록 커밋(`5dce9f7`) 직전에 bash로 돌렸다. (a) `git grep -l -F -f` 종료 코드 1·파일 0, (b) `BASE_SHA..HEAD` 메시지 0건, (c) staged diff 0건. 로컬 경로·토큰 꼴(Phase 6 정규식)과 홈 경로 문자열도 staged 추가 줄에서 0건이었다. 이 보충 커밋 직전에도 같은 점검을 돌린다.
+
+```
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+leak(c) staged=0
+OK localpaths 0
+```
+
+- 07-09에 넘길 것(원고를 고치지 않음):
+  - `purpose`의 「지원 이메일로 받은 문의와 계정·데이터 삭제 요청」과 `rights` 끝 문단의 「이의는 지원 이메일로 제기할 수 있습니다」는 `support_email` 조건 밖의 글이다. 변형 `noemail`·`empty`(07-09)에서는 연락 수단이 없는 문장이 남는다. 변형 판정 줄(`mailto` 수)에는 걸리지 않으므로 07-09 원고 승인 때 사람이 본다.
+  - 항목 표는 데이터 목록 필드를 범주로 묶어 적었고, 아래 필드는 이름을 따로 적지 않았다: `runs`의 출발 지점 순서(`startCheckpointIndex`)·통과 비율(`checkpointHitRatio`)·정책 버전(`policyVersion`), `courses`의 뱃지 모양 값(`badgeTemplateId`·`badgeRotationDegrees`)과 공개 시각(`publishedAt`), `badges`의 기록 식별자(`runId`)·뱃지 모양 값, `region`의 세부 필드, `fcmTokens`의 갱신·만료 시각, `identity_index`의 마지막 확인 시각(`lastSeenAt`). 07-09 대조표(`$W/draft/trace.md`)가 행마다 대조할 때 넣을지 정한다.

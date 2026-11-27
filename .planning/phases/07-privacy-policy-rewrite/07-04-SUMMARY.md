@@ -15,7 +15,8 @@ provides:
   - "시험 객체 DRAFT0_OBJ=ca9a21d4c32e(refs/p7-scratch/07-04-draft0)·DRAFT1_OBJ=950e9db36cc2(refs/p7-scratch/07-04-draft1). 둘 다 check-site 통과, p7-check draft PASS, 두 엔진 × 두 폭 PASS privacy와 앵커 68줄"
   - "국외 이전 국가 14개(DC_COUNTRIES, Google 데이터센터 페이지 정적 HTML의 inDevelopment=false 시설, 조회일 DC_CHECKED=2026-11-28)와 DC_URL·DC_FINAL"
   - "구제기관 세 곳의 누리집 조회 REMEDY_kopico·kisa·police=found (번호가 작성지침 값과 같음)"
-  - "07-EVIDENCE.md 구간 `## 07-04 원고 골격`·`## 07-04 조회`"
+  - "07-EVIDENCE.md 구간 `## 07-04 원고 골격`·`## 07-04 조회`·`## 07-04 보충`"
+  - "보충: 원고 문장 둘(안전성 확보 조치의 해시 범위, 제공자 문단의 제3자 제공 단정)을 고친 시험 객체 DRAFT1R_OBJ=3e796c028490(refs/p7-scratch/07-04-draft1r). 지금 스크래치 원고는 이 객체 blob과 같다"
 affects: [07-05, 07-06, 07-07, 07-08, 07-09, 07-10]
 
 # Actuals (#2632)
@@ -140,9 +141,16 @@ completed: 2026-11-28
 - **Fix:** scratch_contract의 스크래치 ref 규칙대로 `refs/p7-scratch/07-04-draft0`·`07-04-draft1`에 붙였다(푸시 안 함, `git branch -a --contains`는 0줄).
 - **Committed in:** 해당 없음
 
+**3. [Rule 1 - Bug] 원고 문장 둘의 과잉 단정 (완료 뒤 검토)**
+- **Found during:** 계획 끝 검토 (첫 문서 커밋 뒤)
+- **Issue:** `security` 기술적 조치의 해시 문장이 원고 전체에 대한 말로 읽혔고(이메일과 로그인 접속 IP는 처리함), `providers` 문단의 「제3자에게 제공하지 않습니다」가 게이트 ⑤(연결 해제의 법적 구분)를 앞질렀다.
+- **Fix:** 해시 문장을 「요청 횟수 제한 기록에는」으로 좁히고, 제공자 문단은 제3자 제공 조항 링크만 남겼다. 고친 원고로 `DRAFT1R_OBJ`를 만들어 같은 판정을 다시 돌렸다(PASS).
+- **Files modified:** 스크래치 원고, `07-EVIDENCE.md` `## 07-04 보충`
+- **Committed in:** 보충 문서 커밋
+
 ---
 
-**Total deviations:** 2 auto-fixed (1 blocking, 1 missing critical)
+**Total deviations:** 3 auto-fixed (1 blocking, 1 missing critical, 1 bug)
 **Impact on plan:** 둘 다 스크래치 절차 보강이고 판정 기준과 원고 내용은 바뀌지 않았다.
 
 ## Issues Encountered
@@ -160,12 +168,13 @@ None - no external service configuration required.
 - 07-05~07-08: 표식 자리만 바꾸고 같은 판정을 다시 돌리면 된다. 표식 자리 목록은 EVIDENCE `## 07-04 원고 골격`에 있다.
 - 07-05·07-09가 다룰 열린 사실(원고에 넣지 않음): Firebase Authentication 사용자 에이전트의 보존 기간(`NOTE ua-retention unclear`), 경로 계산 서버 접속 기록의 보존 기간, 둘러보기(익명) 계정의 보유 기간(prod 자동 정리 상한 없음), 개발용 시험 이벤트의 출시 빌드 노출 여부. 지원 이메일 문의 메일 자체는 데이터 목록 항목이 아니어서 항목 표에 행이 없다.
 - 07-10 주의: `p7-check.sh` `final` 모드의 `D-31` 줄은 `transfer`에서 `DC_CHECKED` 값(`YYYY-MM-DD`)을 글자 그대로 찾는데, 이 계획의 원고 표기는 「YYYY년 M월 D일 조회」다. 게시 직전 재조회 때 원고 표기나 도구 비교 꼴을 맞춰야 `final`이 통과한다.
+- 07-09 원고 승인 때 볼 것(`## 07-04 보충`): `support_email` 조건 밖의 「지원 이메일」 글 두 곳, 항목 표에 이름을 따로 적지 않은 데이터 목록 필드 목록.
 - 요구사항(PRIV-01·02·04·06·09·11, BIZ-06)은 원고가 커밋되지 않아 완료로 표시하지 않았다.
 
 ## Self-Check: PASSED
 
 - FOUND: `$W/draft/privacy-policy.html`, `$W/cap/draft0/` 캡처 네 장
-- FOUND: 시험 객체 `ca9a21d4c32e`·`950e9db36cc2`(각 `refs/p7-scratch/` 아래, 브랜치 밖)
+- FOUND: 시험 객체 `ca9a21d4c32e`·`950e9db36cc2`·`3e796c028490`(각 `refs/p7-scratch/` 아래, 브랜치 밖)
 - Task 1·2 verify bash 실행 exit 0, 두 깨끗함 줄의 해시가 같음(`ee5116a20593`, 이 계획 동안 `.planning/` 밖 변경 0)
 
 ---
