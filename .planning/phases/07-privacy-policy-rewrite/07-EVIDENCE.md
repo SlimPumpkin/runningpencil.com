@@ -449,3 +449,28 @@ OK pp source values=0 refs=16
 FAIL pp fixture
 rc=1
 ```
+
+## 07-02 ROADMAP
+
+ROADMAP_SHA=8f86a5dbfbbe
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+OK site-clean 07-02-t1 8f86a5dbfbbe
+```
+
+- ROADMAP 커밋은 `.planning/ROADMAP.md` 한 파일만 담는다. 07-01 기록 커밋(`cb1df190a19d`) 다음, 게이트를 다루는 이 단계의 첫 문서 커밋이다 (D-29).
+- §Phase 7 External gates 줄은 D-28 열 가지(①~⑩)와 D-07(①~⑤)로 썼다. CONTEXT D-29의 「게이트 여섯」·「D-07 ①②③」 괄호는 연구 뒤 결정 전에 쓰인 것이라 따르지 않았다(계획 context 「이 계획의 결정 범위」).
+
+## 07-02 결정 목록
+
+DEC_SHA=20061a12ad2d
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+OK site-clean 07-02-t2 20061a12ad2d
+```
+
+- 결정 목록 커밋은 `.planning/baseline/DECISIONS.md`·`.planning/baseline/USER-TASKS.md` 두 파일만 담고 ROADMAP 커밋(`ROADMAP_SHA`) 뒤에 있다.
+- 계획이 「막는 단계」 칸을 준 것은 U3뿐이다. U5·U7·P1의 「막는 단계」 칸이 「Phase 7」로 남으면 결정 목록 머리 규칙(정본은 ROADMAP)과 어긋나므로 ROADMAP 새 칸에 맞춰 U5 「없음 (결정됨)」, U7 「Phase 8 (Phase 7은 막지 않음)」, P1 「없음 (결정됨)」으로 고쳤다. P1 주석 줄에 「이미 결정된 항목」으로 옮겨졌다는 한 문장을 더했다.
+- 작업 12의 6~8번 화면 이름은 계획 글 그대로이고, 콘솔 표시를 따른다는 줄을 더했다. 사업자 값은 적지 않았다.
