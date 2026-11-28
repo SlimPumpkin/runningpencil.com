@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-05-PLAN.md
-last_updated: "2026-11-27T23:30:49.608Z"
+stopped_at: Completed 07-06-PLAN.md
+last_updated: "2026-11-28T00:21:54.205Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: 9c8e65a917c75a4992c604f90ca1e31a5679f509
+state_head: 4d93dc764fbb4180f0283a5aef8a4aa3a7d9d6da
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 75
+  completed_plans: 76
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 6 of 14
+Plan: 7 of 14
 Status: Ready to execute
 Last activity: 2026-11-28 — Phase 07 execution started
 
@@ -136,6 +136,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P03 | 6 min | 3 tasks | 2 files |
 | Phase 07 P04 | 6 min | 2 tasks | 2 files |
 | Phase 07 P05 | 7h 27m | 3 tasks | 2 files |
+| Phase 07 P06 | 42min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -305,6 +306,9 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-05: 제공자 필수/선택은 as-is로 적는다. Google·Apple·Facebook·LINE은 콘솔 상태와 문서를 본 뒤 사용자가 정한 값(Google·Apple 전부 필수는 사용자 선택, LINE 이메일은 콘솔 권한 미신청이라 지금 받지 않음)
 - [Phase 07]: 07-05: 국외 이전받는 자 Google LLC·연락 경로 Firebase 지원 문의 페이지, Analytics 공유·Google 신호 꺼짐·데이터 처리 약관 수락 (dev 프로젝트 기준, 운영 프로젝트가 생기면 재확인)
 - [Phase 07]: 07-05: 네이버클라우드는 확인된 것만 쓴다(사용자 지시). 처리 위치·전송 항목·보유 기간·API HUB·네이버㈜ 칸과 위수탁 계약 체결 여부는 쓰지 않음
+- [Phase 07]: 07-06 (사용자): 처리 근거는 제안 표 그대로(BASIS=proposal), 연결 해제는 이용자 요청 처리(DISCONNECT=user-request), 국외 이전 거부 문장은 D-15 기본 방향 그대로(REFUSAL=proposal), 네이버㈜는 적지 않음(NAVER_CORP_CLASS=not-listed), Analytics는 GA_CLASS=na
+- [Phase 07]: 07-06 (사용자): 위치 기록 근거는 제안 표 행 그대로 LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8). 앱에 없는 동의를 적으므로 07-07 Task 1 CHECK basis가 판정
+- [Phase 07]: 07-06 (사용자): 관리적·물리적 조치 yes는 ADM_1(U3·1인 사업장 대조)과 ADM_6(업무용 기기 잠금·보안 업데이트)뿐, ADM_2~5·7·8과 PHYS_ROOM·PHYS_MEDIA는 no. U3_SMALL=yes, ONE_PERSON=yes(D-02 표기 꼴 그대로)
 
 ### Pending Todos
 
@@ -360,6 +364,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-27T23:30:48.835Z
-Stopped at: Completed 07-05-PLAN.md
+Last session: 2026-11-28T00:21:53.366Z
+Stopped at: Completed 07-06-PLAN.md
 Resume file: None
