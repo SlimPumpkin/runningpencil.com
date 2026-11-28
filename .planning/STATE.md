@@ -308,7 +308,7 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-05: 네이버클라우드는 확인된 것만 쓴다(사용자 지시). 처리 위치·전송 항목·보유 기간·API HUB·네이버㈜ 칸과 위수탁 계약 체결 여부는 쓰지 않음
 - [Phase 07]: 07-06 (사용자): 처리 근거는 제안 표 그대로(BASIS=proposal), 연결 해제는 이용자 요청 처리(DISCONNECT=user-request), 국외 이전 거부 문장은 D-15 기본 방향 그대로(REFUSAL=proposal), 네이버㈜는 적지 않음(NAVER_CORP_CLASS=not-listed), Analytics는 GA_CLASS=na
 - [Phase 07]: 07-06 (사용자): 위치 기록 근거는 제안 표 행 그대로 LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8). 앱에 없는 동의를 적으므로 07-07 Task 1 CHECK basis가 판정
-- [Phase 07]: 07-06 (사용자): 관리적·물리적 조치 yes는 ADM_1(U3·1인 사업장 대조)과 ADM_6(업무용 기기 잠금·보안 업데이트)뿐, ADM_2~5·7·8과 PHYS_ROOM·PHYS_MEDIA는 no. U3_SMALL=yes, ONE_PERSON=yes(D-02 표기 꼴 그대로)
+- [Phase 07]: 07-06 (사용자): 관리적·물리적 조치 yes는 ADM_1(U3·1인 사업장 대조), ADM_3(콘솔 접근자 대표 1명, 계정 공유 없음, 보고 뒤 정정), ADM_6(업무용 기기 잠금·보안 업데이트), ADM_2·4·5·7·8과 PHYS_ROOM·PHYS_MEDIA는 no. U3_SMALL=yes, ONE_PERSON=yes(D-02 표기 꼴 그대로)
 
 ### Pending Todos
 
