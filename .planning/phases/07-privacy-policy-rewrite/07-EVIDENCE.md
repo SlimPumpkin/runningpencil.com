@@ -1223,7 +1223,7 @@ OK site-clean 07-06-t1 1e6930c0d6eb
 BASIS=proposal
 DISCONNECT=user-request
 REFUSAL=proposal
-LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8)
+HOLD1_LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8)
 NAVER_CORP_CLASS=not-listed
 GA_CLASS=na
 F7_NOTED=yes
@@ -1357,7 +1357,7 @@ OK inv adm rows=5 expected=5
 `INV_E_SHA`의 데이터 목록으로 판정했다. 구간 A 약관 동의 행 `termsAccepted`의 키는 `version`·`service`·`privacy`·`marketing`·`acceptedAt`이다. 동의 키는 `service`(이용약관)·`privacy`(개인정보처리방침)·`marketing`(마케팅 정보 수신) 셋이다. 구간 C 글머리는 「약관 동의 기록(`termsAccepted`)의 키는 … 뿐이고, … 위치정보 동의를 끄거나 철회하는 화면 요소가 없음」이라고 적는다.
 
 CHECK basis BASIS kind=consent row=A consent-key=marketing in-app=yes
-CHECK basis LOC_BASIS kind=consent row=C consent-key=none in-app=no
+HOLD1_CHECK basis LOC_BASIS kind=consent row=C consent-key=none in-app=no
 CHECK basis DISCONNECT kind=other row=n/a consent-key=n/a in-app=n/a
 CHECK basis NAVER_CORP_CLASS kind=other row=n/a consent-key=n/a in-app=n/a
 CHECK basis GA_CLASS kind=other row=n/a consent-key=n/a in-app=n/a
@@ -1380,3 +1380,140 @@ CHECK basis GA_CLASS kind=other row=n/a consent-key=n/a in-app=n/a
 다시 시작할 곳: 사용자 답을 받은 뒤 Task 1 5번. (ㄱ)이면 새 `LOC_BASIS`로 5번을 다시 하고 6번으로, (ㄴ)이면 보류 규칙으로 끝낸다. 1~4번(`INV_E_SHA`)은 다시 하지 않는다.
 
 OK site-clean 07-07-t1 eaaaf6ce72b2
+
+### 답 바꿈과 5번 다시 (2026-11-28)
+
+사용자가 위 멈춤에 (ㄱ)로 답했다. 07-06의 `LOC_BASIS` 줄과 이 구간의 처음 `CHECK basis LOC_BASIS` 줄 머리에 `HOLD1_`을 붙여 무효로 했다(이 파일에 `HOLD<n>_`이 처음 쓰여 n=1). 새 답은 아래 한 줄이다.
+
+LOC_BASIS=①4호
+
+#### 묻는 과정
+
+- 오케스트레이터가 AskUserQuestion 창으로 물음을 하나씩 냈다(2026-11-28). 이 물음과 아래 (자) 물음 두 개다.
+- `LOC_BASIS` 물음 전에 보인 사실
+  - 위의 `CHECK basis` 다섯 줄.
+  - 빠진 동의 키: `termsAccepted`의 동의 키는 `service`·`privacy`·`marketing`뿐이다. 구간 C는 위치정보 동의 화면 요소가 없다고 적는다. 결정 목록 U2는 「앱에는 이 동의가 아직 없습니다」라고 적는다.
+  - 그 동의를 앱에 더하는 일은 이 단계 범위가 아니다(Phase 8).
+  - 「①4호」만 고르면 처리방침의 위치 기록 근거에 위치정보법상 동의가 나오지 않는다.
+  - hold를 고르면 07-07이 미완료로 끝나고 Task 1부터 다시 한다.
+- 오케스트레이터는 법률 판단이라 권고하지 않는다고 밝혔다. 계획도 어느 답이 낫다고 말하지 못하게 한다. 물으면 의견을 내겠다고 했고, 사용자는 묻지 않았다.
+- 사용자가 고른 선택지 이름은 「「①4호」만 적음」이다. 뜻은 제안 표 「위치 기록」 행에서 앱에 없는 동의 부분만 뺀 것이다. 그래서 `LOC_BASIS=①4호`다.
+- 구간 I (자) 물음 전에 보인 사실
+  - (자) 표현 「개인정보를 다루는 사람을 대표자 1명으로 최소화」는 실행자가 `ADM_1`(소상공인·1인 사업장)과 `ADM_3` 보충 「다 혼자 해」로 지은 글이다.
+  - 「취급자 최소화」를 하는지는 물은 적이 없다.
+  - 나머지 네 칸 (차)(카)(타)(파)는 답한 물음을 그대로 옮긴 것이다.
+- 오케스트레이터는 (자)에 대해 자기 의견이라고 밝히고 권고했다. 권고는 사실 문장으로 다시 쓰는 것이고, 그쪽이 D-27 「한다고 답한 것만」에 더 가깝다는 이유였다. 사용자가 그 안을 골랐다.
+  - 표현 칸: 「개인정보는 대표자 1명만 다룸」.
+  - 조치 이름 칸: 「최소화」를 빼고 「(자) 개인정보를 다루는 사람은 대표자 1명」.
+  - 사실 칸: 사용자 말 그대로 둔다.
+  - 이미 한 커밋 `INV_E_SHA`는 고치지 않고 새 문서 커밋에 담는다(아래 `INV_E2_SHA`). `INV_E_SHA`는 그대로다.
+  - 나머지 네 칸은 사용자가 바꾸라고 하지 않아 그대로 둔다.
+
+#### 5번 다시 (`INV_E_SHA` 데이터 목록 기준)
+
+새 `LOC_BASIS=①4호`는 개인정보 보호법 제15조제1항제4호(계약 이행)만 근거로 적는다. 동의를 근거로 삼지 않고 제3자 제공도 아니다. 그래서 계획 5번 (다)에 따라 `kind=other`로 판정했다. 처리(기록 중 GPS 궤적 `runs/{runId}.path`)는 구간 C에 있다. 나머지 네 줄(`BASIS`·`DISCONNECT`·`NAVER_CORP_CLASS`·`GA_CLASS`)은 답이 바뀌지 않아 위 판정 그대로다.
+
+CHECK basis LOC_BASIS kind=other row=n/a consent-key=n/a in-app=n/a
+
+이 구간에서 머리에 `HOLD1_`이 없는 `CHECK basis` 줄은 다섯이고, 그 가운데 `in-app=no`는 없다.
+
+OK basis-vs-inventory checked=5 mismatches=0
+
+#### 구간 I (자) 고침 커밋
+
+사용자 답대로 데이터 목록 구간 I (자) 행의 조치 이름 칸과 표현 칸을 고쳤다. 이 커밋은 `DATA-INVENTORY.md` 하나만 담았다. 커밋 전 작업 트리 `scripts/check-site.sh`를 통과했고 값 누출 점검 (a)(b)(c)는 0건이었다. 행 수는 바뀌지 않았다(관리적 3, 물리적 2).
+
+INV_E2_SHA=c78d7e3c0a68
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+leak(c) staged=0
+```
+
+### 원고 표식 채우기 (6번)
+
+원고 고치기 절차를 따랐다. (1) `INV_E_SHA`와 `INV_E2_SHA`는 HEAD의 조상이다. (2) 고치기 전 원고는 `DRAFT2_OBJ` blob과 같았고 `$W/draft-pre-07-07.html`로 남겼다. 표식 5 열여덟 자리와 표식 4 두 자리만 바꿨다. 표식 9는 07-06에서 채워 원고에 없다(`GA_CLASS=na`).
+
+표식 5 (처리 근거·법적 구분)
+- 표 위 문단(동의/동의 없이 구분): 「처리 근거 칸에 법률 이름 없이 적은 조항은 개인정보 보호법의 조항입니다. 마케팅 정보 수신 동의 여부는 이용자의 동의를 받아 처리하고(선택), 나머지 항목은 이용자의 동의 없이 처리 근거 칸의 근거에 따라 처리합니다.」 아래 처리 근거 칸이 동의를 근거로 두는 행은 마케팅 하나다.
+- 처리 근거 칸 열넷: `BASIS=proposal`이라 07-RESEARCH 「처리 근거 제안 표」의 「제안 근거」 열을 그대로 옮겼다(대안·메모 열은 쓰지 않음).
+  - 제15조제1항제4호(계약 체결·이행): 회원 정보, 이메일 가입, 약관 동의 기록, 프로필 사진, 코스, 뱃지, 검색과 경로 맞춤 요청, 알림, 서비스 이용 중 자동으로 생기는 정보(「안전한 운영」 묶음).
+  - 위치 기록: 새 `LOC_BASIS=①4호` → 제15조제1항제4호(계약 체결·이행).
+  - 마케팅: 제15조제1항제1호(동의), 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제50조제1항.
+  - 확인자료: 제15조제1항제2호(법령상 의무), 위치정보의 보호 및 이용 등에 관한 법률 제16조제2항.
+  - 이용 분석과 오류 기록: 제15조제1항제6호(정당한 이익), 앱 설정에서 거부 가능.
+- 연결 해제 문단(`DISCONNECT=user-request`): 「회원탈퇴 전에 이용자가 로그인 제공자와 이 앱의 연결 해제를 진행하면, 연결을 끊으려고 그 로그인 제공자에게 그 제공자의 회원번호와 토큰을 보냅니다. 이것은 이용자의 요청에 따른 처리이고(개인정보 보호법 제15조제1항제4호) 제3자 제공이 아닙니다.」 항목과 받는 곳은 데이터 목록 구간 D 「소셜 연결 끊기」 행이고, 근거는 제안 표 「탈퇴 때 연결 해제」 행이다.
+- 네이버㈜ 문단(`NAVER_CORP_CLASS=not-listed`): `<p>` 줄째 지웠다.
+- 국외 이전 거부 문단(`REFUSAL=proposal`): D-15 기본 방향 문장 「국외 이전을 거부하려면 회원탈퇴를 해야 하고, 거부하면 서비스를 이용할 수 없습니다.」에 두 문장을 붙였다. 하나는 회원탈퇴 방법 링크(`/data-deletion/#request`)이고, 다른 하나는 「이용 분석과 오류 보고를 위한 수집은 앱 설정에서 끌 수 있습니다」와 `#auto-collection` 링크다.
+
+표식 4 (관리적·물리적 조치)
+- 안전성 확보 조치의 관리적·물리적 자리: `INV_E2_SHA`의 구간 I 표현 칸 다섯을 차례대로 `ul` 다섯 `li`로 옮겼다. 표현 칸 글자를 그대로 쓰고 끝만 「…합니다」로 맺었다. 기술적 조치 목록과 같은 꼴이다. (타)는 쌍점 대신 두 문장으로 나눴다.
+- 파기 조항의 종이 문장: `PHYS_MEDIA=no`이므로 (파) 행 표현 그대로 「개인정보가 든 종이 문서나 외장 저장장치를 두지 않습니다.」로 썼다.
+
+시험 객체는 HEAD(`INV_E2_SHA`) 위에 `mkobj`로 만들어 `refs/p7-scratch/07-07-draft3`에 붙였다. `build`가 `$W/draft`를 비우므로 빌드하기 전에 원고를 `$W/draft3-src.html`로 복사해 두었다가 빌드 뒤 되살렸다. 지금 스크래치 원고는 `DRAFT3_OBJ`의 blob과 같다.
+
+DRAFT3_OBJ=5117c3755491
+
+```
+OK inv-e ancestor eaaaf6ce72b2
+OK inv-e2 ancestor c78d7e3c0a68
+check-site: 통과 (커밋 5117c3755491, jekyll 3.10.0)
+OK draft restored = DRAFT3 blob
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=3 date=2 gate-ids=1 src-gates=3 src-date=3 file-gates=3 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+rc=0
+```
+
+PASS pp draft
+
+OK draft3 gate-ids=1
+
+남은 표식은 1(셋: 항목 표 Analytics 행의 D-32 자리, 자동 수집 장치 거부 방법, 마케팅 수신 동의 철회 경로)과 날짜 표식(07-10)뿐이다.
+
+#### 계획 글과 다르게 한 것 (deviation)
+
+- 「검색과 경로 맞춤 요청」 행의 처리 근거: 제안 표에는 이 행을 이름으로 가리키는 묶음이 없다. 07-04-PLAN과 07-RESEARCH에도 행과 근거의 대응이 없다. 그래서 데이터 목록 구간 D가 이 처리를 둔 자리를 따라 「코스·기록·뱃지」 묶음(①4호)으로 채웠다. 장소 검색 행 목적 칸은 「코스 에디터의 장소·주소 검색」이고, 경로 스냅 행 목적 칸은 「그린 코스를 걷는 길에 맞춤」이다. 사용자가 이 행의 근거를 따로 본 적은 없으므로 07-09 원고 승인 때 보인다.
+- 처리 근거 칸의 법률 이름: 열네 칸마다 「개인정보 보호법」을 되풀이하지 않았다. 대신 표 위 문단에 「법률 이름 없이 적은 조항은 개인정보 보호법의 조항」이라고 적었다. 다른 법률(정보통신망법, 위치정보법)은 칸 안에 정식 이름으로 적었다. 위치정보법 줄임말은 `#location`에서 처음 정의되므로 그보다 앞인 표에서는 쓰지 않았다.
+- 관리적·물리적 자리: 표식이 `<p>` 하나였지만 다섯 행을 한 문단에 잇지 않고 `ul`로 바꿨다(기술적 조치 목록과 같은 꼴, 허용 요소 안).
+- 국외 이전 거부 문단: D-15 기본 방향 문장 뒤에 회원탈퇴 방법 링크 한 문장을 더했다. 제목이 「방법, 절차와 거부의 효과」라서 넣었고, 사이트에 이미 있는 링크(`#destruction`과 같은 `/data-deletion/#request`)를 썼다.
+
+#### 앱 작업에 기대는 문장 (07-08이 확인)
+
+이용 분석·오류 기록 행의 「앱 설정에서 거부 가능」과 국외 이전 거부 문단의 「앱 설정에서 끌 수 있습니다」는 앱 작업 ②(D-09 스위치)가 있어야 참이다. 메뉴 이름·경로는 표식 1 자리라 쓰지 않았고 `#auto-collection` 링크로만 가리켰다. 07-08이 앱 커밋에서 스위치를 확인하기 전에는 사이트 커밋이 없다(D-28 ①).
+
+### 07-09 원고 승인 때 볼 것 (원고를 고치지 않음)
+
+- `#location` 「파기 절차와 방법」 줄은 07-04 원고 그대로이고 표식 자리가 아니다. 그 줄은 「위치정보 동의를 철회하거나 …」로 시작하고 `/data-deletion/#location` 「위치정보 동의 철회」로 잇는다. 이번 `LOC_BASIS=①4호`로 항목 표의 위치 기록은 「동의 없이」 처리하는 항목이 됐다. 앱에는 개인위치정보 수집 동의가 없다(U2). 두 글이 함께 읽힐 때 어긋나 보이지 않는지 사람이 본다.
+- 「검색과 경로 맞춤 요청」 행의 처리 근거(위 deviation 첫째).
+
+### Task 2 대기
+
+Task 1 verify가 exit 0이다. Task 2(D-07 앱 작업 보고, gate blocking-human)는 사용자가 앱 저장소 작업을 마칠 때까지 기다린다. 받을 것은 다음과 같다.
+- 앱 커밋 해시와 ①~⑤ 항목별 주요 파일 경로.
+- `meta=off`.
+- `mkt=added` 또는 `mkt=not-added`.
+- `d32=`: `G5_SIGNALS=off`(`## 07-05 콘솔 답`)이므로 해당하는 답은 `not-needed`다.
+- 또는 hold.
+
+④ iOS는 보고를 받지 않는다. 07-08이 앱 커밋에서 D-37의 세 사실을 확인한다. 받은 답은 `## 07-07 앱 작업 보고` 구간에 적는다. 다시 시작할 곳은 Task 2이고, Task 1은 다시 하지 않는다.
+
+OK site-clean 07-07-t1 c78d7e3c0a68
