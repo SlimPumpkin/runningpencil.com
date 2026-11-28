@@ -1309,13 +1309,13 @@ ADM_ANSWERS=reported
 
 ### 콘솔에서 읽은 사실 (`ADM_7` 물음 때)
 
-출처: Google Cloud 콘솔 › 로깅 › 로그 스토리지 (2026-11-28, 사용자가 고른 뒤 오케스트레이터가 읽기만 함)
+출처는 줄마다 적는다. 화면에서 읽은 것은 2026-11-28에 사용자가 고른 뒤 오케스트레이터가 읽기만 한 Google Cloud 콘솔 두 화면이다.
 
-- 조직에 RunningPencil 프로젝트는 `running-pencil-dev` 하나다. 운영(prod) 프로젝트는 아직 없다.
-- `_Default` 버킷(Default bucket): 보존 30일, 리전 global, Unlocked.
-- `_Required` 버킷(Audit bucket): 보존 400일, 리전 global, Locked.
-- 운영자 삭제 도구 실행 기록을 포함한 Cloud Functions 로그는 `_Default`에 남는다(데이터 목록 구간 G).
-- 관리 활동(Admin Activity) 감사 로그(설정·권한 변경)는 `_Required`에 남는다.
+- 조직에 RunningPencil 프로젝트는 `running-pencil-dev` 하나다. 운영(prod) 프로젝트는 아직 없다. (화면: IAM 및 관리자 › 리소스 관리)
+- `_Default` 버킷(설명 「Default bucket」): 보존 30일, 리전 global, Unlocked. (화면: 로깅 › 로그 스토리지, `running-pencil-dev`)
+- `_Required` 버킷(설명 「Audit bucket」): 보존 400일, 리전 global, Locked. (화면: 로깅 › 로그 스토리지, `running-pencil-dev`)
+- 운영자 삭제 도구 실행 기록을 포함한 Cloud Functions 로그는 `_Default`에 남는다. (화면이 아니라 데이터 목록 구간 G가 근거)
+- 관리 활동(Admin Activity) 감사 로그(설정·권한 변경)가 `_Required`에 남는다는 것은 Google 문서의 설명이다. 화면에는 버킷 설명 「Audit bucket」만 보였고 어떤 로그가 들어가는지는 화면에서 확인하지 않았다. (보충: 오케스트레이터가 처음 적은 글이 이 줄을 화면에서 읽은 것처럼 보이게 해서 고쳤다)
 - 데이터 액세스(Data Access) 감사 로그가 `_Default`로 가고 기본으로 꺼져 있다는 것은 Google 문서의 설명이다. 이 화면에서 확인한 것은 아니다.
 
 ### 07-07에 넘길 것
