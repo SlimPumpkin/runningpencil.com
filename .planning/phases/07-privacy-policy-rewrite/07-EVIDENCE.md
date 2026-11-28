@@ -1329,3 +1329,54 @@ ADM_ANSWERS=reported
 - 이 실행은 데이터 목록과 결정 목록을 고치지 않았다.
 
 OK site-clean 07-06-t3 f77279edc7e9
+
+## 07-07 반영
+
+게이트 ④ 답(`## 07-06 관리적 조치`)을 데이터 목록 구간 I와 결정 목록 U3에 옮겨 커밋했다(Task 1 1~4번). 이어 5번 동의·제공 대조에서 `in-app=no`가 나와 원고(표식 4·5·9)를 채우기 전에 멈췄다. 원고 `$W/draft/privacy-policy.html`은 고치지 않았다(지금도 `DRAFT2_OBJ` blob과 같음).
+
+INV_E_SHA=eaaaf6ce72b2
+
+- 데이터 목록 구간 I: 관리적 행 셋 (자) 개인정보 취급자 최소화(물음 1), (차) 관리 계정을 공유하지 않음(물음 3), (카) 업무용 기기 잠금과 보안 업데이트(물음 6)와 물리적 행 둘 (타) 별도 전산실·서버실 없음(`PHYS_ROOM`), (파) 종이·외장 저장장치 없음(물음 8과 `PHYS_MEDIA`)을 더했다. 「하지 않는다」고 답한 물음 2·4·5·7은 행으로 만들지 않았다(D-27).
+- (타)의 저장 사업자: 구간 A~H 「수탁자」 칸에서 개인정보 저장이 확인된 곳은 Google (Firebase·GCP)뿐이다. 네이버클라우드는 저장 여부를 확인하지 못해(`NCP_LOCATION=unknown`) 넣지 않았다. Google 시설의 보호 조치는 데이터 목록에 사실이 없어 적지 않았다.
+- 구간 I 머리 글과 표 아래 글머리를 사용자 답(2026-11-28) 기준으로 고쳤다.
+- 머리 인용문 두 문장(법적 구분, Meta)을 고쳤다. Meta 문장은 「앱에서 끕니다(D-06)」 뒤에 「앱 작업(D-07)이 끝났는지는 07-08이 앱 커밋에서 확인하고, 그 전까지 구간 E의 Facebook SDK 행은 기준 앱 커밋의 사실 그대로」를 덧붙였다(계획 글과 다르게 한 것: 앱 작업 보고 전이라 「끔」을 이미 된 사실로 적지 않음, 계획 threat model 「사용자 보고 → 기록」).
+- 결정 목록 U3: 절 끝에 「사실 대조 답 (2026-11-28, 07-06): 소상공인·개인 해당 yes, 1인 사업장 yes」 줄을 더하고, `U3_SMALL=yes`라 한눈에 보기 상태 칸을 「사실 대조 끝남(2026-11-28)」으로 고쳤다.
+- 커밋은 두 파일만 담았다. 커밋 전 작업 트리 `scripts/check-site.sh` 통과, 값 누출 점검 (a)(b)(c) 0건.
+
+```
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+leak(c) staged=0
+```
+
+OK inv adm rows=5 expected=5
+
+### 동의·제공 대조 (5번)
+
+`INV_E_SHA`의 데이터 목록으로 판정했다. 구간 A 약관 동의 행 `termsAccepted`의 키는 `version`·`service`·`privacy`·`marketing`·`acceptedAt`이다. 동의 키는 `service`(이용약관)·`privacy`(개인정보처리방침)·`marketing`(마케팅 정보 수신) 셋이다. 구간 C 글머리는 「약관 동의 기록(`termsAccepted`)의 키는 … 뿐이고, … 위치정보 동의를 끄거나 철회하는 화면 요소가 없음」이라고 적는다.
+
+CHECK basis BASIS kind=consent row=A consent-key=marketing in-app=yes
+CHECK basis LOC_BASIS kind=consent row=C consent-key=none in-app=no
+CHECK basis DISCONNECT kind=other row=n/a consent-key=n/a in-app=n/a
+CHECK basis NAVER_CORP_CLASS kind=other row=n/a consent-key=n/a in-app=n/a
+CHECK basis GA_CLASS kind=other row=n/a consent-key=n/a in-app=n/a
+
+- `BASIS=proposal`: 제안 표에서 동의를 근거로 둔 행은 「마케팅」(①1호 동의 + 정보통신망법 제50조①)과 「위치 기록」이다. 마케팅 수신 동의는 구간 A `termsAccepted.marketing`으로 받으므로 `in-app=yes`다. 「위치 기록」 행의 근거 칸은 6번이 `LOC_BASIS`로 채우므로 아래 `LOC_BASIS` 줄에서 한 번만 판정했다.
+- `LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8)`: 처리(기록 중 GPS 궤적 `runs/{runId}.path`)는 구간 C에 있다. 답은 위치정보법상 개인위치정보 수집 동의를 근거로 함께 적는다. 이 동의는 따로 받아야 하는 동의라 `privacy`·`service`로 갈음하지 않는다(계획 5번 (가)). `termsAccepted`에 그 동의를 받는 키가 없다 → `consent-key=none`, `in-app=no`.
+- `DISCONNECT=user-request`: 이용자 요청에 따른 처리라 동의 근거도 제3자 제공도 아니다.
+- `NAVER_CORP_CLASS=not-listed`: 원고에 네이버㈜를 적지 않는 답이라 동의 근거도 제3자 제공도 아니다.
+- `GA_CLASS=na`: `G5_SHARING=off`라 묻지 않은 답이다.
+
+`in-app=no`가 하나(`LOC_BASIS`)라 `OK basis-vs-inventory` 줄을 적지 않고, 6번(원고 표식 4·5·9 채우기)을 하지 않고 멈췄다. 보류가 아니라 사용자 답을 기다리는 멈춤이라 `HOLD` 머리를 붙이지 않았다.
+
+사용자에게 보일 사실(계획 5번):
+- 표식: `LOC_BASIS` (`## 07-06 처리 근거`)
+- 답이 전제한 동의: 위치정보법상 개인위치정보 수집 동의(답 글 안에 「앱에 아직 없음, Phase 8」)
+- 데이터 목록(`INV_E_SHA`)에서 없는 것: 구간 A `termsAccepted`에 개인위치정보 수집 동의를 받는 키가 없다(키는 `service`·`privacy`·`marketing`뿐). 결정 목록 U2도 「앱에는 이 동의가 아직 없습니다」라고 적는다.
+- 선택지 (실행자는 고르지 않음): (ㄱ) 그 답을 바꾼다 — 07-06의 `LOC_BASIS` 줄과 이 구간의 `CHECK basis LOC_BASIS` 줄 머리에 `HOLD<n>_`을 붙이고, 이 구간에 같은 표식 이름 `LOC_BASIS=`로 새 답을 적은 뒤 5번을 다시 한다. (ㄴ) hold — 07-01 보류 규칙.
+- 앱에 없는 동의를 더하는 일은 이 단계 범위가 아니다(개인위치정보 수집 동의는 Phase 8, CONTEXT Deferred).
+
+다시 시작할 곳: 사용자 답을 받은 뒤 Task 1 5번. (ㄱ)이면 새 `LOC_BASIS`로 5번을 다시 하고 6번으로, (ㄴ)이면 보류 규칙으로 끝낸다. 1~4번(`INV_E_SHA`)은 다시 하지 않는다.
+
+OK site-clean 07-07-t1 eaaaf6ce72b2
