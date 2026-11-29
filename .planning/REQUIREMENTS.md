@@ -63,14 +63,14 @@
 ### 개인정보처리방침 (PRIV)
 
 - [ ] **PRIV-01**: 처리방침이 데이터 목록(BASE-03)과 같은 처리 항목을 적는다: 로그인 제공자별 수신 항목, 기록 중 GPS 궤적, 코스·기록·뱃지, 프로필 사진, 푸시 토큰, 분석·크래시 정보. 굿즈·배송지·포인트는 없다
-- [ ] **PRIV-02**: 처리방침이 처리 목적, 보유 기간, 파기 절차·방법(법령상 보존하는 경우의 근거와 항목 포함)을 적는다
+- [x] **PRIV-02**: 처리방침이 처리 목적, 보유 기간, 파기 절차·방법(법령상 보존하는 경우의 근거와 항목 포함)을 적는다
 - [ ] **PRIV-03**: 처리방침이 처리 위탁의 수탁자와 업무(Google Firebase·GCP, 네이버클라우드 등)를 적고, 로그인 제공자는 수탁자로 적지 않는다
 - [ ] **PRIV-04**: 처리방침이 국외 이전의 근거와 다섯 가지 사항(항목, 국가·시기·방법, 이전받는 자와 연락처, 목적·보유 기간, 거부 방법·효과)을 적는다
-- [ ] **PRIV-05**: 처리방침이 안전성 확보 조치를 적는다
-- [ ] **PRIV-06**: 사용자는 처리방침에서 열람·정정·삭제·처리정지 요구와 동의 철회·삭제 요청 방법(앱 안 「회원탈퇴」, 지원 이메일)을 안다
+- [x] **PRIV-05**: 처리방침이 안전성 확보 조치를 적는다
+- [x] **PRIV-06**: 사용자는 처리방침에서 열람·정정·삭제·처리정지 요구와 동의 철회·삭제 요청 방법(앱 안 「회원탈퇴」, 지원 이메일)을 안다
 - [ ] **PRIV-07**: 사용자는 처리방침에서 개인정보 보호책임자(성명 또는 담당 부서)와 연락처를 본다
-- [ ] **PRIV-08**: 처리방침이 자동 수집 장치(Firebase Analytics·Crashlytics 등)의 운영과 거부 방법을 적는다
-- [ ] **PRIV-09**: 처리방침이 만 14세 미만 아동 정책(가입 제한 또는 법정대리인 동의)을 적는다 (U7 결정 반영)
+- [x] **PRIV-08**: 처리방침이 자동 수집 장치(Firebase Analytics·Crashlytics 등)의 운영과 거부 방법을 적는다
+- [x] **PRIV-09**: 처리방침이 만 14세 미만 아동 정책(가입 제한 또는 법정대리인 동의)을 적는다 (U7 결정 반영)
 - [ ] **PRIV-10**: 처리방침에 로그인 제공자별 수신 항목 표(제공자, 받는 항목, 필수/선택, 용도)가 있어, 카카오 동의항목·네이버 활용처·Google user data 사용 공개를 한 곳에서 확인할 수 있다
 - [ ] **PRIV-11**: 처리방침에 시행일과 변경 이력이 있고, 개정하면 이전 버전이 고정 URL에 보관된다
 
@@ -192,14 +192,14 @@
 | DEL-06 | Phase 6 | Complete |
 | DEL-07 | Phase 6 | Complete |
 | PRIV-01 | Phase 7 | Pending |
-| PRIV-02 | Phase 7 | Pending |
+| PRIV-02 | Phase 7 | Complete |
 | PRIV-03 | Phase 7 | Pending |
 | PRIV-04 | Phase 7 | Pending |
-| PRIV-05 | Phase 7 | Pending |
-| PRIV-06 | Phase 7 | Pending |
+| PRIV-05 | Phase 7 | Complete |
+| PRIV-06 | Phase 7 | Complete |
 | PRIV-07 | Phase 7 | Pending |
-| PRIV-08 | Phase 7 | Pending |
-| PRIV-09 | Phase 7 | Pending |
+| PRIV-08 | Phase 7 | Complete |
+| PRIV-09 | Phase 7 | Complete |
 | PRIV-10 | Phase 7 | Pending |
 | PRIV-11 | Phase 7 | Pending |
 | TERM-01 | Phase 8 | Pending |

@@ -177,3 +177,9 @@ status: complete
 - 07-11(삭제 안내 보정 D-35)이 다음 푸시 후보를 만든다. 이 계획의 문서 커밋 두 개(SUMMARY·EVIDENCE, STATE·ROADMAP)가 그 푸시 범위에 함께 들어간다.
 - 열린 항목: 둘러보기(익명) 계정 보유 기간 공백(07-09에서 넘김), 처리방침은 법률 검토 전 초안, 실기기 iOS Safari·VoiceOver 확인은 07-14.
 - 요구 사항 표시: PRIV-02·PRIV-05·PRIV-06·PRIV-08·PRIV-09는 07-11~07-14가 선언하지 않아 이 계획에서 완료로 표시한다. PRIV-01·PRIV-03·PRIV-04·PRIV-07·PRIV-10·PRIV-11·BIZ-06은 뒤 계획이 선언하므로 아직 표시하지 않는다.
+
+## Self-Check: PASSED
+
+- FOUND: `privacy-policy/index.html`, `07-10-SUMMARY.md`, `07-EVIDENCE.md`
+- FOUND: `54e3bc9`(main과 origin/main의 조상), `81da19d`(main의 조상)
+- Task 1·2·3 `<automated>` verify exit 0

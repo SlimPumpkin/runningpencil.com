@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-09-PLAN.md
-last_updated: "2026-11-29T22:51:54.572Z"
+stopped_at: Completed 07-10-PLAN.md
+last_updated: "2026-11-29T23:18:38.177Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: 66ae86e6891368e89f104ec169707683fd1d9918
+state_head: 81da19df73b62ead9fd1ca455f0abc1b2124a9b8
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 79
+  completed_plans: 80
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 10 of 14
+Plan: 11 of 14
 Status: Ready to execute
 Last activity: 2026-11-30 — Phase 07 execution started
 
@@ -140,6 +140,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P07 | 1d 17h | 2 tasks | 4 files |
 | Phase 07 P08 | 56 min | 3 tasks | 3 files |
 | Phase 07 P09 | 52min | 3 tasks | 2 files |
+| Phase 07 P10 | 7min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -319,6 +320,8 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-08: AGE_GENDER=excluded (④ OK, 마지막 G5_SIGNALS=off). 데이터 목록 기준 앱 커밋 f2c86631 (REBASE7_SHA e5ffd52789c1), 원고 게이트 표식 0 (DRAFT4_OBJ ae585c59ca65)
 - [Phase 07]: 07-09: 처리방침 원고 글·표와 공개 앵커 17개를 사용자가 approve함 (DRAFT_APPROVED=d35e064c144a, refs/p7-scratch/approved). 오케스트레이터 의견은 질문 밖 구획, 실행자는 고르지 않음
 - [Phase 07]: 07-09: 둘러보기(익명) 계정 보유 기간 공백(#retention·#transfer·#rights)은 승인 전에 보였고 열린 항목으로 넘김 (prod 생성 때 / Phase 10). 07-10은 날짜 표식 세 곳과 D-31 표기 차이를 맞춘다
+- [Phase 07]: 07-10: 처리방침 재작성 커밋 54e3bc9d12d8을 사용자가 SHA째 푸시 승인(push, 조건부 권고는 오케스트레이터가 따로 표시). 그 SHA 하나만 fast-forward·한 번 푸시, LIVE_PP=OK (시행일 2026년 11월 30일, 검색 제외·임시 표시 제거 U14)
+- [Phase 07]: 07-10: 외부 링크 kopico·KISA는 기본 요청이 차단(400·599)되어 FAIL link 줄로 남김. 브라우저 머리로는 200이라 되돌림 사유 아님
 
 ### Pending Todos
 
@@ -375,6 +378,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-29T22:51:53.817Z
-Stopped at: Completed 07-09-PLAN.md
+Last session: 2026-11-29T23:18:37.411Z
+Stopped at: Completed 07-10-PLAN.md
 Resume file: None
