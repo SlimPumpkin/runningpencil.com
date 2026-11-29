@@ -106,7 +106,7 @@ status: complete
   - 날짜 표식을 실행일로 채운 사본(객체 `bb5e649bc39c`)은 `PASS pp final`이다. D-31은 날짜 표기 환경 변수를 줘야 통과했다(아래 deviation).
   - 화면: 두 엔진 × 두 폭에서 앵커 68줄, `PASS privacy`, 캡처 4장.
   - 대조표 `$W/draft/trace.md`(원본 `$W/approve/trace.md`): 조항 16개의 문장마다 근거를 짝지었다. 데이터 목록 구간 A~I의 데이터 행 93개는 짝 83개, 뺌 10개다.
-  - tracer 게이트(interactive, end-of-phase, automated only)는 verify를 다시 돌려 통과한 뒤 Task 2로 넘어갔다.
+  - Task 1·2 verify는 각 커밋 뒤 오케스트레이터가 다시 돌려 exit 0이었고, 이 실행이 SUMMARY 작성 때 한 번 더 돌려 exit 0이었다. 앞 실행이 tracer 게이트를 어떻게 처리했는지는 기록에 없다.
 - **Task 2:** 누가 봐도 가짜인 값으로 `$W/yml/` 여섯 파일을 만들어 변형을 빌드했다.
   - `full`: 전화 줄 2, `mailto` 3.
   - `nophone`: 전화 줄 0.
