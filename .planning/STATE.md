@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-06-PLAN.md
-last_updated: "2026-11-28T00:21:54.205Z"
+stopped_at: Completed 07-07-PLAN.md
+last_updated: "2026-11-29T18:25:18.317Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: 4d93dc764fbb4180f0283a5aef8a4aa3a7d9d6da
+state_head: 485cfa72177e5f94b7c5d09b8f6f14d28244ceb7
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 76
+  completed_plans: 77
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 7 of 14
+Plan: 8 of 14
 Status: Ready to execute
 Last activity: 2026-11-28 — Phase 07 execution started
 
@@ -137,6 +137,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P04 | 6 min | 2 tasks | 2 files |
 | Phase 07 P05 | 7h 27m | 3 tasks | 2 files |
 | Phase 07 P06 | 42min | 3 tasks | 4 files |
+| Phase 07 P07 | 2d 17h | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -309,6 +310,9 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-06 (사용자): 처리 근거는 제안 표 그대로(BASIS=proposal), 연결 해제는 이용자 요청 처리(DISCONNECT=user-request), 국외 이전 거부 문장은 D-15 기본 방향 그대로(REFUSAL=proposal), 네이버㈜는 적지 않음(NAVER_CORP_CLASS=not-listed), Analytics는 GA_CLASS=na
 - [Phase 07]: 07-06 (사용자): 위치 기록 근거는 제안 표 행 그대로 LOC_BASIS=①4호 + 위치정보법상 개인위치정보 수집 동의(앱에 아직 없음, Phase 8). 앱에 없는 동의를 적으므로 07-07 Task 1 CHECK basis가 판정
 - [Phase 07]: 07-06 (사용자): 관리적·물리적 조치 yes는 ADM_1(U3·1인 사업장 대조), ADM_3(콘솔 접근자 대표 1명, 계정 공유 없음, 보고 뒤 정정), ADM_6(업무용 기기 잠금·보안 업데이트), ADM_2·4·5·7·8과 PHYS_ROOM·PHYS_MEDIA는 no. U3_SMALL=yes, ONE_PERSON=yes(D-02 표기 꼴 그대로)
+- [Phase 07]: 07-07 (사용자): 위치 기록 근거를 LOC_BASIS=①4호로 바꿈. 앱에 없는 위치정보법상 개인위치정보 수집 동의는 처리방침 근거로 적지 않는다
+- [Phase 07]: 07-07 (사용자): 데이터 목록 구간 I (자)를 사실 문장 「개인정보는 대표자 1명만 다룸」으로 고침(INV_E2_SHA=c78d7e3c0a68, D-27)
+- [Phase 07]: 07-07 (사용자): D-07 앱 작업 보고 APP_WORK_HEAD=f2c86631410f, Meta 대시보드 자동 이벤트 로깅 off, 마케팅 수신 결과·날짜 스낵바 추가(MKT_NOTICE=added), D32_ANSWER=not-needed. 코드 판정은 07-08
 
 ### Pending Todos
 
@@ -347,6 +351,7 @@ Phase 5 후속:
 - [Phase 06] 06-07이 넘긴 것(단계를 막지 않음. `06-07-SUMMARY.md` 「열린 항목」·「뒤 계획이 알아야 할 것」): `06-EVIDENCE.md`의 `DRAFT_APPROVED`·`DRAFT_BLOB`과 스크래치 ref `refs/p6-scratch/draft`는 그대로 있음. 원고 승인은 푸시 승인이 아님. Phase 7에서 다시 볼 것 셋(사용자 결정이 아니고 승인한 원고는 그대로) — 「공개하지 않은 코스(비공개·검수 대기 등)」의 「검수 대기」(목록 구간 G에 같은 낱말, D-39는 앞으로 생길 상태라고 적음), Google·Apple·Facebook 받는 항목의 회원번호(목록 구간 B 세 행에 없고 구간 A `linkedProviders` 행에는 있음. 고치려면 구간 B가 먼저이고 PRIV-10이 같은 표를 씀. 앱 코드는 이번에 확인하지 않음), 카카오·네이버 연결 해제 안내에 공식 도움말 링크가 없고 실제 메뉴 이름을 확인하지 못함. 승인한 원고의 모양으로 남은 것 — `#location` 「(2~4번)」은 지원 이메일 값이 없는 빌드에서만 번호가 어긋남, 낱말 「둘러보기」와 앱 화면 「게스트로 이용 중」이 다름, 375 폭에서 남는 데이터 표가 `figure` 안에서 가로로 밀림. 위치정보 조항은 법률 확인 전 초안으로 승인됨(D-36). 답이 나온 과정(오케스트레이터가 묻지 않은 권고를 덧붙였고 사용자가 그 뒤 approve로 답함)은 `06-EVIDENCE.md` 「06-07 승인」에 있음. 스크래치(저장소 옆 `-p6-scratch` 폴더)와 `refs/p6-scratch/draft`는 단계 검증 뒤 사용자가 지울 때까지 둠. 문서 커밋 `0255b12b7814` 등은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
 - [Phase 06] 단계 완료(UAT 6/6, 2026-11-27) 뒤에도 열린 것: 코드 리뷰 WR-01~04 open(`06-REVIEW-DISPOSITION.md`, 점검 8번 본문 추출 fail-open, mailto를 `#request` 안에서 보지 않음, 고정 앵커 점검 없음, `support_email` 빈 값일 때 「2~4번」 참조). 앱 HEAD가 2026-11-27에 `a7aa8ef9`까지 나아갔지만 삭제 관련 경로의 `92e986c3..HEAD` 차이는 0. 앱 저장소 문서 `docs/operator-delete-tool.md`의 `records` 「사이트 이름」 칸이 옛 이름 「위치 기록만」이고 라이브는 「뱃지와 기록 모두 삭제」(앱 저장소 일). 스크래치 폴더(`-p6-scratch`)와 `refs/p6-scratch/*`는 사용자가 지움(원격에는 없음)
 - [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
+- [Phase 07] 07-06 Task 2 verify가 exit 1이다: 07-07 Task 1 5번 (ㄱ) 절차가 07-06 LOC_BASIS 줄에 HOLD1_을 붙였고 새 답은 「07-07 반영」 구간에 있다. Phase 7 검증 전에 07-06 verify 조정 또는 검증자 판정 근거로 다룬다
 
 ### Quick Tasks Completed
 
@@ -364,6 +369,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-28T00:21:53.366Z
-Stopped at: Completed 07-06-PLAN.md
+Last session: 2026-11-29T18:25:17.581Z
+Stopped at: Completed 07-07-PLAN.md
 Resume file: None
