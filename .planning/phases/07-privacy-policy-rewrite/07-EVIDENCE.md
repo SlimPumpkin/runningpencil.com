@@ -1865,3 +1865,159 @@ check-site: 통과 (작업 트리, jekyll 3.10.0)
 REBASE7B_SHA=d446e30ec7bb
 
 OK site-clean 07-08-fix d446e30ec7bb
+
+## 07-09 후보
+
+07-09 Task 1 (tracer). 07-08이 남긴 원고(`DRAFT4_OBJ` blob과 같음)를 그대로 승인 후보로 판정했다. 대조표를 만드는 동안 원고를 고칠 곳이 나오지 않아 후보 원고는 `DRAFT4_OBJ`의 blob과 같다. 사이트 커밋은 없다(D-10, D-28).
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷(내부 도우미 `_yvals` 하나 더), Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh` 있음, `$W/base/TREE`가 `BASE_SHA`의 트리와 같음. 다시 만든 것 없음.
+- 후보 객체: HEAD 위 `mkobj`로 만들었고 `refs/p7-scratch/07-09-cand`에 붙였다(gc 방지, 푸시 안 함, 브랜치 밖). `refs/p7-scratch/approved`는 만들지 않았다(Task 3 승인 뒤).
+- `build`가 `$W/draft`를 비우므로 원고 원본은 `$W/approve/privacy-policy.html`에 두고, 빌드 뒤 `$W/draft/privacy-policy.html`로 되살렸다.
+
+APPROVE_CAND=ced8ce9d1b67
+DRAFT_BLOB=d35e064c144addfc2bd0449f2e4550d0a812996b
+
+```
+check-site: 통과 (커밋 ced8ce9d1b67, jekyll 3.10.0)
+OK diff approve only=privacy-policy/index.html
+OK draft restored = APPROVE_CAND blob
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=0 date=2 gate-ids= src-gates=0 src-date=3 file-gates=0 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+PASS pp draft
+```
+
+OK approve markers gates=0 date=2
+
+- draft 모드 markers 줄: 본문 게이트 표식 0, 날짜 표식 2(시행 문장, 연혁 줄). 원본은 front matter `updated`까지 3이다.
+- 시험 날짜 사본: 날짜 표식 세 곳(front matter `updated`와 본문 둘)을 모두 실행한 날(KST) 「2026년 11월 30일」로 바꾼 `$W/draft/final-test.html`(원본 `$W/approve/final-test.html`)을 HEAD 위 `mkobj`로 객체 bb5e649bc39c로 만들어 `build ftest` 했다. 계획 글은 「두 곳」이지만 final 모드는 원본·출력 파일의 날짜 표식도 0이어야 하고 PRIV-11이 머리의 `rp-legal-updated` 날짜와 연혁 날짜를 맞춰 보므로 셋을 같은 글로 바꿨다. 실제 시행일은 07-10이 정한다(D-19).
+- final 모드 첫 실행(환경 변수 없이): `D-31` 한 줄만 실패했고(`missing=DC_CHECKED`) 판정 끝 줄도 그래서 실패였다. 나머지 줄은 아래와 같다. 원인은 07-04가 적어 둔 표기 차이다: 도구는 `transfer`에서 `DC_CHECKED` 값 글자(`2026-11-28`) 그대로를 찾고, 원고는 「2026년 11월 28일 조회」로 쓴다.
+- 둘째 실행: 도구 머리 주석이 정한 대로 같은 이름의 환경 변수를 원고 표기 꼴로 주었다(`DC_CHECKED=2026년 11월 28일`, 같은 날짜). 도구와 원고는 고치지 않았고 EVIDENCE에 새 `DC_CHECKED` 표식 줄을 더하지 않았다. 07-10은 게시 직전 재조회 때 이 표기 차이를 맞춰야 한다(원고 표기나 도구 비교 꼴, 07-04 넘길 것과 같음).
+
+```
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+OK pp D-31
+OK pp source values=0 refs=19
+PASS pp final
+```
+
+- 화면: `serve draft 4703` 뒤 `$W/pw`에서 `node p7-privacy.mjs http://127.0.0.1:4703 '' --shot "$W/cap/approve"`, `stop draft`. 캡처 네 장은 `$W/cap/approve/`에 있다(실제 값 빌드라 사업자 값이 보임, 저장소에 넣지 않음).
+
+```
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+```
+
+OK captures approve=4
+
+- 대조표: `$W/draft/trace.md`(원본 `$W/approve/trace.md`). (가) 원고 → 근거는 16개 조항(목차 제외, 소개 문단은 따로)의 문장·표 행마다 데이터 목록 행, 게이트 답·조회 표식, 결정 번호를 짝지었다. 앱 데이터 사실이 아닌 법정 고지·약속 문장(소개 문단의 「최소한」, 파기 방법, 제3자 제공 원칙, 권리 행사 10일·이의 제기, 변경 공개)은 「데이터 목록 밖 근거」로 따로 표시하고 결정·07-RESEARCH 법령 인용 줄·07-04-PLAN 원고 골격을 적었다. 근거가 없는 문장은 없었다.
+- (나) 데이터 목록 → 원고는 `REBASE7_SHA` 데이터 목록 구간 A~I 표의 데이터 행 93개(표 열 개, 머리 행·구분 행 뺌)를 awk로 순서대로 뽑아 한 줄씩 적었다. 짝 83, 뺌 10. 뺀 행: B 익명(받는 항목 없음), C 기기 안 원시 GPS 로그(D-24, 기기 안에만), E 기기 안 설정(D-13), E Facebook SDK 자동 이벤트(D-06), F `mail`·G `mail` 중·H Trigger Email(D-11 prod 전제), H Firestore PITR·백업 일정(prod 전제, Phase 6 D-42), H 익명 계정 자동 정리(prod 미확인, 둘러보기 계정 보유 기간은 07-04·07-05가 07-09 승인에서 다시 보기로 함). 보정 커밋 `REBASE7B_SHA`는 행 수(93)·첫 칸을 바꾸지 않았고 뺀 이유는 보정 뒤 글로도 참이다(Facebook SDK 행은 D-06으로 뺐다).
+- 대조표의 원고 앵커(#…)가 모두 후보 원고에 있다(없는 앵커 0).
+
+OK trace sections=16
+OK trace inventory-rows=93 paired=83 excluded=10 unpaired=0
+
+OK site-clean 07-09-t1 918d2b40e413
