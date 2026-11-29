@@ -2417,3 +2417,208 @@ FAIL link privacy.kisa.or.kr default=599 (브라우저 머리 GET 200)
 LIVE_PP=OK
 
 OK site-clean 07-10-t3 54e3bc9d12d8
+
+## 07-11 후보
+
+07-11 Task 1 (tracer). 삭제 안내 보정(D-35) 후보를 `git commit-tree -p HEAD`로 만들어 끝까지 판정했다. `main`에는 커밋하지 않았다(후보 무커밋 규칙). 이 구간은 fast-forward 전까지 저장소 밖 `$W/07-11-pending.md`에 있다.
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷, Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh`·`$W/pw/p6-deletion.mjs` 있음, `$W/base/TREE`가 `BASE_SHA`의 트리와 같음. 다시 만든 것 없음.
+- precondition: 07-10 라이브 구간에 `LIVE_PP=OK`가 있다. 07-03 `INV_A_SHA`(f17171eeb4d3)가 HEAD의 조상이다. 작업 트리에 사이트 파일 변경이 없다(`.planning/STATE.md`의 오케스트레이터 미커밋 변경만 있고 후보 트리에 들어가지 않음). `$W/pw/p6-deletion.mjs`가 있다.
+- 근거 글자: `INV_A_SHA`의 데이터 목록 「## B.」 Google·Apple·Facebook 행의 받는 항목 첫 칸이 「회원번호(제공자 고유 ID …)」이고, 「## G.」 행 이름이 「공개하지 않은 코스」(앱의 공개 범위 값은 `private`·`public` 둘뿐)다.
+- `git fetch -q origin main` 뒤 `origin/main` = 07-10 `PP_SHA`(54e3bc9d12d8).
+
+DD_PREV=54e3bc9d12d8
+DD_DATE=2026-11-30
+
+### 보정 원고
+
+- `git show HEAD:data-deletion/index.html`을 `$W/dd/head.html`로 꺼내, 정확한 문자열 다섯 개를 각각 한 번씩만 바꿔(바꿀 글이 정확히 한 번 나오는지 먼저 셈) `$W/dd/final.html`을 만들었다. 들여쓰기·끝 줄바꿈은 그대로다. `updated`는 `TZ=Asia/Seoul` 오늘 날짜다.
+- 차이는 다섯 줄(7·50·142·149·156행)이다. 앵커 여덟 개와 다른 문장은 그대로다.
+
+```
+7c7
+< updated: "2026년 11월 27일"
+---
+> updated: "2026년 11월 30일"
+50c50
+<                             <li>공개하지 않은 코스(비공개·검수 대기 등)</li>
+---
+>                             <li>공개하지 않은 코스</li>
+142c142
+<                         <p>Google로 로그인하면 러닝펜슬은 Google 계정의 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
+---
+>                         <p>Google로 로그인하면 러닝펜슬은 Google 계정의 회원번호, 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
+149c149
+<                         <p>Apple로 로그인하면 러닝펜슬은 Apple 계정의 이메일(「이메일 가리기」 주소일 수 있습니다)과 이름을 받습니다(제공에 동의한 경우).</p>
+---
+>                         <p>Apple로 로그인하면 러닝펜슬은 Apple 계정의 회원번호, 이메일(「이메일 가리기」 주소일 수 있습니다)과 이름을 받습니다(제공에 동의한 경우).</p>
+156c156
+<                         <p>Facebook으로 로그인하면 러닝펜슬은 Facebook 계정의 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
+---
+>                         <p>Facebook으로 로그인하면 러닝펜슬은 Facebook 계정의 회원번호, 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
+```
+
+OK dd diff lines=5
+
+### 후보
+
+- 메시지 `$W/msg-dd.txt`: 제목 「fix: 삭제 안내의 공개하지 않은 코스 낱말 정정과 Google·Apple·Facebook 회원번호 추가 (데이터 목록 구간 B·G 기준)」, 본문 세 줄(낱말 정정 D-39, 회원번호 D-35, 앵커·다른 문장 그대로), 트레일러 `Co-Authored-By` 한 줄(실행 세션 attribution 지시). 사업자 값 없음.
+- 임시 인덱스(`GIT_INDEX_FILE`, `$W` 안)로 HEAD 트리에서 `data-deletion/index.html`만 `$W/dd/final.html` blob(58ff11e3e6f4)으로 바꾼 트리 6fb0f36d6c8d를 만들고 `git commit-tree -p HEAD -F "$W/msg-dd.txt"`. `git update-ref refs/p7-scratch/push2`(푸시 안 함). 후보 전체 해시 e95432b9c76bca58325b42c0c5e80bec25694ec4. 만든 뒤 HEAD는 그대로(7c9c88edc8cc)이고 메인 인덱스는 깨끗하다.
+
+DD_CAND=e95432b9c76b
+
+OK dd only=data-deletion/index.html
+
+### 판정
+
+- `T=$(mktemp); git show "${C}:scripts/check-site.sh" > "$T"; bash "$T" "$C"` 종료 코드 0(8번 삭제 안내 본문 점검 포함).
+- `build dd "$C"`. `build`가 `$W/dd`를 새로 만들므로 빌드 뒤 `$W/dd/final.html`·`head.html`·`final.diff`를 후보와 그 부모에서 다시 꺼냈다(내용은 위와 같음). 출력 본문 블록(`doc`)에서 「검수」 0번, `sect`로 뽑은 `google`·`apple`·`facebook` 구간마다 「회원번호」가 있다. 출력 `rp-legal-updated` 줄은 「최종 업데이트: 2026년 11월 30일」.
+- `serve dd 4705` 뒤 `pnpm --dir "$W/pw" exec node p6-deletion.mjs http://127.0.0.1:4705`(종료 코드 0), `stop dd`. 로그 `$W/t-07-11-pw.log`.
+
+```
+check-site: 통과 (커밋 e95432b9c76b, jekyll 3.10.0)
+```
+
+OK dd words oldstate=0 member=google,apple,facebook
+
+```
+OK chromium 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK chromium 375 anchor request ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor google ok
+OK chromium 375 anchor apple ok
+OK chromium 375 anchor facebook ok
+OK chromium 375 anchor kakao ok
+OK chromium 375 anchor naver ok
+OK chromium 375 anchor line ok
+OK chromium 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK chromium 1280 anchor request ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor google ok
+OK chromium 1280 anchor apple ok
+OK chromium 1280 anchor facebook ok
+OK chromium 1280 anchor kakao ok
+OK chromium 1280 anchor naver ok
+OK chromium 1280 anchor line ok
+OK webkit 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK webkit 375 anchor request ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor google ok
+OK webkit 375 anchor apple ok
+OK webkit 375 anchor facebook ok
+OK webkit 375 anchor kakao ok
+OK webkit 375 anchor naver ok
+OK webkit 375 anchor line ok
+OK webkit 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK webkit 1280 anchor request ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor google ok
+OK webkit 1280 anchor apple ok
+OK webkit 1280 anchor facebook ok
+OK webkit 1280 anchor kakao ok
+OK webkit 1280 anchor naver ok
+OK webkit 1280 anchor line ok
+PASS deletion
+```
+
+### 누출·로컬 경로·훅 경로
+
+- 값 누출: `vals filled=3 emitted=3`. (a) 후보 트리의 `.planning`과 작업 트리 `.planning` 둘 다 `git grep -l -F -f` 종료 코드 1·파일 0, (b) 범위 `DD_PREV..후보` 메시지(`git log` 종료 코드 0) 0건.
+- 로컬 경로·토큰 꼴(06-01 `LPX`·`LP`): `git diff DD_PREV 후보`(종료 코드 0)의 더해진 줄 0건, 범위 메시지 0건.
+- 훅 경로(푸시하지 않음): `printf 'refs/heads/main <후보> refs/heads/main <origin/main>\n' | .githooks/pre-push` 종료 코드 0, 출력 「check-site: 통과 (커밋 e95432b9c76b, jekyll 3.10.0)」.
+- 푸시 범위 `git log --oneline DD_PREV..후보`: 3커밋. 07-10 문서 커밋 둘(81da19d `docs(07-10): 처리방침 재작성 커밋 게시·라이브 확인 기록과 07-10 완료 요약`, 7c9c88e `docs(07-10): 07-10 완료를 STATE와 ROADMAP에 기록`)과 보정 후보 e95432b. 범위에서 사이트 출력을 바꾸는 커밋(`.planning`·`scripts`·`CLAUDE.md`·`.claude`·`README.md` 밖)은 후보 하나다.
+
+leak range .planning=0 messages=0
+OK localpaths 0
+OK hook dd pass
+OK nocommit 07-11-t1 head=7c9c88edc8cc
+
+## 07-11 승인
+
+07-11 Task 2 (checkpoint:decision, gate blocking-human). 후보 SHA·차이 다섯 줄 전체·푸시 범위·판정 요약을 오케스트레이터에 돌려줬다(08:32 KST). 실행자는 고르거나 권하지 않았다.
+
+OK nocommit 07-11-t2 head=7c9c88edc8cc
+
+- 답이 나온 과정: 오케스트레이터가 실행자의 Task 2 내용(후보 전체 해시, 차이 다섯 줄 전체, 푸시 범위 3커밋, 오케스트레이터가 직접 다시 돌린 Task 1 verify 종료 코드 0, 판정 요약)을 사용자에게 보였다. 오케스트레이터가(실행자가 아니라) 자기 의견이라고 표시한 「push 권고」를 덧붙였다. 요지: 처리방침이 이미 라이브에서 회원번호를 적고 있어 지금 두 문서가 다르다는 것이 이유이고, 낱말·문구를 다시 쓰고 싶으면 hold가 맞다는 조건을 함께 냈다. 사용자는 2026-11-30 08:33~08:35 KST 무렵 질문 창에서 「push (권고)」로 표시된 선택지를 골랐다. 곧 오케스트레이터의 권고를 받아들였다. 실행자는 고르거나 권하지 않았다.
+- 답: push. 이 승인은 아래 SHA의 푸시 한 번에만 쓴다.
+- 이어받는 실행(08:37 KST)에서 다시 확인: HEAD = 7c9c88edc8cc(후보의 부모), `refs/p7-scratch/push2` = 후보 전체 해시, `git fetch -q origin main` 뒤 `origin/main` = `DD_PREV`(54e3bc9d12d8), KST 날짜 2026-11-30 = `DD_DATE`, 후보 빌드 `$W/dd/TREE`가 후보 트리(6fb0f36d6c8d)와 같음.
+
+DD_APPROVED=e95432b9c76b
+
+## 07-11 라이브
+
+07-11 Task 3. 승인받은 후보 SHA 하나로 `main`을 fast-forward하고 그 SHA만 한 번 푸시했다(훅이 돎). 배포 완료 뒤 라이브를 후보 빌드 `$W/dd/`(다시 만들지 않음, `$W/dd/TREE`가 후보 트리 6fb0f36d6c8d와 같음)와 비교했다.
+
+- precondition: `DD_APPROVED` = `DD_CAND` = e95432b9c76b, HEAD(7c9c88edc8cc)가 후보의 부모, KST 날짜 2026-11-30 = `DD_DATE`. 한 bash 파일 안에서 fetch → origin 확인 → KST 날짜 확인 → fast-forward → pending 이동을 이어서 했다. 오케스트레이터의 `.planning/STATE.md` 미커밋 변경은 건드리지 않았다(후보는 `data-deletion/index.html`만 바꿈). 되돌리기 비교 빌드 `$W/cand/TREE`가 `DD_PREV`(54e3bc9d12d8)의 트리와 같은 것을 푸시 전에 확인했다.
+
+OK origin = dd-prev
+OK ff main = dd
+OK pending moved
+
+- 푸시: `git push origin "${FULL}:refs/heads/main"`(전체 해시, 08:39 KST). pre-push 훅이 돌았고 종료 코드 0이다. 범위 `54e3bc9..e95432b`(3커밋: 07-10 문서 커밋 둘과 보정 커밋). 푸시 뒤 `git ls-remote origin refs/heads/main`이 후보 전체 해시다. 로그 `$W/t-07-11-push.log`.
+
+```
+check-site: 통과 (커밋 e95432b9c76b, jekyll 3.10.0)
+To github.com:SlimPumpkin/runningpencil.com.git
+   54e3bc9..e95432b  e95432b9c76bca58325b42c0c5e80bec25694ec4 -> main
+```
+
+DD_SHA=e95432b9c76b
+
+- 배포: `pages_wait`(GitHub Pages 최신 빌드). 푸시 전에 `gh api …/pages/builds/latest`가 읽히는 것(`54e3bc9…` built)을 먼저 확인했다.
+
+OK 빌드 e95432b9c76b built 2026-11-29T23:39:05Z
+
+- 라이브 다섯 문서: `live live2 e95432b9c76b dd`(`?cb=e95432b9c76b`). 라이브 삭제 안내 사본 `$W/live2/data-deletion/index.html`에 「회원번호」가 있고 「검수」는 없다(바이트가 후보 빌드와 같으므로 Task 1 판정 그대로).
+
+OK HTTP / 200 title=러닝펜슬 - 달리고 걷는 길이 아트가 됩니다 bytes=same
+OK HTTP /privacy-policy/ 200 title=개인정보처리방침 - 러닝펜슬 bytes=same
+OK HTTP /terms/ 200 title=서비스 이용약관 - 러닝펜슬 bytes=same
+OK HTTP /data-deletion/ 200 title=데이터 삭제 안내 - 러닝펜슬 bytes=same
+OK HTTP /support/ 200 title=고객 지원 - 러닝펜슬 bytes=same
+
+- 화면: `pnpm --dir "$W/pw" exec node p6-deletion.mjs https://runningpencil.com "?cb=e95432b9c76b"` 종료 코드 0. 로그 `$W/t-07-11-pw-live.log`.
+
+OK chromium 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK chromium 375 anchor request ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor google ok
+OK chromium 375 anchor apple ok
+OK chromium 375 anchor facebook ok
+OK chromium 375 anchor kakao ok
+OK chromium 375 anchor naver ok
+OK chromium 375 anchor line ok
+OK chromium 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK chromium 1280 anchor request ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor google ok
+OK chromium 1280 anchor apple ok
+OK chromium 1280 anchor facebook ok
+OK chromium 1280 anchor kakao ok
+OK chromium 1280 anchor naver ok
+OK chromium 1280 anchor line ok
+OK webkit 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK webkit 375 anchor request ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor google ok
+OK webkit 375 anchor apple ok
+OK webkit 375 anchor facebook ok
+OK webkit 375 anchor kakao ok
+OK webkit 375 anchor naver ok
+OK webkit 375 anchor line ok
+OK webkit 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK webkit 1280 anchor request ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor google ok
+OK webkit 1280 anchor apple ok
+OK webkit 1280 anchor facebook ok
+OK webkit 1280 anchor kakao ok
+OK webkit 1280 anchor naver ok
+OK webkit 1280 anchor line ok
+PASS deletion
+
+- 판정: HTTP 다섯 줄·바이트·두 엔진 × 두 폭 화면·앵커 32줄이 모두 OK라 되돌리지 않았다.
+
+LIVE_DD=OK
+
+OK site-clean 07-11-t3 e95432b9c76b
