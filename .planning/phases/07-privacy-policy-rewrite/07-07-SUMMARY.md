@@ -78,7 +78,7 @@ coverage:
     rationale: "답은 오케스트레이터 대화에서 왔고 실행자는 대화 원문을 보지 못한다"
 
 # Metrics
-duration: 2d 17h (대부분 앱 작업과 사용자 답을 기다린 시간)
+duration: 1d 17h
 completed: 2026-11-30
 ---
 
@@ -88,7 +88,7 @@ completed: 2026-11-30
 
 ## Performance
 
-- **Duration:** 2d 17h (대부분 앱 작업과 사용자 답을 기다린 시간)
+- **Duration:** 1d 17h (41h 44m, 대부분 앱 작업과 사용자 답을 기다린 시간)
 - **Started:** 2026-11-28T00:39:01Z (Phase 07 실행 재개, STATE `last_updated`)
 - **Completed:** 2026-11-29T18:23Z (KST 2026-11-30)
 - **Tasks:** 2 (Task 1 tracer, Task 2 checkpoint:human-action gate="blocking-human")
