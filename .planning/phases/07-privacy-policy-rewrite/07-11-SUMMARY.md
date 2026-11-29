@@ -12,10 +12,10 @@ requires:
 provides:
   - "main의 보정 커밋 DD_SHA=e95432b9c76b (data-deletion/index.html 한 파일, 다섯 줄), 라이브 배포 확인 LIVE_DD=OK"
   - "07-EVIDENCE.md ## 07-11 후보·## 07-11 승인·## 07-11 라이브"
-affects: [07-12 보호책임자, 07-13 점검, 07-14 단계 검증, Phase 9 영문판, Phase 10 콘솔 링크]
+affects: [07-12 check-site 처리방침 본문 점검, 07-13 원본 맵·문서, 07-14 마지막 푸시·단계 재판정, Phase 9 영문판, Phase 10 콘솔 링크]
 
 actuals:
-  tokens: 3200       # chars/4: 보정 커밋의 더해진 줄(약 400자) + EVIDENCE 추가(약 7,000자) + 이 SUMMARY(약 5,500자) (대략)
+  tokens: 4600       # chars/4: git diff 7c9c88edc8cc bfd67c1의 더해진 줄 18,316자 (보정 커밋 + EVIDENCE 추가 + 이 SUMMARY)
   tasks: 3
   commits: 1         # 측정: git rev-list --count 7c9c88edc8cc..HEAD (SUMMARY 작성 때). 이 SUMMARY 문서 커밋과 STATE·ROADMAP 커밋은 뒤에 더해짐
 plan_head_before: 7c9c88edc8ccbc1803f3b15aa369e1ae9e0b11d4
@@ -152,7 +152,7 @@ None - plan executed exactly as written.
 
 ## Next Phase Readiness
 
-- 07-12(보호책임자)가 다음이다. 이 계획의 문서 커밋 두 개는 07-14의 푸시 범위에 함께 들어간다.
+- 07-12(check-site 6번 확장·9번 처리방침 본문 점검 build 커밋)가 다음이다. 이 계획의 문서 커밋 두 개는 07-14의 푸시 범위에 함께 들어간다.
 - Phase 6 06-07이 넘긴 열린 항목 둘(앱에 없는 상태 이름, 회원번호 누락)이 닫혔다.
 - 요구 사항 표시: 이 계획의 PRIV-10·PRIV-01은 07-12·07-14가 다시 선언하므로 07-10과 같이 이 계획에서 완료로 표시하지 않는다.
 
