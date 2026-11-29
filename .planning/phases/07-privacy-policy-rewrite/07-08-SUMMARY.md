@@ -176,3 +176,9 @@ None. 사용자 결정 `accept-sdk`는 이 실행 전에 받았다.
 ---
 *Phase: 07-privacy-policy-rewrite*
 *Completed: 2026-11-30*
+
+## Self-Check: PASSED
+
+- FOUND: `07-08-SUMMARY.md`, `DATA-INVENTORY.md`, `DECISIONS.md`
+- FOUND: `e5ffd52789c1`(재기준), `d6c40ae`(문서 커밋), `DRAFT4_OBJ=ae585c59ca65`(`refs/p7-scratch/07-08-draft4`)
+- Task 1~3 verify 다시 돌림: 모두 exit 0

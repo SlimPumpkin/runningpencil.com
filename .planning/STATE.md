@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-07-PLAN.md
-last_updated: "2026-11-29T18:25:18.317Z"
-last_activity: 2026-11-28
+stopped_at: Completed 07-08-PLAN.md
+last_updated: "2026-11-29T21:43:35.452Z"
+last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: 485cfa72177e5f94b7c5d09b8f6f14d28244ceb7
+state_head: d6c40ae5ce2f95ef23cb92114321f32924fc1ada
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 77
+  completed_plans: 78
   percent: 60
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 8 of 14
+Plan: 9 of 14
 Status: Ready to execute
-Last activity: 2026-11-28 — Phase 07 execution started
+Last activity: 2026-11-30 — Phase 07 execution started
 
 Progress: [██████░░░░] 60%
 
@@ -138,6 +138,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P05 | 7h 27m | 3 tasks | 2 files |
 | Phase 07 P06 | 42min | 3 tasks | 4 files |
 | Phase 07 P07 | 1d 17h | 2 tasks | 4 files |
+| Phase 07 P08 | 56 min | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -313,6 +314,8 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-07 (사용자): 위치 기록 근거를 LOC_BASIS=①4호로 바꿈. 앱에 없는 위치정보법상 개인위치정보 수집 동의는 처리방침 근거로 적지 않는다
 - [Phase 07]: 07-07 (사용자): 데이터 목록 구간 I (자)를 사실 문장 「개인정보는 대표자 1명만 다룸」으로 고침(INV_E2_SHA=c78d7e3c0a68, D-27)
 - [Phase 07]: 07-07 (사용자): D-07 앱 작업 보고 APP_WORK_HEAD=f2c86631410f, Meta 대시보드 자동 이벤트 로깅 off, 마케팅 수신 결과·날짜 스낵바 추가(MKT_NOTICE=added), D32_ANSWER=not-needed. 코드 판정은 07-08
+- [Phase 07]: 07-08: 앱 작업 ②의 「다음 실행에도 유지」는 SDK 유지로 충족 (사용자 결정 accept-sdk, 2026-11-30). Crashlytics 끄기는 다음 실행부터 적용으로 적고 즉시 멈춘다고 쓰지 않음
+- [Phase 07]: 07-08: AGE_GENDER=excluded (④ OK, 마지막 G5_SIGNALS=off). 데이터 목록 기준 앱 커밋 f2c86631 (REBASE7_SHA e5ffd52789c1), 원고 게이트 표식 0 (DRAFT4_OBJ ae585c59ca65)
 
 ### Pending Todos
 
@@ -369,6 +372,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-29T18:25:17.581Z
-Stopped at: Completed 07-07-PLAN.md
+Last session: 2026-11-29T21:43:34.710Z
+Stopped at: Completed 07-08-PLAN.md
 Resume file: None
