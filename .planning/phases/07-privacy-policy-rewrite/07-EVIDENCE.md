@@ -2092,3 +2092,328 @@ ANCHORS_APPROVED=contents,purpose,items,providers,children,retention,destruction
 - 앱 `lib/l10n/app_ko.arb`가 바뀌면 메뉴 경로 재기준.
 
 OK site-clean 07-09-t3 86bb3ca6e326
+
+## 07-10 후보
+
+07-10 Task 1 (tracer). 게시 직전 재조회(D-28 ⑩)와 시행일(⑥)로 재작성 커밋 후보를 `git commit-tree -p HEAD`로 만들어 끝까지 판정했다. `main`에는 커밋하지 않았다(후보 무커밋 규칙). 이 구간은 fast-forward 전까지 저장소 밖 `$W/07-10-pending.md`에 있다.
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷(내부 도우미 `_yvals` 하나 더), Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh` 있음, `$W/base/TREE`가 `BASE_SHA`의 트리와 같음. 다시 만든 것 없음.
+- precondition: 07-09 구간에 `DRAFT_APPROVED`·`APPROVED_OBJ`가 있고 `refs/p7-scratch/approved`가 그 객체를 가리킨다. 작업 트리에 사이트 파일 변경 없음(`.planning/STATE.md`의 오케스트레이터 미커밋 변경만 있고 후보 트리에 들어가지 않음). `git fetch -q origin main` 뒤 `origin/main`이 HEAD의 조상이고 HEAD가 66커밋 앞선다.
+
+PP_PREV=a7e96c9c4201
+
+### 재조회 (D-28 ⑩, 2026-11-30 KST)
+
+- 데이터센터: 07-04와 같은 방법(`curl -sSL`). `DC_URL`이 302로 `DC_FINAL`에 가고 200이다. 받은 정적 HTML은 177,881바이트로 07-04와 같은 크기이고, 지도 데이터 레코드 72개, 화면 글 「(in development)」 34번이다. `inDevelopment`가 false인 시설이 있는 나라는 14개(미국 23곳, 네덜란드 3곳, 나머지 12개 나라 각 1곳)로 07-04 목록과 같다. 개발 중으로만 표시된 나라도 07-04와 같다(인도, 태국, 스웨덴, 오스트리아, 노르웨이). 페이지에 갱신일은 없다.
+
+DC_COUNTRIES=미국,칠레,우루과이,아일랜드,네덜란드,덴마크,핀란드,독일,벨기에,영국,대만,일본,말레이시아,싱가포르
+DC_CHECKED=2026년 11월 30일
+DC_RECHECK=same
+
+- `DC_CHECKED`는 원고 표기 꼴(「YYYY년 M월 D일」)로 적었다. 같은 날짜의 ISO 꼴은 2026-11-30이다. 07-04 넘길 것과 07-09 열린 항목 「D-31 날짜 표기 차이」를 이 표식 꼴로 맞췄다: `p7-check.sh` `final` 모드의 `D-31` 줄은 `transfer`에서 `DC_CHECKED` 값 글자를 그대로 찾고, 원고는 「2026년 11월 30일 조회」로 쓴다. 원고 표기(승인 원고 밖 변경이 됨)와 도구는 고치지 않았다. 07-14가 EVIDENCE의 마지막 `DC_CHECKED=` 줄로 `final`을 다시 돌려도 통과한다.
+
+- 구제기관: 세 번호가 모두 07-04·작성지침 값과 같다. `REMEDY_NUMBERS` 표식은 더하지 않았다.
+  - 받는 방법이 07-04와 달랐다. 기본 `curl` 요청은 두 곳에서 차단 응답을 받았다(`www.kopico.go.kr`·`kopico.go.kr/main/main.do` HTTP 400 「Request Blocked」, `privacy.kisa.or.kr`·`/main.do` HTTP 599 「KISA 사이버대피소」 비정상 접근 차단 안내). 일반 브라우저 User-Agent와 `Accept-Language: ko-KR` 머리를 붙여 다시 받았다(개인 정보 없음). 두 누리집 루트도 그 머리로 한 번씩 받아 스크립트 이동 대상이 07-04와 같은 `/main/main.do`·`/main.do`인 것을 확인했다.
+  - 개인정보 분쟁조정위원회: `https://kopico.go.kr/main/main.do`(200) 바닥글(HTML 주석 밖)에 「전화번호 1833-6972」.
+  - 개인정보침해 신고센터: `https://privacy.kisa.or.kr/main.do`(200) 바닥글(HTML 주석 밖)에 「개인정보침해 신고센터 TEL. 118」.
+  - 경찰청 사이버범죄 신고시스템: `https://ecrm.police.go.kr`(200, 기본 `curl`)가 `/minwon/main`으로 가고 글(HTML 주석 밖)에 「민원상담 182(유료)」·「민원대표전화 182(유료)」.
+  - Task 3에 넘길 것: 라이브 외부 링크 확인(`curl -sIL`)이 기본 User-Agent로는 kopico·KISA에서 같은 차단 응답(400·599)을 받을 수 있다. 사이트 결함이 아니므로 되돌리지 않고 사용자에게 보인다(계획 Task 3 4번).
+
+REMEDY_RECHECK=same
+
+### 날짜 (D-28 ⑥, D-19)
+
+PP_DATE=2026-11-30
+
+- 승인 blob(`DRAFT_APPROVED`)을 `$W/draft/approved.html`로 꺼내 날짜 표식 `@@DATE@@` 세 곳(front matter `updated`, 시행 문장, 연혁 줄. 07-09 승인 메모의 세 곳)을 「2026년 11월 30일」로, 국외 이전 국가 칸의 조회일 「2026년 11월 28일 조회」를 「2026년 11월 30일 조회」로 바꿔 `$W/draft/final.html`을 만들었다. 재조회가 둘 다 same이라 나라 목록·구제기관 번호 줄은 그대로다.
+- 차이는 네 줄(6·357·473·476행)이고, 두 파일에서 대치 글을 같은 자리표시로 되돌리면 같다(대치 밖 차이 0).
+
+```
+6c6
+< updated: "@@DATE@@"
+---
+> updated: "2026년 11월 30일"
+357c357
+<                                         <td>미국, 칠레, 우루과이, 아일랜드, 네덜란드, 덴마크, 핀란드, 독일, 벨기에, 영국, 대만, 일본, 말레이시아, 싱가포르(<a href="https://www.google.com/about/datacenters/inside/locations/index.html">Google 데이터센터 위치 페이지</a> 기준, 2026년 11월 28일 조회)</td>
+---
+>                                         <td>미국, 칠레, 우루과이, 아일랜드, 네덜란드, 덴마크, 핀란드, 독일, 벨기에, 영국, 대만, 일본, 말레이시아, 싱가포르(<a href="https://www.google.com/about/datacenters/inside/locations/index.html">Google 데이터센터 위치 페이지</a> 기준, 2026년 11월 30일 조회)</td>
+473c473
+<                         <p>이 개인정보처리방침은 @@DATE@@부터 시행합니다.</p>
+---
+>                         <p>이 개인정보처리방침은 2026년 11월 30일부터 시행합니다.</p>
+476c476
+<                             <li>@@DATE@@ 제정·시행</li>
+---
+>                             <li>2026년 11월 30일 제정·시행</li>
+```
+
+OK cand blob = approved + date
+
+### 후보
+
+- 메시지 `$W/msg-pp.txt`: 제목 「feat: 개인정보처리방침을 데이터 목록 기준으로 재작성 (처리 위탁·국외 이전·보호책임자·제공자별 수신 항목)」, 본문에 U14·U10·시행일·법률 검토 전 초안 줄, 트레일러. 사업자 값 없음.
+- 임시 인덱스(`GIT_INDEX_FILE`)로 HEAD 트리에서 `privacy-policy/index.html`만 `$W/draft/final.html` blob(f82782242698)으로 바꾼 트리 59c924627b20을 만들고 `git commit-tree -p HEAD -F "$W/msg-pp.txt"`. `git update-ref refs/p7-scratch/push1`(푸시 안 함). 후보 전체 해시 54e3bc9d12d81c0aee05f35c41bf8331df42335f.
+
+PP_CAND=54e3bc9d12d8
+
+OK cand only=privacy-policy/index.html
+
+### 판정
+
+- `T=$(mktemp); git show "${C}:scripts/check-site.sh" > "$T"; bash "$T" "$C"`, `build cand "$C"`, `DC_COUNTRIES=… DC_CHECKED='2026년 11월 30일' bash "$W/p7-check.sh" "$W/cand/site/privacy-policy/index.html" "$W/draft/final.html" final`. `REMEDY_NUMBERS`·`APP_MENU_ANALYTICS`는 환경 변수 없이 EVIDENCE 값(앞 것은 없음 → 작성지침 값)을 썼다.
+
+```
+check-site: 통과 (커밋 54e3bc9d12d8, jekyll 3.10.0)
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+OK pp D-31
+OK pp source values=0 refs=19
+PASS pp final
+```
+
+- 화면: `serve cand 4704` 뒤 `$W/pw`에서 `node p7-privacy.mjs http://127.0.0.1:4704 '' --shot "$W/cap/cand"`, `stop cand`. 캡처 네 장은 `$W/cap/cand/`(실제 값 빌드라 사업자 값이 보임, 저장소에 넣지 않음). 로그 `$W/t-07-10-pw.log`.
+
+```
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+```
+
+### 누출·로컬 경로·훅 경로
+
+- 값 누출 (a)는 후보 트리의 `.planning`(= HEAD와 같음)과 작업 트리 `.planning` 둘 다 `git grep -l -F -f` 종료 코드 1·파일 0, (b)는 범위 `PP_PREV..후보` 메시지 0건. 로컬 경로·토큰 꼴은 `git diff PP_PREV 후보`의 더해진 줄 0건, 범위 메시지도 0건.
+- 훅 경로(푸시하지 않음): `printf 'refs/heads/main <후보> refs/heads/main <origin/main>\n' | .githooks/pre-push` 종료 코드 0.
+- 푸시 범위 `git log --oneline PP_PREV..후보`: 67커밋(그동안의 문서 커밋 66 + 재작성 커밋 1). 범위에서 사이트 출력을 바꾸는 커밋(`.planning`·`scripts`·`CLAUDE.md`·`.claude`·`README.md` 밖)은 재작성 커밋 하나다.
+
+```
+vals filled=3 emitted=3
+check-site: 통과 (커밋 54e3bc9d12d8, jekyll 3.10.0)
+```
+
+leak range .planning=0 messages=0
+OK localpaths 0
+OK hook cand pass
+OK nocommit 07-10-t1 head=ca0fe29ab297
+
+## 07-10 승인
+
+07-10 Task 2 (checkpoint:decision, gate blocking-human). 후보 SHA·시행일·재조회 결과·승인 원고와의 차이·푸시 범위·판정 요약·「법률 검토 전 초안」을 오케스트레이터에 돌려줬다(08:06 KST). 실행자는 고르거나 권하지 않았다.
+
+OK nocommit 07-10-t2 head=ca0fe29ab297
+
+- 답이 나온 과정: 오케스트레이터가 실행자의 Task 2 내용 전체(후보 전체 해시, 시행일 2026년 11월 30일, `DC_RECHECK=same`·`REMEDY_RECHECK=same`, 승인 원고와의 차이 네 줄, 푸시 범위 67커밋과 그 가운데 기존 66커밋이 `.planning/` 아래 문서만 바꾼다는 확인, 판정 요약, 「법률 검토 전 초안」)를 사용자에게 그대로 전했다. 오케스트레이터가(실행자가 아니라) 따로 표시한 조건부 권고를 덧붙였다: 「제 의견: 조건부 push. hold가 맞는 조건: 라이브 전에 법률 검토를 받기로 했거나 캡처를 직접 보고 싶을 때」. 사용자는 2026-11-30 08:10 KST 무렵 질문 창에서 「push (권고, 조건부)」로 표시된 선택지를 골랐다. 실행자는 고르거나 권하지 않았다.
+- 답: push. 이 승인은 아래 SHA의 푸시 한 번에만 쓴다.
+- 이어받는 실행(08:12 KST)에서 다시 확인: `refs/p7-scratch/push1`이 후보를 가리키고 그 부모가 HEAD(ca0fe29ab297), 후보가 바꾸는 파일은 `privacy-policy/index.html` 하나, KST 날짜 2026-11-30 = `PP_DATE`, `origin/main` = `PP_PREV`, 후보 빌드 `$W/cand/TREE`가 후보 트리(59c924627b20)와 같음.
+
+PP_APPROVED=54e3bc9d12d8
+
+## 07-10 라이브
+
+07-10 Task 3. 승인받은 후보 SHA 하나로 `main`을 fast-forward하고 그 SHA만 한 번 푸시했다(훅이 돎). 배포 완료 뒤 라이브를 후보 빌드 `$W/cand/`(다시 만들지 않음, `$W/cand/TREE`가 후보 트리와 같음)와 비교했다.
+
+- precondition: `PP_APPROVED` = `PP_CAND` = 54e3bc9d12d8, HEAD(ca0fe29ab297)가 후보의 부모, KST 날짜 2026-11-30 = `PP_DATE`. 한 bash 파일 안에서 fetch → origin 확인 → fast-forward → pending 이동을 이어서 했다. 오케스트레이터의 `.planning/STATE.md` 미커밋 변경은 건드리지 않았다(후보는 `privacy-policy/index.html`만 바꿈).
+
+OK origin = pp-prev
+OK ff main = cand
+OK pending moved
+
+- 푸시: `git push origin "${FULL}:refs/heads/main"`(전체 해시, 08:14 KST). pre-push 훅이 돌았고 종료 코드 0이다. 범위 `a7e96c9..54e3bc9`. 푸시 뒤 `git ls-remote origin refs/heads/main`이 후보 전체 해시다.
+
+```
+check-site: 통과 (커밋 54e3bc9d12d8, jekyll 3.10.0)
+To github.com:SlimPumpkin/runningpencil.com.git
+   a7e96c9..54e3bc9  54e3bc9d12d81c0aee05f35c41bf8331df42335f -> main
+```
+
+PP_SHA=54e3bc9d12d8
+
+- 배포: `pages_wait`(GitHub Pages 최신 빌드).
+
+OK 빌드 54e3bc9d12d8 built 2026-11-29T23:14:37Z
+
+- 라이브 다섯 문서: `live live1 54e3bc9d12d8 cand`(`?cb=54e3bc9d12d8`). 라이브 처리방침 사본에서 `name="robots"`와 「임시 게시본」을 셌다(`p7-check.sh` rules 줄과 같은 식).
+
+OK HTTP / 200 title=러닝펜슬 - 달리고 걷는 길이 아트가 됩니다 bytes=same
+OK HTTP /privacy-policy/ 200 title=개인정보처리방침 - 러닝펜슬 bytes=same
+OK HTTP /terms/ 200 title=서비스 이용약관 - 러닝펜슬 bytes=same
+OK HTTP /data-deletion/ 200 title=데이터 삭제 안내 - 러닝펜슬 bytes=same
+OK HTTP /support/ 200 title=고객 지원 - 러닝펜슬 bytes=same
+OK live privacy robots=0 temp=0
+
+- 화면: `$W/pw`에서 `node p7-privacy.mjs https://runningpencil.com "?cb=54e3bc9d12d8" --shot "$W/cap/live1"`. 캡처 네 장은 `$W/cap/live1/`(사업자 값이 보임, 저장소에 넣지 않음). 로그 `$W/t-07-10-pw-live.log`.
+
+```
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+```
+
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+
+- 외부 링크(원고의 링크 다섯: 데이터센터 위치 페이지, 구제기관 누리집 셋, Firebase 문의 페이지). 기본 `curl -sIL`과 일반 브라우저 User-Agent·`Accept-Language: ko-KR` 머리를 붙인 GET(개인 정보 없음)으로 받았다. kopico(기본 400 「Request Blocked」)와 KISA(기본 599 차단 안내)는 07-10 Task 1 재조회 때와 같이 기본 요청을 막고 브라우저 머리로는 200이다. ecrm은 HEAD 요청에 404, 기본 GET에 200이다. 사이트 결함이 아니므로 되돌림 사유가 아니다(계획 Task 3 4번). 기본 요청 결과는 아래 FAIL 줄로 남기고 사용자에게 보인다.
+
+OK link www.google.com 200
+OK link firebase.google.com 200
+OK link ecrm.police.go.kr 200
+FAIL link www.kopico.go.kr default=400 (브라우저 머리 GET 200, kopico.go.kr로 이동)
+FAIL link privacy.kisa.or.kr default=599 (브라우저 머리 GET 200)
+
+- 판정: HTTP 다섯 줄·바이트·검색 제외·임시 표시·두 엔진 × 두 폭 화면·앵커 68줄이 모두 OK라 되돌리지 않았다. 외부 링크 FAIL 두 줄은 상대 누리집의 자동 요청 차단이고 라이브 판정(HTTP·바이트·검색 제외·Playwright)에 들지 않는다.
+
+LIVE_PP=OK
+
+OK site-clean 07-10-t3 54e3bc9d12d8
