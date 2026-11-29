@@ -2056,3 +2056,39 @@ OK variant no-real-values
 ```
 
 OK site-clean 07-09-t2 991a84af72f1
+
+## 07-09 승인
+
+07-09 Task 3 (checkpoint:decision, gate blocking-human). 승인 후보 `APPROVE_CAND`의 원고 글·표·대조표·공개 앵커 17개를 사용자에게 보이고 답을 받았다. 사이트 커밋은 없다(D-10). 원고는 저장소 밖 `$W/approve/privacy-policy.html`에 있고 저장소 작업 트리·브랜치에 넣지 않았다.
+
+- 보인 것 (오케스트레이터가 한 메시지로):
+  - (1) 미리보기 글 전체(183줄). 사업자 값은 `<representative 값>`·`<support_email 값>` 꼴로 가렸고, 실제 값이 든 원본 경로(`$W/approve/preview.txt`)를 함께 알렸다.
+  - (2) 대조표 두 방향. 깨끗하지 않은 줄은 모두 보였다: 뺀 행 10개와 이유, 짝이 일부만 맞는 쌍 5개, 데이터 목록 밖 근거 문장, 다른 사실에서 이끈 문장, 발송 기능을 확인하지 않은 기능에 기대는 마케팅 문장.
+  - (3) 공개 앵커 17개와 「공개 뒤 바꾸지 않음」(D-22).
+  - (4) 판정 줄과 단서. 시험 날짜 사본은 날짜 표식 두 곳이 아니라 세 곳을 바꿨다. final 모드 D-31은 날짜 표기 환경 변수를 줄 때만 통과한다(도구는 `2026-11-28` 꼴, 원고는 「2026년 11월 28일」 꼴). 이 표기 차이는 07-10에서 맞춘다.
+  - (5) 캡처 경로 `$W/cap/approve/`.
+  - (6) 볼 곳 메모. 둘러보기(익명) 계정 공백을 한 문제로 보였다. 이 공백은 `#retention`, `#transfer`(회원탈퇴로 거부), `#rights`(회원탈퇴 줄)에 걸친다. prod 프로젝트가 아직 없어 prod 자동 정리 설정은 지금 확인할 수 없다(prod 생성 때 / Phase 10).
+- 오케스트레이터는 질문 밖에 「내 의견 (Claude의 의견)」이라고 따로 붙인 구획에서 의견을 냈다.
+  - 처리 근거·법적 구분·`#location`에는 의견을 내지 않았다.
+  - approve 쪽으로 기울었다(확신 중간).
+  - 둘러보기 공백은 알고 받아들인 것으로 기록하자고 권했고, hold가 나은 조건도 함께 적었다.
+- 사용자가 `approve`라고 입력했다. 사용자가 한 말은 이것뿐이다. 실행자(이 실행과 앞 실행)는 고르거나 권하지 않았다.
+- 둘러보기 계정 공백은 승인 전에 사용자에게 보였고, 열린 항목으로 넘긴다(prod 생성 때 / Phase 10 확인). 승인이 이 공백을 닫지 않는다.
+- 스크래치 ref: `git update-ref refs/p7-scratch/approved <APPROVED_OBJ 전체 해시>`. 다시 읽어 `APPROVED_OBJ`와 같은 것을 확인했다. `refs/p7-scratch/07-09-cand`도 같은 객체다. 둘 다 푸시하지 않는다.
+- 07-10 참고: 승인 blob과 07-10 후보 blob의 차이는 날짜 표식(원본에서 front matter `updated`, 시행 문장, 연혁 줄의 세 곳)과, 07-10 재조회로 바뀌는 줄과 조회일만이어야 한다. 그 밖의 변경은 다시 승인받는다.
+
+DRAFT_APPROVED=d35e064c144addfc2bd0449f2e4550d0a812996b
+APPROVED_OBJ=ced8ce9d1b67
+ANCHORS_APPROVED=contents,purpose,items,providers,children,retention,destruction,third-party,processors,transfer,location,security,auto-collection,rights,officer,remedies,history
+
+열린 항목 (07-10과 그 뒤로 넘김):
+
+- 둘러보기(익명) 계정 보유 기간: `#retention`·`#transfer`·`#rights`에 걸림. prod 생성 때 / Phase 10에서 자동 정리 설정을 확인한다.
+- Firebase Auth 사용자 에이전트 보존 기간.
+- 경로 계산 서버 접속 기록 보존 기간.
+- `dev_tools_test_event`가 출시 빌드에 노출되는지.
+- 마케팅 발송 기능을 확인하지 않음.
+- D-31 날짜 표기 차이(도구 비교 꼴과 원고 표기). 07-10에서 맞춘다.
+- 앱 `lib/l10n/app_ko.arb`가 바뀌면 메뉴 경로 재기준.
+
+OK site-clean 07-09-t3 86bb3ca6e326
