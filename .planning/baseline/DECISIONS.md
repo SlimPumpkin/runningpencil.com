@@ -212,11 +212,11 @@
 
 | # | 사실 | 근거 | 영향 받는 단계 | 성격 | 다루는 곳 |
 |---|---|---|---|---|---|
-| N1 | Facebook SDK 자동 이벤트를 끄는 설정이 앱에 없습니다. 실제 전송 여부는 미확인입니다 | `android/app/src/main/AndroidManifest.xml:50-57` | Phase 7 (처리방침에 Meta로의 전송을 적을지, 앱에서 끌지) | 결정됨 (2026-11-27): 앱과 Meta 앱 대시보드에서 자동 이벤트·광고 ID 수집을 끈다 (Phase 7 D-06, D-07 ①). 처리방침에 Meta로의 전송을 적지 않음. 앱 반영 대기 | 데이터 목록 구간 E |
+| N1 | Facebook SDK 자동 이벤트를 끄는 설정이 앱에 없습니다. 실제 전송 여부는 미확인입니다 | `android/app/src/main/AndroidManifest.xml:50-57` | Phase 7 (처리방침에 Meta로의 전송을 적을지, 앱에서 끌지) | 결정됨 (2026-11-27): 앱과 Meta 앱 대시보드에서 자동 이벤트·광고 ID 수집을 끈다 (Phase 7 D-06, D-07 ①). 처리방침에 Meta로의 전송을 적지 않음. 앱 반영됨 (앱 `f2c86631`) | 데이터 목록 구간 E |
 | N2 | Firebase Authentication은 미국 데이터센터에서만 운영됩니다 | 공식 문서: firebase.google.com/support/privacy | Phase 7 (국외 이전 항목은 prod 리전과 상관없이 필요) | 사실 (결정 아님) | 데이터 목록 구간 H, 구간 A의 Auth 행 |
 | N3 | 익명 계정 자동 정리가 꺼져 있어 익명 계정이 기한 없이 남습니다 | `docs/kit-fork.md:445` | Phase 6, Phase 7 (익명 사용자의 보유 기간과 삭제 방법) | 결정됨 (2026-11-20): prod를 만들 때 Firebase 익명 계정 자동 정리를 켠다 (Phase 6 D-26). 실제로 켰는지는 Phase 10 또는 prod 생성 때 확인 | 데이터 목록 구간 A의 익명 계정 행 |
-| N4 | 마케팅 정보 수신 동의를 받지만 마케팅 발송 기능은 확인되지 않았습니다 | `lib/l10n/app_ko.arb:192`, `functions/src/index.ts:82` | Phase 7 (처리 목적에 마케팅을 넣을지) | 결정됨 (2026-11-27): 처리방침에 선택 동의 목적으로 적고 앱 설정에 수신 스위치를 더한다 (Phase 7 D-08, D-07 ③). 앱 반영 대기 | 데이터 목록 구간 A |
-| N5 | Analytics와 Crashlytics에 uid를 붙이고, 수집을 끄는 스위치가 앱에 없습니다 | `lib/core/router/auth_guard.dart:593` | Phase 7 (PRIV-08의 거부 방법 문장) | 결정됨 (2026-11-27): 앱 설정에 분석·오류 보고 끄기 스위치를 더하고 처리방침의 거부 방법은 그 메뉴 경로 (Phase 7 D-09, D-07 ②). 앱 반영 대기 | 데이터 목록 구간 E |
+| N4 | 마케팅 정보 수신 동의를 받지만 마케팅 발송 기능은 확인되지 않았습니다 | `lib/l10n/app_ko.arb:192`, `functions/src/index.ts:82` | Phase 7 (처리 목적에 마케팅을 넣을지) | 결정됨 (2026-11-27): 처리방침에 선택 동의 목적으로 적고 앱 설정에 수신 스위치를 더한다 (Phase 7 D-08, D-07 ③). 앱 반영됨 (앱 `f2c86631`) | 데이터 목록 구간 A |
+| N5 | Analytics와 Crashlytics에 uid를 붙이고, 수집을 끄는 스위치가 앱에 없습니다 | `lib/core/router/auth_guard.dart:593` | Phase 7 (PRIV-08의 거부 방법 문장) | 결정됨 (2026-11-27): 앱 설정에 분석·오류 보고 끄기 스위치를 더하고 처리방침의 거부 방법은 그 메뉴 경로 (Phase 7 D-09, D-07 ②). 앱 반영됨 (앱 `f2c86631`) | 데이터 목록 구간 E |
 | N6 | 메일 발송 모드가 `kit`이면 SMTP 발송 서비스가 수탁자로 추가됩니다 | `lib/core/config/app_config.dart:232-239` | Phase 7 (P1과 함께 prod 설정 확인) | 결정됨 (2026-11-27): prod 메일은 Firebase Authentication 기본 발송(`emailDelivery` 빈 값, SMTP 수탁자 없음)을 전제로 씀 (Phase 7 D-11). 전제는 데이터 목록 「prod 전제」 절 | 데이터 목록 구간 F, 결정 항목 P1 |
 | N7 | 앱 안에 공개 코스 신고·차단 기능이 없습니다 | 앱 저장소 `.planning/PROJECT.md:56` | Phase 5 (SUP-03), Phase 8 (TERM-01) | 사실 (결정 아님) | 데이터 항목이 아니라 데이터 목록에는 없음. 사이트가 안내할 수 있는 신고 경로는 지원 이메일뿐이라는 문장으로 Phase 5 지원 페이지와 Phase 8 약관에서 다룸 |
 
