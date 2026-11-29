@@ -1517,3 +1517,57 @@ Task 1 verify가 exit 0이다. Task 2(D-07 앱 작업 보고, gate blocking-huma
 ④ iOS는 보고를 받지 않는다. 07-08이 앱 커밋에서 D-37의 세 사실을 확인한다. 받은 답은 `## 07-07 앱 작업 보고` 구간에 적는다. 다시 시작할 곳은 Task 2이고, Task 1은 다시 하지 않는다.
 
 OK site-clean 07-07-t1 c78d7e3c0a68
+
+## 07-07 앱 작업 보고
+
+사용자가 앱 저장소(`$APP`)에서 D-07 ①~⑤를 마치고 보고했다(Task 2, gate blocking-human). 아래 표식은 사용자 보고를 그대로 옮긴 것이다. 항목마다 요청서(`## 07-05 요청서` 「앱 작업 요청 (D-07 ①~⑤)」)의 사실이 그 앱 커밋의 코드에서 참인지는 07-08 Task 1이 읽기 전용으로 판정한다. 그 전까지 이 보고는 사실로 쓰지 않는다(계획 threat model 「사용자 보고 → 기록」).
+
+APP_WORK_HEAD=f2c86631410f
+APP_ITEM_1=android/app/src/main/AndroidManifest.xml, ios/Runner/Info.plist
+APP_ITEM_2=lib/features/privacy/presentation/analytics_collection_setting_row.dart, lib/features/privacy/application/analytics_collection_notifier.dart:42-91
+APP_ITEM_3=lib/features/privacy/presentation/marketing_consent_setting_row.dart, lib/features/privacy/data/marketing_consent_repository.dart:67
+APP_ITEM_4=android/app/src/main/AndroidManifest.xml
+APP_ITEM_5=lib/features/terms/presentation/app_terms_documents.dart
+META_TOGGLE=off
+MKT_NOTICE=added
+D32_ANSWER=not-needed
+APP_WORK=reported
+
+- `APP_ITEM_2`의 두 번째 경로는 사용자가 「끄기 호출·기본값·유지」를 담은 곳으로 함께 적은 파일과 줄 범위다.
+- `APP_ITEM_3`의 두 번째 경로는 사용자가 「`termsAccepted.marketing` 쓰기」를 담은 곳으로 적은 파일과 줄이다.
+- `APP_ITEM_4`는 ④의 Android 쪽(`google_analytics_adid_collection_enabled`)이다. ④ iOS는 보고를 받지 않았다(아래).
+- `MKT_NOTICE=added`: 사용자 보고는 「바꾸는 순간 스낵바로 앱 이름·날짜·결과를 보임, 날짜는 저장 안 함」이다.
+- `D32_ANSWER=not-needed`: 07-05의 마지막 `G5_SIGNALS`가 `off`(`## 07-05 콘솔 답`)라 사용자가 `not-needed`로 답했다.
+
+### 받은 과정
+
+- 2026-11-28, `meta=off` (오케스트레이터 대화).
+  - 사용자는 처음에 토글을 찾지 못했다. 이 앱은 Facebook을 로그인에만 쓴다.
+  - 오케스트레이터가 Meta 문서 사실을 보였다. 코드의 `AutoLogAppEventsEnabled` 플래그와 대시보드 토글 가운데 하나라도 끄면 자동 이벤트 로깅이 꺼지고, 둘이 다르면 대시보드 설정이 앞선다.
+  - 사용자가 Meta 앱 대시보드에서 「Facebook SDK 자동 이벤트 로깅」 설정(드롭다운, 그때 값 「지정되지 않음」)을 찾았다. 화면 설명은 이 옵션 값이 `AutoLogAppEventsEnabled` 플래그와 다르면 이 옵션 값이 앞선다고 적는다. 사용자가 이 설정을 끄고 `meta=off`로 답했다.
+  - 대시보드 값은 코드에 흔적이 없으므로 사용자 보고로만 받는다(요청서 ①).
+- 2026-11-30, 앱 작업 보고 (사용자가 오케스트레이터에 붙여 넣은 글).
+  - 앱 커밋 `f2c86631410f`. 사용자 설명은 「①~⑤ 모두 담은 커밋, 기준 `92e986c3`·`f60763a9`의 자손」이다.
+  - 항목별 경로는 위 `APP_ITEM_1`~`APP_ITEM_5` 그대로다.
+  - `mkt=added`, `d32=not-needed`(사이트 기록 `G5_SIGNALS=off`).
+- 오케스트레이터가 `$APP`에서 읽기 전용으로 본 것 (07-08 검증이 아니다).
+  - `f2c86631410f`가 커밋으로 풀린다. 커밋 날짜는 2026-11-30이고, 제목은 약관 「상세 보기」와 설정 약관 행을 사이트 이용약관·개인정보처리방침으로 여는 앱 쪽 quick 작업이다.
+  - 그 커밋은 `92e986c3`·`f60763a9`의 자손이고 앱 `main`의 조상이다.
+  - 보고한 경로 일곱 개가 그 커밋에 모두 있다.
+  - 그 커밋의 `app_terms_documents.dart`에 `privacy: Uri.parse('https://runningpencil.com/privacy-policy/')` 줄이 있다.
+  - 2026-11-28에 앱의 `marketing_consent_setting_row.dart`에서 스위치를 바꾸는 데 성공하면 「{앱 이름} 마케팅 정보 수신 동의/거부를 처리했어요 ({날짜})」 스낵바를 띄우는 코드를 읽었다(날짜는 저장하지 않음). `mkt=added` 보고와 맞는다.
+- 실행자가 이 기록 전에 `$APP`에서 다시 본 것 (읽기 전용 `cat-file`·`merge-base`·`rev-parse`·`log`).
+  - `f2c86631410f`가 커밋으로 풀린다.
+  - `92e986c3`·`f60763a9`의 자손이다.
+  - 경로 일곱 개가 그 커밋에 있다.
+  - 앱 저장소는 고치지 않았다(D-07).
+- 사용자 참고 (확인하지 않은 사용자 말).
+  - 「이 커밋에는 Kit rc.17 merge가 들어 있지만 로그인 이벤트 함수는 비어 있어 새로 모으는 정보는 없음」.
+  - 실행자와 오케스트레이터 모두 이 말을 코드로 확인하지 않았다. 07-08이 `APP_WORK_HEAD`에서 그 merge가 새 수집을 더하지 않는지 데이터 목록 재기준 때 함께 본다. 그 전까지 사실로 쓰지 않는다.
+- ④ iOS (D-37).
+  - 사용자에게 따로 묻지 않았다.
+  - 07-08 Task 1이 `APP_WORK_HEAD`에서 세 사실을 기계로 확인한다. 최소 iOS 14.5 이상, `ios/`에 `NSUserTracking` 키 없음, ATT 요청 코드·패키지 없음이다.
+  - 하나라도 깨지면 07-08이 멈추고 사용자에게 다시 묻는다.
+- 이 기록에는 비밀·토큰·계정 값과 사업자 값을 적지 않았다.
+
+OK site-clean 07-07-t2 8ffa762d5c34
