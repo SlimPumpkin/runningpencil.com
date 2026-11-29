@@ -2021,3 +2021,38 @@ OK trace sections=16
 OK trace inventory-rows=93 paired=83 excluded=10 unpaired=0
 
 OK site-clean 07-09-t1 918d2b40e413
+
+## 07-09 변형
+
+07-09 Task 2. 승인 후보 `APPROVE_CAND`로 가짜 값 변형 여섯을 빌드해 render-if-present·전화 줄·이스케이프를 봤다(BIZ-06, 성공 기준 6). 사이트 커밋은 없다.
+
+- 가짜 값 파일 `$W/yml/{full,nophone,noemail,norep,empty,escape}.yml`: 상호 「시험상호」, 대표 「시험대표」, 사업자등록번호 `000-00-00000`, 주소 「시험주소」, 지원 이메일 `test@example.invalid`, 전화 `000-0000-0000`, 스토어 개발자 이름 「Test Dev」. `nophone`·`noemail`·`norep`은 그 키 하나만 `""`, `empty`는 모두 `""`, `escape`는 `representative`에 꺾쇠 태그·앰퍼샌드·큰따옴표를 섞은 값(가짜 태그 이름 `xtest`)이다. 실제 사업자 값은 쓰지 않았다.
+- 빌드: `variant v-<이름> <APPROVE_CAND> "$W/yml/<이름>.yml"`. yml sha256 앞 12자리(`$W/v-<이름>/YML`): full 766c4fa5b186, nophone c3c9be7f8f5b, noemail e80f86ecda43, norep 226807529103, empty 74d2cfa83604, escape 8969f770a147.
+- 세는 곳은 출력 `privacy-policy/index.html`의 본문 블록(`doc`)이다. `intro`는 「(이하 "회사")」가 든 줄, `officer`·`locofficer`·`phone`은 「개인정보 보호책임자: 」·「위치정보관리책임자: 」·「전화: 」로 시작하는 `li` 줄, `mailto`는 `href="mailto:` 수, `esc`는 이스케이프된 가짜 태그(`&lt;xtest&gt;`)가 있으면 1, `raw`는 이스케이프되지 않은 가짜 태그(`<xtest`) 수다.
+- `escape`의 두 책임자 줄에서 꺾쇠·앰퍼샌드·큰따옴표가 모두 문자 참조로 나왔다(`&lt;`·`&gt;`·`&amp;`·`&quot;`, 두 줄). 이스케이프되지 않은 가짜 태그는 본문과 출력 파일 전체에 0이다.
+- `norep`에서 두 책임자 줄과 그 아래 이메일·전화 줄이 함께 빠지고, 남는 `mailto` 1은 `#rights`의 지원 이메일 줄이다. `empty`는 소개 문단까지 빠진다.
+
+```
+OK variant full intro=1 officer=1 locofficer=1 phone=2 mailto=3
+OK variant nophone intro=1 officer=1 locofficer=1 phone=0 mailto=3
+OK variant noemail intro=1 officer=1 locofficer=1 phone=2 mailto=0
+OK variant norep intro=1 officer=0 locofficer=0 phone=0 mailto=1
+OK variant empty intro=0 officer=0 locofficer=0 phone=0 mailto=0
+OK variant escape esc=1 raw=0
+```
+
+- 실제 값 빌드(`$W/draft/site`, Task 1의 `build draft`)의 본문: 두 책임자 줄이 있고 `phone`은 지금 빈 값이라 전화 줄이 없다.
+
+```
+OK real officer=1 locofficer=1 mailto=3 phone=0
+```
+
+- 미리보기 `$W/draft/preview.txt`(원본 `$W/approve/preview.txt`, 183줄): 실제 값 빌드의 카드(머리·소개·조항·표)를 태그를 벗긴 글로 바꾼 것이다. 표는 행마다 `| … |` 한 줄, 링크는 바깥 주소만 `<…>`로 붙였다. 사용자에게 보일 자료이고 저장소에 넣지 않는다(실제 사업자 값이 들어 있음). 만든 도구는 `$W/tools/preview.py`다.
+- 실제 값 누출: `vals`(키 넷 가운데 값이 있는 셋)에 `support_email` 값 한 줄을 더한 패턴으로 변형 빌드 출력 `$W/v-*/site` 여섯 곳을 `grep -rlF`했다. 종료 코드 1(걸린 파일 없음). 상호와 스토어 개발자 이름은 계획대로 뺐다.
+
+```
+vals filled=3 emitted=3
+OK variant no-real-values
+```
+
+OK site-clean 07-09-t2 991a84af72f1
