@@ -1845,3 +1845,23 @@ PASS privacy
 - `lib/l10n/app_ko.arb`는 `AW` 뒤 앱 HEAD에서 바뀌었다(`## 07-08 앱 사실` drift 줄). 메뉴 이름이 바뀌었는지는 `AW` 밖이라 보지 않았다. 게시 전에 앱 쪽에서 메뉴 이름이 바뀌면 재기준이 다시 필요하다.
 
 OK site-clean 07-08-t3 e5ffd52789c1
+
+## 07-08 보정 (재기준 뒤)
+
+계획을 마친 뒤 검토했다. 재기준 커밋(`REBASE7_SHA`)은 행 번호를 내용 대조로 옮겼지만, 그 행 둘레의 문장이 앱 작업 ③·⑤ 뒤에도 참인지는 보지 않았다. 그래서 바뀐 근거 파일을 가리키는 행의 문장을 다시 읽었고, 아래 넷을 고쳤다. 데이터 목록 하나만 바꾼 문서 커밋이다. `REBASE7_SHA`와 그 기록은 그대로 둔다.
+
+- 구간 A 마케팅 글머리: 「결정 목록 N4로 넘깁니다」를 고쳤다. 정식 회원은 앱 설정 「`APP_MENU_MARKETING`」에서 이 값을 바꿀 수 있고(`marketing_consent_repository.dart:64-69`), 처리방침에 선택 동의 목적으로 적기로 정했다(N4, D-08). 마케팅 푸시 발송 기능은 그대로 「미확인」이다.
+- 만 14세 확인 글머리: 「약관 동의를 저장하는 곳(`accept`)은 온보딩 화면 하나다」 뒤에 한 문장을 더했다. 그 뒤 바꿀 수 있는 것은 정식 회원의 마케팅 수신 스위치가 `marketing` 하나를 바꾸는 것뿐이다.
+- 구간 D 네이버 지도 SDK 행: 「앱 임시 문구가 …」 뒤에 괄호를 더했다. `AW`에서는 약관 「상세 보기」가 사이트 문서를 연다(`app_terms_documents.dart`의 두 주소). 그래서 임시 문구(`termsDetailPlaceholder`, `terms_detail_screen.dart`)는 문서 주소가 없을 때만 보인다(D-33).
+- 구간 E Facebook SDK 행: 재기준 때 저장 위치·국외 이전·보유 기간·삭제 방식 네 칸을 「해당 없음」으로 썼다. 끈 뒤 실제 전송이 없음은 확인하지 않았으므로 「미확인 (자동 이벤트 기록을 끔)」으로 되돌렸다. 처리방침에 Meta로의 전송을 적지 않는 것(D-06)은 그대로다.
+
+```
+git diff --cached --name-only → .planning/baseline/DATA-INVENTORY.md
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+```
+
+REBASE7B_SHA=d446e30ec7bb
+
+OK site-clean 07-08-fix d446e30ec7bb

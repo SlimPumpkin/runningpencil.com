@@ -148,8 +148,22 @@ status: complete
 
 ---
 
-**Total deviations:** 2 auto-fixed (Rule 2 두 건, 모두 사실 정확성)
-**Impact on plan:** 표식 자리와 재기준 범위 안이다. 처리방침에 새 처리 항목을 더하지 않았다.
+**3. [Rule 1 - 낡은 사실] 완료 뒤 검토에서 데이터 목록 문장 넷 보정**
+- **Found during:** 완료 뒤 검토 (SUMMARY 커밋 뒤)
+- **Issue:** 재기준은 행 번호를 내용 대조로 옮겼다. 하지만 바뀐 근거 파일을 가리키는 행 둘레의 문장이 앱 작업 ③·⑤ 뒤에도 참인지는 보지 않았다.
+  - 구간 A 마케팅 글머리가 「N4로 넘깁니다」로 남아 있었다.
+  - 만 14세 글머리의 「저장하는 곳 하나」에 마케팅 스위치가 빠져 있었다.
+  - 구간 D 임시 문구가 아직 보이는 것처럼 읽혔다.
+  - Facebook 행 네 칸이 확인하지 않은 「해당 없음」이었다.
+- **Fix:** 데이터 목록만 바꾼 문서 커밋 `REBASE7B_SHA=d446e30ec7bb`로 고쳤다. `REBASE7_SHA`는 그대로 두었다. 기록은 EVIDENCE `## 07-08 보정 (재기준 뒤)`에 있다.
+- **Files modified:** `.planning/baseline/DATA-INVENTORY.md`
+- **Verification:** 값 누출 0, check-site 통과, Task 1~3 verify 다시 돌려 모두 exit 0
+- **Committed in:** `d446e30ec7bb`
+
+---
+
+**Total deviations:** 3 auto-fixed (Rule 2 두 건, Rule 1 한 건, 모두 사실 정확성)
+**Impact on plan:** 표식 자리와 재기준 범위 안이다. 처리방침에 새 처리 항목을 더하지 않았다. 계획 끝 커밋 수는 계획 측정(1)보다 늘었다. 재기준 `e5ffd52789c1`, 문서 `d6c40ae`, STATE·ROADMAP `6edce82`, 보정 `d446e30ec7bb`, 보정 기록 커밋이다.
 
 ## Issues Encountered
 
@@ -182,3 +196,4 @@ None. 사용자 결정 `accept-sdk`는 이 실행 전에 받았다.
 - FOUND: `07-08-SUMMARY.md`, `DATA-INVENTORY.md`, `DECISIONS.md`
 - FOUND: `e5ffd52789c1`(재기준), `d6c40ae`(문서 커밋), `DRAFT4_OBJ=ae585c59ca65`(`refs/p7-scratch/07-08-draft4`)
 - Task 1~3 verify 다시 돌림: 모두 exit 0
+- 보정 뒤 다시 확인: FOUND `d446e30ec7bb`(`REBASE7B_SHA`), Task 1~3 verify 모두 exit 0
