@@ -1571,3 +1571,277 @@ APP_WORK=reported
 - 이 기록에는 비밀·토큰·계정 값과 사업자 값을 적지 않았다.
 
 OK site-clean 07-07-t2 8ffa762d5c34
+
+## 07-08 앱 사실
+
+07-08 Task 1 (tracer). 근거는 `APP_WORK_HEAD`(`f2c86631410f`, `## 07-07 앱 작업 보고`)의 커밋 사실뿐이다. 앱 저장소는 `git -C "$APP"`의 `cat-file`·`merge-base`·`show`·`grep`·`diff --name-only`·`rev-parse`로 읽기만 했고 고치지 않았다(D-07). 앱 HEAD와 앱 작업 트리는 사실의 근거로 쓰지 않았다.
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷(도움 함수 `_yvals` 하나는 따로 있음), 복사한 Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh` 있음, `$W/base/TREE`가 `BASE_SHA` 트리와 같음. 다시 만든 것 없음(`REGEN` 없음).
+- 표식 이름 겹침: 이 기록 전 EVIDENCE에 `APP_MENU_`·`AGE_GENDER=`·`APP_FACTS=`·`REBASE7_SHA=`·`DRAFT4_OBJ=`로 시작하는 줄이 없었다.
+
+OK app head descends 92e986c3
+appcheck7 f2c86631410f fb-autolog-android=1 fb-adid-android=1 fb-autolog-ios=1 fb-adid-ios=1 ga-adid-android=1 collection-calls=6 privacy-url=1 ios-min=15.6 ios-tracking-desc=0 ios-att-refs=0
+OK app drift 8a37edc653c3 commits=44 evidence-paths=3
+
+- `appcheck7` 줄은 탐침이다. 판정은 아래 항목별 코드 읽기로 했다(07-01 scratch_contract).
+- drift 줄의 `commits=`는 계획 action 1의 정의대로 `git -C "$APP" diff --name-only "$AW" HEAD`의 줄 수(바뀐 파일 수)다. 그 가운데 데이터 목록 「근거로 삼은 경로」에 있는 것은 `docs/kit-fork.md`, `infra/router/deploy.sh`, `lib/l10n/app_ko.arb` 셋이다. 파일 이름만 쟀고, 그 내용은 사실의 근거로 쓰지 않았다.
+- `lib/l10n/app_ko.arb`가 `AW` 뒤에 바뀌었다. 아래 메뉴 경로는 `AW`의 ARB 글자이고, 앱 HEAD의 ARB에서는 다시 확인하지 않았다(근거는 `AW`뿐, Phase 6 D-36).
+- 체크포인트 전 실행이 잰 앱 HEAD는 `933be1b8b716`(11줄, 모두 앱 문서)이었다. 그 뒤 앱 HEAD가 더 나아가 이번에 다시 쟀다.
+
+### 항목별 판정 (D-07 ①~⑤)
+
+OK app item 1 fb-autolog=off fb-adid=off android,ios meta-toggle=off
+SRC item 1 android/app/src/main/AndroidManifest.xml:64
+SRC item 1 android/app/src/main/AndroidManifest.xml:67
+SRC item 1 ios/Runner/Info.plist:91
+SRC item 1 ios/Runner/Info.plist:93
+
+- ① 매니페스트의 `com.facebook.sdk.AutoLogAppEventsEnabled`(64-65행)와 `com.facebook.sdk.AdvertiserIDCollectionEnabled`(67-68행)의 값이 `false`다. `Info.plist`의 `FacebookAutoLogAppEventsEnabled`(91-92행)와 `FacebookAdvertiserIDCollectionEnabled`(93-94행)가 `<false/>`다. Meta 대시보드 토글은 코드에 흔적이 없어 사용자 보고 `META_TOGGLE=off`(07-07)로 받았다.
+
+OK app item 2 switch default-on persists calls=analytics,crashlytics
+SRC item 2 lib/features/privacy/application/analytics_collection_notifier.dart:45
+SRC item 2 lib/features/privacy/application/analytics_collection_notifier.dart:74
+SRC item 2 lib/features/privacy/application/analytics_collection_notifier.dart:75
+SRC item 2 lib/features/privacy/presentation/analytics_collection_setting_row.dart:75
+SRC item 2 lib/features/settings/presentation/app_settings_sections.dart:43
+APP_ITEM2_BASIS=accept-sdk
+
+- ② 이 OK 줄은 사용자 결정 `accept-sdk`(2026-11-30)에 기댄다. 줄의 `persists`는 SDK가 수집 설정을 스스로 유지한다는 공식 문서 사실에 근거한다. 앱이 실행할 때 그 값으로 SDK를 다시 부른다는 코드 사실이 아니다.
+- 코드 사실 (`AW`):
+  - 스위치: 설정의 「개인정보」 묶음 첫 행이다. 둘러보기(익명)와 정식 회원 모두에게 보인다(`app_settings_sections.dart:40-45`). 스위치를 바꾸면 `analytics_collection_setting_row.dart:75`가 `change(isEnabled: …)`를 부른다.
+  - 끌 때: `analytics_collection_notifier.dart` 74행 `setAnalyticsCollectionEnabled(false)`, 75행 `setCrashlyticsCollectionEnabled(false)`, 77행 `deleteUnsentReports()`(기기에 남은 미전송 오류 보고 삭제). 켤 때는 70-72행(미전송 보고 삭제 뒤 두 SDK를 켬)이다. 어느 단계든 실패하면 86·91행에서 두 SDK를 이전 값으로 되돌리고 저장값은 바꾸지 않는다.
+  - 기본값: `build()`(42-50행)가 앱 소유 SharedPreferences 키를 읽는다. 값이 없거나 읽기에 실패하면 켜짐이다(45행 `?? true`, 48행).
+  - 실행할 때 다시 부르지 않음: `build()`는 SharedPreferences만 읽고 SDK를 부르지 않는다. `lib`에서 두 호출이 든 줄은 이 파일 `change()` 안의 여섯 줄(71·72·74·75·86·91행)뿐이다(`appcheck7` `collection-calls=6`). `lib/core/bootstrap.dart`에는 수집 설정 호출이 없다. 매니페스트·`Info.plist`·`firebase.json`에 수집 기본값을 바꾸는 키가 없다(`AW`에서 `CollectionEnabled`·`collection_enabled` 검색에 걸린 것은 ①·④의 광고 ID 키 셋뿐).
+- 체크포인트 전 실행의 판정: 요청서(`## 07-05 요청서` 「앱 작업 요청」 ②)의 「바꾼 값이 다음 실행에도 유지되어 그 값으로 다시 부른다」 가운데 「다시 부른다」가 코드에 없었다. 그래서 앞 실행자가 기록 전에 멈추고 「item 2 판정 실패(FAIL)」로 보고했다. 그 checkpoint는 결정(gate blocking-human)이었고 선택지는 `app-fix`·`accept-sdk`·`hold`였다. 그 실행은 커밋도 파일 변경도 하지 않았다.
+- 받은 과정: 오케스트레이터가 사실과 선택지를 사용자에게 보였다. 그리고 자기 의견이라고 밝힌 권고(「accept-sdk, 조건부」)와 조건을 따로 붙였다. 사용자는 그 권고를 듣고 2026-11-30 질문 창에서 `accept-sdk`를 골랐다. 실행자는 고르지 않았다.
+- `accept-sdk`의 뜻 (사용자 결정): 앱이 실행할 때 `set*CollectionEnabled`를 다시 부르지 않고, 두 SDK가 수집 설정을 스스로 유지하는 것을 ② 충족으로 받는다. 앱 코드 주석(`analytics_collection_notifier.dart:7-10`)도 같은 근거로 Kit `bootstrap.dart`를 고치지 않았다고 적는다.
+- SDK 유지 근거 (공식 문서, `AW` 밖, 2026-11-30 조회):
+  - Firebase Analytics Android 참조, `FirebaseAnalytics.setAnalyticsCollectionEnabled`: "Sets whether analytics collection is enabled for this app on this device." / "This setting is persisted across app sessions. By default it is enabled." https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics (오케스트레이터 조회)
+  - Firebase Analytics Apple(Swift) 참조, `Analytics.setAnalyticsCollectionEnabled`: 위와 같은 두 문장. https://firebase.google.com/docs/reference/swift/firebaseanalytics/api/reference/Classes/Analytics (오케스트레이터 조회)
+  - Crashlytics Apple(Swift) 참조, `Crashlytics.setCrashlyticsCollectionEnabled(_:)`: "When you set a value for this method, it persists across runs of the app. The value does not apply until the next run of the app." https://firebase.google.com/docs/reference/swift/firebasecrashlytics/api/reference/Classes/Crashlytics (실행자 조회)
+  - Crashlytics Android 참조, `FirebaseCrashlytics.setCrashlyticsCollectionEnabled`: "When set to false, the new value does not apply until the next run of the app." https://firebase.google.com/docs/reference/android/com/google/firebase/crashlytics/FirebaseCrashlytics (실행자 조회)
+  - FlutterFire `firebase_crashlytics` API 참조, `setCrashlyticsCollectionEnabled`: "When you set a value for this method, it persists across runs of the app." https://pub.dev/documentation/firebase_crashlytics/latest/firebase_crashlytics/FirebaseCrashlytics/setCrashlyticsCollectionEnabled.html (실행자 조회)
+- 사용자가 받아들인 권고의 조건을 사실로 옮긴다. Crashlytics는 끈 그 실행이 끝날 때까지 켜진 채이고, 다음 실행부터 꺼진다(위 Crashlytics 참조 두 곳). 그래서 데이터 목록과 원고에는 오류 보고가 끄는 즉시 멈춘다고 쓰지 않는다(Task 2·3). Analytics가 언제부터 멈추는지는 위 문서에 없으므로 따로 쓰지 않는다.
+- 처리방침에 쓰지 않는 확신 낮은 점: 앱 스위치 표시값(SharedPreferences)과 SDK 안에 유지되는 값은 따로 저장되어, 이론상 어긋날 수 있다.
+
+OK app item 3 marketing-switch rules-allow
+SRC item 3 lib/features/privacy/data/marketing_consent_repository.dart:67
+SRC item 3 firestore.rules:54
+SRC item 3 firestore.rules:398
+SRC item 3 lib/features/settings/presentation/app_settings_sections.dart:44
+
+- ③ 스위치를 바꾸면 `marketing_consent_setting_row.dart:70`이 `change(isAccepted: …)`를 부른다. 저장소의 트랜잭션은 `termsAccepted`가 맵일 때만 `termsAccepted.marketing` 하나를 update한다(`marketing_consent_repository.dart:64-69`).
+- 규칙: `clientKeys()`(48-50행)에 `termsAccepted`가 있다. update(398-402행)는 바뀐 키가 `clientKeys()` 안이고 `termsOk`(67-73행)를 지켜야 한다. `termsOk`는 `termsShape`(54-64행: 다섯 필드, `marketing is bool`, `acceptedAt <= request.time`)와 version 비감소(72행)다. `marketing`만 바꾸면 나머지 필드와 version이 그대로라 허용된다.
+- 이 스위치는 정식 회원에게만 보이고 둘러보기(익명)에서는 숨는다(`app_settings_sections.dart:44` `if (!isAnonymous)`). 바꾸는 데 성공하면 스낵바로 결과를 보인다(`MKT_NOTICE=added`, 07-07).
+
+OK app item 4 ga-adid=off ios-idfa=unreadable ios-min=15.6 tracking-desc=0 att-refs=0
+SRC item 4 android/app/src/main/AndroidManifest.xml:72
+SRC item 4 ios ios/Runner.xcodeproj/project.pbxproj:472
+
+- ④ Android: 매니페스트 72-73행 `google_analytics_adid_collection_enabled`의 값이 `false`다.
+- iOS (context 「iOS 광고 식별자 판정」, D-37):
+  - (1) `ios/` 아래 `IPHONEOS_DEPLOYMENT_TARGET` 줄은 12개이고 모두 `ios/Runner.xcodeproj/project.pbxproj`에 있다(첫 줄 472행). 값은 모두 숫자 15.6이고 xcconfig에는 없다. 가장 낮은 값 `ios-min`은 15.6이다.
+  - (2) `git grep -F NSUserTracking "$AW" -- ios/`의 종료 코드가 1이다(없음).
+  - (3) `ios/`·`lib/`·`packages/`·`pubspec.yaml`·`pubspec.lock`에서 ATT 식(`git grep -i -E`)의 종료 코드가 1이다(없음).
+  - 셋이 모두 참이라 `unreadable`이다. 광고 식별자 지원 모듈이 빌드에 연결되는지는 판정하지 않았다(D-37).
+
+OK app item 5 privacy-detail=site
+SRC item 5 lib/features/terms/presentation/app_terms_documents.dart:22
+SRC item 5 lib/features/onboarding/presentation/_widgets/terms_checkbox_group.dart:145
+
+- ⑤ 온보딩 약관 동의의 「개인정보처리방침」 행의 「상세 보기」가 `openTermsDocument(context, TermsType.privacy)`를 부른다(`terms_checkbox_group.dart:145`). 그 문서 주소는 `privacy: Uri.parse('https://runningpencil.com/privacy-policy/')`이다(`app_terms_documents.dart:22`). `terms_document_opener.dart`는 주소가 있으면 앱 안 브라우저 보기(`LaunchMode.inAppBrowserView`)로 열고, 주소가 없을 때만 앱 안 화면으로 간다.
+
+### 메뉴 이름 (ARB 글자 그대로)
+
+APP_MENU_ANALYTICS=설정 → 개인정보 → 분석 · 오류 정보 보내기
+APP_MENU_MARKETING=설정 → 개인정보 → 마케팅 정보 수신
+SRC menu settingsTitle lib/l10n/app_ko.arb:244
+SRC menu privacySettingSection lib/l10n/app_ko.arb:625
+SRC menu privacyAnalyticsToggle lib/l10n/app_ko.arb:626
+SRC menu privacyMarketingToggle lib/l10n/app_ko.arb:628
+
+- 설정 화면 제목은 `settingsTitle`(`settings_screen.dart:136` 앱 바), 묶음 제목은 `privacySettingSection`(`app_settings_sections.dart:41`)이다. 스위치 이름은 `privacyAnalyticsToggle`(`analytics_collection_setting_row.dart:54`)과 `privacyMarketingToggle`(`marketing_consent_setting_row.dart:49`)이다.
+- 경로 글자는 `AW`의 ARB 값을 프로그램으로 이어 만들었다. 가운뎃점(U+00B7)과 그 앞뒤 공백도 ARB 그대로다. 경로 꼴 「설정 → <구획> → <스위치 이름>」은 계획 action 3의 꼴이다.
+
+### D-32
+
+AGE_GENDER=excluded
+
+- ④가 `OK app item 4 ga-adid=off ios-idfa=unreadable …`이고, 줄 머리가 `G5_SIGNALS=`인 마지막 줄이 `off`(`## 07-05 콘솔 답`)다. 그래서 `excluded`다. 07-07의 `D32_ANSWER=not-needed`와도 맞는다. 실행자는 어느 쪽도 고르지 않았다.
+
+APP_FACTS=OK
+
+OK site-clean 07-08-t1 0d7a29c19215
+
+## 07-08 재기준
+
+07-08 Task 2. 데이터 목록을 `APP_WORK_HEAD`(`f2c86631410f`)로 재기준하고 결정 목록 N1·N4·N5를 고쳤다(D-10). 두 파일만 한 문서 커밋으로 남겼다.
+
+REBASE_CITES checked=41 fixed=34
+OK devjson same enabledAuthProviders=config/dev.json:18 emailDelivery=config/dev.json:19
+
+- 재확인: 「근거로 삼은 경로」 93개를 `while IFS= read -r` 루프로 배열에 담아 `git -C "$APP" diff --name-only 92e986c3 "$AW" -- <경로들>`을 돌렸다. 바뀐 근거 경로는 여섯이다: `android/app/src/main/AndroidManifest.xml`, `docs/guide.md`, `docs/kit-fork.md`, `ios/Runner/Info.plist`, `lib/features/settings/presentation/app_settings_sections.dart`, `lib/l10n/app_ko.arb`.
+- 인용 수: `checked`는 데이터 목록에서 이 여섯 파일을 `경로:행` 꼴로 가리킨 인용 수다. 인용마다 `92e986c3`의 그 행 묶음과 내용이 똑같은 줄 묶음을 `AW`에서 찾아 새 행 번호로 바꿨다. `fixed`는 행 번호가 달라진 인용 수이고, 나머지 7곳은 행 번호가 같았다. `docs/guide.md:2629`는 같은 명령 줄이 `AW`에 두 번(2630·2675행) 나온다. 앞뒤 글(「⑦ 확장 함수에 호출 권한을 준다」)이 같은 2630행으로 골랐다. 이번에 새로 더한 인용은 이 수에 넣지 않았다.
+- `config/dev.json`(앱이 추적하지 않는 로컬 파일, 재확인 규칙 4)을 직접 열어 두 키만 봤다. 값이 데이터 목록 인용과 같고 행도 18·19행 그대로다. 값은 여기에 옮기지 않았다.
+- 07-07에서 넘어온 사용자 말 「Kit rc.17 merge가 새 수집을 더하지 않음」을 `92e986c3..AW` 범위에서 확인했다. 그 merge(`4994a0be`)는 로그인 화면·시트가 로그인 이벤트를 앱 함수 `handleAppLoginEvent`로 넘기는 자리를 더했다. 그 함수의 본문은 비어 있다(`lib/features/auth/presentation/app_login_events.dart:15`). 같은 범위에서 `lib`·`functions/src`에 더해진 줄 가운데 `logEvent`·`setUserProperty`·`setUserId`·`setCustomKey`·`recordError`·`collection(` 같은 수집·쓰기 호출은 마케팅 스위치의 `users/{uid}` update(이미 있던 `termsAccepted.marketing`)와 분석 스위치의 SharedPreferences 키 하나뿐이다. 그래서 사용자 말은 코드와 맞는다.
+- 앱 작업 행 (계획 action 2):
+  - 구간 E Facebook SDK 행: 자동 이벤트 기록·광고 ID 수집 끔(Android 매니페스트·iOS Info.plist 키 false, Meta 대시보드 토글 끔, Phase 7 D-06)과 근거 행(매니페스트 64-68행, `Info.plist` 91-94행).
+  - Analytics·Crashlytics 행: 「수집을 끄는 스위치가 앱에 없음」을 「앱 설정 스위치로 끌 수 있음: 「`APP_MENU_ANALYTICS`」 (Phase 7 D-09)」로 고쳤다.
+  - Analytics 행에 광고 ID 수집 끔(D-32)과 D-37 문장(「광고 식별자 지원 모듈은 연결되지만 ATT 권한 요청이 없어 값을 받지 못함」, 최소 iOS 15.6)을 더했다. 근거 칸에 Task 1의 `SRC item 4` 두 곳(매니페스트 72-73행, `ios/Runner.xcodeproj/project.pbxproj:472`)을 더했다. 연령·성별·관심분야는 `AGE_GENDER=excluded`라 「수집하지 않음(Android 광고 ID 끔·iOS 광고 식별자 값 없음·Google 신호 꺼짐, D-32·D-37)」이다.
+  - Crashlytics 행과 표 아래 글머리에 「끄면 다음 실행부터 수집이 멈추고, 끈 그 실행 동안은 켜진 채임 (공식 문서)」를 적었다. 이것은 사용자가 받아들인 권고의 조건이다(`## 07-08 앱 사실` ②). 「끌 때 앱이 기기에 남은 미전송 오류 보고를 지움」(notifier 77행)도 적었다. Analytics가 언제부터 멈추는지는 문서에 없어 쓰지 않았다.
+  - 「끈 값은 SDK가 다음 실행에도 유지함」의 근거는 공식 문서와 사용자 결정 `accept-sdk`이다. 앱이 실행할 때 다시 부른다고 쓰지 않았다.
+  - 구간 A 약관 동의 행: 「마케팅 정보 수신은 앱 설정 「`APP_MENU_MARKETING`」에서 바꿀 수 있음 (Phase 7 D-08 …)」과 「온보딩 「상세 보기」는 사이트 처리방침을 엶 (D-33)」을 더했다. 스위치가 정식 회원에게만 보인다는 사실도 함께 적었다.
+  - 표 아래 Analytics·Crashlytics 글머리의 「호출은 … 어디에도 없습니다」 문장을 새 사실로 고쳤다. `setConsent`는 `AW`에도 없다(`git grep` 종료 코드 1).
+  - Facebook 글머리는 끄는 키와 대시보드 토글로 고쳤다. 끈 뒤의 실제 전송은 확인하지 않았다고 남겼다.
+  - 「확인할 것」 표: 「Facebook SDK 실제 전송」 행은 「앱에서 끔」(Events Manager 확인은 아님)으로 고쳤다. 「마케팅 푸시 발송 여부」 행은 「정함 (D-08)」으로 고치고, `AW`의 `functions/src`에 마케팅 발송 코드가 없다고 적었다. 두 행의 막는 단계는 「없음」이다.
+  - 구간 E 「기기 안 설정」 행에 분석 스위치 값(SharedPreferences, notifier 39행)을 더했다. 앱 작업이 더한 기기 안 키이고, 서버로 보내지 않는다(D-13: 처리 항목 아님).
+- 머리: 「기준 앱 커밋」을 `f2c86631` (2026-11-30)으로 바꾸고, 「재확인 규칙」 본문과 명령의 `92e986c3`을 새 기준으로 고쳤다. 지난 정정·재기준 기록의 `92e986c3`·`3afb2085`는 역사 기록이라 그대로 두었다. 「재기준 (Phase 7, D-10)」 글을 Phase 6 기록 아래에 더했다(`tools/course-editor/` 범위 밖, 07-RESEARCH 항목 14). 구간 I 끝의 행 번호 기준 문장도 새 기준으로 고쳤다(그 구간이 인용한 파일은 바뀌지 않음). 새 근거 경로 여섯을 「근거로 삼은 경로」 끝에 더했다.
+- 결정 목록: N1·N4·N5 성격 칸 끝의 「앱 반영 대기」를 「앱 반영됨 (앱 `f2c86631`)」로 고쳤다. 다른 행은 고치지 않았다.
+
+```
+git diff --cached --name-only → .planning/baseline/DATA-INVENTORY.md .planning/baseline/DECISIONS.md
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+```
+
+REBASE7_SHA=e5ffd52789c1
+
+OK site-clean 07-08-t2 e5ffd52789c1
+
+## 07-08 원고
+
+07-08 Task 3. 07-06 「원고 고치기 절차」로 원고의 마지막 게이트 표식 1을 채웠다. 고친 것은 스크래치 원고 `$W/draft/privacy-policy.html`뿐이고 사이트 커밋은 없다(D-28: 사이트 커밋은 07-10·07-11). 고치기 전 원고는 `$W/draft-pre-07-08.html`(`DRAFT3_OBJ` blob과 같음)에 남겼다.
+
+- (1) 데이터 목록에 이 사실이 들어간 커밋 `REBASE7_SHA`가 HEAD의 조상이다.
+- (2) 표식 1 네 자리를 채웠다. 메뉴 경로는 EVIDENCE `APP_MENU_ANALYTICS`·`APP_MENU_MARKETING`의 글자(`AW`의 ARB 값)를 프로그램으로 그대로 넣었다. 다른 문장은 바꾸지 않았다.
+  - 항목 표 이용 분석(Firebase Analytics) 행의 D-32 자리: `AGE_GENDER=excluded`이므로 표식째 지웠다(앞 공백 포함). 연령·성별·관심분야는 원고에 없다.
+  - `#auto-collection` 「거부 방법」: 「앱의 「`APP_MENU_ANALYTICS`」에서 끌 수 있습니다. 오류 보고(Firebase Crashlytics)는 끈 뒤 앱을 다음에 실행할 때부터 멈춥니다.」 둘째 문장은 아래 deviation이다.
+  - `#rights` 「마케팅 정보 수신 동의 철회」: 「앱의 「`APP_MENU_MARKETING`」」. 같은 목록의 다른 줄(「앱의 「설정 → 내 계정 → 회원탈퇴」」)과 같은 꼴이다.
+  - `#transfer` 국외 이전 거부 문단: 「앱 설정에서 끌 수 있습니다」를 「앱의 「`APP_MENU_ANALYTICS`」에서 끌 수 있습니다」로 고쳤다(계획 action 1 마지막 문장).
+- (3) 시험 객체는 HEAD(`REBASE7_SHA`) 위에 `mkobj`로 만들어 `refs/p7-scratch/07-08-draft4`에 붙였다(gc 방지, 푸시 안 함, 브랜치에는 없음). `build`가 `$W/draft`를 비우므로 빌드하기 전에 원고를 `$W/draft4-src.html`로 복사해 두었다가 빌드 뒤 되살렸다. 지금 스크래치 원고는 `DRAFT4_OBJ`의 blob과 같다. 객체가 HEAD와 다른 파일은 `privacy-policy/index.html` 하나다.
+- 판정 명령: `scripts/check-site.sh "$D4"`, `build draft "$D4"`, `bash "$W/p7-check.sh" "$W/draft/site/privacy-policy/index.html" "$W/draft/privacy-policy.html" draft`, `sect`로 뽑은 `auto-collection`·`rights`·`transfer`에서 메뉴 경로 고정 문자열 찾기. 화면은 `serve draft 4703` 뒤 `$W/pw`에서 `node p7-privacy.mjs http://127.0.0.1:4703 '' --shot "$W/cap/draft4"`로 판정하고 `stop draft`. 캡처 네 장은 `$W/cap/draft4/`에 있다. 로그는 `$W/t-07-08-check.log`, `$W/t-07-08-pw.log`이다.
+
+DRAFT4_OBJ=ae585c59ca65
+
+```
+OK rebase7 ancestor e5ffd52789c1
+check-site: 통과 (커밋 ae585c59ca65, jekyll 3.10.0)
+OK draft restored = DRAFT4 blob
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=0 date=2 gate-ids= src-gates=0 src-date=3 file-gates=0 file-date=3
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+skip pp D-31
+OK pp source values=0 refs=19
+PASS pp draft
+```
+
+OK draft4 gate-ids= date=2
+OK draft4 menu analytics
+OK draft4 menu marketing
+OK draft4 menu transfer-refusal
+
+- 게이트 표식이 0개다(`markers gates=0 gate-ids=`, 원본·출력 파일 모두 0). 남은 것은 날짜 표식뿐이다: 본문 2(시행 문장, 연혁 줄), front matter `updated`까지 원본 3. 날짜는 07-10이 채운다.
+
+```
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+```
+
+### 계획 글과 다르게 한 것 (deviation)
+
+- `#auto-collection` 「거부 방법」에 문장 하나를 더했다: 「오류 보고(Firebase Crashlytics)는 끈 뒤 앱을 다음에 실행할 때부터 멈춥니다.」 계획의 꼴은 「앱 <APP_MENU_ANALYTICS>에서 끌 수 있다」까지다. 하지만 사용자가 `accept-sdk`를 고를 때 받아들인 권고에 조건이 있었다: 오류 보고가 끄는 즉시 멈춘다고 쓰지 않고 사실대로 적는다(`## 07-08 앱 사실` ②). 이 문장은 데이터 목록 구간 E Crashlytics 행(`REBASE7_SHA`)의 「끄면 다음 실행부터 수집이 멈추고」와 공식 문서(Crashlytics Apple·Android 참조)에 기댄다. 표식 1 자리 안에서만 쓴 글이고, 그 밖의 문장은 바꾸지 않았다. Analytics가 언제부터 멈추는지는 문서에 없어 쓰지 않았다.
+- 원고 다른 자리(항목 표 「앱 설정에서 거부 가능」, 국외 이전 거부 문단 「끌 수 있습니다」)에는 끄는 즉시 멈춘다는 글이 없어 고치지 않았다.
+
+### 07-09 원고 승인 때 볼 것 (원고를 고치지 않음)
+
+- 「마케팅 정보 수신」 스위치는 정식 회원에게만 보이고 둘러보기(익명)에서는 숨는다(데이터 목록 구간 A). 원고의 철회 경로 줄은 메뉴 경로만 적었다. 둘러보기 이용자에게 이 줄이 어떻게 읽히는지 사람이 본다.
+- 「분석 · 오류 정보 보내기」의 가운뎃점과 그 앞뒤 공백은 앱 ARB 글자 그대로다. 원고의 다른 가운뎃점(「설치·운영」)은 붙여 쓴다. 메뉴 이름은 다듬지 않는다(계획 prohibitions).
+- `lib/l10n/app_ko.arb`는 `AW` 뒤 앱 HEAD에서 바뀌었다(`## 07-08 앱 사실` drift 줄). 메뉴 이름이 바뀌었는지는 `AW` 밖이라 보지 않았다. 게시 전에 앱 쪽에서 메뉴 이름이 바뀌면 재기준이 다시 필요하다.
+
+OK site-clean 07-08-t3 e5ffd52789c1
