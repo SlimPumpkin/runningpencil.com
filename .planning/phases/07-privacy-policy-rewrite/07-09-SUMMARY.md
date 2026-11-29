@@ -209,3 +209,12 @@ None. 승인 답은 이 실행 전에 받았다.
 ---
 *Phase: 07-privacy-policy-rewrite*
 *Completed: 2026-11-30*
+
+## Self-Check: PASSED
+
+- FOUND: `07-09-SUMMARY.md`, `07-EVIDENCE.md`의 `## 07-09 후보`·`## 07-09 변형`·`## 07-09 승인`
+- FOUND: `991a84a`(Task 1 기록), `86bb3ca`(Task 2 기록), `66ae86e`(승인 기록·SUMMARY 문서 커밋)
+- FOUND: `refs/p7-scratch/approved` = `refs/p7-scratch/07-09-cand` = `ced8ce9d1b67`, 그 `privacy-policy/index.html` blob = `DRAFT_APPROVED`
+- Task 1~3 verify 다시 돌림: 모두 exit 0 (`$W/draft/`는 다시 빌드하지 않음)
+- 계획 동안 사이트 파일을 고친 커밋 없음: `git diff --name-only 918d2b4 HEAD -- . ':(exclude).planning'` 빈 출력
+- 요구 사항 PRIV-01·PRIV-06·PRIV-07·PRIV-10·BIZ-06은 뒤 계획도 선언하므로 `requirements.ready-ids`가 모두 blocked였고, 완료로 표시하지 않음

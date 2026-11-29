@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-08-PLAN.md
-last_updated: "2026-11-29T21:43:35.452Z"
+stopped_at: Completed 07-09-PLAN.md
+last_updated: "2026-11-29T22:51:54.572Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: d6c40ae5ce2f95ef23cb92114321f32924fc1ada
+state_head: 66ae86e6891368e89f104ec169707683fd1d9918
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 78
+  completed_plans: 79
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 9 of 14
+Plan: 10 of 14
 Status: Ready to execute
 Last activity: 2026-11-30 — Phase 07 execution started
 
@@ -139,6 +139,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P06 | 42min | 3 tasks | 4 files |
 | Phase 07 P07 | 1d 17h | 2 tasks | 4 files |
 | Phase 07 P08 | 56 min | 3 tasks | 3 files |
+| Phase 07 P09 | 52min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -316,6 +317,8 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-07 (사용자): D-07 앱 작업 보고 APP_WORK_HEAD=f2c86631410f, Meta 대시보드 자동 이벤트 로깅 off, 마케팅 수신 결과·날짜 스낵바 추가(MKT_NOTICE=added), D32_ANSWER=not-needed. 코드 판정은 07-08
 - [Phase 07]: 07-08: 앱 작업 ②의 「다음 실행에도 유지」는 SDK 유지로 충족 (사용자 결정 accept-sdk, 2026-11-30). Crashlytics 끄기는 다음 실행부터 적용으로 적고 즉시 멈춘다고 쓰지 않음
 - [Phase 07]: 07-08: AGE_GENDER=excluded (④ OK, 마지막 G5_SIGNALS=off). 데이터 목록 기준 앱 커밋 f2c86631 (REBASE7_SHA e5ffd52789c1), 원고 게이트 표식 0 (DRAFT4_OBJ ae585c59ca65)
+- [Phase 07]: 07-09: 처리방침 원고 글·표와 공개 앵커 17개를 사용자가 approve함 (DRAFT_APPROVED=d35e064c144a, refs/p7-scratch/approved). 오케스트레이터 의견은 질문 밖 구획, 실행자는 고르지 않음
+- [Phase 07]: 07-09: 둘러보기(익명) 계정 보유 기간 공백(#retention·#transfer·#rights)은 승인 전에 보였고 열린 항목으로 넘김 (prod 생성 때 / Phase 10). 07-10은 날짜 표식 세 곳과 D-31 표기 차이를 맞춘다
 
 ### Pending Todos
 
@@ -372,6 +375,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-29T21:43:34.710Z
-Stopped at: Completed 07-08-PLAN.md
+Last session: 2026-11-29T22:51:53.817Z
+Stopped at: Completed 07-09-PLAN.md
 Resume file: None
