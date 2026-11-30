@@ -46,11 +46,11 @@
 - [ ] 개인정보처리방침을 앱의 실제 동작 기준으로 다시 쓴다. 넣을 것: 소셜 6곳에서 받는 항목, 기록 중 GPS 궤적(백그라운드 포함), Firebase 서비스(Auth·Firestore·Storage·Functions·Analytics·Crashlytics·FCM·App Check·Remote Config), 네이버 지도·검색 API, 자체 경로 라우터, 처리 위탁·국외 이전 여부, 개인정보 보호책임자와 연락처
 - [ ] 이용약관을 앱의 실제 동작과 사업자 정보 기준으로 다시 쓴다
 - [ ] 「위치기반서비스 이용약관」 페이지를 게시한다 (위치정보법 제12조①). 신고·등록 대상 여부는 법률 확인으로 범위를 조정한다
-- [ ] 사이트·법적 문서에서 출시 시점 앱에 없는 기능(포인트·굿즈·배송지·코스북)을 제거한다 (랜딩은 Phase 4, 삭제 안내는 Phase 6에서 끝남. 처리방침·약관 본문은 Phase 7·8)
+- [ ] 사이트·법적 문서에서 출시 시점 앱에 없는 기능(포인트·굿즈·배송지·코스북)을 제거한다 (랜딩은 Phase 4, 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 끝남. 약관 본문은 Phase 8)
 - [ ] 처리방침·약관·삭제 안내·지원 페이지의 영문판을 제공한다
 
 **사업자 표시**
-- [ ] 처리방침·위치약관의 사업자 정보와 연락처도 `_data/company.yml` 한 곳에서 읽는다 (BIZ-06·BIZ-07, Phase 7·8. 삭제 안내 BIZ-05는 Phase 6에서 끝남)
+- [ ] 처리방침·위치약관의 사업자 정보와 연락처도 `_data/company.yml` 한 곳에서 읽는다 (처리방침은 Phase 7에서 끝남(BIZ-06). 위치약관 BIZ-07은 Phase 8. 삭제 안내 BIZ-05는 Phase 6에서 끝남)
 
 **외부 인수 (사용자 확인)**
 - [ ] 6개 제공자의 프로덕션 심사·비즈앱 전환이 통과됐음을 사용자가 확인한다. 사이트만으로는 검증할 수 없으므로 단계별 성공 기준에는 넣지 않고 마일스톤 인수 항목으로만 둔다
@@ -67,7 +67,7 @@
 
 ## Context
 
-- **현재 사이트**: GitHub Pages 내장 Jekyll(3.10.0)이 배포할 때 조립하는 정적 4페이지(`index.html`, `privacy-policy/`, `terms/`, `data-deletion/`). 공통 블록은 `_includes` 네 개(head 링크·「공통」 CSS·헤더·푸터)에 한 벌씩 있고, 법적 3종의 틀은 `_layouts/legal.html` 하나입니다 (Phase 2, 2026-11-16). 랜딩은 순수 CSS와 인라인 JS이고, 법적 페이지는 외부 스크립트 없이 정적 CSS(`_includes/css/legal.css`, 레이아웃에 인라인)로 그립니다 (Phase 3, 2026-11-17). 랜딩 소개 문구에서 출시 범위 밖 기능을 지웠고, 「달려 보기」와 「출시 안내」 사이에 「실제 앱 화면」 구간(앱 화면 캡처 WebP 세 장, 「출시 준비 중」 딱지, 「지도 © NAVER Corp.」)을 더했습니다. 그림은 인라인 SVG이고 예외는 `images/app/` 캡처뿐입니다 (Phase 4, 2026-11-19). 모든 페이지 푸터에 사업자 정보와 지원 이메일이 있고 값은 `_data/company.yml` 한 곳에서 나옵니다. 다섯 번째 페이지 `/support/`(고객 지원)가 생겼습니다 (Phase 5, 2026-11-19). `/data-deletion/`은 데이터 목록 기준으로 다시 썼고 검색 제외·임시 표시가 없습니다. 처리방침·약관에는 아직 둘 다 있습니다 (Phase 6, 2026-11-27). 상세는 `.planning/codebase/`(ARCHITECTURE·STACK·CONCERNS 등) 참고.
+- **현재 사이트**: GitHub Pages 내장 Jekyll(3.10.0)이 배포할 때 조립하는 정적 4페이지(`index.html`, `privacy-policy/`, `terms/`, `data-deletion/`). 공통 블록은 `_includes` 네 개(head 링크·「공통」 CSS·헤더·푸터)에 한 벌씩 있고, 법적 3종의 틀은 `_layouts/legal.html` 하나입니다 (Phase 2, 2026-11-16). 랜딩은 순수 CSS와 인라인 JS이고, 법적 페이지는 외부 스크립트 없이 정적 CSS(`_includes/css/legal.css`, 레이아웃에 인라인)로 그립니다 (Phase 3, 2026-11-17). 랜딩 소개 문구에서 출시 범위 밖 기능을 지웠고, 「달려 보기」와 「출시 안내」 사이에 「실제 앱 화면」 구간(앱 화면 캡처 WebP 세 장, 「출시 준비 중」 딱지, 「지도 © NAVER Corp.」)을 더했습니다. 그림은 인라인 SVG이고 예외는 `images/app/` 캡처뿐입니다 (Phase 4, 2026-11-19). 모든 페이지 푸터에 사업자 정보와 지원 이메일이 있고 값은 `_data/company.yml` 한 곳에서 나옵니다. 다섯 번째 페이지 `/support/`(고객 지원)가 생겼습니다 (Phase 5, 2026-11-19). `/data-deletion/`은 데이터 목록 기준으로 다시 썼고 검색 제외·임시 표시가 없습니다 (Phase 6, 2026-11-27). `/privacy-policy/`도 데이터 목록 기준으로 다시 써 목차와 공개 앵커 17개를 두었고, 보호책임자·위치정보관리책임자와 연락처는 `_data/company.yml`에서 읽으며 검색 제외·임시 표시가 없습니다. 개정하면 이전 버전을 `/privacy-policy/<시행일>/`에 보관합니다. 약관에는 검색 제외·임시 표시가 아직 있습니다 (Phase 7, 2026-11-30). 상세는 `.planning/codebase/`(ARCHITECTURE·STACK·CONCERNS 등) 참고.
 - **앱 저장소**: `~/dv/woody/running_pencil` (Flutter + Firebase). 개인정보처리방침의 근거는 여기서 가져옵니다.
   - 소셜 로그인: `kakao_flutter_sdk_user`, `naver_login_flutter`, `google_sign_in`, Apple(`flutter_web_auth_2`/Firebase Auth), `flutter_facebook_auth`, `flutter_line_sdk`, 그리고 익명 로그인(둘러보기만)
   - Firebase: Auth·Firestore·Storage·Functions·Analytics·Crashlytics·Messaging·App Check·Remote Config
@@ -99,16 +99,16 @@
 | 이번 마일스톤은 1단계(티저 유지 + 심사 대응)만 | 오픈 후 실데이터 사이트는 앱 출시에 달려 있음 | — Pending |
 | 오픈 후 웹 연동은 「로그인 없는 공개 데이터 보기」로 한정 | 웹 로그인·편집 없이 평점·인기 코스·명예의 전당·리뷰만 보여 줌 (다음 마일스톤 전제) | — Pending |
 | 소셜 로그인 6곳 모두 대응 (Facebook·LINE 포함) | 앱 코드와 앱의 결정 D-15가 6개를 켬 | — Pending |
-| 전용 지원 이메일 공개 — 기존 「연락처 미표시」 방침을 뒤집음 | Google Play 웹 삭제 요청, App Store 1.5, 처리방침의 보호책임자 연락처에 연락 수단이 필요함 | ✓ Phase 5 (이메일 게이트 2026-11-19 통과 뒤 푸터·`/support/`에 공개). 삭제 안내는 Phase 6, 처리방침·약관은 Phase 7·8 |
+| 전용 지원 이메일 공개 — 기존 「연락처 미표시」 방침을 뒤집음 | Google Play 웹 삭제 요청, App Store 1.5, 처리방침의 보호책임자 연락처에 연락 수단이 필요함 | ✓ Phase 5 (이메일 게이트 2026-11-19 통과 뒤 푸터·`/support/`에 공개). 삭제 안내는 Phase 6, 처리방침은 Phase 7(보호책임자·위치정보관리책임자 연락처, check-site 9번이 지킴). 약관은 Phase 8 |
 | 지원 메일은 Google Workspace 사용자 별칭 도메인으로 받고 지원 주소에서 답장 (U12 결정, 2026-11-14) | 슬림펌킨 업무 메일이 Google Workspace라 제3자 전달 서비스 없이 `runningpencil.com` 주소를 받고 그 주소로 답장할 수 있음. 답장 도메인에 DKIM을 걸어 Phase 10의 Apple 릴레이 답장에 씀 | ✓ Phase 5 (수신 4/4, 보내기 설정 확인. UAT 2026-11-20). DKIM은 Phase 10 |
 | 푸터에 사업자 정보 전부 표시 | 카카오 비즈앱 심사의 사업자-서비스 관계 확인, 국내 서비스 관행 | ✓ Phase 5 (사업자등록증 대조 UAT 2026-11-20). 영문 표기는 Phase 9 |
 | 한국어 + 영어 제공 — 기존 `ko` 전용 방침을 뒤집음 | Google·Facebook·Apple·LINE 심사자가 읽을 수 있어야 함 | — Pending |
 | 영문 서비스명은 `RunningPencil` — 기존 「RunningPencil 쓰지 않음」 방침을 뒤집음 | 영문판과 Google·Meta·LINE·스토어 콘솔에서 같은 이름을 써야 함 (요구사항 단계에서 결정) | — Pending |
-| 출시 시점 앱에 없는 포인트·굿즈·배송지·코스북을 사이트·법적 문서·`CLAUDE.md`에서 제거 | 앱 REQUIREMENTS는 포인트 리워드를 Out of Scope, 코스북을 나중 단계로 둠. 심사는 사이트와 앱이 일치하는지 봄 (U10) | ◐ 랜딩은 Phase 4, 삭제 안내는 Phase 6에서 제거(check-site 6번이 두 출력을 지킴). 처리방침·약관 본문은 Phase 7·8 |
+| 출시 시점 앱에 없는 포인트·굿즈·배송지·코스북을 사이트·법적 문서·`CLAUDE.md`에서 제거 | 앱 REQUIREMENTS는 포인트 리워드를 Out of Scope, 코스북을 나중 단계로 둠. 심사는 사이트와 앱이 일치하는지 봄 (U10) | ◐ 랜딩은 Phase 4, 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 제거(check-site 6번이 세 출력을 지킴). 약관 본문은 Phase 8 |
 | 랜딩 앱 화면 캡처 ③ 완주 결과는 앱의 뱃지 창이 NAVER 로고를 덮은 원본 그대로 쓰고, run·badge의 상태 표시줄 차이도 받아들임. 우리 쪽에서 로고를 원본보다 더 자르거나 덮지 않는 조건은 유지 (Phase 4 D-18·D-20, 2026-11-18 사용자 예외) | 출시 범위 화면을 지금 앱에서 그대로 보여 주는 것이 우선. NAVER 지도 SDK 가이드의 위험은 사용자가 듣고 받아들임 | ✓ Phase 4. 앱에서 로고나 뱃지 창 위치를 고치면 ③만 다시 찍어 교체 |
 | 출시 전 표시는 「출시 준비 중」을 그대로 쓰고 출시 시기는 적지 않음 (Phase 4 D-08·D-09) | 앱 일정이 유동적이라 지난 날짜가 남으면 방치된 사이트처럼 보임 | ✓ Phase 4 |
 | 전화번호는 이번에 공개하지 않고 칸만 마련 | App Store Support URL 원문과 PIPA·위치정보법이 「전화번호 등 연락처」를 예로 듦. 법률 확인이나 심사에서 요구하면 값만 넣어 바로 표시 (U1) | ✓ Phase 5 칸 마련(`phone` 빈 값, 넣으면 푸터·지원 페이지에 바로 표시). 처리방침·위치약관 연결은 BIZ-06·BIZ-07 |
-| 법적 페이지 `noindex` 해제, 「임시 게시본」 문구 삭제 | Apple 2.1(a)·네이버 4.1이 미완성 사이트로 반려할 소지 | ◐ 삭제 안내는 Phase 6 재작성 커밋에서 지움(check-site 8번이 지킴). 처리방침·약관은 Phase 7·8 |
+| 법적 페이지 `noindex` 해제, 「임시 게시본」 문구 삭제 | Apple 2.1(a)·네이버 4.1이 미완성 사이트로 반려할 소지 | ◐ 삭제 안내는 Phase 6(check-site 8번이 지킴), 처리방침은 Phase 7(check-site 9번이 지킴) 재작성 커밋에서 지움. 약관은 Phase 8 |
 | `/support/` 지원 페이지 신설 | App Store Support URL용 전용 페이지가 심사자에게 가장 분명함 | ✓ Phase 5 |
 | 법적 본문은 앱 실제 동작 기준 초안, 법률 검토는 출시 전에 따로 | 현재 임시 게시본은 앱 실제 범위와 맞지 않음 | — Pending |
 | 위치기반서비스 이용약관 페이지를 기본으로 포함, 범위만 법률 확인으로 조정. 경로는 `/location-terms/`로 확정 (D-15) | 조사 결과 위치정보법 제12조①이 이용약관 공개 의무를 둠. 신고(제9조)인지 등록(제5조)인지는 법률 확인 필요 (U2) | — Pending |
@@ -124,6 +124,11 @@
 | 삭제 안내 소개 문단의 개발자 이름은 `_data/company.yml`의 `store_developer_name` 한 곳에서 읽고, 값은 `.planning`·커밋 메시지에 적지 않음 (Phase 6 D-18·D-02) | Google Play 계정 삭제 정책이 스토어에 표시된 앱 이름이나 개발자 이름을 요구함. 저장소가 공개라 값은 키 이름으로만 가리킴 | ✓ Phase 6. UAT(2026-11-27)에서 Play Console 「개발자 이름」과 Apple Developer 「법인명」(조직 계정은 이 이름이 App Store 판매자 이름으로 나감, Apple 문서)이 값과 같음을 확인. 두 스토어 공개 페이지는 앱 등록 전이라 Phase 10·출시 때 다시 봄 |
 | 남는 데이터의 기간은 prod 사실이 아니라 상한 약속으로 씀(「삭제 뒤 최대 7일」, 「최대 30일」 등, Phase 6 D-33 ② proposal). 공개 코스는 「서비스를 운영하는 동안」 남고 탈퇴한 사람의 공개 코스를 지우는 경로는 약속하지 않음(D-39) | prod 프로젝트가 아직 없어 값을 잴 수 없음. 약속이 참이 되려면 prod 전제(데이터 목록 「prod 전제 (Phase 6 D-42)」 다섯과 추가 전제 다섯)를 지켜야 함 | ✓ Phase 6. prod를 만들 때 전제를 확인 |
 | 위치정보 확인자료는 6개월 보관, 동의 철회·탈퇴 때 지체 없이 파기 (2026-11-26 사용자 결정, 법률 확인 전 초안) | 고시 제6조⑤의 하한과 위치정보법 제24조④. 앱은 184일 TTL과 세 파기 경로로 구현함 | ✓ Phase 6 (앱 기준 커밋 `92e986c3`에서 확인, UAT 4번) |
+| 개인정보 보호책임자와 위치정보관리책임자는 대표자로 적고, 성명은 `representative` 키를 다시 씀(새 키 없음). 연락처는 `support_email`·`phone` (Phase 7 D-01·D-03·D-30) | 사용자 결정. 사실값 슬롯을 한 곳으로 유지하고, 다른 사람을 지정하면 그때 새 키를 더함. 값은 `.planning`·커밋 메시지에 적지 않음 | ✓ Phase 7 (`#officer`·`#location`, 값이 있을 때만 그림. check-site 9번이 두 줄과 mailto를 지킴) |
+| 법적 문서를 개정하면 그때의 현행본을 `/privacy-policy/<시행일>/`처럼 `/<문서 경로>/<시행일>/`에 보관함. 보관본은 `noindex`와 「이전 버전」 안내, 시행일은 게시(푸시)하는 날, 변경 전·후 비교 공개. 첫 시행본 이전 임시 게시본은 보관하지 않음 (Phase 7 D-16·D-17·D-18·D-19·D-36) | ROADMAP Phase 7 성공 기준 5, 표준 개인정보 보호지침 제21조, 작성지침 2026.4 §24. 임시 게시본은 적용받은 이용자가 없고 남기면 U10 문장이 공개 URL에 다시 생김. §24의 이전 버전 공개 요구와 D-18의 차이는 비차단 위험으로 기록 | ✓ Phase 7 규칙을 두 `CLAUDE.md`와 CONVENTIONS에 적음. 보관본 폴더와 비교의 모양은 첫 개정 때. 약관(Phase 8)·영문판(Phase 9)도 같은 꼴 |
+| 처리방침 앵커 17개(`#contents` … `#history`)는 공개 뒤 바꾸지 않음. 본문 안 조항 참조는 번호 대신 앵커 링크 (Phase 7 D-22·D-23) | Phase 9 영문판과 Phase 10 콘솔이 같은 이름을 씀. 번호가 바뀌어도 링크가 깨지지 않음 | ✓ Phase 7 (07-09 원고 승인 때 목록을 사용자에게 보이고 승인받음) |
+| prod는 dev와 같은 서울 리전(`asia-northeast3`)으로 만들고, 메일은 Firebase Authentication 기본 발송(SMTP 수탁자 없음)이라는 전제로 처리방침을 씀 (Phase 7 D-11) | prod 프로젝트가 아직 없어 처리 위치를 잴 수 없음. 전제가 바뀌면 처리 위탁·국외 이전 조항을 개정 절차로 고침 | ✓ Phase 7. prod를 만들 때 전제를 확인 |
+| 국외 이전 국가는 Google 데이터센터 공식 페이지에 있는 운영 중인 나라를 모두 조회일과 함께 적고 그 페이지를 링크함. 「미국 등」으로 줄이지 않음 (Phase 7 D-31) | 작성지침 2026.4 §10이 복수 국가를 모두 적으라고 하고 「~등」 축약을 잘못된 사례로 듦 | ✓ Phase 7 (게시 직전 재조회, D-28 ⑩). 목록이 바뀌면 개정 절차로 고침 |
 
 ## Evolution
 
@@ -143,4 +148,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-27 after Phase 6 (데이터 삭제 안내 재작성, UAT 6/6 통과)*
+*Last updated: 2026-11-30 during Phase 7 (개인정보처리방침 재작성, 07-13 문서 갱신)*

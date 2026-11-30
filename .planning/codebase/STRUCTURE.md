@@ -12,7 +12,7 @@ last_mapped_at: 2026-11-14
 runningpencil.com/
 ├── index.html                 # 티저 랜딩 (622줄: front matter `layout: none` + include 네 줄 + 랜딩 전용 CSS + SVG defs + 마크업 + 인라인 JS)
 ├── privacy-policy/
-│   └── index.html             # 개인정보처리방침 (front matter + 카드 본문, noindex)
+│   └── index.html             # 개인정보처리방침 (front matter + 카드 본문, 앵커 17개, noindex 없음)
 ├── terms/
 │   └── index.html             # 서비스 이용약관 (front matter + 카드 본문, noindex)
 ├── data-deletion/
