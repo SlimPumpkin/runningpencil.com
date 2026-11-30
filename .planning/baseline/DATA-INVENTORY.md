@@ -418,14 +418,14 @@ Phase 7 D-11에 따른 추가 전제:
 | 라우터 VM zone | Claude (사용자 재로그인 뒤, 01-08 계획) | 확인함 (2026-11-15). `gcloud compute instances list` | Phase 7 |
 | 배포된 함수 리전, Trigger Email 확장 설치 여부 | Claude (사용자 재로그인 뒤, 01-08 계획) | 확인함 (2026-11-15). `gcloud functions list`, `firebase ext:list` | Phase 7 |
 | Cloud Logging 보존 기간 | Claude (사용자 재로그인 뒤, 01-08 계획) | 확인함 (2026-11-15). `gcloud logging buckets list` | Phase 7 |
-| Analytics 데이터 보관 설정 | 사용자 (절차서 작업 12) | Google Analytics > 관리 > 데이터 설정 > 데이터 보관 | Phase 6, Phase 7 |
+| Analytics 데이터 보관 설정 | 사용자 (절차서 작업 12) | 확인함 (2026-11-30, Phase 7 UAT 3, dev 속성. 사용자가 Google Analytics > 관리 > 데이터 수집 및 수정 > 데이터 보관 화면을 캡처로 전함): 이벤트 데이터 2개월, 사용자 데이터 14개월, 새 사용자 활동 발생 시 재설정 켜짐. prod 속성은 새로 만들므로 다시 확인 | prod 속성 생성 때, Phase 10 |
 | 제공자별 동의항목 필수/선택 | 사용자 (절차서 작업 12) | 확인함 (2026-11-28, 07-05). 값마다 콘솔에서 읽은 것인지 사용자가 고른 것인지는 구간 B 「필수/선택」 칸 괄호에 적음. 운영 프로젝트·출시 때 다시 확인 | Phase 7, Phase 10 |
 | 네이버 지도 SDK가 보내는 항목 | 사용자·약관 확인 (결정 목록 U8) | 확인하지 못함 (2026-11-28, 07-05, `NCP_SDK_ITEMS=unknown`). 사용자 지시 「확인된 것만 쓰자」로 처리방침에 쓰지 않음 (구간 D) | Phase 7, Phase 8 |
 | Facebook SDK 실제 전송 | 사용자 (절차서 작업 12, 결정 목록 N1) | 앱에서 끔 (2026-11-30, 07-08): 앱 커밋 `f2c86631`의 Android 매니페스트·iOS `Info.plist` 키 false, Meta 앱 대시보드 자동 이벤트 로깅 끔(사용자 보고 2026-11-28). 끈 뒤 Events Manager로 전송이 없음을 본 것은 아님. 처리방침은 Meta로의 전송을 적지 않음 (Phase 7 D-06) | 없음 |
 | 마케팅 푸시 발송 여부 | 사용자 (절차서 작업 12, 결정 목록 N4) | 정함 (Phase 7 D-08): 처리방침에 선택 동의 목적으로 적음. 앱 커밋 `f2c86631`에 수신 스위치가 있음(구간 A). 그 커밋의 `functions/src`에 마케팅 발송 코드는 없음 (`marketing` 검색에 걸린 것은 약관 동의 기록 처리뿐, 2026-11-30) | 없음 |
 | 익명 사용자의 탈퇴 경로 | 사용자 (절차서 작업 12, 결정 목록 N3) | 확인함 (Phase 6 연구, 기준 커밋 코드): 익명 사용자는 회원탈퇴에 갈 수 없음 (`auth_guard.dart:265-269`) | Phase 6, Phase 7 |
 | 「### prod 전제 (Phase 6 D-42)」 절의 항목 전부 (번호 다섯과 D-33 ② 추가 전제. 해시 `rate_limits`·확인자료 TTL, 탈퇴 정리 권한, 운영자 도구 준비, 익명 자동 정리 포함. 항목은 그 절에만 있고 이 표에 옮겨 적지 않음) | 사용자 | 그 절의 항목마다 prod 설정을 확인 | prod 생성 때, Phase 10 |
-| Analytics 속성이 360이 아니고 BigQuery 내보내기가 꺼져 있음 (삭제 안내 「최대 14개월」의 전제, Phase 6 D-24) | 사용자 (절차서 작업 12) | 작업 12의 1번 화면 (Google Analytics > 관리 > 데이터 설정) | Phase 7 |
+| Analytics 속성이 360이 아니고 BigQuery 내보내기가 꺼져 있음 (삭제 안내 「최대 14개월」의 전제, Phase 6 D-24) | 사용자 (절차서 작업 12) | 확인함 (2026-11-30, Phase 7 UAT 3, dev 속성. 사용자가 콘솔에서 읽어 전함): 이벤트 데이터 보관 선택지가 2개월·14개월뿐(표준 속성, 360 아님), 관리 > 제품 링크 > BigQuery 링크 없음. prod 속성은 새로 만들므로 다시 확인 | prod 속성 생성 때, Phase 10 |
 | Firebase Authentication 사용자 에이전트의 보존 기간 (구간 H) | Claude·사용자 (07-05 요청서) | Firebase 공식 문서 갱신 확인 또는 Firebase 지원 문의 | Phase 7 (처리방침 보유 기간 문장) |
 | Firestore·Storage에 App Check 강제 여부 (구간 I (다)) | 사용자 | Firebase 콘솔 App Check 화면의 제품별 적용 상태 | 없음 (처리방침 표현은 서버 함수 호출 범위로만 씀) |
 | Firebase Authentication 비밀번호 보관 방식 (구간 I (사)) | Claude | Firebase 공식 문서 | 없음 (처리방침 표현은 「Firebase Authentication이 보관」까지만 씀) |

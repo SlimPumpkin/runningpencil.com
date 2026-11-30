@@ -45,6 +45,11 @@ covered_files:
 covered_digest: "v4:sha256:473538263dbd880979835ac3452f82be408f462b2e1cccae9d7dae66ff26e693"
 behavior_unverified: 0
 overrides_applied: 0
+overrides:
+  - must_have: "처리 항목과 목적·보유 기간·파기 절차가 데이터 목록과 항목 단위로 일치"
+    reason: "둘러보기 계정·Auth 사용자 에이전트·라우터 접속 기록 보유 기간은 데이터 목록이 미확인으로 적어 처리방침이 쓸 수 없음. 07-09 승인 때 알고 받아들였고, 2026-11-30 UAT 3에서 앱 지인 배포 전 처리방침 개정 단계(Phase 8 뒤 끼워 넣는 단계, UAT 2)로 넘김"
+    accepted_by: "Woody Moon"
+    accepted_at: "2026-11-30T06:34:34Z"
 decision_coverage:
   honored: 37
   total: 37
