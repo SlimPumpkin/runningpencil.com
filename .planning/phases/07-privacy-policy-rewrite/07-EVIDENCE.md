@@ -2622,3 +2622,67 @@ PASS deletion
 LIVE_DD=OK
 
 OK site-clean 07-11-t3 e95432b9c76b
+
+## 07-12 점검
+
+- 작업 위치: 메인 체크아웃 `main`. 바탕 HEAD `4fc031270d80`(07-11 문서 커밋 뒤, `LIVE_PP=OK`·`LIVE_DD=OK` 뒤).
+- 스크래치 재확인: `$W/lib.sh` 함수 열넷(보조 `_yvals` 따로), Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh` 있음, `$W/base/TREE`가 `BASE_SHA` 트리와 같음. REGEN 없음.
+- 1. `scripts/check-site.sh` 고침: 머리 주석 「아홉 가지」, 6번 설명과 루프 대상에 `privacy-policy/index.html`, 6번 구획 주석 「약관은 Phase 8이 다시 쓴 뒤 더한다」, 8번 뒤에 `# ── 9. 처리방침 본문 (보호책임자·연락처, 검색 제외·임시 표시 없음, Phase 7) ──`(변수 `pp`·`pp_body`·`pp_rc`, 본문 블록 awk, mailto·「개인정보 보호책임자: 」·「위치정보관리책임자: 」는 본문 블록에서, 검색 제외·임시 표시는 파일 전체에서, 종료 코드 2 이상은 실패).
+- 2. 양성: 후보 사본 `$W/neg9/check-site.cand.sh`로 HEAD 점검.
+
+OK guard9 main pass
+check-site: 통과 (커밋 4fc031270d80, jekyll 3.10.0)
+OK bash32 main pass (/bin/bash 3.2.57로 같은 HEAD 통과)
+
+- 3. 음성 시험 객체 다섯(`mkobj HEAD …`, 원본 `$W/neg9/`). 같은 사본으로 점검, 종료 코드 1과 기대 문구를 함께 봄.
+
+NEG9_ROBOTS=e447d385537f
+OK guard9 robots rejected
+check-site: 처리방침에 검색 제외(noindex)가 남아 있습니다: /privacy-policy/ (U14)
+NEG9_TEMP=3796a3f60e39
+OK guard9 temp rejected
+check-site: 처리방침에 임시 표시가 남아 있습니다: /privacy-policy/ (U14)
+NEG9_REP=9c0e1f898a6f
+OK guard9 rep rejected
+check-site: 처리방침 본문에 개인정보 보호책임자 줄이 없습니다: /privacy-policy/ (PRIV-07, D-03)
+check-site: 처리방침 본문에 위치정보관리책임자 줄이 없습니다: /privacy-policy/ (D-30)
+NEG9_MAIL=e4c4f66dc761
+OK guard9 mail rejected
+check-site: 처리방침 본문에 지원 이메일 경로(mailto)가 없습니다: /privacy-policy/ (BIZ-06)
+- 참고: mail 객체는 7번(지원 페이지 mailto)과 8번(삭제 안내 mailto)에도 함께 걸려 모두 3건이다.
+NEG9_U10=9d2468265942
+OK guard9 u10 rejected
+check-site: 출시 범위 밖 기능 이름이 있습니다: /privacy-policy/index.html 1곳 (포인트·굿즈·코스북·배송지·전자상거래, U10)
+
+- 4. build 커밋: `scripts/check-site.sh` 한 파일(`git diff --cached --name-only`가 그 한 줄), `git commit -F`, 트레일러 있음. 푸시는 07-14.
+
+B1_SHA=28520f62d05e
+GUARD9=OK
+
+OK site-clean 07-12-t1 28520f62d05e
+
+## 07-12 훅
+
+- 작업 위치: 메인 체크아웃 `main`. 아무것도 푸시하지 않았고 `.githooks/pre-push`에 표준 입력만 주었다(`refs/heads/main <SHA> refs/heads/main <origin/main>`). 훅 출력은 `2>&1`로 받았다.
+- 1. `git fetch -q origin main` 뒤 `origin/main`이 07-11 `DD_SHA`와 같다.
+- 2. 작업 트리의 `scripts/check-site.sh`·`.githooks/pre-push`가 B1과 같고, 훅이 B1을 통과시킨다.
+- 3. 음성 둘은 B1 위에 다시 만든 객체다(B1과 그 부모의 처리방침·사실값 파일이 같아 `$W/neg9/robots.html`·`rep.yml`을 그대로 씀). 07-12 점검의 `NEG9_*`와 이름을 겹치지 않게 `HNEG9_*`로 적는다.
+
+OK origin = dd
+OK hook files = b1
+OK hook b1 pass
+check-site: 통과 (커밋 28520f62d05e, jekyll 3.10.0)
+HNEG9_ROBOTS=85b23ee37c2c
+OK hook neg9-robots rejected
+check-site: 처리방침에 검색 제외(noindex)가 남아 있습니다: /privacy-policy/ (U14)
+check-site: 실패 — 1건 (커밋 85b23ee37c2c)
+HNEG9_REP=95fa18e92427
+OK hook neg9-rep rejected
+check-site: 처리방침 본문에 개인정보 보호책임자 줄이 없습니다: /privacy-policy/ (PRIV-07, D-03)
+check-site: 처리방침 본문에 위치정보관리책임자 줄이 없습니다: /privacy-policy/ (D-30)
+check-site: 실패 — 2건 (커밋 95fa18e92427)
+OK origin still dd
+
+HOOK9=OK
+
+OK site-clean 07-12-t2 28520f62d05e
