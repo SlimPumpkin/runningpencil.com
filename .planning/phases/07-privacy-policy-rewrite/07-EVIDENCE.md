@@ -2767,3 +2767,212 @@ OK site-clean 07-14-t1 7fa681e80df4
 - 이어받는 실행(11:27 KST)에서 다시 확인: HEAD = 2c281d4dd8b5(Task 1 기록 커밋, 부모가 후보), 후보 7fa681e80df4가 HEAD의 조상, `git fetch -q origin main` 뒤 `origin/main` = `P3_PREV`(e95432b9c76b). 작업 트리에는 오케스트레이터의 `.planning/STATE.md` 미커밋 변경만 있다(사이트 파일 아님, 후보에 들어가지 않음).
 
 P3_APPROVED=7fa681e80df4
+
+## 07-14 라이브
+
+07-14 Task 3. 승인받은 후보 전체 해시 하나만 한 번 푸시했다(훅이 돎). HEAD(3147e5c84cfc, Task 1·2 기록 커밋)를 푸시하지 않았으므로 두 기록 커밋은 이 푸시에 들어가지 않았다. 배포 완료 뒤 라이브를 비교 빌드 `$W/dd/`(07-11 라이브 빌드, 다시 만들지 않음, `$W/dd/TREE`가 `DD_SHA` 트리 6fb0f36d6c8d와 같음)와 비교했다. Task 1에서 후보 빌드 `$W/p3/site`가 그 빌드와 `diff -r` 빈 출력이었으므로 이 비교가 곧 후보 빌드와의 비교다.
+
+- precondition: `P3_APPROVED` = `P3_CAND` = 7fa681e80df4. 한 bash 파일 안에서 승인 표식 대조 → `git fetch -q origin main` → `origin/main` 전체 해시 = `P3_PREV` 확인 → 후보가 HEAD의 조상인지 확인 → 푸시를 이어서 했다. 푸시 전 준비 확인: Pages 빌드 API 읽힘(`e95432b…` built), `$W/dd/site`·`$W/p3/site` 있음, Playwright 1.59.1, 작업 트리 `scripts/`·`.githooks/`가 후보와 같고 `core.hooksPath`가 `.githooks`.
+
+OK precondition approved = cand = 7fa681e80df4
+OK origin = p3-prev
+
+- 푸시: `git push origin "${FULL}:refs/heads/main"`(전체 해시, 11:28 KST). pre-push 훅이 돌았고 종료 코드 0이다. 범위 `e95432b..7fa681e`(12커밋, 사이트 출력 파일 0). 푸시 뒤 `git ls-remote origin refs/heads/main`이 후보 전체 해시다. 로그 `$W/t-07-14-push.log`.
+
+```
+check-site: 통과 (커밋 7fa681e80df4, jekyll 3.10.0)
+To github.com:SlimPumpkin/runningpencil.com.git
+   e95432b..7fa681e  7fa681e80df489c7001d68697041df6bd43ba570 -> main
+```
+
+OK remote = p3-cand
+
+P3_SHA=7fa681e80df4
+
+- 배포: `pages_wait <전체 해시>`(GitHub Pages 최신 빌드). 사이트 출력이 이전 라이브와 바이트까지 같아 바이트 비교로는 새 배포와 옛 배포를 가를 수 없으므로, 이 줄이 배포 근거다. 로그 `$W/t-07-14-pages.log`.
+
+OK 빌드 7fa681e80df4 built 2026-11-30T02:28:53Z
+
+- 라이브 다섯 문서: `live live3 7fa681e80df4 dd`(`?cb=7fa681e80df4`). 로그 `$W/t-07-14-live.log`.
+
+OK HTTP / 200 title=러닝펜슬 - 달리고 걷는 길이 아트가 됩니다 bytes=same
+OK HTTP /privacy-policy/ 200 title=개인정보처리방침 - 러닝펜슬 bytes=same
+OK HTTP /terms/ 200 title=서비스 이용약관 - 러닝펜슬 bytes=same
+OK HTTP /data-deletion/ 200 title=데이터 삭제 안내 - 러닝펜슬 bytes=same
+OK HTTP /support/ 200 title=고객 지원 - 러닝펜슬 bytes=same
+
+- 처리방침 화면: `$W/pw`에서 `pnpm exec node p7-privacy.mjs https://runningpencil.com "?cb=7fa681e80df4" --shot "$W/cap/live3"` 종료 코드 0. 캡처 네 장은 `$W/cap/live3/`(실제 값이 보임, 저장소에 넣지 않음). 로그 `$W/t-07-14-pw-privacy.log`. 앵커 68줄.
+
+OK chromium 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 375 anchor contents ok
+OK chromium 375 anchor purpose ok
+OK chromium 375 anchor items ok
+OK chromium 375 anchor providers ok
+OK chromium 375 anchor children ok
+OK chromium 375 anchor retention ok
+OK chromium 375 anchor destruction ok
+OK chromium 375 anchor third-party ok
+OK chromium 375 anchor processors ok
+OK chromium 375 anchor transfer ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor security ok
+OK chromium 375 anchor auto-collection ok
+OK chromium 375 anchor rights ok
+OK chromium 375 anchor officer ok
+OK chromium 375 anchor remedies ok
+OK chromium 375 anchor history ok-end
+OK chromium 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK chromium 1280 anchor contents ok
+OK chromium 1280 anchor purpose ok
+OK chromium 1280 anchor items ok
+OK chromium 1280 anchor providers ok
+OK chromium 1280 anchor children ok
+OK chromium 1280 anchor retention ok
+OK chromium 1280 anchor destruction ok
+OK chromium 1280 anchor third-party ok
+OK chromium 1280 anchor processors ok
+OK chromium 1280 anchor transfer ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor security ok
+OK chromium 1280 anchor auto-collection ok
+OK chromium 1280 anchor rights ok
+OK chromium 1280 anchor officer ok
+OK chromium 1280 anchor remedies ok
+OK chromium 1280 anchor history ok-end
+OK webkit 375 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 375 anchor contents ok
+OK webkit 375 anchor purpose ok
+OK webkit 375 anchor items ok
+OK webkit 375 anchor providers ok
+OK webkit 375 anchor children ok
+OK webkit 375 anchor retention ok
+OK webkit 375 anchor destruction ok
+OK webkit 375 anchor third-party ok
+OK webkit 375 anchor processors ok
+OK webkit 375 anchor transfer ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor security ok
+OK webkit 375 anchor auto-collection ok
+OK webkit 375 anchor rights ok
+OK webkit 375 anchor officer ok
+OK webkit 375 anchor remedies ok
+OK webkit 375 anchor history ok-end
+OK webkit 1280 privacy title=ok h1=ok robots=0 ids=17 toc=16 figures=5/5 overflow=0
+OK webkit 1280 anchor contents ok
+OK webkit 1280 anchor purpose ok
+OK webkit 1280 anchor items ok
+OK webkit 1280 anchor providers ok
+OK webkit 1280 anchor children ok
+OK webkit 1280 anchor retention ok
+OK webkit 1280 anchor destruction ok
+OK webkit 1280 anchor third-party ok
+OK webkit 1280 anchor processors ok
+OK webkit 1280 anchor transfer ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor security ok
+OK webkit 1280 anchor auto-collection ok
+OK webkit 1280 anchor rights ok
+OK webkit 1280 anchor officer ok
+OK webkit 1280 anchor remedies ok
+OK webkit 1280 anchor history ok-end
+PASS privacy
+
+- 삭제 안내 화면: `pnpm exec node p6-deletion.mjs https://runningpencil.com "?cb=7fa681e80df4"` 종료 코드 0. 로그 `$W/t-07-14-pw-deletion.log`. 앵커 32줄.
+
+OK chromium 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK chromium 375 anchor request ok
+OK chromium 375 anchor location ok
+OK chromium 375 anchor google ok
+OK chromium 375 anchor apple ok
+OK chromium 375 anchor facebook ok
+OK chromium 375 anchor kakao ok
+OK chromium 375 anchor naver ok
+OK chromium 375 anchor line ok
+OK chromium 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK chromium 1280 anchor request ok
+OK chromium 1280 anchor location ok
+OK chromium 1280 anchor google ok
+OK chromium 1280 anchor apple ok
+OK chromium 1280 anchor facebook ok
+OK chromium 1280 anchor kakao ok
+OK chromium 1280 anchor naver ok
+OK chromium 1280 anchor line ok
+OK webkit 375 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=na figures=1/1
+OK webkit 375 anchor request ok
+OK webkit 375 anchor location ok
+OK webkit 375 anchor google ok
+OK webkit 375 anchor apple ok
+OK webkit 375 anchor facebook ok
+OK webkit 375 anchor kakao ok
+OK webkit 375 anchor naver ok
+OK webkit 375 anchor line ok
+OK webkit 1280 deletion title=ok h1=ok robots=0 ids=request,location,google,apple,facebook,kakao,naver,line reqmailto=1 mailto=2 first=ok mailfirst=ok figures=1/1
+OK webkit 1280 anchor request ok
+OK webkit 1280 anchor location ok
+OK webkit 1280 anchor google ok
+OK webkit 1280 anchor apple ok
+OK webkit 1280 anchor facebook ok
+OK webkit 1280 anchor kakao ok
+OK webkit 1280 anchor naver ok
+OK webkit 1280 anchor line ok
+PASS deletion
+
+- 판정: 원격 = 후보, 배포 built, HTTP 다섯 줄·바이트, 두 엔진 × 두 폭 화면, 앵커 100줄(68+32)이 모두 OK라 되돌리지 않았다. 이 푸시 범위에는 사이트 출력을 바꾼 커밋이 없어 `<rollback_procedure>` 1번의 되돌릴 커밋 목록도 비어 있었다.
+
+LIVE_P3=OK
+
+### 성공 기준 재판정
+
+- `p7-check.sh <라이브 사본 $W/live3/privacy-policy/index.html> <git show 7fa681e80df4:privacy-policy/index.html 임시 파일> final`. `DC_COUNTRIES`(14개국)·`DC_CHECKED`(「2026년 11월 30일」)는 07-10이 적은 마지막 표식 값을 환경 변수로 넘겼고, `REMEDY_NUMBERS`·`APP_MENU_ANALYTICS`는 EVIDENCE 값을 그대로 썼다(07-10 판정과 같음). 종료 코드 0. 로그 `$W/t-07-14-ppfinal.log`.
+
+```
+OK pp structure ids=17 order=ok h2first=17 numbered=16 toc=16/16
+OK pp rules class=0 style=0 extra-elements=0 tbody-th=0 u10=0 robots=0 temp=0 placeholder=0
+OK pp figures 5/5
+OK pp markers gates=0 date=0 gate-ids= src-gates=0 src-date=0 file-gates=0 file-date=0
+OK pp PRIV-01
+OK pp PRIV-02
+OK pp PRIV-03
+OK pp PRIV-04
+OK pp PRIV-05
+OK pp PRIV-06 mailto=3
+OK pp PRIV-07 officer=1
+OK pp PRIV-08
+OK pp PRIV-09
+OK pp PRIV-10
+OK pp PRIV-11
+OK pp D-30 locofficer=1
+OK pp D-34
+OK pp D-31
+OK pp source values=0 refs=19
+PASS pp final
+```
+
+- SC6 보강: 07-09 변형은 승인 원고 후보(ced8ce9d1b67)로 빌드했고 그 뒤 처리방침이 네 줄 바뀌었으므로, 같은 가짜 값 파일 여섯(`$W/yml/*.yml`)으로 라이브 SHA를 `variant v3-<이름> <P3_SHA 전체>`로 다시 빌드해 07-09와 같은 식으로 셌다. 여섯 줄이 07-09 기록과 글자까지 같다(`$W/v3-*/TREE`가 라이브 트리와 같음). 실제 값 빌드(`$W/dd/site`)의 같은 식 줄도 07-09와 같다. 변형 출력 여섯 곳에 실제 사업자 값(`vals` 패턴)이 없다(`grep -rlF` 종료 코드 1).
+
+OK variant3 full intro=1 officer=1 locofficer=1 phone=2 mailto=3
+OK variant3 nophone intro=1 officer=1 locofficer=1 phone=0 mailto=3
+OK variant3 noemail intro=1 officer=1 locofficer=1 phone=2 mailto=0
+OK variant3 norep intro=1 officer=0 locofficer=0 phone=0 mailto=1
+OK variant3 empty intro=0 officer=0 locofficer=0 phone=0 mailto=0
+OK variant3 escape esc=1 raw=0
+OK real3 officer=1 locofficer=1 mailto=3 phone=0
+vals filled=3 emitted=3
+
+- 기준별 근거: SC1은 `PRIV-01`·`PRIV-02`·rules 줄 `u10=0`(PRIV-01·02), SC2는 `PRIV-03`·`PRIV-04`·`D-31`(PRIV-03·04), SC3은 `PRIV-10`, SC4는 `PRIV-05`~`PRIV-09`(`mailto=3`, `officer=1`), SC5는 `PRIV-11`과 라이브 `#history`의 제정·시행 날짜 「2026년 11월 30일」 = `rp-legal-updated` 줄 날짜, `git show 7fa681e80df4:CLAUDE.md`·`:.claude/CLAUDE.md`에 `/privacy-policy/<시행일>/` 규칙(1건·3건), SC6은 `source values=0 refs=19`와 변형 여섯 줄(07-09 기록 6줄, 라이브 SHA 재빌드 같음). 판정 줄은 스크립트가 근거 줄이 있을 때만 찍었다.
+
+history date=2026년 11월 30일 updated-line=최종 업데이트: 2026년 11월 30일
+claude-rule root=1 dotclaude=3
+variants 07-09=6 rerun-same=yes
+OK SC1 items+retention+destruction u10=0
+OK SC2 processors transfer
+OK SC3 providers six
+OK SC4 rights officer auto-collection children security
+OK SC5 history + CLAUDE.md rule
+OK SC6 data-refs + variants
+
+PHASE7_SC=OK
+
+- 실기기 iOS Safari·VoiceOver로 처리방침 표(처리 위탁·국외 이전·제공자별 수신 항목)를 읽는 확인은 하지 않았다. Playwright 결과로 대신하지 않고 단계 끝 사람 확인(`/gsd-verify-work 7`)으로 넘긴다.
+
+OK site-clean 07-14-t3 3147e5c84cfc
