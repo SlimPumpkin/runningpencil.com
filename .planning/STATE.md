@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-11-PLAN.md
-last_updated: "2026-11-29T23:41:56.779Z"
+stopped_at: Completed 07-12-PLAN.md
+last_updated: "2026-11-30T01:22:19.588Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: bfd67c1f271dc8583de135f90b58f1161887c488
+state_head: 2749f26d87b40859954e8b1adce4c130a9643bbb
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 81
+  completed_plans: 82
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 12 of 14
+Plan: 13 of 14
 Status: Ready to execute
 Last activity: 2026-11-30 — Phase 07 execution started
 
@@ -142,6 +142,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P09 | 52min | 3 tasks | 2 files |
 | Phase 07 P10 | 7min | 3 tasks | 2 files |
 | Phase 07 P11 | 5min | 3 tasks | 2 files |
+| Phase 07 P12 | 3min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -324,6 +325,7 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-10: 처리방침 재작성 커밋 54e3bc9d12d8을 사용자가 SHA째 푸시 승인(push, 조건부 권고는 오케스트레이터가 따로 표시). 그 SHA 하나만 fast-forward·한 번 푸시, LIVE_PP=OK (시행일 2026년 11월 30일, 검색 제외·임시 표시 제거 U14)
 - [Phase 07]: 07-10: 외부 링크 kopico·KISA는 기본 요청이 차단(400·599)되어 FAIL link 줄로 남김. 브라우저 머리로는 200이라 되돌림 사유 아님
 - [Phase 07]: 07-11: 삭제 안내 보정 후보 e95432b9c76b 푸시를 사용자가 승인(오케스트레이터가 의견으로 표시한 push 권고를 받아들임). 그 SHA만 fast-forward로 푸시, LIVE_DD=OK
+- [Phase 07]: 07-12: check-site 9번(처리방침 본문 mailto·개인정보 보호책임자·위치정보관리책임자 줄, 검색 제외·임시 표시 없음)과 6번 처리방침 확장을 build 커밋 28520f62d05e로 넣음. 음성 시험 객체 다섯과 pre-push 훅 경로로 거부 확인, 푸시는 07-14
 
 ### Pending Todos
 
@@ -380,6 +382,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-29T23:41:55.884Z
-Stopped at: Completed 07-11-PLAN.md
+Last session: 2026-11-30T01:22:18.688Z
+Stopped at: Completed 07-12-PLAN.md
 Resume file: None
