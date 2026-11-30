@@ -10,7 +10,7 @@ requires:
   - phase: 07-privacy-policy-rewrite (07-12)
     provides: "check-site 9번(처리방침 본문 점검) build 커밋 28520f6"
   - phase: 07-privacy-policy-rewrite (07-13)
-    provides: "원본 맵·CLAUDE.md 두 사본·README·PROJECT 문서 커밋 (마지막 07fa681e80df4까지)"
+    provides: "원본 맵·CLAUDE.md 두 사본·README·PROJECT 문서 커밋 (마지막 7fa681e80df4까지)"
 provides:
   - "원격 main = P3_SHA=7fa681e80df4 (점검 9번과 Phase 7 문서 12커밋), 라이브 출력 불변 확인 LIVE_P3=OK"
   - "Phase 7 성공 기준 1~6 라이브 재판정 PHASE7_SC=OK"
@@ -137,7 +137,7 @@ status: complete
 2. **Task 2: 마지막 푸시 SHA 승인 (checkpoint:decision, blocking-human)** - `3147e5c` (docs, 승인 기록)
 3. **Task 3: 승인한 SHA 푸시·라이브 확인·성공 기준 재판정** - 푸시한 커밋은 기존 `7fa681e`다(새 사이트 커밋 없음). 라이브 기록은 아래 계획 메타 커밋에 들어간다
 
-**Plan metadata:** 이 SUMMARY와 `07-EVIDENCE.md`의 문서 커밋, 이어서 STATE·ROADMAP·REQUIREMENTS 커밋. 이 계획의 기록 커밋 넷은 이번에 푸시하지 않았다. 다음 단계의 첫 승인 푸시에 함께 나간다.
+**Plan metadata:** 이 SUMMARY와 `07-EVIDENCE.md`의 문서 커밋, 이어서 STATE·ROADMAP·REQUIREMENTS 커밋. 이 계획의 기록 커밋 다섯(SUMMARY 고침 커밋 포함)은 이번에 푸시하지 않았다. 다음 단계의 첫 승인 푸시에 함께 나간다.
 
 ## Files Created/Modified
 
@@ -193,7 +193,7 @@ status: complete
 - **`REMEDY_*=manual`:** 없었다. 07-04의 구제기관 세 곳은 `found`였고 07-10 재조회는 `REMEDY_RECHECK=same`이다. 다만 kopico·KISA는 기본 자동 요청을 막는다(07-10 라이브 외부 링크 줄, 브라우저 머리로는 200).
 - **앱 HEAD drift:** 앱 사실 판정 기준 커밋은 f2c86631410f(07-08)이다. 지금 앱 HEAD는 a4ba2eb37650이고 그 후손이다. 그 사이 97파일이 바뀌었고, 그 가운데 데이터 목록 「근거로 삼은 경로」가 3개(`lib/l10n/app_ko.arb`, `docs/kit-fork.md`, `infra/router/deploy.sh`)다. 파일 이름만 쟀고 내용은 보지 않았다. 앱 쪽에서 메뉴 이름이나 처리 사실이 바뀌었으면 데이터 목록 재기준과 처리방침 개정이 필요하다(개정은 `/privacy-policy/<시행일>/` 보관 규칙을 따름).
 - **스크래치 정리 (사용자):** 단계 검증 뒤 사용자가 `<저장소 폴더 이름>-p7-scratch`(`$W`)와 `refs/p7-scratch/*` 12개를 지운다. 그전에는 어떤 계획도 지우지 않는다.
-- **로컬 기록 커밋:** 이 계획의 `2c281d4`, `3147e5c`와 계획 메타 커밋 둘은 로컬 `main`에만 있다. 다음 단계의 첫 승인 푸시에 함께 나간다.
+- **로컬 기록 커밋:** 이 계획의 `2c281d4`, `3147e5c`와 계획 메타 커밋 셋(SUMMARY 고침 포함)은 로컬 `main`에만 있다. 다음 단계의 첫 승인 푸시에 함께 나간다.
 
 ## User Setup Required
 
