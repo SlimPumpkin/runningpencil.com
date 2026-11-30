@@ -2724,3 +2724,36 @@ check-site: 통과 (작업 트리, jekyll 3.10.0)
 leak(c) staged=0
 DOCS_REST_SHA=09bf80576ee1
 OK site-clean 07-13-t3 09bf80576ee1
+
+## 07-14 후보
+
+07-14 Task 1 (tracer). 마지막 푸시 후보는 이미 `main`에 있는 커밋(07-13 계획 끝 문서 커밋까지 포함한 HEAD)이라 후보 무커밋 규칙을 쓰지 않는다. 후보 SHA를 먼저 고정하고 판정했다. 뒤에 쌓이는 기록 커밋은 이 푸시에 들어가지 않는다(Phase 6 06-12와 같음).
+
+- 스크래치 재확인 (가)~(라): `$W/lib.sh` 함수 열넷(보조 `_yvals` 따로), Playwright 1.59.1, `$W/pw/p7-privacy.mjs`·`$W/p7-check.sh`·`$W/pw/p6-deletion.mjs` 있음, `$W/base/TREE`가 `BASE_SHA`의 트리와 같음. 다시 만든 것 없음.
+- precondition: 07-13 `DOCS_REST_SHA`(09bf80576ee1)가 HEAD의 조상이다. 작업 트리에 사이트 파일 변경이 없고 스테이징한 것이 없다(오케스트레이터의 `.planning/STATE.md` 미커밋 변경만 있고 후보에 들어가지 않음). `git fetch -q origin main` 뒤 `origin/main` = 07-11 `DD_SHA`. 비교 빌드 `$W/dd/TREE`가 `DD_SHA`의 트리와 같다(라이브에 나간 빌드).
+
+P3_PREV=e95432b9c76b
+P3_CAND=7fa681e80df4
+
+- 후보 전체 해시 7fa681e80df489c7001d68697041df6bd43ba570. Task 3은 이 전체 해시를 푸시한다.
+- 1·2. 범위: `git diff --name-only P3_PREV P3_CAND` 17파일. 사이트 출력 파일 수는 verify와 같은 경로 제외(`.planning`·`scripts`·`CLAUDE.md`·`.claude`·`README.md`)로 0이다. 범위의 파일은 `scripts/check-site.sh`(07-12 build 커밋, `_config.yml` `exclude` 대상)와 문서뿐이다. 푸시 범위 `git log --oneline P3_PREV..P3_CAND`는 12커밋이다: 07-11 문서 커밋 셋(bfd67c1·3f3d0f9·4fc0312), 07-12 build 커밋 28520f6과 문서 커밋 둘(2749f26·3a53d07), 07-13 문서 커밋 여섯(af11288·890a39b·09bf805·c3e0160·7e2e131·7fa681e).
+
+OK p3 scope files=17 site=0
+
+- 3. 출력 불변: `build p3 P3_CAND`(종료 코드 0, `$W/p3/TREE`가 후보 트리와 같음) 뒤 `diff -r "$W/dd/site" "$W/p3/site"` 종료 코드 0, 빈 출력. 로그 `$W/t-07-14-build.log`.
+
+OK p3 output same as live
+
+- 4. 새 점검: `T=$(mktemp); git show "${C}:scripts/check-site.sh" > "$T"; bash "$T" "$C"` 종료 코드 0(아홉 가지, 9번 처리방침 본문 점검 포함). 로그 `$W/t-07-14-check.log`.
+
+check-site: 통과 (커밋 7fa681e80df4, jekyll 3.10.0)
+
+- 값 누출: `vals filled=3 emitted=3`. (a) 후보 트리의 `.planning`과 작업 트리 `.planning` 둘 다 `git grep -l -F -f` 종료 코드 1·파일 0, (b) 범위 `P3_PREV..P3_CAND` 메시지(`git log` 종료 코드 0) 0건.
+- 로컬 경로·토큰 꼴(06-01 `LPX`·`LP`): `git diff P3_PREV P3_CAND`(종료 코드 0)의 더해진 줄 0건, 범위 메시지 0건. 07-13의 같은 점검은 `3a53d07afb3e`부터였으므로 이번에 범위 전체를 다시 봤다.
+- 훅 경로(푸시하지 않음): 작업 트리 `scripts/`·`.githooks/`가 후보와 같고 `core.hooksPath`가 `.githooks`다. `printf 'refs/heads/main <후보 전체> refs/heads/main <origin/main 전체>\n' | .githooks/pre-push` 종료 코드 0, 출력 「check-site: 통과 (커밋 7fa681e80df4, jekyll 3.10.0)」. 그 뒤에도 `origin/main` = `P3_PREV`. 로그 `$W/t-07-14-hook.log`.
+
+leak range .planning=0 messages=0
+OK localpaths 0
+OK hook p3 pass
+
+OK site-clean 07-14-t1 7fa681e80df4
