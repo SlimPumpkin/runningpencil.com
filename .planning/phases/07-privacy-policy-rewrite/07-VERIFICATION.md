@@ -1,7 +1,7 @@
 ---
 phase: 07-privacy-policy-rewrite
 verified: 2026-11-30T06:51:07Z
-status: human_needed
+status: passed
 score: 58/59 must-haves verified (검증자 직접 39, 사람 확인 18 (07-UAT 6), override 1 (SC1), UNCERTAIN 1 (G1), FAILED 0)
 covered_files:
   - ".claude/CLAUDE.md"
@@ -51,6 +51,10 @@ overrides:
     reason: "둘러보기 계정·Auth 사용자 에이전트·라우터 접속 기록 보유 기간은 데이터 목록이 미확인으로 적어 처리방침이 쓸 수 없음. 07-09 승인 때 알고 받아들였고, 2026-11-30 UAT 3에서 앱 지인 배포 전 처리방침 개정 단계(Phase 8 뒤 끼워 넣는 단계, UAT 2)로 넘김"
     accepted_by: "Woody Moon"
     accepted_at: "2026-11-30T06:34:34Z"
+  - must_have: "처리방침 내용이 지금 앱의 실제 동작과 일치한다"
+    reason: "기준은 데이터 목록(APP_WORK_HEAD=f2c86631)이고 처리방침은 그와 일치함. 앱 HEAD의 feedback 처리는 아직 원격에 없는 앱 Phase 8 커밋이며, UAT 2 결정 (가)대로 앱 지인 배포 전에 ROADMAP Phase 08.1(처리방침 개정 — 앱 지인 배포 빌드 기준, 07f1931)에서 재기준·처리방침 개정"
+    accepted_by: "Woody Moon"
+    accepted_at: "2026-11-30T07:03:59Z"
 re_verification:
   previous_status: human_needed
   previous_score: "39/59 (FAILED 0, UNCERTAIN 20)"
