@@ -1,43 +1,43 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 07
-current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
-status: verifying
-stopped_at: Completed 07-14-PLAN.md
-last_updated: "2026-11-30T07:03:27.716Z"
+current_phase: 8
+current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
+status: planning
+stopped_at: Phase 7 complete, ready to plan Phase 8
+last_updated: "2026-11-30T07:04:35.773Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 07 execution started
-state_head: a49d0c1447ab3e115ddda202e86c8d70e9457e05
+last_activity_desc: Phase 7 complete, transitioned to Phase 8
+state_head: 7c3714e23b5baaee074dbf4aae522ba39b487141
 progress:
   total_phases: 11
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 84
   completed_plans: 84
-  percent: 55
+  percent: 64
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-27)
+See: .planning/PROJECT.md (updated 2026-11-30)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 07 — 개인정보처리방침 재작성 (Privacy Policy Rewrite)
+**Current focus:** Phase 8 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms). 시작 전 두 커밋(ROADMAP Phase 8 Notes)
 
 ## Current Position
 
-Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 14 of 14
-Status: Phase complete — ready for verification
-Last activity: 2026-11-30 — Phase 07 execution started
+Phase: 8 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-11-30 — Phase 7 complete, transitioned to Phase 8
 
-Progress: [██████░░░░] 55%
+Progress: [██████░░░░] 64%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 70
+- Total plans completed: 84
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -51,6 +51,7 @@ Progress: [██████░░░░] 55%
 | 04 | 13 | - | - |
 | 5 | 15 | - | - |
 | 06 | 13 | - | - |
+| 7 | 14 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -331,10 +332,14 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-13: 법적 문서 개정 때 이전 버전 보관 규칙(/<문서 경로>/<시행일>/, 보관본 noindex와 이전 버전 안내, 시행일 = 게시일, 변경 전·후 비교 공개)과 처리방침 앵커 17개 고정 규칙의 원본은 CONVENTIONS 「법적 문서 개정과 이전 버전 보관 (Phase 7)」 절이고 두 CLAUDE.md 작업 규칙이 그 절을 가리킨다
 - [Phase 07]: 07-13: STRUCTURE 디렉터리 배치의 삭제 안내 줄 noindex 표기는 Phase 6부터 남은 것이라 고치지 않고 deferred-items.md에 넘김 (Phase 8 문서 갱신 때 함께)
 - [Phase 07]: 07-14: 후보 7fa681e80df4의 푸시를 사용자가 승인(오케스트레이터 권고를 받아들임, 실행자는 권하지 않음). 그 전체 해시 하나만 한 번 푸시했고 뒤의 기록 커밋은 다음 단계 첫 푸시로 미룸. 라이브 출력 불변(LIVE_P3=OK), 성공 기준 1~6 라이브 재판정 OK(PHASE7_SC=OK). 실기기 VoiceOver 표 확인은 단계 끝 사람 확인으로 남김
+- [Phase 07]: UAT 7/7 통과(2026-11-30). 앱 HEAD의 「의견 보내기」는 앱 코드가 굳은 뒤 재기준하고 지인 배포 전 Phase 08.1에서 처리방침 개정(UAT 2). 보유 기간 공백 셋은 08.1로 넘김, GA 전제(표준 속성·BigQuery 링크 없음)는 사용자가 dev 콘솔에서 확인(UAT 3)
+- [Phase 07]: UAT 4·5: 보관 규칙 대상을 처리방침·약관(과 영문판)으로 좁히고(삭제 안내 보관 안 함), 삭제 안내 `#line` LINE 이메일 문장을 고침 — Phase 8 시작 전 이 순서로 따로 커밋
+- [Phase 07]: 재검증(2026-11-30, 데이터 목록 커밋으로 stale) 결과 58/59, G1 override(→ 08.1) 뒤 UAT 정규화로 passed. VoiceOver 실기기 확인은 UAT 1에서 실기기 없이 통과로 두고 Phase 10 Notes로 옮김
 
 ### Pending Todos
 
-None yet.
+- Phase 8 시작 전 ①: 「법적 문서 개정 때 현행본 보관」 규칙 대상을 처리방침·약관(과 영문판)으로 좁히는 문서 커밋 (두 `CLAUDE.md` 방침 구간, `.planning/codebase/CONVENTIONS.md`, `generate-claude-md` 재생성) — 07-UAT 5
+- Phase 8 시작 전 ②: 삭제 안내 `#line`을 「…회원번호, 이름, 프로필 사진을 받습니다. 이메일은 지금 받지 않습니다.」로 고치는 내용 커밋 (라이브 출력 변경, check-site와 푸시 승인 필요) — 07-UAT 4
 
 ### Blockers/Concerns
 
@@ -344,16 +349,16 @@ None yet.
 
 사용자·법률 결정(Phase 1에서 결정 목록으로 넘김):
 - U11 영문 법인명 → Phase 9. 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
-- U3 보호책임자는 대표자로 결정(Phase 7 D-01). 소상공인 사실 대조만 남아 Phase 7 커밋(D-28 ④)을 막음 / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리(Phase 6에서 U6-가·U6-나 반영) → 약관은 Phase 8
+- U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리(Phase 6에서 U6-가·U6-나 반영) → 약관은 Phase 8
 - U7 14세 미만 정책은 앱 반영됨(`e30e1727`) → Phase 8만 / U2 위치정보법 분류, U8 네이버 지도 고지 → Phase 8
-- Phase 7 커밋을 막는 것은 ROADMAP §Phase 7 External gates의 D-28 ①~⑩ (07-02에서 고침)
 - U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
+- Phase 08.1은 앱 Phase 8 코드 확정(지인 배포 빌드 커밋)을 기다림. 지인 배포 날짜는 받지 않음
 
-연구 필요(계획 단계에서 확인): Phase 7 처리방침 작성지침 원문, Phase 8 위치정보법 분류(법률 확인 필수), Phase 10 콘솔별 필드명
+연구 필요(계획 단계에서 확인): Phase 8 위치정보법 분류(법률 확인 필수), Phase 10 콘솔별 필드명
 
 Phase 3에서 넘어온 것:
 - [Phase 03] 코드 리뷰 WR-02 open: `scripts/check-site.sh` 5번 항목이 `@tailwindcss/browser` 스크립트와 `<style type="text/tailwindcss">`를 잡지 못함. 고칠지 사람이 정해야 함 (`03-REVIEW.md`). Info IN-01~06도 open이고, 그중 IN-01(`th` nowrap이 `tbody`의 행 머리에도 걸림)은 Phase 7 처리 위탁 표를 쓸 때 다시 봄
-- [Phase 03] Phase 7에서 실제 처리 위탁 표가 들어오면 실기기 iOS Safari와 VoiceOver 음성으로 표 읽기·Tab 도달·스크롤 그림자를 다시 확인함 (Phase 3 UAT는 시험 본문, macOS Safari, 접근성 트리까지만 확인)
+- [Phase 03] 실기기 iOS Safari와 VoiceOver 음성으로 표 읽기·Tab 도달·스크롤 그림자 확인 → Phase 10 점검으로 옮김 (07-UAT 1에서 실기기 확인 없이 통과로 둠, ROADMAP Phase 10 Notes)
 
 Phase 4 후속:
 - [Phase 04] 04-09 사용자 예외(D-20): 랜딩 ③ 완주 결과 캡처는 원본에서 앱의 뱃지 창이 NAVER 로고를 덮은 채로 04-10·04-11에서 공개될 예정(SDK 가이드 위험은 사용자가 받아들임). 앱에서 로고 위치(logoAlign·logoMargin)나 뱃지 창 위치를 고치면 ③만 다시 찍어 교체 (단계를 막지 않는 후속)
@@ -369,6 +374,11 @@ Phase 5 후속:
 - [Phase 06] 06-07이 넘긴 것(단계를 막지 않음. `06-07-SUMMARY.md` 「열린 항목」·「뒤 계획이 알아야 할 것」): `06-EVIDENCE.md`의 `DRAFT_APPROVED`·`DRAFT_BLOB`과 스크래치 ref `refs/p6-scratch/draft`는 그대로 있음. 원고 승인은 푸시 승인이 아님. Phase 7에서 다시 볼 것 셋(사용자 결정이 아니고 승인한 원고는 그대로) — 「공개하지 않은 코스(비공개·검수 대기 등)」의 「검수 대기」(목록 구간 G에 같은 낱말, D-39는 앞으로 생길 상태라고 적음), Google·Apple·Facebook 받는 항목의 회원번호(목록 구간 B 세 행에 없고 구간 A `linkedProviders` 행에는 있음. 고치려면 구간 B가 먼저이고 PRIV-10이 같은 표를 씀. 앱 코드는 이번에 확인하지 않음), 카카오·네이버 연결 해제 안내에 공식 도움말 링크가 없고 실제 메뉴 이름을 확인하지 못함. 승인한 원고의 모양으로 남은 것 — `#location` 「(2~4번)」은 지원 이메일 값이 없는 빌드에서만 번호가 어긋남, 낱말 「둘러보기」와 앱 화면 「게스트로 이용 중」이 다름, 375 폭에서 남는 데이터 표가 `figure` 안에서 가로로 밀림. 위치정보 조항은 법률 확인 전 초안으로 승인됨(D-36). 답이 나온 과정(오케스트레이터가 묻지 않은 권고를 덧붙였고 사용자가 그 뒤 approve로 답함)은 `06-EVIDENCE.md` 「06-07 승인」에 있음. 스크래치(저장소 옆 `-p6-scratch` 폴더)와 `refs/p6-scratch/draft`는 단계 검증 뒤 사용자가 지울 때까지 둠. 문서 커밋 `0255b12b7814` 등은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
 - [Phase 06] 단계 완료(UAT 6/6, 2026-11-27) 뒤에도 열린 것: 코드 리뷰 WR-01~04 open(`06-REVIEW-DISPOSITION.md`, 점검 8번 본문 추출 fail-open, mailto를 `#request` 안에서 보지 않음, 고정 앵커 점검 없음, `support_email` 빈 값일 때 「2~4번」 참조). 앱 HEAD가 2026-11-27에 `a7aa8ef9`까지 나아갔지만 삭제 관련 경로의 `92e986c3..HEAD` 차이는 0. 앱 저장소 문서 `docs/operator-delete-tool.md`의 `records` 「사이트 이름」 칸이 옛 이름 「위치 기록만」이고 라이브는 「뱃지와 기록 모두 삭제」(앱 저장소 일). 스크래치 폴더(`-p6-scratch`)와 `refs/p6-scratch/*`는 사용자가 지움(원격에는 없음)
 - [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
+
+Phase 7 후속:
+- [Phase 07] 코드 리뷰 처분 10건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)·WR-07(보관 규칙)은 Pending Todos ①②로 처리 예정
+- [Phase 07] `.planning/` 기록 커밋이 원격에 없음(로컬 `main`이 `origin/main`보다 앞섬). 다음 사이트 푸시 때 함께 올라감
+- [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
 ### Quick Tasks Completed
 
@@ -390,6 +400,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-30T02:34:32.891Z
-Stopped at: Completed 07-14-PLAN.md
+Last session: 2026-11-30T07:05:29Z
+Stopped at: Phase 7 complete (UAT 7/7, verification passed), ready to plan Phase 8 after the two pre-Phase-8 commits
 Resume file: None
