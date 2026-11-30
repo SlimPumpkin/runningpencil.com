@@ -49,7 +49,7 @@ last_mapped_at: 2026-11-14
 
 ### Linting
 
-- 린터 없음. 전역 규칙의 "커밋 전 린터 실행"은 이 저장소에서 `scripts/check-site.sh`로 갈음한다. 점검 항목은 여덟이다: 빌드 성공, `_site`에 내부 파일 없음, 문서 5개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`)의 `<title>`, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내 출력(`index.html`, `data-deletion/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트), 삭제 안내(`/data-deletion/`)가 있으면 본문 블록에 요청 경로(mailto)와 「러닝펜슬(개발자 」 소개 문단이 있고 검색 제외·임시 표시 없음. `.githooks/pre-push` 훅이 `main` 푸시마다 자동으로 돌린다 (훅 켜기: `git config core.hooksPath .githooks`, 클론마다 한 번).
+- 린터 없음. 전역 규칙의 "커밋 전 린터 실행"은 이 저장소에서 `scripts/check-site.sh`로 갈음한다. 점검 항목은 아홉이다: 빌드 성공, `_site`에 내부 파일 없음, 문서 5개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`)의 `<title>`, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트), 삭제 안내(`/data-deletion/`)가 있으면 본문 블록에 요청 경로(mailto)와 「러닝펜슬(개발자 」 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 본문 블록에 지원 이메일 경로(mailto)와 「개인정보 보호책임자: 」 줄·「위치정보관리책임자: 」 줄이 있고 파일 전체에 검색 제외·임시 표시 없음(Phase 7). `.githooks/pre-push` 훅이 `main` 푸시마다 자동으로 돌린다 (훅 켜기: `git config core.hooksPath .githooks`, 클론마다 한 번).
 
 ## CSS / Styling Patterns
 
@@ -84,6 +84,9 @@ last_mapped_at: 2026-11-14
 - `_includes/css/legal.css` 머리 주석에는 이 소개 문단 줄을 아직 넣지 않았다. 주석이 법적 레이아웃 네 페이지 출력에 인라인되어 고치면 다른 문서 출력이 바뀌기 때문이다(Phase 6은 출력을 삭제 안내 하나로 한정). 다음에 `legal.css` 출력을 바꾸는 단계에서 함께 더한다.
 - 조항마다 `<section>` 하나를 두고 첫 자식은 `<h2>`다. 간격은 본문 최상위 자식 사이 32px(`section`끼리, 마지막 `footer` 앞), `section` 안 자식 사이 12px, 목록 항목(`li`) 사이 4px다 (D-02).
 - 앵커 `id`는 `section`에 둔다(예: `/support/`의 `#contact`·`#report`·`#faq`, Phase 6의 `#facebook`). 앱과 콘솔이 이 앵커로 열므로 이름을 바꾸지 않는다 (Phase 5 D-13).
+- 처리방침 앵커는 17개다: `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`. 콘솔과 영문판(Phase 9)이 쓰므로 바꾸지 않는다 (Phase 7 D-22).
+- 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a href="#<id>"`로 두고 CSS를 바꾸지 않는다. 링크 글은 그 조항의 `h2` 글과 같고, 본문 안에서 다른 조항을 가리킬 때는 번호 대신 앵커 링크를 쓴다 (처리방침, Phase 7 D-20·D-23).
+- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작해 출력에 빈 줄이 생기지 않게 한다 (처리방침, Phase 7).
 - 문서 끝 안내는 `<footer>`(위 1px `line` 선, 위 여백 16px, 14px, `muted-2`), 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`(14px, `muted-2`, 구분선 없음)로 쓴다. 둘 다 클래스가 없다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 쓴다 (D-04).
 - `strong`과 `a`는 클래스 없이 기본 모양을 받는다. `strong`은 600·`ink`, `a`는 600·`ink`에 2px `accent` 밑줄(offset 4px), hover 때 글자색 `accent` (D-05).
@@ -96,6 +99,16 @@ last_mapped_at: 2026-11-14
 - `<dl>`은 `dt`를 굵은 `ink`로 한 줄에 두고 `dd`를 그 아래 본문 글씨로 쓴다. `dd`는 들여쓰지 않는다 (D-12).
 - 목록에 없는 요소가 필요하면 `_includes/css/legal.css`(규칙과 맨 위 주석)와 이 목록을 같은 단계에서 함께 고친다.
 - 표가 처음 들어가는 단계(예: Phase 7 처리 위탁 표)는 검증에서 본문의 모든 `<figure`에 `tabindex="0"`과 `aria-label`이 있는지 grep으로 확인한다. CSS는 속성이 없어도 스크롤을 주므로, 두 속성은 검증으로만 지켜진다.
+
+### 법적 문서 개정과 이전 버전 보관 (Phase 7)
+
+- 법적 문서를 개정할 때는 그때의 현행본을 `/<문서 경로>/<시행일 YYYY-MM-DD>/`(예: `/privacy-policy/<시행일>/`, `/privacy-policy/2026-12-01/`)에 복사해 보관하고, 현행본은 원래 경로에 둔다 (Phase 7 D-16).
+- 보관본은 `noindex`이고 맨 위에 「이 문서는 ○○부터 ○○까지 적용된 이전 버전입니다」와 현행본 링크를 둔다. `robots.txt`로 막지 않는다 (D-17). 검색 제외 해제(U14)는 현행본에만 적용한다.
+- 시행일은 게시(푸시)하는 날이다. front matter `updated`와 변경 이력(`#history`) 첫 줄에 같은 날짜를 쓴다 (D-19).
+- 개정하면 변경 전·후를 비교해 공개한다 (표준 개인정보 보호지침 제21조). 처리 항목·목적·수탁자·국외 이전이 바뀌는 중대한 변경은 시행 전 또는 시행과 동시에 비교를 안내한다 (작성지침 2026.4 §24). 비교의 모양(표·문단)은 첫 개정 때 정한다 (D-36).
+- 약관(Phase 8)과 영문판(`/en/…/<시행일>/`, Phase 9)도 같은 꼴이다.
+- 현행 처리방침의 첫 시행본 이전 임시 게시본은 보관하지 않는다 (D-18). 변경 이력은 「○○ 제정·시행」 한 줄로 시작하고, 보관본 폴더는 첫 개정 때 생긴다.
+- 처리방침 앵커 17개(`#contents` … `#history`, 위 「법적 본문 작성 규칙」의 목록)는 콘솔과 영문판이 쓰므로 바꾸지 않는다 (D-22).
 
 ### 색 토큰 (랜딩은 hex를 바로 씀)
 
@@ -122,7 +135,7 @@ last_mapped_at: 2026-11-14
 
 ### Order (`<head>`)
 
-- meta (charset, viewport, title, description, `theme-color`, 처리방침·약관은 `robots noindex`(Phase 7·8에서 지움). 삭제 안내·지원 페이지는 없음)
+- meta (charset, viewport, title, description, `theme-color`, 이용약관만 `robots noindex`(Phase 8에서 지움). 처리방침·삭제 안내·지원 페이지는 없음)
 - `{% include head-links.html %}` (Pretendard 글꼴 `<link>`와 파비콘·매니페스트 링크 8줄. jsDelivr `orioncactus/pretendard@v1.3.9`, `/favicon/...`)
 - 첫 그리기 전 실행 스크립트 (`index.html`만: `rp-pin` 판정)
 - `<style>` — 맨 위에 「공통」(`{% include css/common.css %}`)이 들어오고, 법적 페이지는 그 다음에 `{% include css/legal.css %}`가 들어온다 (`_layouts/legal.html`). 랜딩은 「공통」 다음에 「랜딩 전용」을 바로 쓴다
@@ -189,8 +202,8 @@ last_mapped_at: 2026-11-14
 - 서비스 이름은 한국어 **러닝펜슬**, 영어 `RunningPencil`이다. 정본은 이름 표(`.planning/baseline/NAMES.md`)이고 사이트·콘솔·스토어에서 같은 값을 쓴다. 현재 사이트(제목, meta, 매니페스트, 워드마크, 본문)에는 한국어 이름만 있다 (2026-11 기준). 영문 이름은 Phase 9 영문판(`/en/`)부터 쓴다. `runningpencil.com`은 도메인 표기다.
 - 운영 회사는 **슬림펌킨**: 저작권 표기, 푸터 운영 안내 문장, 법적 페이지의 `(이하 "회사")` 주체.
 - 모든 페이지 푸터에 사업자 정보 줄(상호·대표자·사업자등록번호), 주소 줄, 이메일 행(`mailto:` 링크)이 있고 값은 `_data/company.yml`에 있다 (Phase 5). 푸터 nav(이름 「약관 및 지원」)에는 약관 링크 3개와 「고객 지원」 링크가 있다. 운영 안내·저작권 문장은 그대로다.
-- 이메일 수집 폼과 서버 처리는 만들지 않는다 (정적 호스팅, `.planning/REQUIREMENTS.md` Out of Scope). 연락 수단은 지원 이메일 하나다. 주소는 `_data/company.yml`의 `support_email` 한 곳에 있고 모든 페이지 푸터와 `/support/`에 나온다(Phase 5, 게이트 2026-11-19). 정본은 이름 표(`.planning/baseline/NAMES.md`)다. 주소를 바꾸면 이메일 게이트(외부 4곳 수신 시험)를 다시 거친다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침·약관에는 Phase 7·8에서 넣는다. 문서(`CLAUDE.md`·README·원본 맵)에는 주소를 글자로 적지 않고 `support_email` 키와 이름 표로 가리킨다.
-- 현재 처리방침·약관에는 검색 제외와 임시 표시가 있다 (2026-11 기준). 삭제 안내는 Phase 6 재작성 커밋에서 둘 다 지웠고 지원 페이지에는 원래 없다. 처리방침(Phase 7)·이용약관(Phase 8) 재작성 커밋에서 지운다 (U14).
+- 이메일 수집 폼과 서버 처리는 만들지 않는다 (정적 호스팅, `.planning/REQUIREMENTS.md` Out of Scope). 연락 수단은 지원 이메일 하나다. 주소는 `_data/company.yml`의 `support_email` 한 곳에 있고 모든 페이지 푸터와 `/support/`에 나온다(Phase 5, 게이트 2026-11-19). 정본은 이름 표(`.planning/baseline/NAMES.md`)다. 주소를 바꾸면 이메일 게이트(외부 4곳 수신 시험)를 다시 거친다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침에는 Phase 7에서 넣었고(보호책임자·위치정보관리책임자 연락처) 약관에는 Phase 8에서 넣는다. 문서(`CLAUDE.md`·README·원본 맵)에는 주소를 글자로 적지 않고 `support_email` 키와 이름 표로 가리킨다.
+- 현재 이용약관에만 검색 제외와 임시 표시가 있다 (2026-11 기준). 삭제 안내는 Phase 6, 처리방침은 Phase 7 재작성 커밋에서 둘 다 지웠고 지원 페이지에는 원래 없다. 이용약관은 Phase 8 재작성 커밋에서 지운다 (U14).
 - 새 마크다운 문서를 추가하면 `_config.yml`의 `exclude`에 적는다. 마크다운 문서뿐 아니라 사이트에 올리지 않을 새 루트 파일·폴더도 `exclude`에 적는다. 사용자 `exclude`가 Jekyll 기본 제외 목록을 덮어쓰기 때문이다.
 
 ### 사실값 슬롯 (_data/company.yml)
