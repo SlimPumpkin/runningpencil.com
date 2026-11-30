@@ -17,7 +17,7 @@ provides:
 affects: [07-14 마지막 푸시와 단계 재판정, Phase 8 약관 재작성(같은 보관 꼴·검색 제외 해제·문서 갱신), Phase 9 영문판(/en/…/<시행일>/, 앵커 이름)]
 
 actuals:
-  tokens: 6200       # chars/4: 3a53d07afb3e부터 작업 트리까지 더해진 줄(STATE.md 제외) 5838 + deferred-items.md·이 SUMMARY 어림
+  tokens: 8010       # chars/4 측정: git diff 3a53d07afb3e c3e0160의 더해진 줄(STATE.md 제외, SUMMARY·EVIDENCE·deferred-items.md 포함) 32042자
   tasks: 3
   commits: 3         # 측정: git rev-list --count 3a53d07afb3e..HEAD (SUMMARY 작성 때). 이 SUMMARY 문서 커밋과 STATE·ROADMAP 커밋은 뒤에 더해짐
 plan_head_before: 3a53d07afb3e7b8463b2bd37211a6c7f60110535
