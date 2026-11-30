@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 context gathered
+stopped_at: Phase 8 planned (7 plans). LINE 선행 개정을 먼저 실행
 last_updated: "2026-11-30T22:20:00.490Z"
 last_activity: 2026-11-30
 last_activity_desc: Completed quick task 261130-qiy (삭제 안내 LINE 이메일 문장, WR-06)
