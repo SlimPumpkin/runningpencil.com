@@ -1,17 +1,17 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 8
+current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
-status: planning
+status: executing
 stopped_at: Phase 8 context gathered
-last_updated: "2026-11-30T12:58:31.366Z"
+last_updated: "2026-11-30T22:20:00.490Z"
 last_activity: 2026-11-30
 last_activity_desc: Completed quick task 261130-qiy (삭제 안내 LINE 이메일 문장, WR-06)
-state_head: 5782c823ecd31e826035189885e41a428da9883a
+state_head: 2c527195f82b4c5d09fb2b376fae668e6063b3dd
 progress:
   total_phases: 11
   completed_phases: 7
-  total_plans: 84
+  total_plans: 91
   completed_plans: 84
   percent: 64
 ---
@@ -27,9 +27,9 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 
 ## Current Position
 
-Phase: 8 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
+Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — READY TO EXECUTE
 Plan: Not started
-Status: Ready to plan
+Status: Ready to execute
 Last activity: 2026-11-30 - Completed quick task 261130-qiy: 삭제 안내 #line LINE 이메일 문장을 데이터 목록 구간 B에 맞춤 (07-UAT 4, WR-06), 푸시·라이브 확인
 
 Progress: [██████░░░░] 64%
@@ -338,7 +338,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-없음
+- **Phase 8을 실행하기 전에 할 일:** LINE 이메일 문구와 완주 판정 목적을 먼저 개정합니다(처리방침 첫 개정, 사용자 결정 2026-12-01, 08-CONTEXT D-65). `.planning/todos/pending/2026-12-01-line-email-wording-first-revision.md`. 이 개정이 라이브에 없으면 08-01의 시작 확인에서 멈춥니다.
 
 ### Blockers/Concerns
 

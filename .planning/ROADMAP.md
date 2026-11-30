@@ -414,7 +414,29 @@ Plans:
   4. 홈페이지 푸터에서 처리방침(URL 대장에 적힌 Google 동의 화면 등록 URL과 같은 주소), 이용약관, 데이터 삭제 안내, 지원, 위치기반서비스 이용약관(눈에 띄는 링크)으로 이동할 수 있고, 다섯 곳 모두 `runningpencil.com` 안에 있다
   5. 처리방침·이용약관·데이터 삭제 안내 어디에도 「임시 게시본」 같은 미완성 표시와 `noindex`가 없고, `robots.txt`가 이 경로들을 막지 않는다
   6. 위치약관의 사업자 상호·주소·연락처는 `_data/company.yml`에서 읽고 본문에 값을 직접 쓰지 않는다. 전화번호를 `_data`에 넣으면 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
-**Plans**: TBD
+**Plans**: 7 plans
+
+Plans:
+**Wave 1**
+- [ ] 08-01-PLAN.md — ROADMAP D-08 수정(tracer), 약관이 쓸 사실과 운영 절차, 결정 목록 U1·U6·U7·U8
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 08-02-PLAN.md — 위치약관 내용 커밋(tracer), 원고 승인, check-site 위치약관 점검
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 08-03-PLAN.md — 푸터 링크·강조와 첫 푸시 후보(tracer), SHA 승인, 푸시·라이브 확인
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 08-04-PLAN.md — URL 대장과 앱에 전할 글(tracer), 앱 세션 전달
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 08-05-PLAN.md — 이용약관 내용 커밋(tracer), 원고 승인, check-site 이용약관 점검
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 08-06-PLAN.md — 둘째 푸시 후보(tracer), SHA 승인, 푸시·라이브 확인
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 08-07-PLAN.md — 원본 맵·PROJECT(tracer), 두 CLAUDE.md, 나머지 기록 마무리
 **UI hint**: no
 **External gates**: 사업자 값(U11)이 들어와야 합니다. U2(위치정보법 분류)는 위치약관의 범위만 정합니다. 위치기반서비스사업 신고 기준으로 쓰고, 위치정보사업 등록 대상으로 나오면 v2의 LOC-05로 보강합니다. 그 밖에 U6(탈퇴 후 코스), U7(14세 미만), U8(네이버 지도 고지 의무) 결정이 필요합니다. 신고·등록을 실제로 할지는 사이트가 정하지 않고 마일스톤 인수 항목 ACPT-02로 둡니다.
 **Research flag**: 예. 위치약관은 위치정보사업(등록)과 위치기반서비스사업(신고)의 분류, 확인자료 보존 기간, 국내 러닝 앱 위치약관 목차를 비교해야 하고 법률 확인이 필수입니다. 이용약관은 네이버 지도 이용약관 §7⑤ 원문을 확인합니다.
