@@ -32,6 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 6: 데이터 삭제 안내 재작성 (Data Deletion Rewrite)** - 앱 없이 웹에서 삭제를 요청하는 경로와 삭제·보존 데이터 안내 (completed 2026-11-27)
 - [ ] **Phase 7: 개인정보처리방침 재작성 (Privacy Policy Rewrite)** - 데이터 목록 기준의 처리방침(위탁·국외 이전·보호책임자·제공자별 수신 항목)
 - [ ] **Phase 8: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)** - 약관 재작성, 위치약관 신설, 법적 페이지 정식 게시
+- [ ] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리
 - [ ] **Phase 9: 영문판 (English Versions)** - `/en/` 홈페이지와 영문 법적 문서·지원 페이지, 언어 전환
 - [ ] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검
 
@@ -417,7 +418,20 @@ Plans:
 **UI hint**: no
 **External gates**: 사업자 값(U11)이 들어와야 합니다. U2(위치정보법 분류)는 위치약관의 범위만 정합니다. 위치기반서비스사업 신고 기준으로 쓰고, 위치정보사업 등록 대상으로 나오면 v2의 LOC-05로 보강합니다. 그 밖에 U6(탈퇴 후 코스), U7(14세 미만), U8(네이버 지도 고지 의무) 결정이 필요합니다. 신고·등록을 실제로 할지는 사이트가 정하지 않고 마일스톤 인수 항목 ACPT-02로 둡니다.
 **Research flag**: 예. 위치약관은 위치정보사업(등록)과 위치기반서비스사업(신고)의 분류, 확인자료 보존 기간, 국내 러닝 앱 위치약관 목차를 비교해야 하고 법률 확인이 필수입니다. 이용약관은 네이버 지도 이용약관 §7⑤ 원문을 확인합니다.
-**Notes**: 위치약관 경로는 `/location-terms/`로 확정했습니다(Phase 1 URL 대장 `.planning/baseline/URLS.md`, D-15). 이용약관 재작성과 위치약관 신설은 문서별로 따로 커밋합니다. 이 단계에서 이용약관의 「임시 게시본」·`noindex`를 지우면 기존 법적 문서 3종이 모두 정식 게시본이 됩니다.
+**Notes**: 위치약관 경로는 `/location-terms/`로 확정했습니다(Phase 1 URL 대장 `.planning/baseline/URLS.md`, D-15). 이용약관 재작성과 위치약관 신설은 문서별로 따로 커밋합니다. 이 단계에서 이용약관의 「임시 게시본」·`noindex`를 지우면 기존 법적 문서 3종이 모두 정식 게시본이 됩니다. 이 단계를 시작하기 전에 07-UAT(2026-11-30)에서 정한 두 작업을 이 순서로 따로 커밋합니다: ① 테스트 5 (가) 「법적 문서 개정 때 현행본 보관」 규칙의 대상을 처리방침·약관(과 영문판)으로 좁히고 삭제 안내는 보관하지 않는다고 적는 문서 커밋(두 `CLAUDE.md` 방침 구간, `.planning/codebase/CONVENTIONS.md`, `generate-claude-md` 재생성) ② 테스트 4 삭제 안내 `#line`을 데이터 목록 구간 B와 같은 사실(LINE 이메일은 지금 받지 않음)로 고치는 내용 커밋. 이 단계의 약관 보관·비교 방식은 ①의 규칙을 따릅니다.
+
+### Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision) (INSERTED)
+**Goal**: 앱 지인 배포 빌드가 실제로 하는 개인정보 처리(「의견 보내기」 포함)가 데이터 목록과 처리방침에 빠짐없이 맞고, 개정 전·후 비교를 공개한 처리방침이 지인 배포 전에 라이브에 있다
+**Depends on**: Phase 8, 앱 Phase 8 코드 확정(지인 배포 빌드 커밋)
+**Requirements**: TBD (계획 때 PRIV-* 가운데 정함)
+**Success Criteria** (what must be TRUE):
+  1. 데이터 목록이 지인 배포 빌드의 앱 커밋으로 재기준되어 있고, 처리방침이 앱 안 「의견 보내기」(계정 식별자, 의견 글, 앱 버전, OS 종류, OS 버전, 만든 시각)의 목적·항목·보유 기간·파기를 적는다
+  2. 처리방침 `#retention`에 둘러보기(익명) 계정, Firebase Authentication 사용자 에이전트, 경로 계산 서버 접속 기록의 보유 기간이 있다. 끝내 확인할 수 없는 값은 데이터 목록에 확인 방법과 함께 남고 처리방침에 짐작한 값을 쓰지 않는다
+  3. 처리방침 `#providers` LINE 행의 「받는 항목」 칸과 「필수/선택」 칸이 같은 사실로 읽힌다
+  4. Analytics 보유 기간 문장이 속성 설정(이벤트 데이터 2개월, 사용자 데이터 14개월, 새 사용자 활동 발생 시 재설정)과 맞는다
+  5. 개정 규칙대로 직전 현행본이 `/privacy-policy/<시행일>/`에 보관되고 변경 전·후 비교가 공개된다
+**Plans**: TBD (run /gsd-plan-phase 08.1 to break down)
+**Notes**: 07-UAT 테스트 2·3·4(2026-11-30)에서 넘긴 일입니다. 데이터 목록도 함께 정리합니다: `dev_tools_test_event`의 「미확인」을 「release 빌드에 없음」(앱 `app_router.dart`의 `if (!kReleaseMode)`)으로 고치고, Analytics 「설정 미확인」이 남은 행을 「확인할 것」 표의 확인값(2026-11-30, dev 속성)과 맞춥니다. prod Firebase·GA 속성이 생겼으면 보관 설정, 360 여부, BigQuery 링크, 익명 계정 자동 정리 값을 다시 확인합니다. Phase 8이 처리방침에 위치약관 링크를 더하면(Phase 8 성공 기준 3) 그것이 처리방침의 첫 개정이므로, 보관·비교 순서는 Phase 8 계획 때 함께 정합니다.
 
 ### Phase 9: 영문판 (English Versions)
 **Goal**: 영어 사용자와 해외 제공자 심사자가 `/en/` 아래에서 RunningPencil이 무엇인지와 처리방침·약관·삭제 안내·지원 내용을 국문과 같은 내용으로 읽고, 언어판 사이를 링크로 오간다
@@ -448,7 +462,7 @@ Plans:
 **UI hint**: no
 **External gates**: U9(Meta Advanced Access에 비즈니스 인증이 필요한지)와 U13(Google 브랜드 검증 신청 여부) 결정이 체크리스트 내용을 정합니다. 릴레이 답장 시험에는 사용자 작업이 필요합니다. Apple Developer에 발신 도메인과 지원 주소를 등록하고, Apple 계정으로 「이메일 가리기」 로그인을 해서 릴레이 주소를 만듭니다. 답장 발신 도메인 `runningpencil.com`의 DKIM(`.planning/baseline/USER-TASKS.md` 작업 6, 가비아 DNS 2차 방문)도 이 단계의 게이트입니다. 작업 시점은 Phase 5 무렵이지만, 릴레이 답장 시험 전에는 끝나 있어야 합니다(D-11). 실제 제출과 심사 통과는 이 단계의 성공 기준이 아닙니다(아래 Milestone Acceptance).
 **Research flag**: 예. 콘솔별 실제 필드명과 언어 요건(카카오·네이버·LINE·Meta·App Store), Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지 확인합니다.
-**Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 언어판 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다.
+**Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 언어판 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다. 실기기 iPhone Safari에서 VoiceOver로 법적 페이지의 표(`figure`)를 읽고 가로로 밀어 보는 확인도 이 단계 점검에 넣습니다. Phase 3부터 넘어온 확인이고, 07-UAT 테스트 1(2026-11-30)에서 실기기 확인 없이 통과로 두었습니다.
 
 ## External Gates
 

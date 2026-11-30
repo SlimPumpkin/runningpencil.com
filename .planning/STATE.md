@@ -4,16 +4,16 @@ current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: verifying
 stopped_at: Completed 07-14-PLAN.md
-last_updated: "2026-11-30T02:34:33.926Z"
+last_updated: "2026-11-30T07:03:27.716Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: ea46843c399f07e5aff57e61ae32668494d40198
+state_head: a49d0c1447ab3e115ddda202e86c8d70e9457e05
 progress:
-  total_phases: 10
+  total_phases: 11
   completed_phases: 6
   total_plans: 84
   completed_plans: 84
-  percent: 60
+  percent: 55
 ---
 
 # Project State
@@ -32,7 +32,7 @@ Plan: 14 of 14
 Status: Phase complete — ready for verification
 Last activity: 2026-11-30 — Phase 07 execution started
 
-Progress: [██████░░░░] 60%
+Progress: [██████░░░░] 55%
 
 ## Performance Metrics
 
@@ -375,6 +375,10 @@ Phase 5 후속:
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
 | 261126-rw9 | 06-06-PLAN.md를 익명 행 정정(ANON_ROW_FIX_SHA)에 맞춤: 데이터 목록 읽기 시점, Task 2 익명 사실과 rate_limits 확인 문구, 06-RESEARCH C-7 정정 메모, STATE Blockers 줄 닫음 | 2026-11-26 | a88afe9 | Verified | [261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b](./quick/261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b/) |
+
+### Roadmap Evolution
+
+- Phase 08.1 inserted after Phase 8: 처리방침 개정 — 앱 지인 배포 빌드 기준. 07-UAT 2·3·4(2026-11-30)에서 넘긴 일(의견 보내기, 보유 기간 공백, LINE 칸, Analytics 문장)
 
 ## Deferred Items
 
