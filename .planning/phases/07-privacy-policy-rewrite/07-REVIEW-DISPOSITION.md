@@ -1,0 +1,68 @@
+---
+phase: 07
+review: 07-REVIEW.md
+titles: json
+findings:
+  - id: WR-01
+    severity: warning
+    disposition: open
+    title: "점검 9번 본문 추출이 종료 줄을 못 찾으면 푸터까지 읽어 거짓 통과함 (06 WR-01과 같은 결함을 복사)"
+  - id: WR-02
+    severity: warning
+    disposition: open
+    title: "점검 9번은 보호책임자 연락처가 아니라 본문 아무 곳의 mailto·문구로 통과함"
+  - id: WR-03
+    severity: warning
+    disposition: open
+    title: "처리방침 고정 앵커 17개(D-22)를 점검하지 않음"
+  - id: WR-04
+    severity: warning
+    disposition: open
+    title: "`representative`·`support_email`이 비면 본문 참조가 어긋남 (빈 `#officer`, 없는 연락처를 가리키는 무조건 문장)"
+  - id: WR-05
+    severity: warning
+    disposition: open
+    title: "`trade_name`이 비면 「회사」 정의와 처리자 이름이 사라지는데 점검 9번이 막지 않음"
+  - id: WR-06
+    severity: warning
+    disposition: open
+    title: "LINE 이메일이 처리방침(「지금 받지 않음」)과 삭제 안내(「받습니다」)에서 서로 다름"
+  - id: WR-07
+    severity: warning
+    disposition: open
+    title: "「법적 문서 개정 때 현행본 보관」 규칙의 범위와 이번 삭제 안내 개정이 어긋남"
+  - id: IN-01
+    severity: info
+    disposition: open
+    title: "Liquid 주석 뒤에 빈 줄이 남아 문서화된 규칙의 설명과 다름"
+  - id: IN-02
+    severity: info
+    disposition: open
+    title: "보유 기간 일부가 확정되지 않은 표현으로 적힘"
+  - id: IN-03
+    severity: info
+    disposition: open
+    title: "Impossible-state guard — 처리방침의 `representative`·`support_email` render-if-present 분기"
+open: 10
+total: 10
+recorded: 2026-11-30T03:47:40.180Z
+---
+
+# Phase 07: Code Review Disposition
+
+| Finding | Severity | Disposition | Source |
+|---------|----------|-------------|--------|
+| WR-01 | warning | open | - |
+| WR-02 | warning | open | - |
+| WR-03 | warning | open | - |
+| WR-04 | warning | open | - |
+| WR-05 | warning | open | - |
+| WR-06 | warning | open | - |
+| WR-07 | warning | open | - |
+| IN-01 | info | open | - |
+| IN-02 | info | open | - |
+| IN-03 | info | open | - |
+
+Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
+Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.
+Re-running the gate keeps every row it can. A row the current review no longer reports is kept and its Source cell flagged, so a finding does not leave this record silently. ONE exception: when a finding id is REUSED by a different finding, the earlier decision cannot keep a row — the id is taken — and it is dropped. A RECORDED decision (anything but `open`) is named on the console when that happens; a row still at `open` is replaced silently, because `open` records no decision to lose.
