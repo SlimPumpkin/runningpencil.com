@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 여덟 가지를 확인한다.
+# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 아홉 가지를 확인한다.
 #   1. 빌드가 성공한다
 #   2. 빌드 결과에 내부 파일이 없다
 #   3. 기존 URL 문서 4개와 지원 페이지(/support/)가 있고 <title>이 기대값과 같다
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
 #   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
-#   6. 랜딩·삭제 안내 출력(index.html, data-deletion/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
+#   6. 랜딩·삭제 안내·처리방침 출력(index.html, data-deletion/index.html, privacy-policy/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
 #   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있고, /support/ 링크가 있으면 그 페이지가 있다 (이메일 게이트)
 #   8. 삭제 안내(/data-deletion/)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
+#   9. 처리방침(/privacy-policy/)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
 #         scripts/check-site.sh <커밋>   그 커밋의 추적 파일만 내보내 빌드해 점검한다 (pre-push 훅이 이렇게 부른다)
 # macOS 기본 /bin/bash 3.2에서도 돌도록 연관 배열·mapfile을 쓰지 않는다.
@@ -92,9 +93,9 @@ raw=$(grep -rlF -e '{%' -e '{{' --include='*.html' "$DEST" 2>/dev/null)
 tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST" 2>/dev/null)
 [ -n "$tw" ] && problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
 
-# ── 6. 랜딩·삭제 안내에 출시 범위 밖 기능 이름 없음 ──
-# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내에 다시 들어오면 막는다.
-# 삭제 안내는 Phase 6에서 다시 써서 함께 본다. 처리방침·약관은 Phase 7·8이 다시 쓴 뒤 더한다. 코스북이 앱에 들어오면 이 항목을 고친다.
+# ── 6. 랜딩·삭제 안내·처리방침에 출시 범위 밖 기능 이름 없음 ──
+# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침에 다시 들어오면 막는다.
+# 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 다시 써서 함께 본다. 약관은 Phase 8이 다시 쓴 뒤 더한다. 코스북이 앱에 들어오면 이 항목을 고친다.
 # 줄 단위가 아니라 낱말 단위로 센다. 「체크포인트」처럼 기능 이름이 아닌 낱말은 빼되, 같은 줄의 맨 「포인트」는 그대로 잡는다.
 # 허용 낱말(「○○포인트」)의 앞부분은 U10_ALLOW_PREFIX 한 곳에만 둔다. 잡는 쪽과 빼는 쪽이 이 값을 함께 쓴다.
 # 값은 구두점·공백 없는 낱말을 |로 이은 모양만 받는다. 비우거나 빈 항목(||, 앞뒤의 |)을 넣거나 . * ^ $ ( [ 같은 구두점이 들어가면
@@ -102,7 +103,7 @@ tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' 
 U10_ALLOW_PREFIX='체크|엔드'
 case "|${U10_ALLOW_PREFIX}|" in *'||'*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
 case "${U10_ALLOW_PREFIX//|/}" in *[[:punct:][:space:]]*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
-for f in index.html data-deletion/index.html; do
+for f in index.html data-deletion/index.html privacy-policy/index.html; do
     # 출력이 없으면 3번 항목이 「문서가 없습니다」로 이미 셌으므로 그 파일은 건너뛴다.
     [ -f "$DEST/$f" ] || continue
     # grep 종료 코드 0은 찾음, 1은 못 찾음(정상), 2 이상은 오류다. 오류를 「못 찾음」으로 여기면 점검이 조용히 통과하므로 실패로 다룬다.
@@ -154,6 +155,37 @@ if [ -f "$dd" ]; then
     grep -qF '임시 게시본' "$dd"; dd_rc=$?
     if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc})"
     elif [ "$dd_rc" -eq 0 ]; then problem '삭제 안내에 임시 표시가 남아 있습니다: /data-deletion/ (U14)'
+    fi
+fi
+
+# ── 9. 처리방침 본문 (보호책임자·연락처, 검색 제외·임시 표시 없음, Phase 7) ──
+# 8번과 같은 이유로 공유 푸터를 빼고 본문 블록(.rp-doc)만 본다. 파일 전체를 보면 푸터의 mailto 때문에 거짓 통과한다.
+# 대표자(representative) 값을 지우면 보호책임자·위치정보관리책임자 조항이, 지원 이메일(support_email) 값을 지우면 본문 연락처가 함께 사라지므로 여기서 푸시가 멈춘다.
+# 6·7·8번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
+pp="$DEST/privacy-policy/index.html"
+if [ -f "$pp" ]; then
+    # 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지
+    pp_body=$(awk '/<div class="rp-doc">/{f=1;next} f && /^                <\/div>$/{exit} f' "$pp"); pp_rc=$?
+    [ "$pp_rc" -eq 0 ] || problem "점검 9번 awk가 실패했습니다 (종료 코드 ${pp_rc})"
+    printf '%s\n' "$pp_body" | grep -qF 'href="mailto:'; pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
+    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 지원 이메일 경로(mailto)가 없습니다: /privacy-policy/ (BIZ-06)'
+    fi
+    printf '%s\n' "$pp_body" | grep -qF '개인정보 보호책임자: '; pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
+    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 개인정보 보호책임자 줄이 없습니다: /privacy-policy/ (PRIV-07, D-03)'
+    fi
+    printf '%s\n' "$pp_body" | grep -qF '위치정보관리책임자: '; pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
+    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 위치정보관리책임자 줄이 없습니다: /privacy-policy/ (D-30)'
+    fi
+    grep -qF 'name="robots"' "$pp"; pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
+    elif [ "$pp_rc" -eq 0 ]; then problem '처리방침에 검색 제외(noindex)가 남아 있습니다: /privacy-policy/ (U14)'
+    fi
+    grep -qF '임시 게시본' "$pp"; pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
+    elif [ "$pp_rc" -eq 0 ]; then problem '처리방침에 임시 표시가 남아 있습니다: /privacy-policy/ (U14)'
     fi
 fi
 
