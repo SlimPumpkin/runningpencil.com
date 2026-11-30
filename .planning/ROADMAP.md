@@ -353,7 +353,7 @@ Plans:
   4. 사용자는 처리방침에서 열람·정정·삭제·처리정지 요구와 동의 철회·삭제 요청 방법(앱 안 「회원탈퇴」, 지원 이메일), 개인정보 보호책임자와 연락처, 자동 수집 장치(Firebase Analytics·Crashlytics 등)와 거부 방법, 만 14세 미만 정책, 안전성 확보 조치를 찾는다
   5. 처리방침에 시행일과 변경 이력이 있고, 개정할 때 이전 버전을 고정 URL에 남기는 방식이 정해져 `CLAUDE.md`에 적혀 있다
   6. 처리방침의 사업자 정보와 보호책임자 연락처는 `_data/company.yml`에서 읽고 본문에 값을 직접 쓰지 않는다. 전화번호를 `_data`에 넣으면 보호책임자 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
-**Plans**: 13/14 plans executed
+**Plans**: 14/14 plans executed
 
 Plans:
 **Wave 1**
@@ -396,7 +396,7 @@ Plans:
 - [x] 07-13-PLAN.md — 원본 맵(tracer)·두 CLAUDE.md(이전 버전 보관 규칙, 재생성)·PROJECT·README 문서 커밋
 
 **Wave 14** *(blocked on Wave 13 completion)*
-- [ ] 07-14-PLAN.md — 마지막 푸시 후보 판정(tracer), SHA 승인, 푸시·라이브 불변·성공 기준 1~6 재판정
+- [x] 07-14-PLAN.md — 마지막 푸시 후보 판정(tracer), SHA 승인, 푸시·라이브 불변·성공 기준 1~6 재판정
 **UI hint**: no
 **External gates**: 아래 열 가지가 닫힌 뒤에 처리방침 재작성을 커밋합니다(07-CONTEXT D-28). ① 앱 작업 묶음 D-07(①~⑤)과 데이터 목록 재기준(D-10) ② 제공자 콘솔의 동의항목 필수/선택 값 ③ 네이버클라우드 처리 위치·전송 항목·보유 기간(D-14) ④ 관리적 조치 확인 목록 답과 U3 사실 대조, 「1인 사업장」 전제(D-27·D-01) ⑤ 탈퇴 때 연결 해제의 법적 구분과 처리 근거 표기(D-15) ⑥ 시행일(게시하는 날, D-19) ⑦ 네이버클라우드 Maps 약관의 네이버㈜ 저장·활용(③과 같은 게이트) ⑧ 국외 이전받는 자(Google 법인명과 연락처) ⑨ Analytics 데이터 공유 꺼짐·데이터 처리 약관 수락·Google 신호 꺼짐(D-32) ⑩ 게시 직전 국외 이전 국가 목록(D-31)과 구제기관 연락처(D-34) 재확인. 이메일 게이트는 열려 있습니다. 보호책임자는 대표자로 정해져(D-01·D-03) 값 게이트가 없고, U5(D-05)와 U7(앱 반영됨)은 더 이상 막지 않습니다. 삭제 안내 보정(D-35)은 처리방침 푸시 뒤 따로 커밋합니다.
 **Research flag**: 예. 개인정보위 「처리방침 작성지침」 2026.4 개정 원문 대조, 국외 이전 기재 형식, 열람 처리 기한(시행령 제41조)을 확인합니다.
@@ -502,7 +502,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. 홈페이지 서비스 소개 정정 (Landing Content Fix) | 13/13 | Complete    | 2026-11-19 |
 | 5. 사업자 정보와 지원 연락 경로 (Business Info & Support Contact) | 15/15 | Complete    | 2026-11-20 |
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
-| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 13/14 | In Progress | - |
+| 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | In Progress | - |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 0/TBD | Not started | - |
 | 9. 영문판 (English Versions) | 0/TBD | Not started | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
