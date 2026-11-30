@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 8
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: planning
-stopped_at: Phase 7 complete, ready to plan Phase 8
-last_updated: "2026-11-30T12:03:04.642Z"
+stopped_at: Phase 8 context gathered
+last_updated: "2026-11-30T12:58:31.366Z"
 last_activity: 2026-11-30
-last_activity_desc: "Completed quick task 261130-qiy (삭제 안내 LINE 이메일 문장, WR-06)"
-state_head: 428812b7a726571f41b97f7899db8ffefc5c1601
+last_activity_desc: Completed quick task 261130-qiy (삭제 안내 LINE 이메일 문장, WR-06)
+state_head: 5782c823ecd31e826035189885e41a428da9883a
 progress:
   total_phases: 11
   completed_phases: 7
@@ -401,6 +401,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-30T07:05:29Z
-Stopped at: Phase 7 complete (UAT 7/7, verification passed), ready to plan Phase 8 after the two pre-Phase-8 commits
-Resume file: None
+Last session: 2026-11-30T12:58:30.026Z
+Stopped at: Phase 8 context gathered
+Resume file: .planning/phases/08-terms-location-terms/08-CONTEXT.md
