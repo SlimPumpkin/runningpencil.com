@@ -9,12 +9,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 방침 | 적용 단계 | 현재 상태 (2026-11 기준) | 이유 | 출처 |
 |---|---|---|---|---|
 | 영문 서비스명 RunningPencil | Phase 9 영문판(`/en/`), 콘솔·스토어의 영어 표시명 | 결정됨. 현재 사이트 본문에는 한국어 이름만 있습니다 | 영문판과 콘솔·스토어에서 같은 이름을 써야 합니다. 이전 방침을 뒤집음 | `.planning/baseline/NAMES.md`, `.planning/PROJECT.md` Key Decisions |
-| 지원 이메일 공개 | Phase 5 이메일 게이트(외부 4곳 수신 시험 통과) 뒤. 푸터, `/support/`, 법적 문서 | Phase 5에서 적용됨 (이메일 게이트 2026-11-19 통과). 주소는 `_data/company.yml`의 `support_email` 한 곳에서 모든 페이지 푸터와 `/support/`로 나갑니다. 정본은 이름 표(`.planning/baseline/NAMES.md`)입니다. 삭제 안내에는 Phase 6에서 넣었습니다. 처리방침·약관에는 Phase 7·8에서 넣습니다 | Google Play 웹 삭제 요청, App Store Support URL, 처리방침의 보호책임자 연락처에 연락 수단이 필요합니다. 이전 방침을 뒤집음 | `.planning/PROJECT.md` Key Decisions, `.planning/baseline/USER-TASKS.md` |
+| 지원 이메일 공개 | Phase 5 이메일 게이트(외부 4곳 수신 시험 통과) 뒤. 푸터, `/support/`, 법적 문서 | Phase 5에서 적용됨 (이메일 게이트 2026-11-19 통과). 주소는 `_data/company.yml`의 `support_email` 한 곳에서 모든 페이지 푸터와 `/support/`로 나갑니다. 정본은 이름 표(`.planning/baseline/NAMES.md`)입니다. 삭제 안내에는 Phase 6에서 넣었습니다. 처리방침에는 Phase 7에서 넣었습니다(보호책임자·위치정보관리책임자 연락처). 약관에는 Phase 8에서 넣습니다 | Google Play 웹 삭제 요청, App Store Support URL, 처리방침의 보호책임자 연락처에 연락 수단이 필요합니다. 이전 방침을 뒤집음 | `.planning/PROJECT.md` Key Decisions, `.planning/baseline/USER-TASKS.md` |
 | 사업자 정보 표시 (상호·대표자·사업자등록번호·주소) | Phase 5 (푸터와 `_data` 슬롯), Phase 8·9 | Phase 5에서 적용됨. 모든 페이지 푸터에 있고 값은 `_data/company.yml` 한 곳에만 있습니다. 값이 없는 항목은 행을 숨깁니다 (render-if-present). 영문 표기는 Phase 9 | 카카오 비즈앱 심사가 사업자와 서비스의 관계를 확인합니다 | `.planning/PROJECT.md` Key Decisions, `.planning/baseline/NAMES.md` |
 | 한국어 + 영어 제공 | Phase 9 (`/en/` 아래 영문판) | 결정됨. 현재 페이지는 모두 한국어(`lang="ko"`)입니다 | Google·Facebook·Apple·LINE 심사자가 읽을 수 있어야 합니다. 이전 방침을 뒤집음 | `.planning/PROJECT.md` Key Decisions, `.planning/baseline/URLS.md` |
 | Jekyll 빌드 전환 | Phase 2 (공유 셸 `_layouts`·`_includes`), Phase 3 (Tailwind CDN을 정적 CSS로) | Phase 3까지 적용됨. 공통 블록(head 링크·「공통」 CSS·헤더·푸터)은 `_includes`와 `_layouts/legal.html`에 한 벌만 있고, 법적 페이지는 외부 스크립트 없이 정적 CSS(`_includes/css/legal.css`)로 그립니다. 로컬은 운영과 같은 Jekyll 3.10.0(`Gemfile`)으로 빌드합니다 | 페이지가 늘수록 복사한 공통 블록이 어긋날 위험이 커집니다. 이전 방침을 뒤집음 | `.planning/PROJECT.md` Key Decisions, `.planning/ROADMAP.md` Phase 2·3 |
-| 포인트·굿즈·코스북 제거 | Phase 4 (랜딩), Phase 6·7·8 (법적 문서) | 결정됨 (U10). 랜딩은 Phase 4, 삭제 안내는 Phase 6에서 제거됨. 처리방침·약관 본문에는 남아 있음 | 출시 시점 앱에 없는 기능입니다. 심사는 사이트와 앱이 일치하는지 봅니다 | `.planning/PROJECT.md` Key Decisions |
-| 법적 페이지 `noindex` 해제와 「임시 게시본」 문구 삭제 | Phase 6 (삭제 안내), Phase 7 (처리방침), Phase 8 (이용약관). 각 문서를 다시 쓰는 커밋에서 | 결정됨 (U14). 삭제 안내는 Phase 6 재작성 커밋에서 둘 다 지움. 처리방침·약관에는 아직 `noindex`와 임시 표시가 있습니다 | 미완성 사이트로 보이면 심사에서 반려될 수 있습니다 | `.planning/PROJECT.md` Key Decisions, `.planning/ROADMAP.md` Phase 6·7·8 Notes |
+| 포인트·굿즈·코스북 제거 | Phase 4 (랜딩), Phase 6·7·8 (법적 문서) | 결정됨 (U10). 랜딩은 Phase 4, 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 제거됨. 약관 본문에는 남아 있음 | 출시 시점 앱에 없는 기능입니다. 심사는 사이트와 앱이 일치하는지 봅니다 | `.planning/PROJECT.md` Key Decisions |
+| 법적 페이지 `noindex` 해제와 「임시 게시본」 문구 삭제 | Phase 6 (삭제 안내), Phase 7 (처리방침), Phase 8 (이용약관). 각 문서를 다시 쓰는 커밋에서 | 결정됨 (U14). 삭제 안내는 Phase 6, 처리방침은 Phase 7 재작성 커밋에서 둘 다 지움. 약관에는 아직 `noindex`와 임시 표시가 있습니다 | 미완성 사이트로 보이면 심사에서 반려될 수 있습니다 | `.planning/PROJECT.md` Key Decisions, `.planning/ROADMAP.md` Phase 6·7·8 Notes |
 
 ### 작업 규칙
 
@@ -28,9 +28,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 「추후 기재」 같은 자리표시 값을 쓰지 않습니다.
 - JS 언어 자동 리디렉션, `robots.txt` 차단, `.nojekyll`, Jekyll i18n 플러그인을 쓰지 않습니다.
 - 방침이나 구조를 바꾸는 단계는 그 단계 안에서 `CLAUDE.md`도 함께 고칩니다. 이 방침 구간은 루트 `CLAUDE.md`와 `.claude/CLAUDE.md` 두 사본을 같은 커밋에서 똑같이 고칩니다. `.claude/CLAUDE.md`의 GSD 생성 구간 가운데 `project`·`stack`·`conventions`·`architecture` 구간은 직접 고치지 않고, 원본(`.planning/PROJECT.md`, `.planning/codebase/STACK.md`·`CONVENTIONS.md`·`ARCHITECTURE.md`)을 고친 뒤 `node ~/.claude/gsd-core/bin/gsd-tools.cjs generate-claude-md`로 다시 만듭니다. `skills`·`workflow`·`profile` 구간은 도구가 관리하므로 고치지 않습니다.
+- 법적 문서를 개정할 때는 그때의 현행본을 `/<문서 경로>/<시행일 YYYY-MM-DD>/`(예: `/privacy-policy/<시행일>/`, `/privacy-policy/2026-12-01/`)에 복사해 보관하고 현행본은 원래 경로에 둡니다. 보관본은 `noindex`이고 맨 위에 「이 문서는 ○○부터 ○○까지 적용된 이전 버전입니다」와 현행본 링크를 둡니다(`robots.txt`로 막지 않음). 시행일은 게시(푸시)하는 날이고 front matter `updated`와 변경 이력 첫 줄에 같은 날짜를 씁니다. 개정하면 변경 전·후를 비교해 공개하고(표준 개인정보 보호지침 제21조), 처리 항목·목적·수탁자·국외 이전이 바뀌는 중대한 변경은 시행 전 또는 시행과 동시에 비교를 안내합니다(작성지침 2026.4 §24). 약관(Phase 8)과 영문판(`/en/…/<시행일>/`, Phase 9)도 같은 꼴입니다. 현행 처리방침의 첫 시행본 이전 임시 게시본은 보관하지 않습니다(D-18).
+- 처리방침 앵커 17개(`#contents` … `#history`)는 콘솔과 영문판이 쓰므로 바꾸지 않습니다(D-22).
 - 법적 본문에는 데이터 목록(`.planning/baseline/DATA-INVENTORY.md`)에 있는 사실만 씁니다. 이 규칙의 출처는 `.planning/ROADMAP.md`의 Phase 6·7 성공 기준과 `.planning/PROJECT.md`의 Constraints(Legal drafts)입니다.
 
-마지막 규칙(데이터 목록)을 뺀 나머지 규칙의 원본은 `.planning/ROADMAP.md`의 Ground Rules입니다. 기준 문서는 `.planning/baseline/`에 있습니다 (이름 표 `NAMES.md`, URL 대장 `URLS.md`, 데이터 목록 `DATA-INVENTORY.md`, 결정 목록 `DECISIONS.md`, 사용자 작업 절차서 `USER-TASKS.md`).
+마지막 규칙(데이터 목록)과 그 앞 두 규칙(법적 문서 개정·이전 버전 보관, 처리방침 앵커)을 뺀 나머지 규칙의 원본은 `.planning/ROADMAP.md`의 Ground Rules입니다. 앞 두 규칙의 원본은 `.planning/codebase/CONVENTIONS.md`의 「법적 문서 개정과 이전 버전 보관 (Phase 7)」 절입니다. 기준 문서는 `.planning/baseline/`에 있습니다 (이름 표 `NAMES.md`, URL 대장 `URLS.md`, 데이터 목록 `DATA-INVENTORY.md`, 결정 목록 `DECISIONS.md`, 사용자 작업 절차서 `USER-TASKS.md`).
 
 ## Repository purpose
 
@@ -48,7 +50,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 경로 | 용도 |
 |---|---|
 | `index.html` | 티저 랜딩 — 헤더, 히어로(쿼터뷰 지도 그림), 세 가지 이유(`#story`), 달려 보기(`#demo`), 실제 앱 화면(`#screens`), 출시 안내(`#get`), 푸터 |
-| `privacy-policy/index.html` | 개인정보처리방침 (현재 임시 게시본·`noindex`, 2026-11 기준. Phase 7 재작성 커밋에서 둘 다 지움, U14) |
+| `privacy-policy/index.html` | 개인정보처리방침 (Phase 7 재작성. 앵커 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`(콘솔·영문판이 씀, 이름 고정). 보호책임자·위치정보관리책임자는 `representative`, 연락처는 `support_email`·`phone`. 검색 제외·임시 표시 없음) |
 | `terms/index.html` | 서비스 이용약관 (현재 임시 게시본·`noindex`, 2026-11 기준. Phase 8 재작성 커밋에서 둘 다 지움, U14) |
 | `data-deletion/index.html` | 계정·데이터 삭제 안내 (앱 스토어 심사용. Google Play 계정 삭제 URL·Facebook Data Deletion Instructions URL. 앵커 `#request`·`#location`·`#google`·`#apple`·`#facebook`·`#kakao`·`#naver`·`#line`(콘솔·이후 문서가 씀, 이름 고정). 검색 제외·임시 표시 없음, Phase 6) |
 | `support/index.html` | 고객 지원 — 문의(지원 이메일·응답 안내), 공개 코스 신고, 자주 묻는 질문. 앵커 `#contact`·`#report`·`#faq`(앱·콘솔이 씀, 이름 고정). 법적 레이아웃, 검색 제외·임시 표시 없음 |
@@ -62,13 +64,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 랜딩(`index.html`)은 레이아웃 없이(`layout: none`) 이 include 네 곳을 직접 씁니다. 헤더는 `{% include header.html home=true %}`로 부릅니다.
 
-법적 페이지 3종은 `_layouts/legal.html` 하나가 전체(모눈종이 바탕 + 흰 카드)를 그립니다. 지원 페이지(`support/index.html`)도 같은 레이아웃을 씁니다. 레이아웃의 `<style>` 안에는 「공통」(`_includes/css/common.css`) 다음에 「법적 페이지 전용」(`_includes/css/legal.css`)이 include로 들어옵니다. 페이지 파일에는 front matter와 카드 본문(조항 `<section>`들과 끝 안내 `<footer>`)만 있습니다. front matter 키는 `layout`, `title`, `description`, `eyebrow`, `heading`(h1이 `title`과 다를 때만), `updated`, `noindex`입니다. `noindex`와 「임시 게시본」 끝 안내(`<footer>`)는 처리방침·약관에는 페이지마다 두고 각 문서를 다시 쓰는 단계에서 지웁니다 (U14). 삭제 안내는 Phase 6에서 지웠고 지원 페이지에는 없습니다.
+법적 페이지 3종은 `_layouts/legal.html` 하나가 전체(모눈종이 바탕 + 흰 카드)를 그립니다. 지원 페이지(`support/index.html`)도 같은 레이아웃을 씁니다. 레이아웃의 `<style>` 안에는 「공통」(`_includes/css/common.css`) 다음에 「법적 페이지 전용」(`_includes/css/legal.css`)이 include로 들어옵니다. 페이지 파일에는 front matter와 카드 본문(조항 `<section>`들과 끝 안내 `<footer>`)만 있습니다. front matter 키는 `layout`, `title`, `description`, `eyebrow`, `heading`(h1이 `title`과 다를 때만), `updated`, `noindex`입니다. `noindex`와 「임시 게시본」 끝 안내(`<footer>`)는 약관에는 페이지에 두고 다시 쓰는 단계에서 지웁니다 (U14). 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 지웠고 지원 페이지에는 없습니다.
 
 **법적 본문 작성 규칙** — 법적 문서(처리방침·약관·삭제 안내), 지원 페이지, 이후 영문판의 본문을 쓸 때 지킵니다.
 
 - 원본은 HTML입니다. Markdown(kramdown)으로 바꾸지 않습니다. kramdown은 곧은 따옴표를 굽은 따옴표로 바꾸고 제목에 자동 `id`를 붙입니다 (D-01).
 - 문서 맨 앞 소개 문단은 `section` 밖 최상위 `<p>` 하나로 둘 수 있습니다(삭제 안내, Phase 6). 조항은 그 뒤에 `section`으로 씁니다. `_includes/css/legal.css` 머리 주석에는 이 줄을 아직 넣지 않았고, 다음에 `legal.css` 출력을 바꾸는 단계에서 함께 더합니다 (주석이 법적 레이아웃 네 페이지 출력에 인라인됩니다).
 - 조항마다 `<section>` 하나를 두고 첫 자식은 `<h2>`입니다. 간격은 CSS가 주므로 본문에 간격 클래스나 `style`을 쓰지 않습니다 (D-02).
+- 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a`로 두고 CSS를 바꾸지 않습니다. 링크 글은 그 조항의 `h2` 글과 같습니다 (처리방침, Phase 7).
+- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%-`로 시작해 출력에 빈 줄이 생기지 않게 합니다 (처리방침, Phase 7).
 - 문서 끝 안내는 `<footer>`, 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`로 씁니다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 씁니다 (D-04).
 - 표는 모두 `<figure tabindex="0" aria-label="표 이름">`으로 감쌉니다. 표가 본문 폭보다 넓으면 figure 안에서만 가로로 스크롤합니다. `<table>`에 `display: block`을 주지 않습니다 (D-07).
@@ -115,7 +119,7 @@ scripts/check-site.sh                          # 푸시 전 점검. 커밋을 �
 - **로고·아이콘·지도 그림은 모두 인라인 SVG**입니다. 예외는 「실제 앱 화면」 구간의 앱 화면 캡처 WebP(`images/app/`)뿐입니다. 랜딩에서 여러 번 쓰는 도형(코스 선, 지도, 아이콘, 히어로 캐릭터)은 `<body>` 맨 위의 숨은 `<svg><defs>`에 모아 두고 `<use href="#…">`로 씁니다. 헤더·푸터의 로고는 법적 페이지에 `<defs>`가 없으므로 `<use>` 없이 `_includes/header.html`·`_includes/footer.html` 안에 그대로 넣습니다.
 - **「실제 앱 화면」 구간**(id `screens`)은 `#demo`와 `#get` 사이에 있습니다. 제목 옆에 「출시 준비 중」 딱지가 있고, 앱 화면 캡처 세 장을 흑연 폰 테두리(`.rp-shot-frame`)에 담아 캡션과 함께 보여 줍니다. 「세 가지 이유」의 `.rp-phone`은 좁은 화면 `zoom` 규칙에 묶여 있어 이 구간에서 다시 쓰지 않습니다. 좁은 화면(860px 이하)에서는 스크립트 없이 CSS `scroll-snap`으로 미는 가로 띠가 됩니다. 구간에는 `z-index: 1`과 둥근 아래 모서리가 있고, 바로 아래 `.rp-get`이 음수 위 margin으로 그 모서리 밑으로 들어갑니다. 스크립트는 이 구간의 이름(`screens`, `rp-shots*`)을 쓰지 않습니다.
 - **푸터**에는 약관 링크 3개와 「고객 지원」 링크(`/support/`, nav 이름 「약관 및 지원」), 운영 안내 문장, 사업자 정보 줄(상호·대표자·사업자등록번호, 좁은 화면에서는 항목 단위로 줄바꿈)과 주소 줄, 이메일 행(`_data/company.yml`의 `support_email` 값이 있을 때만, `mailto:` 링크), 저작권, 경로 데이터 출처 표기가 있습니다. 「경로 데이터 © OpenStreetMap contributors」는 랜딩에 그린 강아지런 코스 선이 OpenStreetMap 기반 경로 데이터에서 나온 것이라 넣었습니다. 「실제 앱 화면」 구간의 캡처에 네이버 지도가 보이므로, 그 출처(「지도 © NAVER Corp.」)는 구간 바로 아래에 적고 법적 페이지와 함께 쓰는 공유 푸터에는 넣지 않습니다.
-- **이메일 수집 폼 없음.** 정적 호스팅이라 서버 처리가 불가능해 의도적으로 뺐고, 앞으로도 만들지 않습니다. 지원 이메일은 이메일 게이트(Phase 5) 뒤 `_data/company.yml`의 `support_email`에서 푸터와 `/support/`로 나갑니다. 주소를 바꾸면 게이트를 다시 거칩니다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침·약관에는 Phase 7·8에서 넣습니다.
+- **이메일 수집 폼 없음.** 정적 호스팅이라 서버 처리가 불가능해 의도적으로 뺐고, 앞으로도 만들지 않습니다. 지원 이메일은 이메일 게이트(Phase 5) 뒤 `_data/company.yml`의 `support_email`에서 푸터와 `/support/`로 나갑니다. 주소를 바꾸면 게이트를 다시 거칩니다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침에는 Phase 7에서 넣었습니다(보호책임자·위치정보관리책임자 연락처). 약관에는 Phase 8에서 넣습니다.
 
 ## Assets
 
@@ -134,4 +138,4 @@ scripts/check-site.sh                          # 푸시 전 점검. 커밋을 �
 
 ## Deploy
 
-`main` 브랜치에 푸시하면 GitHub Pages가 자동 배포합니다. CI가 없으므로 `main` 푸시가 곧 배포입니다. `main`으로 푸시할 때 pre-push 훅(`.githooks/pre-push`)이 `scripts/check-site.sh <푸시할 커밋>`을 돌려 빌드 성공, 빌드 결과에 내부 파일이 없음, 기존 URL 문서 4개와 지원 페이지의 제목, 처리되지 않은 Liquid가 없음, 출력 HTML에 Tailwind Play CDN이 없음, 랜딩·삭제 안내 출력에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 연락처(mailto)가 있고 `/support/` 링크가 있으면 그 페이지가 있음, 삭제 안내 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시가 없음을 확인합니다. 하나라도 실패하면 푸시가 멈춥니다. 훅은 `git config core.hooksPath .githooks`로 켜야 동작하고, 급하면 `git push --no-verify`로 건너뛸 수 있습니다.
+`main` 브랜치에 푸시하면 GitHub Pages가 자동 배포합니다. CI가 없으므로 `main` 푸시가 곧 배포입니다. `main`으로 푸시할 때 pre-push 훅(`.githooks/pre-push`)이 `scripts/check-site.sh <푸시할 커밋>`을 돌려 빌드 성공, 빌드 결과에 내부 파일이 없음, 기존 URL 문서 4개와 지원 페이지의 제목, 처리되지 않은 Liquid가 없음, 출력 HTML에 Tailwind Play CDN이 없음, 랜딩·삭제 안내·처리방침 출력에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 연락처(mailto)가 있고 `/support/` 링크가 있으면 그 페이지가 있음, 삭제 안내 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시가 없음, 처리방침 본문에 지원 이메일 경로와 개인정보 보호책임자·위치정보관리책임자 줄이 있고 검색 제외·임시 표시가 없음을 확인합니다. 하나라도 실패하면 푸시가 멈춥니다. 훅은 `git config core.hooksPath .githooks`로 켜야 동작하고, 급하면 `git push --no-verify`로 건너뛸 수 있습니다.
