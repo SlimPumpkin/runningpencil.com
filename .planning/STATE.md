@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: 개인정보처리방침 재작성 (Privacy Policy Rewrite)
 status: executing
-stopped_at: Completed 07-12-PLAN.md
-last_updated: "2026-11-30T01:22:19.588Z"
+stopped_at: Completed 07-13-PLAN.md
+last_updated: "2026-11-30T02:00:59.990Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 07 execution started
-state_head: 2749f26d87b40859954e8b1adce4c130a9643bbb
+state_head: c3e01608789820a4c973ee5114edcf8bc8598b96
 progress:
   total_phases: 10
   completed_phases: 6
   total_plans: 84
-  completed_plans: 82
+  completed_plans: 83
   percent: 60
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (개인정보처리방침 재작성 (Privacy Policy Rewrite)) — EXECUTING
-Plan: 13 of 14
+Plan: 14 of 14
 Status: Ready to execute
 Last activity: 2026-11-30 — Phase 07 execution started
 
@@ -143,6 +143,7 @@ Progress: [██████░░░░] 60%
 | Phase 07 P10 | 7min | 3 tasks | 2 files |
 | Phase 07 P11 | 5min | 3 tasks | 2 files |
 | Phase 07 P12 | 3min | 2 tasks | 2 files |
+| Phase 07 P13 | 9 min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -326,6 +327,8 @@ Recent decisions affecting current work:
 - [Phase 07]: 07-10: 외부 링크 kopico·KISA는 기본 요청이 차단(400·599)되어 FAIL link 줄로 남김. 브라우저 머리로는 200이라 되돌림 사유 아님
 - [Phase 07]: 07-11: 삭제 안내 보정 후보 e95432b9c76b 푸시를 사용자가 승인(오케스트레이터가 의견으로 표시한 push 권고를 받아들임). 그 SHA만 fast-forward로 푸시, LIVE_DD=OK
 - [Phase 07]: 07-12: check-site 9번(처리방침 본문 mailto·개인정보 보호책임자·위치정보관리책임자 줄, 검색 제외·임시 표시 없음)과 6번 처리방침 확장을 build 커밋 28520f62d05e로 넣음. 음성 시험 객체 다섯과 pre-push 훅 경로로 거부 확인, 푸시는 07-14
+- [Phase 07]: 07-13: 법적 문서 개정 때 이전 버전 보관 규칙(/<문서 경로>/<시행일>/, 보관본 noindex와 이전 버전 안내, 시행일 = 게시일, 변경 전·후 비교 공개)과 처리방침 앵커 17개 고정 규칙의 원본은 CONVENTIONS 「법적 문서 개정과 이전 버전 보관 (Phase 7)」 절이고 두 CLAUDE.md 작업 규칙이 그 절을 가리킨다
+- [Phase 07]: 07-13: STRUCTURE 디렉터리 배치의 삭제 안내 줄 noindex 표기는 Phase 6부터 남은 것이라 고치지 않고 deferred-items.md에 넘김 (Phase 8 문서 갱신 때 함께)
 
 ### Pending Todos
 
@@ -382,6 +385,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-30T01:22:18.688Z
-Stopped at: Completed 07-12-PLAN.md
+Last session: 2026-11-30T02:00:59.079Z
+Stopped at: Completed 07-13-PLAN.md
 Resume file: None
