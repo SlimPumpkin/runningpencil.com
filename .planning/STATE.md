@@ -4,10 +4,10 @@ current_phase: 8
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: planning
 stopped_at: Phase 7 complete, ready to plan Phase 8
-last_updated: "2026-11-30T07:04:35.773Z"
+last_updated: "2026-11-30T09:27:14.376Z"
 last_activity: 2026-11-30
 last_activity_desc: Phase 7 complete, transitioned to Phase 8
-state_head: 7c3714e23b5baaee074dbf4aae522ba39b487141
+state_head: a86d8931435e7b11a24f53b26cbb0de801e9b4ba
 progress:
   total_phases: 11
   completed_phases: 7
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Phase: 8 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-11-30 — Phase 7 complete, transitioned to Phase 8
+Last activity: 2026-11-30 - Completed quick task 261130-ot8: 보관 규칙 대상을 처리방침·약관(과 영문판)으로 좁힘
 
 Progress: [██████░░░░] 64%
 
@@ -338,7 +338,6 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-- Phase 8 시작 전 ①: 「법적 문서 개정 때 현행본 보관」 규칙 대상을 처리방침·약관(과 영문판)으로 좁히는 문서 커밋 (두 `CLAUDE.md` 방침 구간, `.planning/codebase/CONVENTIONS.md`, `generate-claude-md` 재생성) — 07-UAT 5
 - Phase 8 시작 전 ②: 삭제 안내 `#line`을 「…회원번호, 이름, 프로필 사진을 받습니다. 이메일은 지금 받지 않습니다.」로 고치는 내용 커밋 (라이브 출력 변경, check-site와 푸시 승인 필요) — 07-UAT 4
 
 ### Blockers/Concerns
@@ -376,7 +375,7 @@ Phase 5 후속:
 - [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
 
 Phase 7 후속:
-- [Phase 07] 코드 리뷰 처분 10건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)·WR-07(보관 규칙)은 Pending Todos ①②로 처리 예정
+- [Phase 07] 코드 리뷰 처분 9건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)은 Pending Todos ②로 처리 예정. WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8)
 - [Phase 07] `.planning/` 기록 커밋이 원격에 없음(로컬 `main`이 `origin/main`보다 앞섬). 다음 사이트 푸시 때 함께 올라감
 - [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
@@ -385,6 +384,7 @@ Phase 7 후속:
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
 | 261126-rw9 | 06-06-PLAN.md를 익명 행 정정(ANON_ROW_FIX_SHA)에 맞춤: 데이터 목록 읽기 시점, Task 2 익명 사실과 rate_limits 확인 문구, 06-RESEARCH C-7 정정 메모, STATE Blockers 줄 닫음 | 2026-11-26 | a88afe9 | Verified | [261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b](./quick/261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b/) |
+| 261130-ot8 | 「법적 문서 개정 때 현행본 보관」 규칙 대상을 처리방침·이용약관·위치기반서비스 이용약관과 그 영문판으로 좁힘 (07-UAT 5, WR-07): 두 CLAUDE.md, CONVENTIONS, 생성 구간 재생성, PROJECT Key Decisions | 2026-11-30 | a86d893 | Verified | [261130-ot8-archive-rule-scope](./quick/261130-ot8-archive-rule-scope/) |
 
 ### Roadmap Evolution
 

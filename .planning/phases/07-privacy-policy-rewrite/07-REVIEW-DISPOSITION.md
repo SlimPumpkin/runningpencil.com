@@ -29,7 +29,7 @@ findings:
     title: "LINE 이메일이 처리방침(「지금 받지 않음」)과 삭제 안내(「받습니다」)에서 서로 다름"
   - id: WR-07
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "「법적 문서 개정 때 현행본 보관」 규칙의 범위와 이번 삭제 안내 개정이 어긋남"
   - id: IN-01
     severity: info
@@ -43,7 +43,7 @@ findings:
     severity: info
     disposition: open
     title: "Impossible-state guard — 처리방침의 `representative`·`support_email` render-if-present 분기"
-open: 10
+open: 9
 total: 10
 recorded: 2026-11-30T03:47:40.180Z
 ---
@@ -58,7 +58,7 @@ recorded: 2026-11-30T03:47:40.180Z
 | WR-04 | warning | open | - |
 | WR-05 | warning | open | - |
 | WR-06 | warning | open | - |
-| WR-07 | warning | open | - |
+| WR-07 | warning | fixed | a86d8931435e — 07-UAT 5 결정 (가)대로 보관 규칙 대상을 처리방침·이용약관·위치기반서비스 이용약관과 그 영문판으로 좁힘. 삭제 안내·지원 페이지는 보관하지 않음 (두 `CLAUDE.md`, CONVENTIONS, 생성 구간 재생성, PROJECT Key Decisions. quick 261130-ot8) |
 | IN-01 | info | open | - |
 | IN-02 | info | open | - |
 | IN-03 | info | open | - |
