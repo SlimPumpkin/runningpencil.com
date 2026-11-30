@@ -2686,3 +2686,41 @@ OK origin still dd
 HOOK9=OK
 
 OK site-clean 07-12-t2 28520f62d05e
+
+## 07-13 원본 맵
+
+Task 1(원본 맵 셋 `CONVENTIONS.md`·`ARCHITECTURE.md`·`STACK.md`를 처리방침의 현재 모습과 이전 버전 보관 규칙대로 고치고, 생성기 사본 시험으로 생성 구간까지 이어지는지 확인, tracer)의 기록이다. 바탕 HEAD `3a53d07afb3e`(07-12 완료 기록 뒤). precondition: `B1_SHA`가 HEAD의 조상이고 스테이징한 것이 없었다. 고치기 전 생성기 사본(작업 트리와 `git archive HEAD` 두 곳)이 저장소의 `.claude/CLAUDE.md`와 바이트가 같았다(출발점 일치). 사본 시험에서 바뀐 블록은 stack·conventions·architecture 셋이고, 방침 구간(`<!-- GSD:project-start` 앞)과 블록 밖 글은 그대로였다. 사본의 conventions 블록에 `/privacy-policy/<시행일>/`, 새 절 머리, 목차 `section` 규칙, Liquid 주석 규칙이 각 1곳 들어갔다(새 절은 목록 항목이라 생성기가 버리지 않음). 저장소의 `.claude/CLAUDE.md`는 이 task에서 고치지 않았다. 값은 이 구간에 없다.
+
+OK gen copy changes=stack,conventions,architecture
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+DOCS_MAPS_SHA=af11288d8f7e
+OK site-clean 07-13-t1 af11288d8f7e
+
+## 07-13 CLAUDE
+
+Task 2(두 `CLAUDE.md`의 방침 구간·작업 규칙과 루트 본문을 같은 커밋에서 고치고 `.claude/CLAUDE.md` 생성 구간을 다시 만듦, PRIV-11·성공 기준 5)의 기록이다. 방침 표 세 행(지원 이메일 공개, 포인트·굿즈·코스북 제거, `noindex` 해제)과 작업 규칙 두 글머리(법적 문서 개정·이전 버전 보관, 처리방침 앵커 17개), 목록 아래 원본 문장은 루트 `CLAUDE.md`에서 고친 뒤 그 구간을 `.claude/CLAUDE.md`에 그대로 옮겼다. 재생성 전 사본 시험에서 바뀐 블록은 stack·conventions·architecture 셋이고 방침 구간과 블록 밖 글은 그대로였다. 저장소에서 `--output` 없이 돌린 뒤 루트 `CLAUDE.md`는 생성기가 건드리지 않았고(바이트 같음), 저장소의 `.claude/CLAUDE.md`는 사본과 바이트가 같다. skills·workflow·profile 구간은 바뀌지 않았다. 옛 문장(처리방침·약관을 함께 묶은 옛 상태 문장 둘, 점검 수 여덟)은 두 사본 모두 0건이다. 값은 이 구간에 없다.
+
+OK gen copy changes=stack,conventions,architecture
+OK regenerated
+OK policy identical
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+vals filled=3 emitted=3
+leak(c) staged=0
+DOCS_CLAUDE_SHA=890a39b6cf87
+OK site-clean 07-13-t2 890a39b6cf87
+
+## 07-13 나머지
+
+Task 3(`.planning/PROJECT.md`의 Active 목록·「현재 사이트」 문단·Key Decisions와 README를 고치고, 열 개 문서에서 옛 문장·값·로컬 경로를 훑음)의 기록이다. Active의 두 줄은 괄호 안만 고쳤고 체크 상태는 그대로다(요구사항 완료 처리는 단계 검증 몫). Key Decisions에는 새 행 다섯(보호책임자·위치정보관리책임자 = 대표자, 이전 버전 보관 꼴, 처리방침 앵커 17개 고정, prod 서울 리전 전제, 국외 이전 국가 모두 열거)을 더했고 기존 세 행(전용 지원 이메일, 포인트·굿즈 제거, `noindex` 해제)의 결과 칸에 처리방침 Phase 7 결과를 더했다. README는 점검 설명이 있어 아홉 가지로 고쳤다. `.planning/codebase/STRUCTURE.md` 디렉터리 배치의 처리방침 줄이 아직 `noindex`라고 적고 있어 지금 모습으로 고쳤다(계획 허용 파일, SUMMARY에 deviation으로 적음). 같은 표의 삭제 안내 줄(Phase 6 때부터 남은 `noindex` 표기)은 이 계획 범위 밖이라 고치지 않고 `deferred-items.md`에 적었다. 훑기 범위는 두 `CLAUDE.md`, README, PROJECT, 원본 맵 다섯(CONVENTIONS·ARCHITECTURE·STACK·STRUCTURE·TESTING), 데이터 목록이고 옛 문장 넷(처리방침·약관을 함께 묶은 옛 상태 문장 둘, 점검 수 여덟의 두 꼴)은 모두 0건이다. 값 누출 (a)(b)는 07-01 규칙대로 `.planning` 추적 파일 전체와 이 계획 범위(`3a53d07afb3e..HEAD`) 커밋 메시지를 봤다. 로컬 경로·토큰 꼴은 06-01 정규식으로 `3a53d07afb3e`부터 작업 트리까지의 더해진 줄에서 0이다. `PROJECT.md`를 고친 뒤 생성기 사본이 저장소의 `.claude/CLAUDE.md`와 바이트가 같아(project 블록은 Key Decisions·Context를 싣지 않음) 이 커밋에 `.claude/CLAUDE.md`를 넣지 않았다. 값은 이 구간에 없다.
+
+DOCS7_STALE=OK
+vals filled=3 emitted=3
+leak .planning=0 messages=0
+OK localpaths 0
+OK regen still same
+check-site: 통과 (작업 트리, jekyll 3.10.0)
+leak(c) staged=0
+DOCS_REST_SHA=09bf80576ee1
+OK site-clean 07-13-t3 09bf80576ee1
