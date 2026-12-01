@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 열 가지를 확인한다.
+# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 열한 가지를 확인한다.
 #   1. 빌드가 성공한다
 #   2. 빌드 결과에 내부 파일이 없다
 #   3. 기존 URL 문서 4개와 지원 페이지(/support/), 위치약관(/location-terms/)이 있고 <title>이 기대값과 같다
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
 #   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
-#   6. 랜딩·삭제 안내·처리방침·위치약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
+#   6. 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html, terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
 #   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있고, /support/ 링크가 있으면 그 페이지가 있다 (이메일 게이트)
 #   8. 삭제 안내(/data-deletion/)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   9. 처리방침(/privacy-policy/)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다
 #   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다. /location-terms/ 링크가 있으면 그 페이지가 있다
+#   11. 이용약관(/terms/)이 있으면 본문에 위치약관 링크(/location-terms/)와 지원 이메일(mailto)이 있고, 검색 제외와 임시 표시가 없다
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
 #         scripts/check-site.sh <커밋>   그 커밋의 추적 파일만 내보내 빌드해 점검한다 (pre-push 훅이 이렇게 부른다)
 # macOS 기본 /bin/bash 3.2에서도 돌도록 연관 배열·mapfile을 쓰지 않는다.
@@ -95,9 +96,9 @@ raw=$(grep -rlF -e '{%' -e '{{' --include='*.html' "$DEST" 2>/dev/null)
 tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST" 2>/dev/null)
 [ -n "$tw" ] && problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
 
-# ── 6. 랜딩·삭제 안내·처리방침·위치약관에 출시 범위 밖 기능 이름 없음 ──
-# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침·위치약관에 다시 들어오면 막는다.
-# 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 다시 썼고 위치약관은 Phase 8에서 새로 써서 함께 본다. 이용약관은 Phase 8이 다시 쓴 뒤 더한다. 코스북이 앱에 들어오면 이 항목을 고친다.
+# ── 6. 랜딩·삭제 안내·처리방침·위치약관·이용약관에 출시 범위 밖 기능 이름 없음 ──
+# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침·위치약관·이용약관에 다시 들어오면 막는다.
+# 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 다시 썼고 Phase 8에서 위치약관을 새로 쓰고 이용약관을 다시 써서 다섯 문서를 함께 본다. 코스북이 앱에 들어오면 이 항목을 고친다.
 # 줄 단위가 아니라 낱말 단위로 센다. 「체크포인트」처럼 기능 이름이 아닌 낱말은 빼되, 같은 줄의 맨 「포인트」는 그대로 잡는다.
 # 허용 낱말(「○○포인트」)의 앞부분은 U10_ALLOW_PREFIX 한 곳에만 둔다. 잡는 쪽과 빼는 쪽이 이 값을 함께 쓴다.
 # 값은 구두점·공백 없는 낱말을 |로 이은 모양만 받는다. 비우거나 빈 항목(||, 앞뒤의 |)을 넣거나 . * ^ $ ( [ 같은 구두점이 들어가면
@@ -105,7 +106,7 @@ tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' 
 U10_ALLOW_PREFIX='체크|엔드'
 case "|${U10_ALLOW_PREFIX}|" in *'||'*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
 case "${U10_ALLOW_PREFIX//|/}" in *[[:punct:][:space:]]*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
-for f in index.html data-deletion/index.html privacy-policy/index.html location-terms/index.html; do
+for f in index.html data-deletion/index.html privacy-policy/index.html location-terms/index.html terms/index.html; do
     # 출력이 없으면 3번 항목이 「문서가 없습니다」로 이미 셌으므로 그 파일은 건너뛴다.
     [ -f "$DEST/$f" ] || continue
     # grep 종료 코드 0은 찾음, 1은 못 찾음(정상), 2 이상은 오류다. 오류를 「못 찾음」으로 여기면 점검이 조용히 통과하므로 실패로 다룬다.
@@ -229,6 +230,37 @@ if [ "$lt_rc" -gt 1 ]; then
     problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
 elif [ -n "$lt_links" ] && [ ! -f "$lt" ]; then
     problem "위치약관 페이지 없이 /location-terms/ 링크가 있습니다: $(printf '%s ' ${lt_links//$DEST/})"
+fi
+
+# ── 11. 이용약관 (본문의 위치약관 링크·지원 이메일, 검색 제외·임시 표시 없음, Phase 8) ──
+# 공유 푸터에도 위치약관 링크와 mailto가 있다. 푸터의 링크로 통과하지 않게 두 링크는 본문 블록(.rp-doc, _layouts/legal.html)에서만 찾는다.
+# 지원 이메일(support_email) 값을 지우면 본문의 연락처가 사라지므로 여기서 푸시가 멈춘다. 공백뿐인 값도 막는다.
+# 10번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에 값은 적지 않는다.
+tm="$DEST/terms/index.html"
+if [ -f "$tm" ]; then
+    grep -qF 'name="robots"' "$tm"; tm_rc=$?
+    if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 grep이 실패했습니다 (종료 코드 ${tm_rc}, 검색 제외)"
+    elif [ "$tm_rc" -eq 0 ]; then problem '이용약관에 검색 제외(noindex)가 남아 있습니다: /terms/'
+    fi
+    grep -qF '임시 게시본' "$tm"; tm_rc=$?
+    if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 grep이 실패했습니다 (종료 코드 ${tm_rc}, 임시 표시)"
+    elif [ "$tm_rc" -eq 0 ]; then problem '이용약관에 임시 표시가 남아 있습니다: /terms/'
+    fi
+    # 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지. 시작이나 끝을 찾지 못하면 awk가 1로 끝난다.
+    # 푸터에도 16칸 들여쓴 </div>가 있다. 본문의 끝이 없을 때 그 줄을 끝으로 보지 않도록, 먼저 카드(</article>)나 </main>이 닫히면 끝을 찾지 못한 것으로 본다.
+    tm_body=$(awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$tm"); tm_rc=$?
+    if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 awk가 실패했습니다 (종료 코드 ${tm_rc})"
+    elif [ "$tm_rc" -eq 1 ]; then problem '이용약관 본문(.rp-doc)의 시작이나 끝을 찾지 못해 위치약관 링크와 지원 이메일을 확인할 수 없습니다: /terms/'
+    else
+        printf '%s\n' "$tm_body" | grep -qF '<a href="/location-terms/"'; tm_rc=$?
+        if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 grep이 실패했습니다 (종료 코드 ${tm_rc}, 위치약관 링크)"
+        elif [ "$tm_rc" -eq 1 ]; then problem '이용약관 본문에 위치약관 링크가 없습니다: /terms/'
+        fi
+        printf '%s\n' "$tm_body" | grep -qE '<a href="mailto:[^[:space:]"]'; tm_rc=$?
+        if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 grep이 실패했습니다 (종료 코드 ${tm_rc}, 지원 이메일)"
+        elif [ "$tm_rc" -eq 1 ]; then problem '이용약관 본문에 지원 이메일(mailto)이 없습니다: /terms/'
+        fi
+    fi
 fi
 
 [ "$errors" -eq 0 ] || fail "${errors}건 (${label})"
