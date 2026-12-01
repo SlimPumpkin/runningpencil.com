@@ -111,7 +111,7 @@
   - Apple: Sign in with Apple 프로덕션 구성
   - Facebook: Live 전환(필요하면 비즈니스 인증, U9)
   - LINE: 채널 공개(Published)
-- [ ] **ACPT-02**: 위치정보법상 신고 또는 등록이 필요한지(U2)와 그 처리 여부를 사용자가 확인한다
+- [ ] **ACPT-02**: 위치정보법상 신고 또는 등록이 필요한지(U2)와 그 처리 여부를 사용자가 확인한다 (2026-12-01 위치기반서비스사업 신고가 수리됨. 완료 표시는 인수 때 함)
 
 ## v2 Requirements
 
@@ -150,7 +150,7 @@
 | Cloudflare로 네임서버 이전 | 심사 기간에 DNS 전체를 옮기는 위험. 가비아 DNS 유지 |
 | Jekyll i18n 플러그인 (`jekyll-polyglot` 등), `.nojekyll`, 전역 `permalink` | GitHub Pages 허용 목록 밖이거나 내부 파일 공개 위험 |
 | Apple 웹 도메인 검증 파일 (이번 마일스톤) | Android Apple 로그인은 Firebase 핸들러 도메인을 쓰므로 `runningpencil.com`이 필요 없을 가능성이 높음 (SITE-07로 v2 보관) |
-| 법률 자문 확정 | 이번 결과물은 앱 동작에 근거한 초안. 법률 검토는 출시 전에 따로 받음 |
+| 법률 자문 확정 | 이번 결과물은 앱 동작에 근거한 초안. 법률 검토는 스토어 정식 공개 전에 따로 받음 |
 
 ## Traceability
 

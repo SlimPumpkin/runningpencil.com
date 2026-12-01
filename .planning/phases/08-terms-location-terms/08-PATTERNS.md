@@ -94,7 +94,7 @@ updated: "2026년 11월 30일"
 - 목차의 링크 글은 그 조항의 `h2` 글과 같게 씁니다. 목차 제목에는 조 번호를 붙이지 않고, `ol`도 쓰지 않습니다.
 - 본문에서 다른 조를 가리킬 때는 조 번호 대신 앵커 링크를 씁니다.
 
-**위치정보관리책임자 블록 (복사, analog 380-390행):**
+**위치정보관리책임자 블록 (복사, analog 384-394행):**
 ```html
 {%- if site.data.company.representative.size > 0 %}
                         <ul>
@@ -109,7 +109,7 @@ updated: "2026년 11월 30일"
 {%- endif %}
 ```
 
-**설명 주석 (복사, analog 445-446행):** 주석은 0열에 두고, 바로 다음 줄을 `{%-`로 시작합니다.
+**설명 주석 (복사, analog 449-450행):** 주석은 0열에 두고, 바로 다음 줄을 `{%-`로 시작합니다.
 ```liquid
 {% comment %}보호책임자 = 대표자. 다른 사람을 지정하면 새 키를 더한다{% endcomment %}
 {%- if site.data.company.representative.size > 0 %}
@@ -126,16 +126,16 @@ updated: "2026년 11월 30일"
 
 | 조항 | 맞출 곳 |
 |---|---|
-| 목적, 보유 기간, 확인자료, 파기, 제3자 제공 | `privacy-policy/index.html` 373-377행 |
+| 목적 셋, 보유 기간, 확인자료, 파기, 제3자 제공, 통보 | `privacy-policy/index.html` 374-381행 |
 | 동의 철회 (지원 이메일 포함) | `data-deletion/index.html` 125-138행. `/data-deletion/#location`과 `#request`로 링크 |
 | 본인 확인 | `data-deletion/index.html` 29행 |
-| 분쟁 조정 기관 연락처 | `privacy-policy/index.html` 465행. 게시 직전에 기관 누리집에서 다시 확인 |
+| 분쟁 조정 기관 연락처 | `privacy-policy/index.html` 469행. 게시 직전에 기관 누리집에서 다시 확인 |
 
 - 제3자 제공 문장은 그대로 복사하기 전에 R-2(지도 SDK의 위치 전송) 답을 받아야 합니다.
-- 보호의무자 문장(analog 378행)은 D-04가 같은 사실로 쓰도록 정한 기준입니다. RESEARCH F8의 나눠 쓰기는 **제안**이므로 R-5에서 사용자에게 확인합니다.
+- 보호의무자 문장(analog 382행)은 D-04가 같은 사실로 쓰도록 정한 기준입니다. RESEARCH F8의 나눠 쓰기는 **제안**이므로 R-5에서 사용자에게 확인합니다.
 - 철회 순서 1번(위치 권한 끄기)은 수집만 멈춥니다. 저장된 기록이 지워지는 것은 2~4번입니다(`data-deletion/index.html` 129·136행). 일시 중지와 철회를 섞어 쓰지 않습니다.
 
-**변경 이력 (복사, analog 471-478행):**
+**변경 이력 (첫 시행본의 글. 지금 자리는 analog 475-483행):**
 ```html
                     <section id="history">
                         <h2>16. 개인정보처리방침의 변경</h2>
@@ -152,7 +152,7 @@ updated: "2026년 11월 30일"
 
 **제안 (R-5, 사용자 확정 대상):** 조항 목록과 앵커는 RESEARCH 「위치약관 조항 구성안」을 따릅니다. 앵커는 게시한 뒤에 바꿀 수 없습니다.
 
-**표:** 되도록 `ul`이나 `dl`을 씁니다. 표를 쓰면 `figure tabindex="0" aria-label`로 감쌉니다(analog 306-325행). `th`는 줄바꿈되지 않으므로(`_includes/css/legal.css` 38행) `thead`에만 쓰고 375px 화면에서 확인합니다.
+**표:** 되도록 `ul`이나 `dl`을 씁니다. 표를 쓰면 `figure tabindex="0" aria-label`로 감쌉니다(analog 307-326행). `th`는 줄바꿈되지 않으므로(`_includes/css/legal.css` 38행) `thead`에만 쓰고 375px 화면에서 확인합니다.
 
 ---
 
@@ -194,7 +194,7 @@ updated: "2026년 11월 30일"
 - 코스를 지우는 메뉴와 뱃지가 남는다는 내용: `data-deletion/index.html` 115행
 - 회원탈퇴 경로: `data-deletion/index.html` 16행
 - 탈퇴한 뒤 남는 공개 코스: `.planning/baseline/DATA-INVENTORY.md` 316행
-- 네이버 지도 고지: `privacy-policy/index.html` 296-327행과 대조하고, R-2의 답을 받은 뒤에 씁니다.
+- 네이버 지도 고지: `privacy-policy/index.html` 297-328행과 대조하고, R-2의 답을 받은 뒤에 씁니다.
 
 운영자가 공개 코스를 지우는 조치(D-06)는 데이터 목록에 먼저 넣은 뒤에 씁니다.
 
@@ -247,7 +247,7 @@ updated: "2026년 11월 30일"
 **Analog:** 같은 파일의 `phone` 슬롯(13행). 번호를 받으면 이 키의 큰따옴표 안만 바꿉니다. 번호를 받지 않기로 하면 이 파일을 바꾸지 않습니다.
 
 **확산 범위:** 번호를 넣으면 다음 본문에도 전화 줄이 나타납니다. 푸터 출력도 바뀝니다.
-- `privacy-policy/index.html` 386-388행(위치정보관리책임자)과 453-455행(개인정보 보호책임자)
+- `privacy-policy/index.html` 390-392행(위치정보관리책임자)과 457-459행(개인정보 보호책임자)
 - `support/index.html` 14-16행
 
 **주의 (R-1에서 함께 물을 것):** 이 변경은 라이브 처리방침의 **본문**도 바꿉니다. D-08은 처리방침에 링크 하나만 더해도 첫 개정으로 봤습니다. 같은 기준을 쓰면 번호를 넣는 것도 처리방침 개정일 수 있습니다. `privacy-policy/index.html`을 직접 고치지 않아도 마찬가지입니다. 번호를 커밋하기 전에 다음을 정합니다.
@@ -418,7 +418,7 @@ W="$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd -P)
 ## Shared Patterns
 
 ### 사실값과 이스케이프
-**Source:** `_includes/footer.html` 27-34행, `privacy-policy/index.html` 380-390행
+**Source:** `_includes/footer.html` 27-34행, `privacy-policy/index.html` 384-394행
 **Apply to:** 두 약관
 ```liquid
                 {%- if site.data.company.address.size > 0 %}

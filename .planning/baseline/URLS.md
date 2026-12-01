@@ -14,7 +14,7 @@
 | `https://runningpencil.com/` | ko | 라이브 | 기존 | Google OAuth 동의 화면 — 홈페이지 / Google Play — 웹사이트 / App Store Connect — Marketing URL(선택) / 카카오·네이버 — 서비스 URL·사이트 도메인 |
 | `https://runningpencil.com/privacy-policy/` | ko | 라이브, 경로 고정(리디렉션 금지) | 기존, Phase 7 재작성 | Google OAuth 동의 화면 — 개인정보처리방침 링크(이 문자열 그대로 등록) / Google Play·App Store Connect — 개인정보처리방침 URL / Facebook·LINE — 개인정보처리방침 URL / 카카오·네이버 — 개인정보처리방침(요구 시) |
 | `https://runningpencil.com/privacy-policy/2026-11-30/` | ko | 라이브, 경로 고정(리디렉션 금지), 검색 제외(`noindex`) | 2026-12-01 처리방침 첫 개정(quick 261201-b0w) | 콘솔 등록 없음. 현행 처리방침 `#history`에서 링크한다 |
-| `https://runningpencil.com/privacy-policy/2026-12-01/` | ko | 2026-12-01 두 번째 개정 푸시에 포함, 경로 고정(리디렉션 금지), 검색 제외(`noindex`) | 2026-12-01 처리방침 두 번째 개정(quick 261201-i2q) | 콘솔 등록 없음. 현행 처리방침 `#history`에서 링크한다 |
+| `https://runningpencil.com/privacy-policy/2026-12-01/` | ko | 라이브, 경로 고정(리디렉션 금지), 검색 제외(`noindex`) | 2026-12-01 처리방침 두 번째 개정(quick 261201-i2q) | 콘솔 등록 없음. 현행 처리방침 `#history`에서 링크한다 |
 | `https://runningpencil.com/terms/` | ko | 라이브, 경로 고정(리디렉션 금지) | 기존, Phase 8 재작성 | Google OAuth 동의 화면 — 서비스 약관 링크 / Facebook·LINE — 이용약관 URL / 카카오 — 이용약관(요구 시) |
 | `https://runningpencil.com/data-deletion/` | ko | 라이브, 경로 고정(리디렉션 금지) | 기존, Phase 6 재작성 | Google Play — 계정 삭제 URL / Facebook — Data Deletion Instructions URL(앵커 `#facebook`) |
 | `https://runningpencil.com/support/` | ko | 없음 | Phase 5 | App Store Connect — Support URL |

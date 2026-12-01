@@ -64,7 +64,7 @@
 - 일본어판 — 한국어와 영어만 제공. 필요해지면 추가
 - App Store·Google Play 심사 통과 자체 — 앱을 제출하는 출시 시점의 일이고 앱 저장소 범위. 이번에는 웹사이트 쪽 요건(Support URL·삭제 안내·처리방침)만 다룸
 - 이메일 수집 폼과 서버 처리 — 정적 호스팅이라 불가. 연락은 공개 이메일로만 받음
-- 법률 자문 확정 — 이번 결과물은 앱 동작에 근거한 초안이고, 법률 검토는 출시 전에 따로 받음
+- 법률 자문 확정 — 이번 결과물은 앱 동작에 근거한 초안이고, 법률 검토는 스토어 정식 공개 전에 따로 받음
 
 ## Context
 
@@ -72,7 +72,7 @@
 - **앱 저장소**: `~/dv/woody/running_pencil` (Flutter + Firebase). 개인정보처리방침의 근거는 여기서 가져옵니다.
   - 소셜 로그인: `kakao_flutter_sdk_user`, `naver_login_flutter`, `google_sign_in`, Apple(`flutter_web_auth_2`/Firebase Auth), `flutter_facebook_auth`, `flutter_line_sdk`, 그리고 익명 로그인(둘러보기만)
   - Firebase: Auth·Firestore·Storage·Functions·Analytics·Crashlytics·Messaging·App Check·Remote Config
-  - 위치: `geolocator`로 기록 중(시작~종료) GPS를 받으며, 다른 앱으로 넘어가거나 화면이 꺼져도 계속 받습니다. 권한은 「앱 사용 중에만 허용」이고 백그라운드 위치 권한(Always)은 없습니다
+  - 위치: `geolocator`로 기록 중(시작~종료) 기기의 위치 서비스에서 위치를 받으며, 다른 앱으로 넘어가거나 화면이 꺼져도 계속 받습니다. 권한은 「앱 사용 중에만 허용」이고 백그라운드 위치 권한(Always)은 없습니다
   - 지도·검색: 네이버 지도 SDK, NCP 지오코딩·지역검색(Functions 경유, 결과는 저장하지 않음). 경로 스냅은 GCP VM의 자체 OSRM 라우터
   - 앱 PROJECT.md는 「스토어 출시·비즈앱 등록·github.io 페이지」를 앱 MVP의 범위 밖으로 둡니다. 따라서 심사 통과는 앱 쪽 진행에도 달려 있습니다
 - **현재 처리방침의 빈 곳**: 개인정보 보호책임자와 연락처 없음, Firebase(Google) 처리 위탁과 국외 이전 언급 없음, 푸시 토큰·분석·크래시 수집 언급 없음. 반대로 굿즈 교환(배송지) 항목은 들어 있는데, 앱의 실제 범위와 맞는지 확인해야 합니다.
@@ -111,7 +111,7 @@
 | 전화번호는 이번에 공개하지 않고 칸만 마련 | App Store Support URL 원문과 PIPA·위치정보법이 「전화번호 등 연락처」를 예로 듦. 법률 확인이나 심사에서 요구하면 값만 넣어 바로 표시 (U1) | ✓ Phase 5 칸 마련(`phone` 빈 값, 넣으면 푸터·지원 페이지에 바로 표시). 처리방침·위치약관 연결은 BIZ-06·BIZ-07 |
 | 법적 페이지 `noindex` 해제, 「임시 게시본」 문구 삭제 | Apple 2.1(a)·네이버 4.1이 미완성 사이트로 반려할 소지 | ◐ 삭제 안내는 Phase 6(check-site 8번이 지킴), 처리방침은 Phase 7(check-site 9번이 지킴) 재작성 커밋에서 지움. 약관은 Phase 8 |
 | `/support/` 지원 페이지 신설 | App Store Support URL용 전용 페이지가 심사자에게 가장 분명함 | ✓ Phase 5 |
-| 법적 본문은 앱 실제 동작 기준 초안, 법률 검토는 출시 전에 따로 | 현재 임시 게시본은 앱 실제 범위와 맞지 않음 | — Pending |
+| 법적 본문은 앱 실제 동작 기준 초안, 법률 검토는 스토어 정식 공개 전에 따로 | 현재 임시 게시본은 앱 실제 범위와 맞지 않음 | — Pending |
 | 위치기반서비스 이용약관 페이지를 기본으로 포함, 범위만 법률 확인으로 조정. 경로는 `/location-terms/`로 확정 (D-15) | 조사 결과 위치정보법 제12조①이 이용약관 공개 의무를 둠. 신고(제9조)인지 등록(제5조)인지는 법률 확인 필요 (U2) | — Pending |
 | Tailwind Play CDN 제거와 공통 블록 단일화 — 「빌드 없음」 방침이 바뀔 수 있음 | 심사 대상 페이지의 안정성, 페이지가 늘수록(영문판·지원) 복사 드리프트 위험이 커짐. 방식(Jekyll include 등)은 단계에서 결정 | ✓ 공통 블록 단일화는 Phase 2(Jekyll `_includes`·`_layouts`, 출력 불변, 2026-11-16), Tailwind CDN 제거는 Phase 3(정적 `legal.css`, 기준과 픽셀·텍스트 동일, 2026-11-17) |
 | 로컬 빌드는 `Gemfile`로 Jekyll 3.10.0만 고정하고(github-pages gem은 로컬 Ruby 4.x에 설치되지 않음) `main` 푸시마다 pre-push 훅이 `scripts/check-site.sh`를 돌림 (Phase 2) | CI가 없어 푸시가 곧 배포. 운영과 같은 버전으로 빌드해 깨진 출력·내부 파일 공개를 푸시 전에 잡음 | ✓ Phase 2 |
