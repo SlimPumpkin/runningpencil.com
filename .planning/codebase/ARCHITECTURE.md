@@ -10,9 +10,9 @@ last_mapped_at: 2026-11-14
 ## System Overview
 
 - 호스팅: GitHub Pages 내장 Jekyll(3.10.0)이 배포할 때 `_layouts`·`_includes`로 페이지를 조립해 정적 파일로 서빙한다. `_config.yml`은 `url`과 `exclude`를 둔다. 커스텀 도메인은 `CNAME` → runningpencil.com.
-- 페이지 7개: 티저 랜딩 `index.html` (vanilla CSS + inline JS), 개인정보처리방침 `privacy-policy/index.html`, 처리방침 보관본 두 개 `privacy-policy/<시행일>/index.html`(2026-11-30판과 2026-12-01 첫 번째 개정판), 이용약관 `terms/index.html`, 데이터 삭제 안내 `data-deletion/index.html`, 고객 지원 `support/index.html`. 법적 페이지 3종과 보관본, 지원 페이지는 같은 법적 레이아웃(`_layouts/legal.html`)으로 그리고, 정적 CSS(`_includes/css/legal.css`) + 「공통」 `.rp-*` CSS를 쓴다.
-- include로 공유: 모든 페이지가 `_includes/head-links.html`(글꼴·파비콘 링크), `_includes/css/common.css`(「공통」 CSS), `_includes/header.html`(랜딩은 `home=true`), `_includes/footer.html`을 부른다. 법적 3종과 보관본, 지원 페이지는 `_layouts/legal.html` + front matter로 그려지고, 랜딩은 `layout: none`에 include 네 줄을 쓴다.
-- 푸시 전 점검: `scripts/check-site.sh`(아홉 가지: 빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·랜딩·삭제 안내·처리방침 기능 이름·지원 페이지 연락처·삭제 안내 본문·처리방침 본문)를 `.githooks/pre-push`가 `main` 푸시마다 부른다.
+- 페이지 8개: 티저 랜딩 `index.html` (vanilla CSS + inline JS), 개인정보처리방침 `privacy-policy/index.html`, 처리방침 보관본 두 개 `privacy-policy/<시행일>/index.html`(2026-11-30판과 2026-12-01 첫 번째 개정판), 이용약관 `terms/index.html`, 위치기반서비스 이용약관 `location-terms/index.html`, 데이터 삭제 안내 `data-deletion/index.html`, 고객 지원 `support/index.html`. 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내)과 보관본, 지원 페이지는 같은 법적 레이아웃(`_layouts/legal.html`)으로 그리고, 정적 CSS(`_includes/css/legal.css`) + 「공통」 `.rp-*` CSS를 쓴다.
+- include로 공유: 모든 페이지가 `_includes/head-links.html`(글꼴·파비콘 링크), `_includes/css/common.css`(「공통」 CSS), `_includes/header.html`(랜딩은 `home=true`), `_includes/footer.html`을 부른다. 법적 페이지 4종과 보관본, 지원 페이지는 `_layouts/legal.html` + front matter로 그려지고, 랜딩은 `layout: none`에 include 네 줄을 쓴다.
+- 푸시 전 점검: `scripts/check-site.sh`(열한 가지: 빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·랜딩과 법적 페이지 4종에 출시 범위 밖 기능 이름 없음·지원 페이지 연락처·삭제 안내 본문·처리방침 본문·위치약관의 사업자 정보와 책임자·이용약관 본문)를 `.githooks/pre-push`가 `main` 푸시마다 부른다.
 - 외부 CDN: Pretendard (jsDelivr)만. 모든 페이지의 CSS는 Tailwind 없이 직접 쓴 CSS를 `<style>`에 인라인한다 (Tailwind Play CDN은 Phase 3에서 제거).
 - 로컬 정적 자산: `favicon/` (svg/ico/png, `site.webmanifest`), `images/app/` (랜딩 「실제 앱 화면」 구간의 앱 화면 캡처 WebP).
 - 위치 표기: `index.html` 안의 위치는 줄 번호 대신 고정점(그 파일에 한 번만 나오는 문자열: include 태그, 구획 머리 주석, 함수 이름 등)으로 적는다. 줄이 밀려도 `grep -n -F '고정점' index.html`로 찾는다. 다른 파일(`_layouts/legal.html`, `_includes/…`)의 줄 번호는 그대로 둔다.
@@ -24,13 +24,15 @@ last_mapped_at: 2026-11-14
 | 랜딩 페이지 | 히어로·세 가지 이유(`#story`)·달려 보기(`#demo`)·실제 앱 화면(`#screens`)·출시 안내(`#get`). 구간 순서는 `#demo` → `#screens` → `#get`이고, `.rp-get`의 음수 위 margin이 `#screens`(`z-index: 1`)의 둥근 아래 모서리 밑으로 들어간다 | `index.html` |
 | Pre-paint 스크립트 | 첫 그리기 전에 `<html>`에 `rp-pin` 부여 | `index.html` `<head>`의 `<script>` (`{% include head-links.html %}` 다음) |
 | head 링크 | Pretendard 글꼴 `<link>`, 파비콘·매니페스트 링크 (모든 페이지 공통) | `_includes/head-links.html` (`index.html`의 `{% include head-links.html %}`, `_layouts/legal.html:14`에서 include) |
-| 「공통」 CSS 묶음 | 바탕·글꼴·`.rp-wrap`·헤더(`.rp-head`,`.rp-brand`,`.rp-nav`)·푸터(`.rp-foot-*`) | `_includes/css/common.css` (`index.html`의 `{% include css/common.css %}`, `_layouts/legal.html:16`의 `<style>` 안에서 include) |
+| 「공통」 CSS 묶음 | 바탕·글꼴·`.rp-wrap`·헤더(`.rp-head`,`.rp-brand`,`.rp-nav`)·푸터(`.rp-foot-*`, 강조 링크 `.rp-foot-key`, 푸터 링크의 포커스 테두리 색) | `_includes/css/common.css` (`index.html`의 `{% include css/common.css %}`, `_layouts/legal.html:16`의 `<style>` 안에서 include) |
 | 헤더 | 로고·워드마크·주요 메뉴. `include.home`이 참이면 랜딩 링크(`#top`·`#story`·`#demo`·`#get`), 아니면 법적 페이지 링크(`/`·`/#story`·`/#demo`·`/#get`). 두 경우 모두 메뉴 끝에 「고객 지원」(`/support/`, 두 경우 모두 절대 경로) | `_includes/header.html` (`index.html`의 `{% include header.html home=true %}`, `_layouts/legal.html:23`) |
-| 푸터 | 약관 링크 3개와 「고객 지원」 링크(`/support/`, nav 이름 「약관 및 지원」), 운영 안내, 사업자 정보 줄(상호·대표자·사업자등록번호)·주소 줄·이메일 행(`_data/company.yml`. 이메일 행은 `support_email` 값이 있을 때만 `mailto:` 링크로, `phone` 값이 있으면 같은 줄에 전화), 저작권, 경로 데이터 출처 | `_includes/footer.html` (`index.html`의 `{% include footer.html %}`, `_layouts/legal.html:40`) |
-| 법적 레이아웃 | 법적 3종과 보관본, 지원 페이지의 `<head>`·카드 머리(eyebrow·제목)·본문 틀(`.rp-doc`). `<style>`에 「공통」과 법적 페이지 CSS를 include. `noindex`·`updated`는 값이 있을 때만 출력, 제목은 `heading`이 없으면 `title` | `_layouts/legal.html` (`:18`에서 `_includes/css/legal.css` include) |
+| 푸터 | 링크 다섯 개(개인정보처리방침·이용약관·위치기반서비스 이용약관·데이터 삭제 안내·고객 지원 순서, nav 이름 「약관 및 지원」. 개인정보처리방침과 위치기반서비스 이용약관은 `.rp-foot-key`로 강조), 운영 안내, 사업자 정보 줄(상호·대표자·사업자등록번호)·주소 줄·이메일 행(`_data/company.yml`. 이메일 행은 `support_email` 값이 있을 때만 `mailto:` 링크로, `phone` 값이 있으면 같은 줄에 전화), 저작권, 경로 데이터 출처 | `_includes/footer.html` (`index.html`의 `{% include footer.html %}`, `_layouts/legal.html:40`) |
+| 법적 레이아웃 | 법적 페이지 4종과 보관본, 지원 페이지의 `<head>`·카드 머리(eyebrow·제목)·본문 틀(`.rp-doc`). `<style>`에 「공통」과 법적 페이지 CSS를 include. `noindex`·`updated`는 값이 있을 때만 출력, 제목은 `heading`이 없으면 `title` | `_layouts/legal.html` (`:18`에서 `_includes/css/legal.css` include) |
 | 삭제 안내 페이지 | 소개 문단(개발자 이름, `store_developer_name` 값이 있을 때만)·요청 방법(`#request`, 앱 회원탈퇴와 지원 이메일)·처리 기간·지워지는/남는 데이터(표)·일부 삭제·위치정보 동의 철회(`#location`)·제공자 섹션 여섯(`#google`·`#apple`·`#facebook`·`#kakao`·`#naver`·`#line`)·문의처. 검색 제외·임시 표시 없음 | `data-deletion/index.html` (layout: legal) |
 | 처리방침 페이지 | Phase 7 재작성, 2026-12-01 첫 번째 개정과 두 번째 개정(`#history`에 이전 버전 링크와 최근 개정의 변경 전·후 비교 표). 소개 문단(`trade_name` 값이 있을 때만)·목차(`#contents`)·조항 16개. 앵커 17개 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`는 `section`에 있고 콘솔·영문판이 쓰므로 바꾸지 않음. `#officer`의 개인정보 보호책임자와 `#location`의 위치정보관리책임자는 `representative`, 연락처는 `support_email`·`phone`에서 Liquid로 읽음(값이 있을 때만). 표는 모두 `figure`로 감쌈. 검색 제외·임시 표시 없음 | `privacy-policy/index.html` (layout: legal) |
 | 처리방침 보관본 | 두 개. 2026-11-30판은 `428812b` 빌드, 2026-12-01 첫 번째 개정판은 `9d951ee` 빌드로 만듦. 맨 앞의 안내 문단(적용 기간, 현행본 링크) 뒤에 그 빌드의 본문을 그대로 둠. 본문의 사업자 값·연락처는 글자로 고정하고 Liquid를 쓰지 않음. 푸터는 현재 값을 보임. 검색 제외 있음(계속 둠), 임시 표시 없음 | `privacy-policy/<시행일>/index.html` (layout: legal) |
+| 이용약관 페이지 | Phase 8 재작성, 2026-12-01 제정·시행. 소개 문단(`trade_name` 값이 있을 때만)·목차(`#contents`)·제1조~제16조·변경 이력(`#history`). 앵커 18개 `#contents`·`#purpose`·`#definitions`·`#changes`·`#service`·`#account`·`#withdrawal`·`#courses`·`#user-duties`·`#reports`·`#map-data`·`#location`·`#privacy`·`#safety`·`#service-changes`·`#disclaimer`·`#governing-law`·`#history`는 `section`에 있고 게시했으므로 바꾸지 않음. `#location`에서 위치약관으로 링크하고, `#reports`의 지원 이메일은 `support_email`에서 Liquid로 읽음(값이 있을 때만). 검색 제외·임시 표시 없음 | `terms/index.html` (layout: legal) |
+| 위치약관 페이지 | Phase 8에서 새로 만듦, 2026-12-01 제정·시행. 소개 문단(`trade_name` 값이 있을 때만)·목차(`#contents`)·제1조~제14조·변경 이력(`#history`). 앵커 16개 `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`는 `section`에 있고 게시했으므로 바꾸지 않음. `#operator`의 상호·주소·연락처는 `trade_name`·`address`·`support_email`·`phone`, `#manager`의 위치정보관리책임자는 `representative`, 연락처는 `support_email`·`phone`에서 Liquid로 읽음(값이 있을 때만). `#rights`의 지원 이메일도 `support_email`에서 읽음. 검색 제외·임시 표시 없음 | `location-terms/index.html` (layout: legal) |
 | 지원 페이지 | 문의(지원 이메일·응답 안내)·공개 코스 신고·FAQ. 앵커 `#contact`·`#report`·`#faq`는 `section`에 있고 앱·콘솔이 이 앵커로 연다. 연락처·신고 구간과 FAQ 신고 쌍은 support_email 값이 있을 때만, FAQ 운영 주체 쌍은 trade_name 값이 있을 때만. 검색 제외·임시 표시 없음 | `support/index.html` (layout: legal) |
 | 「랜딩 전용」 CSS | 스크롤리(scrollytelling), 폰 목업, 뱃지, 앱 화면 띠, 반응형 | `index.html` `<style>`의 `/* ── 랜딩 전용 ── */`부터 `</style>`까지 |
 | 실제 앱 화면 구간 | 제목·「출시 준비 중」 딱지·캡처 세 장(흑연 폰 테두리 `.rp-shot-frame`)·캡션·지도 출처(「지도 © NAVER Corp.」), 좁은 화면 가로 밀기(`scroll-snap`, 스크립트 없음) | `index.html` `#screens`, `images/app/*.webp` |
@@ -41,7 +43,7 @@ last_mapped_at: 2026-11-14
 | 모눈종이 바탕 | `.rp-grid` 32px 그리드 | `_includes/css/legal.css:9` |
 | Jekyll 설정 | 사이트 정식 주소 `url`, 저장소 문서·빌드 파일이 사이트에 공개되지 않게 하는 열 항목 `exclude` | `_config.yml` |
 | 사실값 슬롯 | 사업자 정보·연락처 값 한 곳(보관본 본문만 예외로 글자로 고정). 값이 없는 키는 그리지 않음 (`.size > 0`) | `_data/company.yml` |
-| 푸시 전 점검 | 빌드 성공, `_site`에 내부 파일 없음, 문서 5개(기존 URL 4개와 `/support/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침 출력에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 연락처(mailto)가 있고 `/support/` 링크가 있으면 그 페이지가 있음, 삭제 안내가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고 검색 제외·임시 표시 없음 (아홉 가지) | `scripts/check-site.sh` + `.githooks/pre-push` |
+| 푸시 전 점검 | 빌드 성공, `_site`에 내부 파일 없음, 문서 6개(기존 URL 4개와 `/support/`, `/location-terms/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 연락처(mailto)가 있고 `/support/` 링크가 있으면 그 페이지가 있음, 삭제 안내가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고 검색 제외·임시 표시 없음, 위치약관이 있으면 사업자 정보 조항(`#operator`)에 상호·주소·이메일(mailto) 줄과 책임자 조항(`#manager`)에 위치정보관리책임자 줄이 있고 검색 제외·임시 표시가 없으며, `/location-terms/` 링크가 있으면 그 페이지가 있음, 이용약관이 있으면 본문에 위치약관 링크와 지원 이메일(mailto)이 있고 검색 제외·임시 표시 없음 (열한 가지) | `scripts/check-site.sh` + `.githooks/pre-push` |
 
 ## Pattern Overview
 
@@ -49,7 +51,7 @@ last_mapped_at: 2026-11-14
 
 ### Key Characteristics
 
-- 공통 블록(head 링크, 「공통」 CSS, 헤더, 푸터)은 include 네 개에 한 벌씩 있고, 법적 3종과 보관본, 지원 페이지의 틀은 `_layouts/legal.html` 하나에 있다. 페이지 파일에는 그 페이지만의 내용(랜딩 마크업·CSS·JS, 법적 문서 본문과 front matter)만 있다.
+- 공통 블록(head 링크, 「공통」 CSS, 헤더, 푸터)은 include 네 개에 한 벌씩 있고, 법적 페이지 4종과 보관본, 지원 페이지의 틀은 `_layouts/legal.html` 하나에 있다. 페이지 파일에는 그 페이지만의 내용(랜딩 마크업·CSS·JS, 법적 문서 본문과 front matter)만 있다.
 - 랜딩은 라이브러리 없는 vanilla JS IIFE 하나, 상태는 클래스 토글과 CSS custom property로 DOM에 반영.
 - 로고·아이콘·지도 그림·코스 선은 인라인 SVG. 반복 도형은 숨은 `<svg><defs>` + `<use href="#…">`. 예외: 「실제 앱 화면」 구간의 캡처 WebP(`images/app/`).
 - 진행형 애니메이션은 JS가 CSS 변수(`--q0..2`)만 쓰고, 그림은 `calc()`/`clamp()`로 스스로 반응(선언적 렌더링).
@@ -128,7 +130,8 @@ last_mapped_at: 2026-11-14
 - **`index.html`:** 루트 `/`. 티저 랜딩. `<body id="top">`. front matter `layout: none`.
 - **`privacy-policy/index.html`:** `/privacy-policy/`. 개인정보처리방침(Phase 7 재작성, 앵커 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 개인정보처리방침 URL. 개정하면 이전 버전을 `/privacy-policy/<시행일>/`에 보관한다(`CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」).
 - **`privacy-policy/<시행일>/index.html`:** `/privacy-policy/<시행일>/`. 처리방침 보관본(`2026-11-30/`은 2026-11-30판, `2026-12-01/`은 2026-12-01 첫 번째 개정판). front matter `layout: legal`, `noindex: true`. 현행 처리방침 `#history`에서 링크하고 콘솔에는 등록하지 않는다.
-- **`terms/index.html`:** `/terms/`. 이용약관(임시 게시본). front matter `layout: legal`, `noindex`(Phase 8 재작성 커밋에서 지움). 앱 스토어 심사용.
+- **`terms/index.html`:** `/terms/`. 이용약관(Phase 8 재작성, 앵커 18개). front matter `layout: legal`, `noindex` 없음. 앱 스토어 심사용.
+- **`location-terms/index.html`:** `/location-terms/`. 위치기반서비스 이용약관(Phase 8에서 새로 만듦, 앵커 16개). front matter `layout: legal`, `noindex` 없음. 모든 페이지의 푸터와 이용약관 `#location`에서 링크하고 콘솔에는 등록하지 않는다.
 - **`data-deletion/index.html`:** `/data-deletion/`. 계정·데이터 삭제 안내(Google Play 계정 삭제 URL, Facebook Data Deletion Instructions URL `#facebook`). front matter `layout: legal`, `noindex` 없음.
 - **`support/index.html`:** `/support/`. 고객 지원(문의·공개 코스 신고·FAQ, 앵커 `#contact`·`#report`·`#faq`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 지원 URL.
 - **`favicon/site.webmanifest`:** PWA 매니페스트 (theme `#F2B134`).
@@ -149,7 +152,7 @@ last_mapped_at: 2026-11-14
 
 - **What happens:** 「공통」 CSS/헤더/푸터/`<head>` 링크를 include로 부르지 않고 `index.html`이나 법적 페이지 파일에 마크업째 복사함
 - **Why it's wrong:** 사본이 생겨 include와 페이지 사이에 드리프트 발생
-- **Do this instead:** 해당 include(`_includes/head-links.html`, `_includes/css/common.css`, `_includes/header.html`, `_includes/footer.html`) 한 곳을 고침. 법적 3종의 틀은 `_layouts/legal.html` 한 곳을 고침. 헤더 링크 차이는 `home=true` 매개변수로 냄.
+- **Do this instead:** 해당 include(`_includes/head-links.html`, `_includes/css/common.css`, `_includes/header.html`, `_includes/footer.html`) 한 곳을 고침. 법적 페이지의 틀은 `_layouts/legal.html` 한 곳을 고침. 헤더 링크 차이는 `home=true` 매개변수로 냄.
 
 ### include 공백 규칙 어김
 
@@ -185,7 +188,7 @@ last_mapped_at: 2026-11-14
 - **Logging:** 없음 (console 사용 없음)
 - **Validation:** 해당 없음 (폼·입력 없음; 이메일 수집 폼 의도적으로 없음)
 - **Authentication:** 해당 없음
-- **Accessibility:** `prefers-reduced-motion` 존중(pin 비활성, SMIL 정지, smooth scroll 끔), `aria-pressed` 동기화, `aria-labelledby` 섹션, `:focus-visible` 아웃라인, 장식 SVG `aria-hidden`.
+- **Accessibility:** `prefers-reduced-motion` 존중(pin 비활성, SMIL 정지, smooth scroll 끔), `aria-pressed` 동기화, `aria-labelledby` 섹션, `:focus-visible` 아웃라인(푸터 링크는 `#F2B134`), 장식 SVG `aria-hidden`.
 
 ---
 

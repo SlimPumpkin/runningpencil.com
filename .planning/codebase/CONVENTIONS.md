@@ -10,7 +10,7 @@ last_mapped_at: 2026-11-14
 
 ### Files
 
-- 페이지마다 디렉터리 하나에 `index.html` 하나를 둔다 (pretty URL): `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`, `support/index.html`(고객 지원). 디렉터리 이름은 kebab-case 영어로 쓴다. 처리방침 보관본은 시행일을 폴더 이름으로 쓴다: `privacy-policy/<시행일>/index.html` (같은 날 다시 시행한 판의 이름은 아래 「법적 문서 개정과 이전 버전 보관 (Phase 7)」을 따른다).
+- 페이지마다 디렉터리 하나에 `index.html` 하나를 둔다 (pretty URL): `privacy-policy/index.html`, `terms/index.html`, `location-terms/index.html`(위치기반서비스 이용약관), `data-deletion/index.html`, `support/index.html`(고객 지원). 디렉터리 이름은 kebab-case 영어로 쓴다. 처리방침 보관본은 시행일을 폴더 이름으로 쓴다: `privacy-policy/<시행일>/index.html` (같은 날 다시 시행한 판의 이름은 아래 「법적 문서 개정과 이전 버전 보관 (Phase 7)」을 따른다).
 - 에셋은 `favicon/` 아래에 kebab-case와 크기 접미사로 둔다: `favicon-96x96.png`, `web-app-manifest-192x192.png`, `web-app-manifest-512x512.png`.
 - include는 `_includes/` 아래 kebab-case `.html`로 두고 (`head-links.html`, `header.html`, `footer.html`), CSS 조각은 `_includes/css/*.css`로 둔다 (`_includes/css/common.css`, `_includes/css/legal.css`). 레이아웃은 `_layouts/legal.html` 하나다. 레이아웃 이름에 `default`·`page`·`home`·`post`를 쓰지 않는다 (운영 테마의 레이아웃과 충돌한다).
 - 사실값 슬롯은 `_data/company.yml` 한 파일이다 (사업자 정보·연락처 값). `_`로 시작하는 폴더라 사이트에 출력되지 않으므로 `_config.yml`의 `exclude`에 적지 않는다.
@@ -21,6 +21,7 @@ last_mapped_at: 2026-11-14
 - 랜딩 「실제 앱 화면」 구간(`#screens`)의 클래스는 `.rp-shots-sec`(구간)·`.rp-shots`(띠)·`.rp-shot`(한 장)·`.rp-shot-frame`(흑연 폰 테두리)·`.rp-shot-cap`(캡션)·`.rp-shots-credit`(지도 출처)이다. 스크립트가 쓰지 않는 이름이다. 이 구간의 폰 테두리는 `.rp-phone`을 다시 쓰지 않는다 (`.rp-phone`은 좁은 화면과 낮은 창 높이의 `zoom` 규칙에 묶여 있다).
 - 부모-자식 관계는 접미사로 나타낸다 (BEM과 비슷하지만 `__`/`--`는 쓰지 않는다): `.rp-foot` → `.rp-foot-in` → `.rp-foot-top` / `.rp-foot-brand` / `.rp-foot-nav`.
 - 푸터 사업자 줄의 항목은 `.rp-foot-legal` 안 `<span>` 하나씩이다. `.rp-foot-legal span`(`display: inline-block`)이 좁은 화면에서 항목 단위로 줄을 바꾸고, `.rp-foot-legal a`(글자색 `#FAFAF7`, 밑줄)가 푸터 안 링크 모양이다. 둘 다 「공통」(`_includes/css/common.css`)에 있다.
+- 푸터 nav에서 처리방침과 위치기반서비스 이용약관 링크에만 `.rp-foot-key`를 붙여 강조한다. 규칙은 `.rp-foot-nav a.rp-foot-key`(글자색 `#F2B134`, 굵기 800)다. 푸터의 모든 링크(이메일 포함)는 `.rp-foot a:focus-visible`로 포커스 테두리의 색만 `#F2B134`로 바꾼다. 둘 다 「공통」에 있다 (Phase 8 D-11·D-61).
 - 상태 클래스는 `is-` 접두사를 쓰고 JS에서만 바꾼다: `is-on` (보임/켜짐), `is-s0`·`is-s1`·`is-s2` (세 가지 이유의 단계).
 - 문서 전체 모드 클래스는 `<html>`에 `rp-` 접두사로 붙인다: `rp-pin` (스크롤 고정 모드, `<head>` 스크립트가 첫 그리기 전에 붙임), `rp-ready` (`load` 뒤 부드러운 스크롤 켜기).
 
@@ -49,7 +50,7 @@ last_mapped_at: 2026-11-14
 
 ### Linting
 
-- 린터 없음. 전역 규칙의 "커밋 전 린터 실행"은 이 저장소에서 `scripts/check-site.sh`로 갈음한다. 점검 항목은 아홉이다: 빌드 성공, `_site`에 내부 파일 없음, 문서 5개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`)의 `<title>`, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트), 삭제 안내(`/data-deletion/`)가 있으면 본문 블록에 요청 경로(mailto)와 「러닝펜슬(개발자 」 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 본문 블록에 지원 이메일 경로(mailto)와 「개인정보 보호책임자: 」 줄·「위치정보관리책임자: 」 줄이 있고 파일 전체에 검색 제외·임시 표시 없음(Phase 7). `.githooks/pre-push` 훅이 `main` 푸시마다 자동으로 돌린다 (훅 켜기: `git config core.hooksPath .githooks`, 클론마다 한 번).
+- 린터 없음. 전역 규칙의 "커밋 전 린터 실행"은 이 저장소에서 `scripts/check-site.sh`로 갈음한다. 점검 항목은 열하나다: 빌드 성공, `_site`에 내부 파일 없음, 문서 6개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`, `location-terms/index.html`)의 `<title>`, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`, `location-terms/index.html`, `terms/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트), 삭제 안내(`/data-deletion/`)가 있으면 본문 블록에 요청 경로(mailto)와 「러닝펜슬(개발자 」 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 본문 블록에 지원 이메일 경로(mailto)와 「개인정보 보호책임자: 」 줄·「위치정보관리책임자: 」 줄이 있고 파일 전체에 검색 제외·임시 표시 없음(Phase 7), 위치약관(`/location-terms/`)이 있으면 사업자 정보 조항(`#operator`)에 값이 있는 상호·주소·이메일(mailto) 줄이, 책임자 조항(`#manager`)에 값이 있는 「위치정보관리책임자: 」 줄이 있고 파일 전체에 검색 제외·임시 표시가 없으며, `/location-terms/` 링크가 있으면 그 페이지가 있음(Phase 8), 이용약관(`/terms/`)이 있으면 본문 블록에 위치약관 링크(`/location-terms/`)와 지원 이메일(mailto)이 있고 파일 전체에 검색 제외·임시 표시 없음(Phase 8). `.githooks/pre-push` 훅이 `main` 푸시마다 자동으로 돌린다 (훅 켜기: `git config core.hooksPath .githooks`, 클론마다 한 번).
 
 ## CSS / Styling Patterns
 
@@ -57,7 +58,7 @@ last_mapped_at: 2026-11-14
 
 - 「공통」 — 모든 페이지가 함께 쓰는 묶음 (`html`, `body`, `.rp-wrap`, `.rp-head*`, `.rp-brand*`, `.rp-nav`, `.rp-foot*`, `@media (max-width: 860px) { .rp-nav { display: none; } }`). 이 묶음은 `_includes/css/common.css` 한 곳에 있고, 랜딩(`index.html`)과 legal 레이아웃(`_layouts/legal.html`)의 `<style>` 안에서 `{% include css/common.css %}`로 인라인된다. 고칠 때는 그 파일만 고친다.
 - 「랜딩 전용」 — `index.html`에만 있다. 새 랜딩 스타일은 여기에 넣는다.
-- 「법적 페이지 전용」 — `_includes/css/legal.css` 한 곳에 있고, `_layouts/legal.html`의 `<style>` 안에서 「공통」 다음에 `{% include css/legal.css %}`로 인라인된다. 법적 페이지 3종이 함께 쓴다 (토큰, Preflight 대체, `.rp-grid` 모눈종이 바탕, `.rp-legal-*` 카드 껍데기, `.rp-doc` 본문 규칙).
+- 「법적 페이지 전용」 — `_includes/css/legal.css` 한 곳에 있고, `_layouts/legal.html`의 `<style>` 안에서 「공통」 다음에 `{% include css/legal.css %}`로 인라인된다. 법적 레이아웃을 쓰는 페이지가 함께 쓴다 (토큰, Preflight 대체, `.rp-grid` 모눈종이 바탕, `.rp-legal-*` 카드 껍데기, `.rp-doc` 본문 규칙).
 
 ### 반응형
 
@@ -74,18 +75,20 @@ last_mapped_at: 2026-11-14
 - 카드 껍데기는 레이아웃이 그리는 클래스 `.rp-legal-wrap`·`.rp-legal-card`·`.rp-legal-eyebrow`·`.rp-legal-title`·`.rp-legal-updated`로 쓴다. 본문은 `<div class="rp-doc">` 안에 들어가고, 본문 규칙은 모두 `.rp-doc` 범위로 쓴다.
 - Preflight 대체는 `html`(line-height 1.5, tab-size 4, `-webkit-tap-highlight-color: transparent`)과 `.rp-doc` 범위 규칙만 쓴다. 레이아웃 규칙(`body` 세로 flex, `main` 늘리기, `.rp-grid`)은 법적 페이지에서만 불리므로 그대로 둔다. 본문 요소(h2·p·ul·table 등)의 규칙은 범위 없는 요소 선택자로 쓰지 않는다. 사이트 머리말·바닥글로 샌다.
 - 토큰과 초기화 규칙을 「공통」(`common.css`)에 넣지 않는다. 넣으면 랜딩 출력이 바뀐다.
-- 헤더·푸터는 「공통」 `.rp-*` 클래스로 그린다. 헤더 메뉴 끝과 푸터 nav(`aria-label` 「약관 및 지원」)에 「고객 지원」 링크(`/support/`, 절대 경로)가 있다.
+- 헤더·푸터는 「공통」 `.rp-*` 클래스로 그린다. 헤더 메뉴 끝에 「고객 지원」 링크(`/support/`, 절대 경로)가 있다. 푸터 nav(`aria-label` 「약관 및 지원」)에는 절대 경로 링크 다섯 개가 개인정보처리방침·이용약관·위치기반서비스 이용약관·데이터 삭제 안내·고객 지원 순서로 있고, 개인정보처리방침과 위치기반서비스 이용약관을 강조한다(`.rp-foot-key`, Phase 8 D-11·D-61).
 
 ### 법적 본문 작성 규칙 (Phase 6~9가 따름)
 
 - 법적 문서(처리방침·약관·삭제 안내), 지원 페이지, 이후 영문판의 본문을 쓸 때 지킨다. `_includes/css/legal.css` 맨 위 주석에도 허용 요소 목록이 짧게 있다.
-- 원본은 HTML이다 (`privacy-policy/index.html`, 보관본 `privacy-policy/<시행일>/index.html`, `terms/index.html`, `data-deletion/index.html`, `support/index.html`). Markdown(kramdown)으로 바꾸지 않는다. kramdown은 곧은 따옴표를 굽은 따옴표로 바꾸고 제목에 자동 `id`를 붙인다 (D-01).
+- 원본은 HTML이다 (`privacy-policy/index.html`, 보관본 `privacy-policy/<시행일>/index.html`, `terms/index.html`, `location-terms/index.html`, `data-deletion/index.html`, `support/index.html`). Markdown(kramdown)으로 바꾸지 않는다. kramdown은 곧은 따옴표를 굽은 따옴표로 바꾸고 제목에 자동 `id`를 붙인다 (D-01).
 - 문서 맨 앞 소개 문단은 `section` 밖 최상위 `<p>` 하나로 둘 수 있다(삭제 안내, Phase 6). 조항은 그 뒤에 `section`으로 쓴다. 보관본에서는 예외로 소개 문단 앞에 「이전 버전」 안내 `<p>`를 최상위로 하나 더 둘 수 있다(quick 261201-b0w).
 - `_includes/css/legal.css` 머리 주석에는 이 소개 문단 줄을 아직 넣지 않았다. 주석이 법적 레이아웃을 쓰는 모든 페이지(보관본 포함) 출력에 인라인되어 고치면 다른 문서 출력이 바뀌기 때문이다(Phase 6은 출력을 삭제 안내 하나로 한정). 다음에 `legal.css` 출력을 바꾸는 단계에서 함께 더한다.
 - 조항마다 `<section>` 하나를 두고 첫 자식은 `<h2>`다. 간격은 본문 최상위 자식 사이 32px(`section`끼리, 마지막 `footer` 앞), `section` 안 자식 사이 12px, 목록 항목(`li`) 사이 4px다 (D-02).
 - 앵커 `id`는 `section`에 둔다(예: `/support/`의 `#contact`·`#report`·`#faq`, Phase 6의 `#facebook`). 앱과 콘솔이 이 앵커로 열므로 이름을 바꾸지 않는다 (Phase 5 D-13).
 - 처리방침 앵커는 17개다: `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`. 콘솔과 영문판(Phase 9)이 쓰므로 바꾸지 않는다 (Phase 7 D-22).
-- 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a href="#<id>"`로 두고 CSS를 바꾸지 않는다. 링크 글은 그 조항의 `h2` 글과 같고, 본문 안에서 다른 조항을 가리킬 때는 번호 대신 앵커 링크를 쓴다 (처리방침, Phase 7 D-20·D-23).
+- 이용약관 앵커는 18개다: `#contents`·`#purpose`·`#definitions`·`#changes`·`#service`·`#account`·`#withdrawal`·`#courses`·`#user-duties`·`#reports`·`#map-data`·`#location`·`#privacy`·`#safety`·`#service-changes`·`#disclaimer`·`#governing-law`·`#history`. 게시한 뒤에는 바꾸지 않는다. 영문판(Phase 9)과 콘솔 체크리스트(Phase 10)도 이 이름을 쓴다 (Phase 8 D-07·D-63).
+- 위치약관 앵커는 16개다: `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`. 게시한 뒤에는 바꾸지 않는다 (Phase 8 D-07·D-62).
+- 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a href="#<id>"`로 두고 CSS를 바꾸지 않는다. 링크 글은 그 조항의 `h2` 글과 같고, 본문 안에서 다른 조항을 가리킬 때는 번호 대신 앵커 링크를 쓴다 (처리방침, Phase 7 D-20·D-23). 이용약관과 위치약관에도 같은 목차를 두고, 조항 제목은 「제N조 (제목)」 꼴로 쓴다 (Phase 8 D-07).
 - 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작해 출력에 빈 줄이 생기지 않게 한다 (처리방침, Phase 7).
 - 문서 끝 안내는 `<footer>`(위 1px `line` 선, 위 여백 16px, 14px, `muted-2`), 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`(14px, `muted-2`, 구분선 없음)로 쓴다. 둘 다 클래스가 없다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 쓴다 (D-04).
@@ -108,17 +111,20 @@ last_mapped_at: 2026-11-14
 - 보관본은 `noindex`이고 맨 위에 「이 문서는 ○○부터 ○○까지 적용된 이전 버전입니다」와 현행본 링크를 둔다. `robots.txt`로 막지 않는다 (D-17). 검색 제외 해제(U14)는 현행본에만 적용한다.
 - 보관본 본문에는 게시할 때의 값을 글자로 두고 Liquid를 쓰지 않는다. `_data/company.yml`이 바뀌어도 보관한 글이 바뀌지 않게 하기 위해서다. 개정 직전 라이브 커밋(첫 보관본은 `428812b`, 두 번째 보관본은 `9d951ee`)의 production 빌드에서 `.rp-doc` 본문을 바이트까지 그대로 옮기고, 맨 앞에 안내 `<p>`만 더한다. 푸터는 공통 블록이므로 현재 값을 보인다 (quick 261201-b0w 결정 6).
 - 시행일은 게시(푸시)하는 날이다. front matter `updated`와 변경 이력(`#history`) 첫 줄에 같은 날짜를 쓴다 (D-19). 순번을 쓸 때는 날짜 뒤에 붙인다(예: 「2026년 12월 1일 두 번째 개정·시행」).
+- 이용약관이나 위치약관을 개정할 때는 시행 7일 전(이용자에게 불리한 변경은 30일 전)부터 사이트에 공지한다. 두 약관의 `#changes`에도 그렇게 적었다. 그래서 첫 개정 때 게시일과 시행일을 나누는 방법, 사전 게시 URL과 모양을 정한다. 이전 버전의 보관, 비교 표의 모양, 같은 날 개정의 순번은 이 절에 이미 정한 대로 한다. 두 약관의 첫 제정본은 게시한 날(2026-12-01)에 시행했다 (Phase 8 D-10).
+- 위치약관을 개정하면 위치정보법 제12조①에 따라 변경 이유와 내용을 공개한다 (08-RESEARCH F3). 두 약관에 동의 간주 조항을 두지 않는다 (Phase 8 D-58).
 - 개정하면 변경 전·후를 비교해 공개한다 (표준 개인정보 보호지침 제21조). 처리 항목·목적·수탁자·국외 이전이 바뀌는 중대한 변경은 시행 전 또는 시행과 동시에 비교를 안내한다 (작성지침 2026.4 §24). 비교의 모양(D-36)은 2026-12-01 처리방침 첫 개정 때 정했다(quick 261201-b0w 결정 3). 현행본 `#history`의 변경 이력 아래에 `h3` 「○○ 개정 전·후 비교」와 표를 두고, 열은 「항목」「변경 전」「변경 후」로 한다. 「항목」에는 조항 앵커 링크와 자리 이름을 쓰고, 나머지 두 칸에는 글을 줄이지 않고 그대로 쓴다(「항목」에 있는 앞 이름은 뺀다). 표는 `figure tabindex="0" aria-label="○○ 개정 전·후 비교"`로 감싼다. 변경 이력은 새 것부터 적고, 이전 판 줄에 이전 버전 링크를 둔다. 08.1에서도 이 모양을 쓴다.
 - 현행본에는 최근 개정의 비교 표만 두고, 이전 표는 그 개정으로 시행한 이전 버전에서 본다. 다음 개정에도 이렇게 한다 (quick 261201-i2q 결정 5, 2026-12-01). 새로 넣은 항목의 「변경 전」에는 「없음(새로 넣음)」을 쓴다. 한 항목을 여러 항목으로 나누면 이전 글을 문장 단위로 나눠 「변경 전」에 옮긴다.
 - 이용약관·위치기반서비스 이용약관은 Phase 8, 영문판(`/en/…/<시행일>/`)은 Phase 9부터 이 꼴을 따른다.
-- 현행 처리방침의 첫 시행본 이전 임시 게시본은 보관하지 않는다 (D-18). 변경 이력은 「○○ 제정·시행」 한 줄로 시작한다. 첫 보관본은 2026-11-30판 `privacy-policy/2026-11-30/index.html`이고, 2026-12-01 첫 번째 개정에서 만들었다. 안내 문단의 적용 기간 끝은 「(다음 시행일) 개정 전까지」로 적었다. 이 안내와 변경 이력에 적은 「2026년 12월 1일 개정」은 첫 번째 개정을 뜻하며 고치지 않는다. 두 번째 보관본은 2026-12-01 첫 번째 개정판 `privacy-policy/2026-12-01/index.html`이고, 같은 날 두 번째 개정에서 `9d951ee` 빌드로 만들었다. 적용 기간 끝은 「같은 날 두 번째 개정 전까지」로 적었다 (quick 261201-i2q).
-- 처리방침 앵커 17개(`#contents` … `#history`, 위 「법적 본문 작성 규칙」의 목록)는 콘솔과 영문판이 쓰므로 바꾸지 않는다 (D-22).
+- 현행 처리방침의 첫 시행본 이전 임시 게시본과 이용약관의 2026-10-31 임시본은 보관하지 않는다 (D-18, Phase 8 D-09). 변경 이력은 「○○ 제정·시행」 한 줄로 시작한다. 이용약관과 위치약관의 이력도 첫 제정(2026-12-01)에서 시작하고, 두 약관의 보관본은 아직 없다.
+- 처리방침의 첫 보관본은 2026-11-30판 `privacy-policy/2026-11-30/index.html`이고, 2026-12-01 첫 번째 개정에서 만들었다. 안내 문단의 적용 기간 끝은 「(다음 시행일) 개정 전까지」로 적었다. 이 안내와 변경 이력에 적은 「2026년 12월 1일 개정」은 첫 번째 개정을 뜻하며 고치지 않는다. 두 번째 보관본은 2026-12-01 첫 번째 개정판 `privacy-policy/2026-12-01/index.html`이고, 같은 날 두 번째 개정에서 `9d951ee` 빌드로 만들었다. 적용 기간 끝은 「같은 날 두 번째 개정 전까지」로 적었다 (quick 261201-i2q).
+- 처리방침 앵커 17개(`#contents` … `#history`, 위 「법적 본문 작성 규칙」의 목록)는 콘솔과 영문판이 쓰므로 바꾸지 않는다 (D-22). 이용약관 앵커 18개와 위치약관 앵커 16개(같은 절의 목록)도 게시했으므로 바꾸지 않는다 (Phase 8 D-62·D-63).
 
 ### 색 토큰 (랜딩은 hex를 바로 씀)
 
 | 용도 | 값 |
 |---|---|
-| 연필 노랑 (헤더·히어로·출시 안내 바탕, `theme-color`) | `#F2B134` |
+| 연필 노랑 (헤더·히어로·출시 안내 바탕, `theme-color`, 푸터의 강조 링크와 포커스 테두리) | `#F2B134` |
 | 흑연 (글자, 푸터 바탕) / 법적 페이지 `--rp-ink` | `#2B2B2B` |
 | 페이지 바탕 | `#FAFAF7` |
 | 진한 금색 (작은 제목·링크 밑줄) / `--rp-accent` | `#7C580D` |
@@ -126,20 +132,20 @@ last_mapped_at: 2026-11-14
 | 테두리·구분선 `--rp-line` | `#E4E0D6` |
 | 칠판 초록 (달려 보기) | `#2E4A3B` |
 | 모눈종이 바탕 / 선 | `#F5F9FC` / `#D3E2EF` |
-| 포커스 테두리 | `#1E5AA8` |
+| 포커스 테두리 (푸터 링크는 연필 노랑) | `#1E5AA8` |
 - 노랑 `#F2B134`는 밝은 바탕 위 글자·밑줄에 쓰지 않는다 (대비 부족). 대신 `#7C580D`를 쓴다.
 - 다크 모드 규칙을 추가하지 않는다.
 
 ### 접근성 기본값
 
 - 클릭 대상은 `min-height: 44px` 이상으로 둔다 (`.rp-brand`, `.rp-foot-nav a`).
-- 포커스는 `:focus-visible { outline: 3px solid #1E5AA8; }`로 보여 준다.
+- 포커스는 `:focus-visible { outline: 3px solid #1E5AA8; }`로 보여 준다. 어두운 푸터의 링크는 테두리 색만 `#F2B134`다(`.rp-foot a:focus-visible`).
 
 ## Import Organization
 
 ### Order (`<head>`)
 
-- meta (charset, viewport, title, description, `theme-color`, `robots noindex`는 이용약관(Phase 8에서 지움)과 처리방침 보관본(계속 둠)에만 있음. 현행 처리방침·삭제 안내·지원 페이지는 없음)
+- meta (charset, viewport, title, description, `theme-color`, `robots noindex`는 처리방침 보관본(계속 둠)에만 있음. 현행 처리방침·이용약관·위치약관·삭제 안내·지원 페이지는 없음)
 - `{% include head-links.html %}` (Pretendard 글꼴 `<link>`와 파비콘·매니페스트 링크 8줄. jsDelivr `orioncactus/pretendard@v1.3.9`, `/favicon/...`)
 - 첫 그리기 전 실행 스크립트 (`index.html`만: `rp-pin` 판정)
 - `<style>` — 맨 위에 「공통」(`{% include css/common.css %}`)이 들어오고, 법적 페이지는 그 다음에 `{% include css/legal.css %}`가 들어온다 (`_layouts/legal.html`). 랜딩은 「공통」 다음에 「랜딩 전용」을 바로 쓴다
@@ -191,7 +197,7 @@ last_mapped_at: 2026-11-14
 
 - **Exports:** 없음. 페이지마다 스크립트·스타일은 그 HTML 안에만 있다 (외부 `.js`/`.css` 파일 없음).
 
-- **Shared code:** Jekyll 공유 셸(Phase 2 적용됨). 공통 블록은 include 네 개(`_includes/head-links.html`, `_includes/css/common.css`, `_includes/header.html`, `_includes/footer.html`)와 레이아웃 `_layouts/legal.html`에 한 벌씩 있다. 랜딩은 front matter `layout: none`에 include 네 줄을 쓰고, 법적 3종과 처리방침 보관본, 지원 페이지는 `layout: legal`과 front matter로 그려진다. 법적 페이지 전용 CSS는 include 하나(`_includes/css/legal.css`)에 있고 레이아웃만 부른다. 법적 페이지 front matter 키는 `layout`·`title`·`description`·`eyebrow`·`heading`·`updated`·`noindex`다 (`heading`이 없으면 `title`을 쓰고, `updated`·`noindex`는 값이 있을 때만 출력한다).
+- **Shared code:** Jekyll 공유 셸(Phase 2 적용됨). 공통 블록은 include 네 개(`_includes/head-links.html`, `_includes/css/common.css`, `_includes/header.html`, `_includes/footer.html`)와 레이아웃 `_layouts/legal.html`에 한 벌씩 있다. 랜딩은 front matter `layout: none`에 include 네 줄을 쓰고, 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내)과 처리방침 보관본, 지원 페이지는 `layout: legal`과 front matter로 그려진다. 법적 페이지 전용 CSS는 include 하나(`_includes/css/legal.css`)에 있고 레이아웃만 부른다. 법적 페이지 front matter 키는 `layout`·`title`·`description`·`eyebrow`·`heading`·`updated`·`noindex`다 (`heading`이 없으면 `title`을 쓰고, `updated`·`noindex`는 값이 있을 때만 출력한다).
   - 헤더 링크 변형은 include 매개변수로 한다. 랜딩은 `{% include header.html home=true %}`(링크 `#top`·`#story`·`#demo`·`#get`), 법적 페이지는 `{% include header.html %}`(링크 `/`·`/#story`·`/#demo`·`/#get`)다. 두 경우 모두 끝에 「고객 지원」(`/support/`)이 있다.
   - include 공백 규칙: include 태그는 0열에 혼자 두고, include 파일은 원본 들여쓰기 그대로, 끝 줄바꿈 없이 쓴다. `{%-`는 `if`/`endif`에만 쓰고 내용을 내보내는 태그에는 쓰지 않는다.
   - raw 규칙: front matter가 붙은 파일은 전체가 Liquid를 거친다. 인라인 JS·CSS에 이중 중괄호나 중괄호-퍼센트가 생기면 그 부분을 `{% raw %}`…`{% endraw %}`로 감싼다. `scripts/check-site.sh`의 4번 항목은 출력에 남은 이런 문자열을 잡으므로, raw로 일부러 내보내는 경우가 생기면 그 항목에 예외 규칙을 더한다.
@@ -205,14 +211,14 @@ last_mapped_at: 2026-11-14
 - 현재 페이지는 모두 `<html lang="ko">`이고 본문은 한국어다 (2026-11 기준). Phase 9에서 `/en/` 아래에 영문판(`lang="en"`)이 생기고, 그 뒤로는 한국어와 영어를 함께 제공한다.
 - 서비스 이름은 한국어 **러닝펜슬**, 영어 `RunningPencil`이다. 정본은 이름 표(`.planning/baseline/NAMES.md`)이고 사이트·콘솔·스토어에서 같은 값을 쓴다. 현재 사이트(제목, meta, 매니페스트, 워드마크, 본문)에는 한국어 이름만 있다 (2026-11 기준). 영문 이름은 Phase 9 영문판(`/en/`)부터 쓴다. `runningpencil.com`은 도메인 표기다.
 - 운영 회사는 **슬림펌킨**: 저작권 표기, 푸터 운영 안내 문장, 법적 페이지의 `(이하 "회사")` 주체.
-- 모든 페이지 푸터에 사업자 정보 줄(상호·대표자·사업자등록번호), 주소 줄, 이메일 행(`mailto:` 링크)이 있고 값은 `_data/company.yml`에 있다 (Phase 5). 푸터 nav(이름 「약관 및 지원」)에는 약관 링크 3개와 「고객 지원」 링크가 있다. 운영 안내·저작권 문장은 그대로다.
-- 이메일 수집 폼과 서버 처리는 만들지 않는다 (정적 호스팅, `.planning/REQUIREMENTS.md` Out of Scope). 연락 수단은 지원 이메일 하나다. 주소는 `_data/company.yml`의 `support_email` 한 곳에 있고(보관본 본문만 예외, 아래 「사실값 슬롯」) 모든 페이지 푸터와 `/support/`에 나온다(Phase 5, 게이트 2026-11-19). 정본은 이름 표(`.planning/baseline/NAMES.md`)다. 주소를 바꾸면 이메일 게이트(외부 4곳 수신 시험)를 다시 거친다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침에는 Phase 7에서 넣었고(보호책임자·위치정보관리책임자 연락처) 약관에는 Phase 8에서 넣는다. 문서(`CLAUDE.md`·README·원본 맵)에는 주소를 글자로 적지 않고 `support_email` 키와 이름 표로 가리킨다.
-- 현재 검색 제외는 이용약관과 처리방침 보관본(`/privacy-policy/<시행일>/`)에 있고, 임시 표시는 이용약관에만 있다 (2026-12 기준). 보관본의 검색 제외는 계속 둔다. 삭제 안내는 Phase 6, 처리방침은 Phase 7 재작성 커밋에서 둘 다 지웠고 지원 페이지에는 원래 없다. 이용약관은 Phase 8 재작성 커밋에서 지운다 (U14).
+- 모든 페이지 푸터에 사업자 정보 줄(상호·대표자·사업자등록번호), 주소 줄, 이메일 행(`mailto:` 링크)이 있고 값은 `_data/company.yml`에 있다 (Phase 5). 푸터 nav(이름 「약관 및 지원」)에는 개인정보처리방침·이용약관·위치기반서비스 이용약관·데이터 삭제 안내·고객 지원 링크가 이 순서로 있고, 개인정보처리방침과 위치기반서비스 이용약관을 강조한다 (Phase 8). 운영 안내·저작권 문장은 그대로다.
+- 이메일 수집 폼과 서버 처리는 만들지 않는다 (정적 호스팅, `.planning/REQUIREMENTS.md` Out of Scope). 연락 수단은 지원 이메일 하나다. 주소는 `_data/company.yml`의 `support_email` 한 곳에 있고(보관본 본문만 예외, 아래 「사실값 슬롯」) 모든 페이지 푸터와 `/support/`에 나온다(Phase 5, 게이트 2026-11-19). 정본은 이름 표(`.planning/baseline/NAMES.md`)다. 주소를 바꾸면 이메일 게이트(외부 4곳 수신 시험)를 다시 거친다. 삭제 안내에는 Phase 6에서 넣었고, 처리방침에는 Phase 7에서 넣었고(보호책임자·위치정보관리책임자 연락처) 이용약관과 위치약관에는 Phase 8에서 넣었다. 문서(`CLAUDE.md`·README·원본 맵)에는 주소를 글자로 적지 않고 `support_email` 키와 이름 표로 가리킨다.
+- 현재 검색 제외는 처리방침 보관본(`/privacy-policy/<시행일>/`)에만 있고, 임시 표시는 어느 페이지에도 없다 (2026-12 기준). 보관본의 검색 제외는 계속 둔다. 세 법적 문서는 재작성 커밋에서 둘 다 지웠다(삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8, U14). 위치약관과 지원 페이지에는 원래 없다.
 - 새 마크다운 문서를 추가하면 `_config.yml`의 `exclude`에 적는다. 마크다운 문서뿐 아니라 사이트에 올리지 않을 새 루트 파일·폴더도 `exclude`에 적는다. 사용자 `exclude`가 Jekyll 기본 제외 목록을 덮어쓰기 때문이다.
 
 ### 사실값 슬롯 (_data/company.yml)
 
-- 사업자 정보·연락처 값(키 `trade_name`·`representative`·`biz_reg_no`·`address`·`support_email`·`phone`·`store_developer_name`. `store_developer_name`은 스토어 개발자 이름이고 삭제 안내 소개 문단이 쓴다, DEL-02)은 `_data/company.yml` 한 곳에만 두고, 바꿀 때도 이 파일만 고친다. 템플릿(푸터, 지원 페이지, 이후 법적 문서)은 `site.data.company.<키>`로 읽고 값을 문자열로 다시 쓰지 않는다. 보관본 본문만 예외로, 게시할 때의 값을 글자로 두고 `_data`가 바뀌어도 고치지 않는다(위 「법적 문서 개정과 이전 버전 보관 (Phase 7)」).
+- 사업자 정보·연락처 값(키 `trade_name`·`representative`·`biz_reg_no`·`address`·`support_email`·`phone`·`store_developer_name`. `store_developer_name`은 스토어 개발자 이름이고 삭제 안내 소개 문단이 쓴다, DEL-02)은 `_data/company.yml` 한 곳에만 두고, 바꿀 때도 이 파일만 고친다. 템플릿(푸터, 지원 페이지, 법적 문서)은 `site.data.company.<키>`로 읽고 값을 문자열로 다시 쓰지 않는다. 보관본 본문만 예외로, 게시할 때의 값을 글자로 두고 `_data`가 바뀌어도 고치지 않는다(위 「법적 문서 개정과 이전 버전 보관 (Phase 7)」).
 - 판정은 `site.data.company.<키>.size > 0`만 쓴다. blank·empty 비교는 로컬 Jekyll 3.10.0(Liquid 4.0.4)에서 값이 없어도 늘 참이라 쓰지 않는다. 값이 없는 키는 행·항목째 그리지 않는다 (render-if-present). 「추후 기재」 같은 자리표시는 쓰지 않는다.
 - 여러 값을 함께 볼 때는 `or`로만 잇는다. 한 조건에 `and`와 섞지 않는다 (Liquid는 괄호 없이 오른쪽부터 묶는다).
 - 출력은 모두 `| escape`를 붙인다. 값 바로 뒤에 조사를 붙이지 않는다 (값에 따라 조사가 달라진다).
