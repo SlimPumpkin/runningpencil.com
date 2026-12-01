@@ -4,10 +4,10 @@ current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
 stopped_at: Phase 8 1/7 완료. 기록 중 안내 결정을 문서에 반영함(quick 261201-nr9). 다음은 08-02(위치약관 원고, /gsd-execute-phase 8)
-last_updated: "2026-12-01T08:47:01.223Z"
+last_updated: "2026-12-01T09:12:09.903Z"
 last_activity: 2026-12-01
 last_activity_desc: Completed quick task 261201-nr9
-state_head: b735761d508f24f90aedf6afe7a18d04934e33c8
+state_head: ffcce674fd150bb19f875f7078e829fc2cabc686
 progress:
   total_phases: 11
   completed_phases: 7
@@ -398,6 +398,7 @@ Phase 7 후속:
 | 261201-b0w | 처리방침 첫 개정(LINE 이메일 조건, 완주 판정)과 2026-11-30판 보관, 비교 표, 삭제 안내 #line, 데이터 목록·문서 맞춤. 원고·SHA 각각 승인받아 푸시 | 2026-12-01 | 9d951ee | final·live 통과 (verifier 미실행) | [261201-b0w-privacy-policy-first-revision-line-email](./quick/261201-b0w-privacy-policy-first-revision-line-email/) |
 | 261201-i2q | 처리방침 두 번째 개정(장소 검색·출발 확인·길찾기, 전달과 통보, 위치를 받는 방법)과 첫 번째 개정판 보관, 삭제 안내·지원 페이지, 같은 날 개정 규칙. 원고·SHA 각각 승인받아 푸시 | 2026-12-01 | 3132b2b | final·live 통과 (verifier 미실행) | [261201-i2q-privacy-policy-second-revision-location](./quick/261201-i2q-privacy-policy-second-revision-location/) |
 | 261201-nr9 | 기록 중 안내 결정을 08-02 전에 데이터 목록, 08-CONTEXT, 08-02-PLAN, ROADMAP §08.1에 반영하고 확인자료 답의 순서를 바로잡음 (푸시 안 함) | 2026-12-01 | b735761 | 계획 점검 통과 (verifier 미실행) | [261201-nr9-08-02-08-context-08-02-plan-roadmap-08-1](./quick/261201-nr9-08-02-08-context-08-02-plan-roadmap-08-1/) |
+| 7 | 확인자료 취득경로 결정(달린 기록마다 Android/iOS, purpose 값 유지)을 STATE, ROADMAP §08.1, 08-CONTEXT에 반영 (푸시 안 함) | 2026-12-01 | ffcce67 | — | — |
 
 ### Roadmap Evolution
 
