@@ -9,7 +9,7 @@ last_mapped_at: 2026-11-14
 ## Test Framework
 
 **Runner:**
-- 자동 점검 하나: `scripts/check-site.sh`. 운영과 같은 Jekyll 3.10.0으로 빌드해 일곱 가지를 본다. 빌드 성공, `_site`에 내부 파일이 없음, 문서 5개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`)의 `<title>`이 기대값과 같음, 처리되지 않은 Liquid(`{%`, `{{`)가 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩 출력(`index.html`)에 포인트·굿즈·코스북 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트).
+- 자동 점검 하나: `scripts/check-site.sh`. 운영과 같은 Jekyll 3.10.0으로 빌드해 열한 가지를 본다. 빌드 성공, `_site`에 내부 파일이 없음, 문서 6개(기존 URL 4개 `index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`와 `support/index.html`, `location-terms/index.html`)의 `<title>`이 기대값과 같음, 처리되지 않은 Liquid(`{%`, `{{`)가 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`, `location-terms/index.html`, `terms/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음(U10), 지원 페이지(`/support/`)가 있으면 연락처(`mailto:`)가 있고 `/support/` 링크가 있으면 그 페이지가 있음(이메일 게이트), 삭제 안내(`/data-deletion/`)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고 검색 제외·임시 표시 없음, 위치약관(`/location-terms/`)이 있으면 사업자 정보 조항(`#operator`)에 상호·주소·이메일(mailto) 줄과 책임자 조항(`#manager`)에 위치정보관리책임자 줄이 있고 검색 제외·임시 표시가 없으며 `/location-terms/` 링크가 있으면 그 페이지가 있음, 이용약관(`/terms/`)이 있으면 본문에 위치약관 링크(`/location-terms/`)와 지원 이메일(mailto)이 있고 검색 제외·임시 표시 없음.
 - `.githooks/pre-push` 훅이 `main` 푸시마다 이 스크립트를 돌린다 (훅 켜기: `git config core.hooksPath .githooks`, 클론마다 한 번). 실패하면 푸시가 멈춘다.
 - 그 밖의 테스트 러너, CI, HTML validator는 없다 (`package.json` 없음). 전역 규칙의 「커밋 전 린터 실행」은 이 스크립트로 갈음한다.
 - Config: 기대 제목과 금지 경로는 `scripts/check-site.sh` 맨 위 한 곳에 있다
@@ -40,6 +40,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 ├── index.html                   # 랜딩: 스크롤 연동, 달려 보기, 반응형
 ├── privacy-policy/index.html    # 법적 페이지 (정적 CSS)
 ├── terms/index.html
+├── location-terms/index.html
 ├── data-deletion/index.html
 └── favicon/ + site.webmanifest  # 아이콘 경로
 ```
@@ -50,7 +51,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 
 1. **링크**
    - 랜딩 헤더·푸터: `#top`, `#story`, `#demo`, `#get` 이동.
-   - 법적 페이지 헤더·푸터: `/`, `/#story`, `/#demo`, `/#get`, 약관 링크 3개 (`/privacy-policy/`, `/terms/`, `/data-deletion/`).
+   - 법적 페이지 헤더·푸터: `/`, `/#story`, `/#demo`, `/#get`, 푸터 링크 5개 (`/privacy-policy/`, `/terms/`, `/location-terms/`, `/data-deletion/`, `/support/` 순서. 처리방침과 위치약관은 강조).
    - `/#demo`로 처음 열었을 때 그 구간 머리에 바로 서는지 (글꼴 늦게 와도 다시 맞춤), 새로 고침·뒤로 가기 때는 브라우저 자리를 유지하는지.
 2. **「세 가지 이유」(`#story`)**
    - 기본: `<html>`에 `rp-pin`이 붙고 스크롤로 1·2·3단계가 넘어가는지, 단계 버튼(`data-go`)이 해당 위치로 부드럽게 스크롤하는지.
@@ -66,7 +67,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 6. **공통 블록 한 벌 확인**
    - `<head>` 글꼴·파비콘 링크, `<style>` 「공통」 묶음, 헤더·푸터 마크업이 include에 한 벌만 있고 페이지 파일에 복사본이 다시 생기지 않았는지. 아래 `git grep` 명령으로 확인.
 7. **콘텐츠 규칙**
-   - 서비스 이름이 이름 표(`.planning/baseline/NAMES.md`)와 같은지 (한국어 페이지는 러닝펜슬, Phase 9 영문판은 `RunningPencil`). 이메일 게이트 뒤에는 지원 주소 하나만 HTML에 있는지(값은 `_data/company.yml`의 `support_email` 한 곳, 템플릿에는 주소를 글자로 적지 않음). 다시 쓰지 않은 법적 페이지에 `noindex`와 「임시 게시본」 표시가 그대로 있는지 (Phase 6·7·8의 재작성 커밋에서 지운다, U14).
+   - 서비스 이름이 이름 표(`.planning/baseline/NAMES.md`)와 같은지 (한국어 페이지는 러닝펜슬, Phase 9 영문판은 `RunningPencil`). 이메일 게이트 뒤에는 지원 주소 하나만 HTML에 있는지(값은 `_data/company.yml`의 `support_email` 한 곳, 템플릿에는 주소를 글자로 적지 않음). 현행 페이지에 `noindex`와 「임시 게시본」 표시가 없고, 처리방침 보관본에는 `noindex`가 있는지 (U14).
 8. **브라우저 콘솔**에 오류가 없는지, 파비콘·`site.webmanifest`가 404 없이 뜨는지.
 9. **`CLAUDE.md` 두 사본의 방침 구간 일치**
    - 루트 `CLAUDE.md`와 `.claude/CLAUDE.md`의 「이번 마일스톤 방침」 구간(「작업 규칙」 포함)이 같은지. 아래 diff 명령으로 확인. 방침 구간을 고친 단계는 이 확인을 통과해야 끝난다.
@@ -146,7 +147,7 @@ bundle exec jekyll build && grep -rhoE "[A-Za-z0-9._%+-]+@[a-z0-9.-]+\.(com|kr)"
 
 **내부 링크 점검 (`bundle exec jekyll serve` 실행 중):**
 ```bash
-for p in / /privacy-policy/ /terms/ /data-deletion/ /support/ /favicon/favicon.svg /favicon/site.webmanifest; do
+for p in / /privacy-policy/ /terms/ /location-terms/ /data-deletion/ /support/ /favicon/favicon.svg /favicon/site.webmanifest; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4000$p)" "$p"
 done
 ```

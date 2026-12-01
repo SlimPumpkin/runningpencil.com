@@ -9,7 +9,7 @@ findings:
     title: "7번 점검의 `mailto:` 확인이 공유 푸터에 걸려, 지원 페이지 본문의 연락처·앵커가 빠져도 통과한다"
   - id: WR-02
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "어두운 푸터에서 포커스 테두리 대비가 약 2.1:1로, 새 이메일 링크와 「고객 지원」 링크에도 그대로 적용된다"
   - id: WR-03
     severity: warning
@@ -31,7 +31,7 @@ findings:
     severity: info
     disposition: open
     title: "`_data/company.yml`의 값 규칙(공백만 금지, 자리표시 금지)이 주석으로만 있고 점검이 없다"
-open: 7
+open: 6
 total: 7
 recorded: 2026-11-19T19:34:29.518Z
 ---
@@ -41,7 +41,7 @@ recorded: 2026-11-19T19:34:29.518Z
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
 | WR-01 | warning | open | - |
-| WR-02 | warning | open | - |
+| WR-02 | warning | fixed | 6d8a5a12c155 — Phase 8 D-61대로 푸터 링크의 포커스 테두리 색을 `#F2B134`로 바꿈(`.rp-foot a:focus-visible`). 푸터 바탕과의 대비가 2.08:1에서 7.49:1이 됨. 08-03 시각 커밋이고 2026-12-01(KST)에 게시함 |
 | WR-03 | warning | open | - |
 | IN-01 | info | open | - |
 | IN-02 | info | open | - |
