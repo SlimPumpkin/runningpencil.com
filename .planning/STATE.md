@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 planned (7 plans). LINE 선행 개정을 먼저 실행
-last_updated: "2026-11-30T22:20:00.490Z"
-last_activity: 2026-11-30
-last_activity_desc: Completed quick task 261130-qiy (삭제 안내 LINE 이메일 문장, WR-06)
-state_head: 2c527195f82b4c5d09fb2b376fae668e6063b3dd
+stopped_at: Phase 8 planned (7 plans). LINE 선행 개정은 라이브. 위치약관 원고(08-02) 전에 길찾기 할 일을 정함
+last_updated: "2026-12-01T00:51:57.424Z"
+last_activity: 2026-12-01
+last_activity_desc: Completed quick task 261201-b0w (처리방침 첫 개정, 라이브 확인)
+state_head: 9d951eec27873799a68fe3d852655600e1b7ee56
 progress:
   total_phases: 11
   completed_phases: 7
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — READY TO EXECUTE
 Plan: Not started
 Status: Ready to execute
-Last activity: 2026-11-30 - Completed quick task 261130-qiy: 삭제 안내 #line LINE 이메일 문장을 데이터 목록 구간 B에 맞춤 (07-UAT 4, WR-06), 푸시·라이브 확인
+Last activity: 2026-12-01 - Completed quick task 261201-b0w: 처리방침 첫 개정(LINE 이메일 조건, 완주 판정), 2026-11-30판 보관, 푸시·라이브 확인
 
 Progress: [██████░░░░] 64%
 
@@ -338,7 +338,8 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-- **Phase 8을 실행하기 전에 할 일:** LINE 이메일 문구와 완주 판정 목적을 먼저 개정합니다(처리방침 첫 개정, 사용자 결정 2026-12-01, 08-CONTEXT D-65). `.planning/todos/pending/2026-12-01-line-email-wording-first-revision.md`. 이 개정이 라이브에 없으면 08-01의 시작 확인에서 멈춥니다.
+- **위치약관 원고(08-02)를 쓰기 전에 정할 일:** 길찾기를 카카오맵으로 열 때 넘기는 좌표(`sp`)를 앱에서 뺄지, 시작 전 위치와 길찾기 용도를 처리방침에 언제 넣을지 정합니다. `.planning/todos/pending/2026-12-01-directions-location-use.md`. 이 파일이 `pending`에 있으면 08-02 Task 1은 시작하지 않습니다(08-01은 실행할 수 있음). 앱 08-15가 위치약관 게시를 기다립니다.
+- LINE 선행 개정은 끝났습니다(quick 261201-b0w, 2026-12-01 라이브). 08-01의 시작 조건 명령도 라이브에서 통과했습니다.
 
 ### Blockers/Concerns
 
@@ -376,7 +377,7 @@ Phase 5 후속:
 
 Phase 7 후속:
 - [Phase 07] 코드 리뷰 처분 8건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8)
-- [Phase 07] `.planning/` 기록 커밋이 원격에 없음(로컬 `main`이 `origin/main`보다 앞섬). 다음 사이트 푸시 때 함께 올라감
+- [Phase 07] `9d951ee`까지의 기록 커밋은 2026-12-01에 푸시함(quick 261201-b0w). 그 뒤의 기록 커밋은 로컬에만 있고 다음 푸시 때 함께 올라감
 - [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
 ### Quick Tasks Completed
@@ -386,6 +387,7 @@ Phase 7 후속:
 | 261126-rw9 | 06-06-PLAN.md를 익명 행 정정(ANON_ROW_FIX_SHA)에 맞춤: 데이터 목록 읽기 시점, Task 2 익명 사실과 rate_limits 확인 문구, 06-RESEARCH C-7 정정 메모, STATE Blockers 줄 닫음 | 2026-11-26 | a88afe9 | Verified | [261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b](./quick/261126-rw9-06-06-plan-md-anon-row-fix-sha-d7dd8609b/) |
 | 261130-ot8 | 「법적 문서 개정 때 현행본 보관」 규칙 대상을 처리방침·이용약관·위치기반서비스 이용약관과 그 영문판으로 좁힘 (07-UAT 5, WR-07): 두 CLAUDE.md, CONVENTIONS, 생성 구간 재생성, PROJECT Key Decisions | 2026-11-30 | a86d893 | Verified | [261130-ot8-archive-rule-scope](./quick/261130-ot8-archive-rule-scope/) |
 | 261130-qiy | 삭제 안내 #line LINE 이메일 문장을 데이터 목록 구간 B에 맞춤 (07-UAT 4, WR-06), 푸시·라이브 확인 | 2026-11-30 | 428812b | Verified | [261130-qiy-data-deletion-line-email-fix-wr-06](./quick/261130-qiy-data-deletion-line-email-fix-wr-06/) |
+| 261201-b0w | 처리방침 첫 개정(LINE 이메일 조건, 완주 판정)과 2026-11-30판 보관, 비교 표, 삭제 안내 #line, 데이터 목록·문서 맞춤. 원고·SHA 각각 승인받아 푸시 | 2026-12-01 | 9d951ee | final·live 통과 (verifier 미실행) | [261201-b0w-privacy-policy-first-revision-line-email](./quick/261201-b0w-privacy-policy-first-revision-line-email/) |
 
 ### Roadmap Evolution
 
