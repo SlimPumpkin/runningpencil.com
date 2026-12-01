@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 1/7 완료. 처리방침 두 번째 개정(quick 261201-i2q)을 라이브에서 확인함. 다음은 08-02(위치약관 원고)
-last_updated: "2026-12-01T07:23:32.968Z"
+stopped_at: Phase 8 1/7 완료. 처리방침 두 번째 개정은 라이브. 다음은 기록 중 안내 결정을 문서에 반영(/gsd-quick)한 뒤 08-02
+last_updated: "2026-12-01T08:01:13.288Z"
 last_activity: 2026-12-01
 last_activity_desc: Completed quick task 261201-i2q
-state_head: 3132b2b60643bc02377f1de487ab1e0323414349
+state_head: 1ffad29b5e932d6dd90f655ef7e874ecf93042f4
 progress:
   total_phases: 11
   completed_phases: 7
@@ -343,6 +343,7 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 - **위치약관 원고(08-02):** 길찾기 할 일은 끝났습니다(`.planning/todos/completed/2026-12-01-directions-location-use.md`). 위치약관은 2026-12-01 두 번째 개정의 라이브 `#location`을 따릅니다. 앱 08-15가 위치약관 게시를 기다립니다.
+- **08-02를 실행하기 전에 문서에 반영할 것:** 기록 중 안내(내 위치, 진행률, 코스 이탈)를 위치약관에는 처음부터 넣고 처리방침은 08.1에서 맞춥니다(2026-12-01 사용자 결정). 08.1이 라이브에 올라가기 전에는 지인을 초대하지 않습니다(앱 08-21). 앱 코드를 다시 확인해 데이터 목록을 먼저 고친 뒤, 08-CONTEXT D-65에 예외를 덧붙이고 08-02-PLAN(`#service`, must_haves)과 ROADMAP §08.1을 고칩니다. 08-02-PLAN에는 아직 이용 목적이 라이브 `#location`과 같다고 적혀 있습니다.
 - **위치기반서비스사업 신고:** 2026-12-01에 수리되었습니다(ACPT-02).
 - **08.1을 계획하기 전에 사용자에게 물을 것:** 지인 배포 때의 처리방침을 첫 버전으로 새로 시작할지입니다(quick 261201-i2q 결정 15).
 - LINE 선행 개정은 끝났습니다(quick 261201-b0w, 2026-12-01 라이브). 08-01의 시작 조건 명령도 라이브에서 통과했습니다.
@@ -410,6 +411,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-01T03:56:04.930Z
-Stopped at: Phase 8 1/7 완료. 처리방침 두 번째 개정(quick 261201-i2q)을 라이브에서 확인함. 다음은 08-02(위치약관 원고)
+Last session: 2026-12-01T08:01:11.892Z
+Stopped at: Phase 8 1/7 완료. 처리방침 두 번째 개정은 라이브. 다음은 기록 중 안내 결정을 문서에 반영(/gsd-quick)한 뒤 08-02
 Resume file: .planning/phases/08-terms-location-terms/08-02-PLAN.md
