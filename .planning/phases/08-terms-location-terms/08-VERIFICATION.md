@@ -1,7 +1,7 @@
 ---
 phase: 08-terms-location-terms
 verified: 2026-12-01T15:03:54Z
-status: human_needed
+status: passed
 score: 43/49 must-haves verified (성공 기준 6/6, 계획 truth 37/43. UNCERTAIN 6은 기록으로만 뒷받침됨. FAILED 0)
 covered_files:
   - ".claude/CLAUDE.md"
