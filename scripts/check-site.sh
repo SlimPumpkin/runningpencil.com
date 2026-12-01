@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 아홉 가지를 확인한다.
+# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 열 가지를 확인한다.
 #   1. 빌드가 성공한다
 #   2. 빌드 결과에 내부 파일이 없다
-#   3. 기존 URL 문서 4개와 지원 페이지(/support/)가 있고 <title>이 기대값과 같다
+#   3. 기존 URL 문서 4개와 지원 페이지(/support/), 위치약관(/location-terms/)이 있고 <title>이 기대값과 같다
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
 #   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
-#   6. 랜딩·삭제 안내·처리방침 출력(index.html, data-deletion/index.html, privacy-policy/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
+#   6. 랜딩·삭제 안내·처리방침·위치약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
 #   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있고, /support/ 링크가 있으면 그 페이지가 있다 (이메일 게이트)
 #   8. 삭제 안내(/data-deletion/)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   9. 처리방침(/privacy-policy/)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다
+#   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다. /location-terms/ 링크가 있으면 그 페이지가 있다
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
 #         scripts/check-site.sh <커밋>   그 커밋의 추적 파일만 내보내 빌드해 점검한다 (pre-push 훅이 이렇게 부른다)
 # macOS 기본 /bin/bash 3.2에서도 돌도록 연관 배열·mapfile을 쓰지 않는다.
@@ -21,7 +22,8 @@ EXPECTED_TITLES='index.html|러닝펜슬 - 달리고 걷는 길이 아트가 됩
 privacy-policy/index.html|개인정보처리방침 - 러닝펜슬
 terms/index.html|서비스 이용약관 - 러닝펜슬
 data-deletion/index.html|데이터 삭제 안내 - 러닝펜슬
-support/index.html|고객 지원 - 러닝펜슬'
+support/index.html|고객 지원 - 러닝펜슬
+location-terms/index.html|위치기반서비스 이용약관 - 러닝펜슬'
 # 빌드 결과에 있으면 안 되는 경로 (D-13). 원본 조각(_includes·_layouts)과 설정 파일도 포함한다.
 FORBIDDEN='CLAUDE.md README.md Gemfile Gemfile.lock vendor .planning prepare scripts .githooks _includes _layouts _config.yml'
 
@@ -93,9 +95,9 @@ raw=$(grep -rlF -e '{%' -e '{{' --include='*.html' "$DEST" 2>/dev/null)
 tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST" 2>/dev/null)
 [ -n "$tw" ] && problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
 
-# ── 6. 랜딩·삭제 안내·처리방침에 출시 범위 밖 기능 이름 없음 ──
-# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침에 다시 들어오면 막는다.
-# 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 다시 써서 함께 본다. 약관은 Phase 8이 다시 쓴 뒤 더한다. 코스북이 앱에 들어오면 이 항목을 고친다.
+# ── 6. 랜딩·삭제 안내·처리방침·위치약관에 출시 범위 밖 기능 이름 없음 ──
+# 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침·위치약관에 다시 들어오면 막는다.
+# 삭제 안내는 Phase 6, 처리방침은 Phase 7에서 다시 썼고 위치약관은 Phase 8에서 새로 써서 함께 본다. 이용약관은 Phase 8이 다시 쓴 뒤 더한다. 코스북이 앱에 들어오면 이 항목을 고친다.
 # 줄 단위가 아니라 낱말 단위로 센다. 「체크포인트」처럼 기능 이름이 아닌 낱말은 빼되, 같은 줄의 맨 「포인트」는 그대로 잡는다.
 # 허용 낱말(「○○포인트」)의 앞부분은 U10_ALLOW_PREFIX 한 곳에만 둔다. 잡는 쪽과 빼는 쪽이 이 값을 함께 쓴다.
 # 값은 구두점·공백 없는 낱말을 |로 이은 모양만 받는다. 비우거나 빈 항목(||, 앞뒤의 |)을 넣거나 . * ^ $ ( [ 같은 구두점이 들어가면
@@ -103,7 +105,7 @@ tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' 
 U10_ALLOW_PREFIX='체크|엔드'
 case "|${U10_ALLOW_PREFIX}|" in *'||'*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
 case "${U10_ALLOW_PREFIX//|/}" in *[[:punct:][:space:]]*) fail "U10_ALLOW_PREFIX 형식이 잘못되었습니다: '${U10_ALLOW_PREFIX}'" ;; esac
-for f in index.html data-deletion/index.html privacy-policy/index.html; do
+for f in index.html data-deletion/index.html privacy-policy/index.html location-terms/index.html; do
     # 출력이 없으면 3번 항목이 「문서가 없습니다」로 이미 셌으므로 그 파일은 건너뛴다.
     [ -f "$DEST/$f" ] || continue
     # grep 종료 코드 0은 찾음, 1은 못 찾음(정상), 2 이상은 오류다. 오류를 「못 찾음」으로 여기면 점검이 조용히 통과하므로 실패로 다룬다.
@@ -187,6 +189,46 @@ if [ -f "$pp" ]; then
     if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
     elif [ "$pp_rc" -eq 0 ]; then problem '처리방침에 임시 표시가 남아 있습니다: /privacy-policy/ (U14)'
     fi
+fi
+
+# ── 10. 위치약관 (사업자 정보·책임자 줄, 검색 제외·임시 표시 없음, 페이지 없는 링크 없음, Phase 8) ──
+# 책임자 조항(#manager)과 공유 푸터에도 이메일과 사업자 값이 있다. 그 줄로 통과하지 않게 본문 전체가 아니라 조항 하나씩만 뽑아서 본다.
+# 상호·주소·지원 이메일·대표자 값을 지우면 그 줄이 사라지므로 여기서 푸시가 멈춘다. 공백뿐인 값도 막는다. 전화(phone)는 필수가 아니다 (D-51).
+# 8·9번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에는 줄 머리만 적고 값은 적지 않는다.
+lt="$DEST/location-terms/index.html"
+# 조항 하나를 뽑아 필수 줄이 있는지 확인한다: check_lt_row <조항 id> <조항 이름> <줄 머리> <줄 머리 다음 정규식>
+# awk는 시작을 찾지 못하거나, </section> 전에 다른 조항이 시작되거나 파일이 끝나면 1로 끝난다. 정규식이 요구하는 값의 첫 글자가 공백이면 빈 값으로 본다.
+check_lt_row() {
+    local sec rc
+    sec=$(awk -v start="<section id=\"$1\">" 'f && /<section/{exit} index($0,start){f=1} f{print} f && /<\/section>/{ok=1;exit} END{exit !ok}' "$lt"); rc=$?
+    if [ "$rc" -gt 1 ]; then problem "점검 10번 awk가 실패했습니다 (종료 코드 ${rc}, #$1)"; return
+    elif [ "$rc" -eq 1 ]; then problem "위치약관 $2(#$1)의 시작이나 끝을 찾지 못해 「$3」 줄을 확인할 수 없습니다: /location-terms/"; return
+    fi
+    printf '%s\n' "$sec" | grep -qE "^[[:space:]]*<li>$3$4"; rc=$?
+    if [ "$rc" -gt 1 ]; then problem "점검 10번 grep이 실패했습니다 (종료 코드 ${rc}, #$1)"
+    elif [ "$rc" -eq 1 ]; then problem "위치약관 $2(#$1)에 「$3」 줄이 없거나 값이 비어 있습니다: /location-terms/"
+    fi
+}
+if [ -f "$lt" ]; then
+    check_lt_row operator '사업자 정보 조항' '상호: ' '[^[:space:]<]'
+    check_lt_row operator '사업자 정보 조항' '주소: ' '[^[:space:]<]'
+    check_lt_row operator '사업자 정보 조항' '이메일: ' '<a href="mailto:[^[:space:]"]'
+    check_lt_row manager '책임자 조항' '위치정보관리책임자: ' '[^[:space:]<(]'
+    grep -qF 'name="robots"' "$lt"; lt_rc=$?
+    if [ "$lt_rc" -gt 1 ]; then problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
+    elif [ "$lt_rc" -eq 0 ]; then problem '위치약관에 검색 제외(noindex)가 있습니다: /location-terms/ (U14)'
+    fi
+    grep -qF '임시 게시본' "$lt"; lt_rc=$?
+    if [ "$lt_rc" -gt 1 ]; then problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
+    elif [ "$lt_rc" -eq 0 ]; then problem '위치약관에 임시 표시가 있습니다: /location-terms/ (U14)'
+    fi
+fi
+# 7번의 /support/ 링크 점검과 같다. 페이지가 없을 때 걸려야 하므로 위의 if 밖에 둔다.
+lt_links=$(grep -rlF 'href="/location-terms/' --include='*.html' "$DEST"); lt_rc=$?
+if [ "$lt_rc" -gt 1 ]; then
+    problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
+elif [ -n "$lt_links" ] && [ ! -f "$lt" ]; then
+    problem "위치약관 페이지 없이 /location-terms/ 링크가 있습니다: $(printf '%s ' ${lt_links//$DEST/})"
 fi
 
 [ "$errors" -eq 0 ] || fail "${errors}건 (${label})"
