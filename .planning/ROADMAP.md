@@ -414,14 +414,14 @@ Plans:
   4. 홈페이지 푸터에서 처리방침(URL 대장에 적힌 Google 동의 화면 등록 URL과 같은 주소), 이용약관, 데이터 삭제 안내, 지원, 위치기반서비스 이용약관(눈에 띄는 링크)으로 이동할 수 있고, 다섯 곳 모두 `runningpencil.com` 안에 있다
   5. 처리방침·이용약관·데이터 삭제 안내 어디에도 「임시 게시본」 같은 미완성 표시와 `noindex`가 없고, `robots.txt`가 이 경로들을 막지 않는다
   6. 위치약관의 사업자 상호·주소·연락처는 `_data/company.yml`에서 읽고 본문에 값을 직접 쓰지 않는다. 전화번호를 `_data`에 넣으면 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
-**Plans**: 1/7 plans executed
+**Plans**: 2/7 plans executed
 
 Plans:
 **Wave 1**
 - [x] 08-01-PLAN.md — ROADMAP D-08 수정(tracer), 약관이 쓸 사실과 운영 절차, 결정 목록 U1·U6·U7·U8
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 08-02-PLAN.md — 위치약관 내용 커밋(tracer), 원고 승인, check-site 위치약관 점검
+- [x] 08-02-PLAN.md — 위치약관 내용 커밋(tracer), 원고 승인, check-site 위치약관 점검
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 08-03-PLAN.md — 푸터 링크·강조와 첫 푸시 후보(tracer), SHA 승인, 푸시·라이브 확인
@@ -541,7 +541,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 5. 사업자 정보와 지원 연락 경로 (Business Info & Support Contact) | 15/15 | Complete    | 2026-11-20 |
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
-| 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 1/7 | In Progress | - |
+| 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 2/7 | In Progress | - |
 | 9. 영문판 (English Versions) | 0/TBD | Not started | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
 

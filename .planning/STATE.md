@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 1/7 완료. 기록 중 안내 결정을 문서에 반영함(quick 261201-nr9). 다음은 08-02(위치약관 원고, /gsd-execute-phase 8)
-last_updated: "2026-12-01T09:12:09.903Z"
+stopped_at: Phase 8 2/7 완료. 위치약관 원고를 승인받고 check-site 10번을 더함(아직 푸시하지 않음). 다음은 08-03(푸터와 첫 푸시, /gsd-execute-phase 8)
+last_updated: "2026-12-01T09:50:24.868Z"
 last_activity: 2026-12-01
-last_activity_desc: Completed quick task 261201-nr9
-state_head: ffcce674fd150bb19f875f7078e829fc2cabc686
+last_activity_desc: 08-02 완료 (위치약관 원고 승인, check-site 10번. 푸시 안 함)
+state_head: b729aa6ddd33d797c228508a6a6ddf04bf4de261
 progress:
   total_phases: 11
   completed_phases: 7
   total_plans: 91
-  completed_plans: 85
+  completed_plans: 86
   percent: 64
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — EXECUTING
-Plan: 2 of 7
+Plan: 3 of 7
 Status: Ready to execute
-Last activity: 2026-12-01 - Completed quick task 261201-nr9: 기록 중 안내 결정을 08-02 전에 문서에 반영
+Last activity: 2026-12-01 — 08-02 완료 (위치약관 원고 승인, check-site 10번. 푸시 안 함)
 
 Progress: [██████░░░░] 64%
 
@@ -147,6 +147,7 @@ Progress: [██████░░░░] 64%
 | Phase 07 P13 | 9 min | 3 tasks | 8 files |
 | Phase 07 P14 | 6 min | 3 tasks | 2 files |
 | Phase 08 P01 | 약 13 min + 이어서 한 실행(재지 않음) | 3 tasks | 5 files |
+| Phase 08 P02 | 27 min (승인 대기 포함) | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -339,10 +340,13 @@ Recent decisions affecting current work:
 - [Phase 08]: 08-01 (사용자, 2026-12-01): 앱에 홈 공지 배너가 있지만 약관 변경은 사이트 공지만 약속하고 배너는 공지 수단으로 약속하지 않음. 선택지 둘 가운데 오케스트레이터가 「내 의견」으로 보인 쪽을 사용자가 고름 (D-10 바로잡음, 66ff816)
 - [Phase 08]: 08-01: 두 약관이 쓸 사실은 앱 커밋 285cee49에서 확인해 데이터 목록 구간 J에 넣음. 기준 앱 커밋 f2c86631과 다른 구간의 행 번호는 그대로이고 재기준은 08.1. 해 보지 않은 일은 「확인할 것」에 둠
 - [Phase 08]: 08-01: 결정 목록 U1(D-51)·U8(D-53) 기록, U6·U7·U8은 Phase 8을 더 막지 않음. 요구사항은 완료 처리하지 않음(페이지를 아직 게시하지 않음)
+- [Phase 08]: 08-02 (사용자, 2026-12-01): 위치약관 원고를 blob 9df8a9e6으로 승인함(LT_APPROVED). 먼저 제3조의 두 곳만 고치기로 했고(오케스트레이터 커밋 3b7d771), 새 blob을 보고 승인함. 두 번 다 「내 의견」으로 보인 쪽을 고름. 원고 승인이고 푸시 승인은 아님
+- [Phase 08]: 08-02: check-site 10번(9e572b8)은 사업자 정보 조항(#operator)의 상호·주소·이메일 줄과 책임자 조항(#manager)을 조항마다 따로 확인함. 값이 공백뿐이거나 조항의 시작·끝을 찾지 못해도 실패함. 3번·6번에도 위치약관을 더함
+- [Phase 08]: 08-02: 요구사항 LOC-02·LOC-03·LOC-04·BIZ-07은 완료 처리하지 않음(게시 전, ready-ids도 넷 다 blocked)
 
 ### Pending Todos
 
-- **위치약관 원고(08-02):** 길찾기 할 일은 끝났습니다(`.planning/todos/completed/2026-12-01-directions-location-use.md`). 위치약관은 2026-12-01 두 번째 개정의 라이브 `#location`을 따르고, 처리 목적(기록)에만 기록 중 안내(내 위치, 진행률, 코스 이탈)를 더합니다(D-65의 기록 중 안내 덧붙임). 데이터 목록, 08-CONTEXT, 08-02-PLAN, ROADMAP §08.1에 반영했습니다(quick 261201-nr9). 앱 08-15가 위치약관 게시를 기다립니다.
+- **위치약관 게시(08-03):** 위치약관 원고는 2026-12-01에 승인받았습니다(`08-EVIDENCE.md`의 `LT_APPROVED`, 커밋 `3b7d771`). 아직 게시하지 않았고, 08-02의 커밋도 모두 로컬에만 있습니다. 다음 계획은 08-03입니다. 08-03에서는 다음을 합니다. ① 게시 직전에 분쟁조정위원회 연락처를 누리집에서 다시 확인합니다. ② 세 날짜를 푸시하는 날에 맞춥니다. ③ SHA를 따로 승인받습니다. 세 날짜와 이 연락처 말고 다른 것을 바꾸면 원고를 다시 승인받습니다. 앱 08-15가 위치약관 게시를 기다립니다.
 - **확인자료의 취득경로 (2026-12-01 사용자 결정):** 달린 기록마다 Android인지 iOS인지 확인자료에 남기도록 앱에 요청합니다. `purpose` 값은 그대로 두고 설명만 더합니다. 앱에 답을 전한 뒤, 할 수 있는지와 작업량, 저장할 항목, 커밋을 알려 주기를 기다립니다. 부담이 크다고 하면 사용자에게 다시 묻습니다. 앱은 코드를 확정하기 전에 이 일을 끝냅니다(앱 08-20의 시작 조건). 새로 저장하는 항목은 데이터 목록과 08.1 처리방침에 넣습니다.
 - **지인 초대(앱 08-21) 전:** 앱이 08-20 전에 확정한 커밋을 알리면 그 커밋으로 08.1을 합니다. 08.1을 라이브에서 확인한 뒤, 확인한 앱 커밋을 적어 앱에 알립니다. 그 전에는 지인을 초대하지 않습니다(2026-12-01 사용자 결정).
 - **위치기반서비스사업 신고:** 2026-12-01에 수리되었습니다(ACPT-02).
@@ -388,6 +392,9 @@ Phase 7 후속:
 - [Phase 07] `3132b2b`까지의 기록 커밋은 2026-12-01에 푸시함(quick 261201-i2q). 그 뒤의 기록 커밋은 로컬에만 있고 다음 푸시 때 함께 올라감
 - [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
+Phase 8 후속:
+- [Phase 08] 데이터 목록 구간 C의 「기록 중 안내」 ⑥은 「시작(S)·끝(E) 표시」라고만 적어 고리 코스에 끝 표시가 없다는 점이 없음(오케스트레이터가 앱 `6ee52396`에서 확인). 승인한 위치약관 원고는 시작 지점만 적어 이 목록과 어긋나지 않음. 재기준할 때 앱에서 확인해 맞춤 → Phase 08.1
+
 ### Quick Tasks Completed
 
 | # | Description | Date | Commit | Status | Directory |
@@ -414,6 +421,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-01T08:01:11.892Z
-Stopped at: Phase 8 1/7 완료. 기록 중 안내 결정을 문서에 반영함(quick 261201-nr9). 다음은 08-02(위치약관 원고, /gsd-execute-phase 8)
-Resume file: .planning/phases/08-terms-location-terms/08-02-PLAN.md
+Last session: 2026-12-01T09:50:23.703Z
+Stopped at: Phase 8 2/7 완료. 위치약관 원고를 승인받고 check-site 10번을 더함(아직 푸시하지 않음). 다음은 08-03(푸터와 첫 푸시, /gsd-execute-phase 8)
+Resume file: .planning/phases/08-terms-location-terms/08-03-PLAN.md
