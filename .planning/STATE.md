@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 2/7 완료. 위치약관 원고를 승인받고 check-site 10번을 더함(아직 푸시하지 않음). 다음은 08-03(푸터와 첫 푸시, /gsd-execute-phase 8)
-last_updated: "2026-12-01T09:50:24.868Z"
+stopped_at: Phase 8 3/7 완료. 위치약관을 게시하고 라이브에서 확인함(푸시한 SHA 6d8a5a1). 앱 세션에는 아직 알리지 않음. 다음은 08-04(URL 대장과 앱 전달, /gsd-execute-phase 8)
+last_updated: "2026-12-01T10:45:22.987Z"
 last_activity: 2026-12-01
-last_activity_desc: 08-02 완료 (위치약관 원고 승인, check-site 10번. 푸시 안 함)
-state_head: b729aa6ddd33d797c228508a6a6ddf04bf4de261
+last_activity_desc: 08-03 완료 (푸터 링크와 강조, 위치약관 게시. 승인한 SHA 6d8a5a1 푸시, live 1 통과)
+state_head: 14a058bd20789417bddb6e5daedfa493e3ee5996
 progress:
   total_phases: 11
   completed_phases: 7
   total_plans: 91
-  completed_plans: 86
+  completed_plans: 87
   percent: 64
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — EXECUTING
-Plan: 3 of 7
+Plan: 4 of 7
 Status: Ready to execute
-Last activity: 2026-12-01 — 08-02 완료 (위치약관 원고 승인, check-site 10번. 푸시 안 함)
+Last activity: 2026-12-01 — 08-03 완료 (푸터 링크와 강조, 위치약관 게시. 승인한 SHA 6d8a5a1 푸시, live 1 통과)
 
 Progress: [██████░░░░] 64%
 
@@ -148,6 +148,7 @@ Progress: [██████░░░░] 64%
 | Phase 07 P14 | 6 min | 3 tasks | 2 files |
 | Phase 08 P01 | 약 13 min + 이어서 한 실행(재지 않음) | 3 tasks | 5 files |
 | Phase 08 P02 | 27 min (승인 대기 포함) | 3 tasks | 4 files |
+| Phase 08 P03 | 15 min (승인 대기 포함) | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -343,12 +344,15 @@ Recent decisions affecting current work:
 - [Phase 08]: 08-02 (사용자, 2026-12-01): 위치약관 원고를 blob 9df8a9e6으로 승인함(LT_APPROVED). 먼저 제3조의 두 곳만 고치기로 했고(오케스트레이터 커밋 3b7d771), 새 blob을 보고 승인함. 두 번 다 「내 의견」으로 보인 쪽을 고름. 원고 승인이고 푸시 승인은 아님
 - [Phase 08]: 08-02: check-site 10번(9e572b8)은 사업자 정보 조항(#operator)의 상호·주소·이메일 줄과 책임자 조항(#manager)을 조항마다 따로 확인함. 값이 공백뿐이거나 조항의 시작·끝을 찾지 못해도 실패함. 3번·6번에도 위치약관을 더함
 - [Phase 08]: 08-02: 요구사항 LOC-02·LOC-03·LOC-04·BIZ-07은 완료 처리하지 않음(게시 전, ready-ids도 넷 다 blocked)
+- [Phase 08]: 08-03 (사용자, 2026-12-01): 전체 SHA 6d8a5a12c155…의 푸시를 승인함. 실행자는 권하지 않았고, 오케스트레이터가 「내 의견」으로 보인 쪽을 고름. 그 SHA만 2026-12-01 19:41 KST에 한 번 푸시했고(훅 통과) 승인은 이 푸시에만 썼음. 법률 검토는 받지 않음
+- [Phase 08]: 08-03: 위치약관을 이용약관보다 먼저 게시함(D-12). /location-terms/는 라이브이고 HTTP 200임. live 1이 첫 실행에서 통과했고 앵커 16개가 D-62와 같음. 푸터 링크 다섯 개와 강조·포커스 색(D-11·D-61)도 라이브임. 게시한 경로와 앵커는 바꾸지 않음
+- [Phase 08]: 08-03: 요구사항 LOC-01·LOC-04·SITE-02는 완료 처리하지 않음(ready-ids가 셋 다 blocked). 라이브 푸터와 위치약관의 사람 확인은 단계 끝 UAT에서 함
 
 ### Pending Todos
 
-- **위치약관 게시(08-03):** 위치약관 원고는 2026-12-01에 승인받았습니다(`08-EVIDENCE.md`의 `LT_APPROVED`, 커밋 `3b7d771`). 아직 게시하지 않았고, 08-02의 커밋도 모두 로컬에만 있습니다. 다음 계획은 08-03입니다. 08-03에서는 다음을 합니다. ① 게시 직전에 분쟁조정위원회 연락처를 누리집에서 다시 확인합니다. ② 세 날짜를 푸시하는 날에 맞춥니다. ③ SHA를 따로 승인받습니다. 세 날짜와 이 연락처 말고 다른 것을 바꾸면 원고를 다시 승인받습니다. 앱 08-15가 위치약관 게시를 기다립니다.
+- **앱 세션에 위치약관 주소 전달(08-04):** 위치약관은 2026-12-01에 게시했습니다. `https://runningpencil.com/location-terms/`가 열립니다(19:42 KST, HTTP 200). 푸시한 SHA는 `6d8a5a1`이고, 경로와 앵커는 바꾸지 않습니다. **앱 세션에는 아직 알리지 않았습니다.** 앱 08-15가 이 전달을 기다립니다. 다음 계획은 08-04입니다. ① URL 대장에 첫 푸시의 결과를 적습니다. ② 라이브 주소와 HTTP 200 결과를 넣어 앱 세션에 전할 글을 준비합니다. ③ 분쟁조정위원회 연락처는 지금 처리방침과 같아 08.1 항목으로 적을 것이 없습니다.
 - **확인자료의 취득경로 (2026-12-01 사용자 결정):** 달린 기록마다 Android인지 iOS인지 확인자료에 남기도록 앱에 요청합니다. `purpose` 값은 그대로 두고 설명만 더합니다. 앱에 답을 전한 뒤, 할 수 있는지와 작업량, 저장할 항목, 커밋을 알려 주기를 기다립니다. 부담이 크다고 하면 사용자에게 다시 묻습니다. 앱은 코드를 확정하기 전에 이 일을 끝냅니다(앱 08-20의 시작 조건). 새로 저장하는 항목은 데이터 목록과 08.1 처리방침에 넣습니다.
-- **지인 초대(앱 08-21) 전:** 앱이 08-20 전에 확정한 커밋을 알리면 그 커밋으로 08.1을 합니다. 08.1을 라이브에서 확인한 뒤, 확인한 앱 커밋을 적어 앱에 알립니다. 그 전에는 지인을 초대하지 않습니다(2026-12-01 사용자 결정).
+- **지인 초대(앱 08-21) 전:** 앱이 08-20 전에 확정한 커밋을 알리면 그 커밋으로 08.1을 합니다. 08.1을 라이브에서 확인한 뒤, 확인한 앱 커밋을 적어 앱에 알립니다. 그 전에는 지인을 초대하지 않습니다(2026-12-01 사용자 결정). 08.1 전까지 처리방침에는 기록 중 안내가 없고, 라이브 위치약관에만 있습니다.
 - **위치기반서비스사업 신고:** 2026-12-01에 수리되었습니다(ACPT-02).
 - **08.1을 계획하기 전에 사용자에게 물을 것:** 지인 배포 때의 처리방침을 첫 버전으로 새로 시작할지입니다(quick 261201-i2q 결정 15).
 - LINE 선행 개정은 끝났습니다(quick 261201-b0w, 2026-12-01 라이브). 08-01의 시작 조건 명령도 라이브에서 통과했습니다.
@@ -378,7 +382,7 @@ Phase 4 후속:
 
 Phase 5 후속:
 - [Phase 05] 처리방침·위치약관의 사업자 정보·연락처는 `_data/company.yml`에서 읽음 → Phase 7·8 성공 기준(BIZ-06·07). 삭제 안내(BIZ-05)는 Phase 6에서 끝남
-- [Phase 05] 코드 리뷰 처분 7건 open (`05-REVIEW-DISPOSITION.md`): WR-01 check-site 7번 mailto 확인이 공유 푸터에도 걸림, WR-02 어두운 푸터 포커스 테두리 대비 약 2.1:1, WR-03·IN-01~04. UI 감사: `/support/#report`로 바로 열면 지원 이메일이 화면 밖, 좁은 화면에서 「고객 지원」은 푸터에서만 닿음
+- [Phase 05] 코드 리뷰 처분 7건 open (`05-REVIEW-DISPOSITION.md`): WR-01 check-site 7번 mailto 확인이 공유 푸터에도 걸림, WR-02 어두운 푸터 포커스 테두리 대비 약 2.1:1(08-03의 `6d8a5a12c155`에서 7.49:1로 고쳐 라이브에 있음. 처분 파일은 08-07에서 `fixed`로 바꿈), WR-03·IN-01~04. UI 감사: `/support/#report`로 바로 열면 지원 이메일이 화면 밖, 좁은 화면에서 「고객 지원」은 푸터에서만 닿음
 - [Phase 05] 운영자 Gmail의 지원 주소 수신 스팸 방지 필터(저장소 밖 운영 설정)가 지워지면 iCloud·Outlook에서 온 메일이 다시 스팸함으로 갈 수 있음. 필터 때문에 실제 스팸도 받은편지함에 들어옴
 - [Phase 05] 로컬 브랜치 `p5-support-hold`와 `refs/p5-scratch/c4-cand`는 단계 검증이 끝났으니 사용자가 지움 (원격에는 없음)
 - [Phase 06] 06-06이 넘긴 것(단계를 막지 않음. `06-06-SUMMARY.md` 「열린 항목」): 06-13은 끝났음(아래 줄). prod를 만들 때 볼 것 — `D33_C8=proposal`의 전제(Firestore PITR·예약 백업·`mail` 대기열 발송을 켜려면 먼저 남는 데이터 표에 행을 더함, PITR·예약 백업은 `#location` 「지체 없이 파기」 문장도 다시 정함), prod에서 메일을 `mail` 대기열로 보낼지는 미정. 사용자가 정할 것 — D-26과 앱 문서의 익명 자동 정리 어긋남, App Check 토큰·기기 안 설정·installation ID를 Phase 7 처리방침에서 다룰지(06-13이 목록에 Phase 7 인계를 적는 것은 Firebase Authentication 로그 IP 하나). 앱 문서의 「stg·prod를 만들 때 자동 정리가 꺼져 있는지 보고 켜져 있으면 끈다」 문장은 데이터 목록에 없음. 앱 HEAD는 06-06 첫 실행 때 `a298289b50fa`(기준 뒤 26커밋, 삭제 관련 경로 변경 0, 파일 이름만 읽음)
@@ -389,11 +393,12 @@ Phase 5 후속:
 
 Phase 7 후속:
 - [Phase 07] 코드 리뷰 처분 8건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8)
-- [Phase 07] `3132b2b`까지의 기록 커밋은 2026-12-01에 푸시함(quick 261201-i2q). 그 뒤의 기록 커밋은 로컬에만 있고 다음 푸시 때 함께 올라감
+- [Phase 07] 기록 커밋은 `6d8a5a1`까지 2026-12-01에 푸시함(quick 261201-i2q, 08-03). 그 뒤의 커밋은 로컬에만 있고, 08-06에서 SHA를 따로 승인받아 함께 푸시함
 - [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
 Phase 8 후속:
 - [Phase 08] 데이터 목록 구간 C의 「기록 중 안내」 ⑥은 「시작(S)·끝(E) 표시」라고만 적어 고리 코스에 끝 표시가 없다는 점이 없음(오케스트레이터가 앱 `6ee52396`에서 확인). 승인한 위치약관 원고는 시작 지점만 적어 이 목록과 어긋나지 않음. 재기준할 때 앱에서 확인해 맞춤 → Phase 08.1
+- [Phase 08] 08-03의 사람 확인이 남음: 라이브 여섯 페이지의 푸터 강조와 Tab 포커스, 위치약관 목차에서 권리 조항 찾기 → 단계 끝 UAT. 실제 기기, 설치된 Safari, 화면 낭독기로는 확인하지 않음
 
 ### Quick Tasks Completed
 
@@ -421,6 +426,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-01T09:50:23.703Z
-Stopped at: Phase 8 2/7 완료. 위치약관 원고를 승인받고 check-site 10번을 더함(아직 푸시하지 않음). 다음은 08-03(푸터와 첫 푸시, /gsd-execute-phase 8)
-Resume file: .planning/phases/08-terms-location-terms/08-03-PLAN.md
+Last session: 2026-12-01T10:45:21.863Z
+Stopped at: Phase 8 3/7 완료. 위치약관을 게시하고 라이브에서 확인함(푸시한 SHA 6d8a5a1). 앱 세션에는 아직 알리지 않음. 다음은 08-04(URL 대장과 앱 전달, /gsd-execute-phase 8)
+Resume file: .planning/phases/08-terms-location-terms/08-04-PLAN.md
