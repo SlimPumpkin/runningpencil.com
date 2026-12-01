@@ -117,7 +117,7 @@ completed: 2026-12-01
 
 **checkpoint 결과:** `66ff816` (docs, 오케스트레이터. D-10과 08-01 계획을 바로잡음)
 
-**Plan metadata:** 이 SUMMARY 커밋과 그다음 STATE·ROADMAP 기록 커밋
+**Plan metadata:** `ebddaa8` SUMMARY 커밋, `0a40ae7` STATE·ROADMAP 기록 커밋, 그 뒤 이 SUMMARY의 보충 커밋 하나
 
 ## 검증
 
@@ -126,6 +126,8 @@ completed: 2026-12-01
 - Task 2와 Task 3 커밋 전에 `scripts/check-site.sh`를 돌렸고 두 번 다 종료 코드 0으로 통과했다
 - 구간 J의 사실 행은 열하나다. 데이터 목록에서 이미 있던 줄은 구간 D의 네이버 지도 SDK 행과 「확인할 것」의 네이버 지도 SDK 행 둘만 바뀌었다. 구간 C, 카카오맵 행, `searchPlaces` 행, 길찾기 할 일 파일은 바뀌지 않았다
 - `fe4c36d..4da7c64`의 추가 줄과 커밋 메시지에서 `_data/company.yml`의 값 여섯 개를 값을 출력하지 않고 찾았고 0건이었다. 홈 경로와 임시 폴더 경로도 0건이었다
+- 계획의 verify 세 개는 STATE·ROADMAP 기록 커밋(`0a40ae7`) 뒤에도 모두 종료 코드 0이고 출력이 없었다
+- 완료 기준 「앱 저장소의 상태가 작업 전과 같다」는 전후 비교로 확인하지 않았다. 다른 세션이 앱에서 작업하고 있어 HEAD가 움직였고, 작업 트리를 읽지 않기로 했기 때문이다. 이어서 한 실행은 앱 저장소에서 커밋과 ref를 읽는 명령(`show`, `grep`, `ls-tree`, `cat-file`, `rev-parse`, `merge-base`)만 썼고, 쓰는 명령은 쓰지 않았다
 - 바뀐 파일은 모두 `.planning/` 아래에 있다. 푸시하지 않았고 원격 `main`은 `9d951ee` 그대로다
 
 ## Files Created/Modified
@@ -148,7 +150,7 @@ completed: 2026-12-01
 - **Issue:** 데이터 목록은 근거로 쓴 경로를 모두 이 목록에 적게 하고 재기준 diff도 이 목록으로 돌린다. 구간 J가 새로 인용한 `home_screen.dart`와 `feature_flag.dart`가 목록에 없었다
 - **Fix:** 두 경로를 더했다 (quick 261201-b0w와 같은 방식)
 - **Files modified:** `.planning/baseline/DATA-INVENTORY.md`
-- **Verification:** Task 2 verify exit 0 (verify는 이 목록을 보지 않음). 구간 J가 인용한 앱 파일 경로를 목록과 대조함
+- **Verification:** Task 2 verify exit 0 (verify는 이 목록을 보지 않음). 구간 J의 「근거」 칸에 있는 앱 파일 경로를 목록과 대조함. 「확인 상태」 칸에 검색 범위로 적은 `pubspec.lock`은 더하지 않음
 - **Committed in:** `1f8a052`
 
 **2. [Rule 1 - 어긋난 칸] 결정 목록 한눈에 보기의 「막는 단계」 네 칸을 ROADMAP에 맞춤**
@@ -182,9 +184,9 @@ completed: 2026-12-01
 
 ## Issues Encountered
 - 배너 사실이 D-10과 달라 Task 2에서 한 번 멈췄다(위 checkpoint). 다른 사실은 데이터 목록, CONTEXT와 같았다
-- 앱 `main`은 그 뒤 `08201c48`로 나아갔다. 바뀐 내용은 읽지 않았고, 모든 사실은 `285cee49`에서만 확인했다
+- 이어서 한 실행에서 읽은 앱 저장소 체크아웃의 HEAD는 `08201c48`이었고 `285cee49`는 그 조상이었다. 바뀐 내용은 읽지 않았고, 모든 사실은 `285cee49`에서만 확인했다
 - ROADMAP §Phase 8의 External gates 문장(「U6, U7, U8 결정이 필요합니다」)은 계획에 없어 고치지 않았다. 세 결정은 모두 났다
-- STATE의 Blockers에 있던 U6·U7·U8 상태는 ROADMAP과 맞춰 기록 커밋에서 고친다
+- STATE의 Blockers에 있던 U6·U7·U8 상태는 ROADMAP과 맞춰 기록 커밋에서 고쳤다(`0a40ae7`)
 
 ## 확인하지 못한 것
 - 콘솔: 홈 공지 배너의 키와 값, 공개 코스를 지우는 절차와 남는 기록, 확인자료를 찾고 고치는 절차
@@ -211,7 +213,7 @@ None - 이 계획에서 바로 할 사용자 작업은 없다. 작업 14는 두 
 
 - 있는 파일: 08-EVIDENCE.md, 08-01-SUMMARY.md, ROADMAP.md, DATA-INVENTORY.md, USER-TASKS.md, DECISIONS.md
 - HEAD 이력에 있는 커밋: 869ddfc, 66ff816, 1f8a052, 4da7c64. `check evaluation-scope --plan 08-01 --commits-only`도 task 커밋 셋을 찾음
-- 세 task의 verify와 완료 기준을 다시 확인해 모두 통과
+- 세 task의 verify를 다시 돌려 모두 통과. 완료 기준은 앱 저장소 상태(위 「검증」에 적은 범위까지만 확인)를 빼고 모두 확인함
 
 ---
 *Phase: 08-terms-location-terms*
