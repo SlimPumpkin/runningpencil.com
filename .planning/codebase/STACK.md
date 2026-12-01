@@ -9,14 +9,14 @@ last_mapped_at: 2026-11-14
 ## Languages
 
 **Primary:**
-- HTML5 - 모든 페이지 다섯 개 (`index.html`, `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`, `support/index.html`), `<html lang="ko">`
+- HTML5 - 모든 페이지 여섯 개 (`index.html`, `privacy-policy/index.html`, 처리방침 보관본 `privacy-policy/2026-11-30/index.html`, `terms/index.html`, `data-deletion/index.html`, `support/index.html`), `<html lang="ko">`
 - CSS - 각 페이지 `<head>` 내 `<style>` 한 블록(「공통」 + 「랜딩 전용」/「법적 페이지 전용」) 및 인라인 `style`. 「공통」 묶음은 include(`_includes/css/common.css`)로 `<style>` 안에 인라인되고, 「법적 페이지 전용」은 `_includes/css/legal.css`에 있고 `_layouts/legal.html`의 `<style>` 안에 include로 인라인된다
 
 **Secondary:**
 - JavaScript (vanilla, 라이브러리 없음) - `index.html`의 `<head>` 짧은 스크립트(`rp-pin` 부여)와 `</body>` 앞 인라인 스크립트(스크롤 단계, 달려 보기 데모, `rp-ready`)
 - SVG (인라인) - 로고·아이콘·지도 그림, `index.html` `<body>` 맨 위 숨은 `<svg><defs>` + `<use href="#…">`; `favicon/favicon.svg`
 - WebP (래스터) - 랜딩 「실제 앱 화면」 캡처 `images/app/screen-{draw,run,badge}-{564,846}.webp` (sRGB, 메타데이터 없음, 564w·846w)
-- YAML - `_config.yml` (Jekyll 설정), `_data/company.yml` (사실값 슬롯)과 페이지 front matter (랜딩 `layout: none`, 법적 3종과 지원 페이지 `layout: legal` + 제목·설명 등)
+- YAML - `_config.yml` (Jekyll 설정), `_data/company.yml` (사실값 슬롯)과 페이지 front matter (랜딩 `layout: none`, 법적 3종과 보관본, 지원 페이지 `layout: legal` + 제목·설명 등)
 - JSON - `favicon/site.webmanifest`
 
 ## Runtime
@@ -33,7 +33,7 @@ last_mapped_at: 2026-11-14
 ## Frameworks
 
 **Core:**
-- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(법적 3종과 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-11 기준)
+- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(법적 3종과 보관본, 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-11 기준)
 - 직접 쓴 정적 CSS `_includes/css/legal.css` - 법적 페이지 3종과 지원 페이지. 레이아웃 `<style>`에 include로 인라인한다 (외부 `.css` 파일 없음). 토큰은 `:root`의 `--rp-ink #2B2B2B`·`--rp-accent #7C580D`·`--rp-muted #4A463F`·`--rp-muted-2 #57534C`·`--rp-line #E4E0D6`. Tailwind Play CDN은 Phase 3에서 제거했다
 
 **Testing:**
@@ -64,11 +64,11 @@ last_mapped_at: 2026-11-14
 
 **Environment:**
 - 환경변수·`.env` 없음 (서버 처리 없음)
-- 메타: `theme-color #F2B134`, Open Graph(`og:url https://runningpencil.com/`, `og:image .../favicon/web-app-manifest-512x512.png`) - `index.html`; 이용약관만 `<meta name="robots" content="noindex">` (Phase 8에서 지움). 처리방침(Phase 7에서 지움)·삭제 안내·지원 페이지는 없음
+- 메타: `theme-color #F2B134`, Open Graph(`og:url https://runningpencil.com/`, `og:image .../favicon/web-app-manifest-512x512.png`) - `index.html`; `<meta name="robots" content="noindex">`는 이용약관(Phase 8에서 지움)과 처리방침 보관본(계속 둠)에만 있음. 현행 처리방침(Phase 7에서 지움)·삭제 안내·지원 페이지는 없음
 
 **Build:**
 - `_config.yml` - `url: "https://runningpencil.com"`과 열 항목 `exclude`(`CNAME`, `CLAUDE.md`, `README.md`, `.planning/`, `Gemfile`, `Gemfile.lock`, `vendor/`, `prepare/`, `scripts/`, `.githooks/`). 사용자 `exclude`는 Jekyll 기본 제외 목록을 덮어쓰므로, 사이트에 올리지 않을 새 마크다운 문서나 루트 파일·폴더는 여기에 모두 적는다
-- `_data/company.yml` - 사실값 슬롯 (상호·대표자·사업자등록번호·주소·지원 이메일·전화·스토어 개발자 이름, 키 `trade_name`·`representative`·`biz_reg_no`·`address`·`support_email`·`phone`·`store_developer_name`). 사이트의 사업자 정보·연락처는 이 파일 한 곳에서만 고친다. 값이 없는 키는 그리지 않는다 (`.size > 0`). 지원 이메일은 이메일 게이트(2026-11-19 통과) 뒤 채웠다
+- `_data/company.yml` - 사실값 슬롯 (상호·대표자·사업자등록번호·주소·지원 이메일·전화·스토어 개발자 이름, 키 `trade_name`·`representative`·`biz_reg_no`·`address`·`support_email`·`phone`·`store_developer_name`). 사이트의 사업자 정보·연락처는 이 파일 한 곳에서만 고친다. 보관본 본문만 예외로, 게시할 때의 값을 글자로 두고 고치지 않는다. 값이 없는 키는 그리지 않는다 (`.size > 0`). 지원 이메일은 이메일 게이트(2026-11-19 통과) 뒤 채웠다
 - `Gemfile` / `Gemfile.lock` - 로컬 빌드용 gem 고정 (위 「로컬 빌드 전용 gem」)
 - `scripts/check-site.sh` - 푸시 전 점검 아홉 가지 (빌드 성공, `_site`에 내부 파일 없음, 문서 5개(기존 URL 4개와 `/support/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 Tailwind Play CDN 없음, 랜딩·삭제 안내·처리방침 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 연락처(mailto)가 있고 `/support/` 링크가 있으면 그 페이지가 있음, 삭제 안내(`/data-deletion/`)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고 검색 제외·임시 표시 없음)
 - `.githooks/pre-push` - `main` 푸시마다 `scripts/check-site.sh`를 부른다. 켜기: `git config core.hooksPath .githooks` (클론마다 한 번)
