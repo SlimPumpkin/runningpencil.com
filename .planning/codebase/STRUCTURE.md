@@ -13,8 +13,8 @@ runningpencil.com/
 ├── index.html                 # 티저 랜딩 (622줄: front matter `layout: none` + include 네 줄 + 랜딩 전용 CSS + SVG defs + 마크업 + 인라인 JS)
 ├── privacy-policy/
 │   ├── index.html             # 개인정보처리방침 (front matter + 카드 본문, 앵커 17개, noindex 없음)
-│   └── 2026-11-30/
-│       └── index.html         # 처리방침 보관본, 2026-11-30판 (안내 문단 + 값을 글자로 고정한 본문, Liquid 없음, noindex)
+│   └── <시행일>/              # 지금은 2026-11-30/(2026-11-30판)과 2026-12-01/(2026-12-01 첫 번째 개정판)
+│       └── index.html         # 처리방침 보관본 (안내 문단 + 값을 글자로 고정한 본문, Liquid 없음, noindex)
 ├── terms/
 │   └── index.html             # 서비스 이용약관 (front matter + 카드 본문, noindex)
 ├── data-deletion/
@@ -61,7 +61,7 @@ runningpencil.com/
 
 **`privacy-policy/`, `terms/`, `data-deletion/`, `support/`:**
 - Purpose: 법적 페이지와 고객 지원 페이지. 디렉터리 + `index.html`로 trailing-slash URL(`/terms/`) 제공. `support/`는 문의(지원 이메일)·공개 코스 신고·FAQ이고 앵커 `#contact`·`#report`·`#faq`는 앱·콘솔이 쓰므로 이름을 바꾸지 않는다
-- 보관본: `privacy-policy/2026-11-30/`은 처리방침의 2026-11-30판이다. 같은 레이아웃을 쓰고 검색에서 제외한다. 본문의 값은 글자로 고정한다(규칙은 `CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」)
+- 보관본: `privacy-policy/<시행일>/`에 처리방침의 이전 버전을 둔다. 지금은 `2026-11-30/`(2026-11-30판)과 `2026-12-01/`(2026-12-01 첫 번째 개정판) 둘이다. 같은 레이아웃을 쓰고 검색에서 제외한다. 본문의 값은 글자로 고정한다(규칙은 `CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」)
 - Contains: front matter(`layout: legal`, `title`, `description`, `eyebrow`, `updated`, `noindex`)와 클래스 없는 본문 `<section>` 반복(작성 규칙은 `CONVENTIONS.md` 「법적 본문 작성 규칙」). 틀(`main.rp-grid` 모눈종이 + 흰 카드 + 본문 범위 `div.rp-doc`)은 `_layouts/legal.html`이 그린다
 - Key files: `_layouts/legal.html` (`_includes/css/legal.css` include `:18`, 본문 자리 `:34`), `_includes/css/legal.css` (토큰 `:5`, `.rp-grid` `:9`, 768px 카드 여백 `:39`)
 
@@ -83,7 +83,7 @@ runningpencil.com/
 **Entry Points:**
 - `index.html`: `/`
 - `privacy-policy/index.html`, `terms/index.html`, `data-deletion/index.html`: 법적 페이지
-- `privacy-policy/2026-11-30/index.html`: `/privacy-policy/2026-11-30/` 처리방침 보관본 (법적 레이아웃, noindex)
+- `privacy-policy/<시행일>/index.html`: `/privacy-policy/<시행일>/` 처리방침 보관본 (법적 레이아웃, noindex)
 - `support/index.html`: `/support/` 고객 지원 (법적 레이아웃)
 
 **Configuration:**
@@ -120,7 +120,7 @@ runningpencil.com/
 - 섹션 앵커 id는 접두사 없음: `top`, `story`, `demo`, `screens`, `get` (URL 해시로 노출). 지원 페이지의 앵커 `contact`·`report`·`faq`는 `section`에 둔다
 
 **Directories:**
-- URL 경로 = 디렉터리명, kebab-case. 보관본은 문서 폴더 아래 시행일 폴더(`privacy-policy/2026-11-30/`)
+- URL 경로 = 디렉터리명, kebab-case. 보관본은 문서 폴더 아래 시행일 폴더(`privacy-policy/<시행일>/`). 같은 날 다시 시행한 판의 폴더 이름은 `CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」을 따른다
 
 ## Where to Add New Code
 
