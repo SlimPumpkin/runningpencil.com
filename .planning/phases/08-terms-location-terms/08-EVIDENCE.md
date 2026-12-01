@@ -1,0 +1,48 @@
+# Phase 8 확인 기록 (Evidence)
+
+스크립트가 읽는 값은 줄 머리에 `이름=값`으로 적고, 같은 이름이 여러 번 나오면 마지막 값을 쓴다(08-01 공통 규칙 5).
+
+## 08-01 앱 사실
+
+APP_HEAD=285cee495f9e2c92b4e5d5233cff235d78cb17f2
+
+2026-12-01 10:06 KST에 앱 저장소 `main`의 HEAD를 한 번 읽었다. 아래 앱 사실은 모두 이 커밋에서 `git show`와 `git grep`으로만 읽었다. 앱 작업 트리는 읽지 않았고 앱을 실행하지 않았다. 「찾지 못함」은 적은 범위에서 찾은 결과다.
+
+**확인한 것 (데이터 목록·CONTEXT와 같음)**
+
+- `lib/l10n/app_ko.arb` `coursePublish`: 「공개하기」. `publish_course_button.dart`의 버튼 글이다.
+- `lib/l10n/app_ko.arb` `coursePublishConfirmBody`: 「공개하면 모두의 목록에 보이고 더 고칠 수 없어요」. `publish_course_button.dart`의 확인 창 글이다.
+- `lib/l10n/app_ko.arb` `courseDetailDelete`: 「코스 삭제」. `course_delete_menu_button.dart`의 메뉴 글이다.
+- `lib/l10n/app_ko.arb` `courseDetailGone`: 「만든 사람이 지운 코스예요」. 코스 상세(`course_detail_screen.dart`)와 시작 전 화면(`pre_start_screen.dart`) 두 곳에서 쓴다.
+- `lib/l10n/app_ko.arb` `settingsAccountSection`: 「내 계정」. 설정 화면의 항목과 내 계정 화면의 제목이다.
+- `lib/l10n/app_ko.arb` `settingsWithdrawalLabel`: 「회원탈퇴」. `danger_zone_section.dart`의 메뉴 글이다.
+- `lib/l10n/app_ko.arb` `settingsDeleteAllRecords`: 「뱃지와 기록 모두 삭제」. `delete_all_records_setting_row.dart`의 메뉴 글이다.
+- `lib/l10n/app_ko.arb` `signupAgeConfirmation`: 「만 14세 이상입니다」. `app_terms_confirmations.dart`의 체크 글이다.
+- `lib/l10n/app_ko.arb` `settingsOsmAttribution`: 「© OpenStreetMap contributors」. `app_info_section.dart`에서 쓰고, 같은 파일에 openstreetmap.org/copyright 주소가 있다.
+- `lib/l10n/app_ko.arb` `settingsOsmAttributionSubtitle`: 「코스 경로는 OpenStreetMap 데이터로 만들어요 · 탭하면 저작권 안내」. 같은 파일에서 쓴다.
+- `firestore.rules` 공개는 한 방향: `courses` update의 첫 갈래는 `private`에서 `public`으로 바꿀 때만 열리고, 바꿀 수 있는 키는 `visibility`·`publishedAt` 둘이다. `public`에서 `private`로 가는 갈래는 없다.
+- `firestore.rules` 공개한 뒤 수정 불가: update의 두 갈래가 모두 기존 문서가 `private`일 때만 열린다. 머리 주석도 「공개한 코스는 경로·제목·각도를 고치지 못한다」고 적는다. Admin 쓰기는 규칙을 거치지 않는다.
+- `firestore.rules` 만든 사람만 삭제: `courses` delete는 로그인한 `creatorId` 본인만 된다.
+- `firestore.rules` 익명 쓰기 막힘: `courses` create·update, `runs` create, `badges` create·update, `fcmTokens` create·update에 `isRegular()`가 있다. `users/{uid}` create·update에는 없다(데이터 목록 구간 A의 익명 계정 행과 같음).
+- `firestore.rules` `termsAccepted`: `termsShape`의 키는 `version`·`service`·`privacy`·`marketing`·`acceptedAt` 다섯이다.
+- `functions/src/running_pencil/user_data_cleanup.ts` 탈퇴 뒤 공개 코스 유지: `visibility`가 `public`이 아닌 코스만 지운다. 호출부는 셋이다. 탈퇴 정리와 운영자 도구 `account`는 공개하지 않은 코스를 지우고, `records`는 코스를 지우지 않는다. `delete_user_account.ts`와 `account_deletion_steps.ts`에서는 `course`를 찾지 못했다.
+- `lib/core/location/location_platform.dart` 위치를 읽는 세 시점: 이 파일의 위치 스트림 설정은 에디터(`editor`)·시작 전(`preStart`)·기록 중(`recording`) 셋을 구분한다(코드가 이름으로 가리는 것은 에디터와 기록 중이고, 시작 전은 주석에 있다). 에디터는 10m 간격이다. 기록 중일 때만 Android 포그라운드 서비스 알림과 iOS 백그라운드 수신을 켠다. 위치 서비스를 끄거나 권한을 거두면 나는 오류를 앱 예외로 바꾼다. 이 파일에는 OS의 마지막 위치를 읽는 함수도 있다. 이 줄의 확인 범위는 이 파일뿐이다. 기기에서 권한을 꺼 보지는 않았다.
+- `functions/src/running_pencil/location_use_records/location_use_record.ts`: `LOCATION_USE_RECORD_RETENTION_DAYS`는 184다. 문서를 만드는 함수가 넣는 키는 여덟이고 좌표와 경로가 없다. `LOCATION_USE_PURPOSE`는 `run_completion_and_history`이고 주석은 「완주 판정 · 기록 보관」이다(D-65).
+- `functions/src/running_pencil/region/on_course_written.ts`: 삭제 이벤트이면 `shouldSkipBeforeLookup`이 `deleted`를 돌려주고, 로그만 남긴 뒤 Firestore를 바꾸지 않고 끝난다. 주석은 「Admin 쓰기라 rules 를 우회하지만 쓰는 칸은 region 하나뿐이다」이다. `functions/src`에서 찾은 Firestore 문서 트리거는 `onCourseWritten`(`courses`)과 `onRunWritten`(`runs`) 둘이다.
+- `pubspec.yaml`: 의존 패키지에서 구매 패키지를 찾지 못했다. `pubspec.lock`의 패키지 이름에서 `purchase`·`billing`·`pay`·`iap`·`subscription`도 찾지 못했다. `lib`·`packages`·`android`·`ios`·`functions/src`에서 결제 SDK 이름(in_app_purchase, purchases_flutter, RevenueCat, StoreKit, BillingClient, Stripe, PortOne 등)도 찾지 못했다.
+- 운영자의 공개 코스 삭제 도구(D-60): `functions/src`·`infra`·`tools`에서 `courses` 문서를 지우는 호출을 찾았다. `user_data_cleanup.ts`는 공개하지 않은 코스만 지운다. `infra/firestore/verify_limits.mjs`와 `infra/region/probe_region_deploy.mjs`는 스스로 만든 시험 문서(`_probe_…`)만 지운다. 이용자의 공개 코스를 골라 지우는 도구는 찾지 못했다. `verify_limits.mjs`에는 남은 시험 문서를 Firebase 콘솔에서 지우라는 안내가 있다. 콘솔에서 지워 보지는 않았다.
+- 공개 코스를 지우는 절차(D-60): `docs`·`infra`·`tools`에서 「코스」, 「공개」나 `public`, 지운다는 말(「삭제」·「지우」·「지운」·「지울」·`delete`)이 한 줄에 있는 곳과, 「콘솔」과 지운다는 말이 가까이 있는 곳을 찾았다. 이용자의 공개 코스를 골라 지우는 절차는 찾지 못했다. `infra/firestore/README.md`는 앱에서 지울 수 없는 dev 예시 코스(공개로 바꾼 것)를 두고 「지우려면 콘솔에서」라고만 적는다.
+- 코스를 지울 때 남의 뱃지와 기록: `lib`에서 뱃지와 기록 문서를 지우는 호출은 `record_deleter.dart`에 있고, 이 파일을 부르는 곳은 `record_delete_dialog.dart` 하나다. `course_repository.dart`의 코스 삭제는 코스 문서 하나만 지운다. 실제로 지워서 확인하지는 않았다.
+- 앱 안 신고(N7): `app_ko.arb`에서 「신고」·「차단」을, 문구 파일을 뺀 `lib`과 `functions/src`에서 「신고」와 영어 이름(`reportCourse`, `courseReport`, `moderat`, `blockUser`)을 찾지 못했다. 앱 `.planning/PROJECT.md`는 신고·차단을 범위 밖으로 적는다.
+
+**다른 것 (멈추고 물었고, 사용자가 정함)**
+
+- 앱 안 공지: 08-CONTEXT D-10은 「앱 안 공지 기능은 없습니다」라고 적지만, 앱에는 홈 공지 배너가 있다. `home_screen.dart`가 `AnnouncementBar`를 넣고, `app_router.dart`의 홈 경로가 `HomeScreen`을 연다. 배너는 Remote Config 스위치 `announcement_banner_enabled`가 켜져 있고 문구가 있으며 사용자가 그 문구를 닫지 않았을 때만 보이고, 게스트와 가입자 모두에게 보인다. 앱 코드의 기본값은 꺼짐과 빈 문구다. 배너 파일, 홈 화면의 사용, 스위치 키는 `3afb2085`, `92e986c3`, `f2c86631`, `cebfc9f7`, `1f10449c`에도 모두 있다. 콘솔에 이 키가 있는지, 값이 무엇인지는 확인하지 못했다. 근거: `lib/features/home/presentation/home_screen.dart`, `lib/features/home/presentation/_widgets/announcement_bar.dart`, `lib/core/remote_config/feature_flag.dart`, `lib/core/router/app_router.dart`, 앱 `docs/guide.md`의 「본보기 = 홈 공지 배너」.
+  - **사용자 답과 과정:** 2026-12-01(KST)에 사용자가 「사이트 공지만 유지 (내 의견)」과 「홈 배너도 약속」 가운데 오케스트레이터의 의견인 앞의 것을 골랐다. 첫 실행자는 고르거나 권하지 않고 멈췄고, 오케스트레이터가 코드와 앱 `docs/guide.md`를 다시 확인해 사실, 확인하지 못한 것(콘솔의 키와 값, 실제 기기 화면), D-59를 물을 때 배너가 선택지에 없었다는 점, 「내 의견」(배너를 약속하면 개정할 때마다 7일이나 30일 전에 켜야 하고 콘솔과 화면을 확인하지 못했으니 사이트 공지만 유지한다. 약속하지 않아도 배너는 쓸 수 있다)을 함께 보였다.
+
+**외부 문서 (2026-12-01에 다시 읽음)**
+
+- openstreetmap.org/copyright: OpenStreetMap 데이터는 Open Data Commons Open Database License(ODbL)로 제공되고, 출처를 표시해야 한다.
+- firebase.google.com/docs/firestore/security/get-started: 「The server client libraries bypass all Cloud Firestore Security Rules」
+- firebase.google.com/docs/firestore/using-console: 콘솔에 문서를 지우는 메뉴가 있다. 「Deleting a document deletes all of the nested data in that document, including any subcollections.」
+- NCP Maps 이용약관 v0.4 §7④⑤는 다시 받지 않았다. 08-RESEARCH R-2가 2026-11-30에 확인한 원문을 따른다.
