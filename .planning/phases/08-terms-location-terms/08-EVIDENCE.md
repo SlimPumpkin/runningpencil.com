@@ -46,3 +46,17 @@ APP_HEAD=285cee495f9e2c92b4e5d5233cff235d78cb17f2
 - firebase.google.com/docs/firestore/security/get-started: 「The server client libraries bypass all Cloud Firestore Security Rules」
 - firebase.google.com/docs/firestore/using-console: 콘솔에 문서를 지우는 메뉴가 있다. 「Deleting a document deletes all of the nested data in that document, including any subcollections.」
 - NCP Maps 이용약관 v0.4 §7④⑤는 다시 받지 않았다. 08-RESEARCH R-2가 2026-11-30에 확인한 원문을 따른다.
+
+## 08-02 위치약관 원고 승인
+
+LT_APPROVED=9df8a9e6c29ad12f20307886148a24af1e70df2d
+
+2026-12-01 약 18:40 KST에 사용자가 질문 창에서 커밋 `3b7d771`의 `location-terms/index.html`(위 blob)을 게시할 원고로 승인했다. 원고 승인이고 푸시 승인은 아니다. 법률 검토는 받지 않았다. 1~4는 오케스트레이터가 전한 과정이다. 이 기록을 적은 실행자는 커밋과 blob만 확인하고, 앱 커밋은 다시 읽지 않았다.
+
+1. 첫 실행자는 고르거나 권하지 않고 blob `694af09b56ed60cbb5931b870b26a405c9aa9404`에서 멈췄다.
+2. 오케스트레이터가 Task 1 verify 세 개를 다시 돌려 모두 통과했다. 원고를 라이브 처리방침과 항목별로 비교하고 로컬 미리보기를 열어 사용자에게 보였다. 390px과 1280px에서 가로로 넘치지 않았다. 앱 커밋 `6ee52396`에서는 다음 셋을 확인했다.
+   - 게스트도 온보딩의 동의 화면을 거친다. 위치약관 행은 아직 앱에 없고, 앱의 08-15 계획이 그 화면에 필수 행으로 넣는다.
+   - 반환 구간 안내가 켜져 있는 동안에는 코스 이탈 안내가 나오지 않으므로 「다음 지점까지의 거리」가 맞다. `_updateTurnBand`가 `_updateOffCourse`보다 먼저 돈다. 반환 구간 안내는 끝점에 가장 가까웠던 거리보다 20m 더 멀어지면 꺼지므로 거리가 50m 아래에 머물고, 코스 이탈 기준은 60m다.
+   - 시작 지점이 정해지면 모든 코스에 시작 표시가 나온다. 고리 코스에는 끝 표시가 없다.
+3. 오케스트레이터가 확인한 사실, 확인하지 못한 항목, 「내 의견」이라고 밝힌 권고를 보였다. 권고는 제3조의 두 곳을 고친 뒤 승인하는 것이었다. 한 곳은 저장하는 네 값을 어디에 저장하고 언제 지우는지 적지 않은 문장이고, 다른 곳은 「시작·끝 표시」다(고리 코스에는 끝 표시가 없음). 사용자는 「두 곳만 고치기 (내 의견)」를 골랐다.
+4. 오케스트레이터가 그 두 곳만 `3b7d771`(한 줄 변경)에서 고치고 verify 세 개를 다시 돌려 모두 통과했다. 새 blob과 바뀐 글을 보이고, 승인해도 된다는 의견을 「내 의견」이라고 밝혔다. 사용자는 「approve: 승인 (내 의견)」을 골랐다.
