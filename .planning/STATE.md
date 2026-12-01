@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Phase 8 planned (7 plans). LINE 선행 개정은 라이브. 위치약관 원고(08-02) 전에 길찾기 할 일을 정함
-last_updated: "2026-12-01T00:51:57.424Z"
+stopped_at: Completed 08-01-PLAN.md. 08-02는 길찾기 할 일(pending)을 정한 뒤 시작
+last_updated: "2026-12-01T01:46:08.676Z"
 last_activity: 2026-12-01
-last_activity_desc: Completed quick task 261201-b0w (처리방침 첫 개정, 라이브 확인)
-state_head: 9d951eec27873799a68fe3d852655600e1b7ee56
+last_activity_desc: Phase 08 execution started
+state_head: ebddaa869cd7ee202950f32fd017d61933b9446d
 progress:
   total_phases: 11
   completed_phases: 7
   total_plans: 91
-  completed_plans: 84
+  completed_plans: 85
   percent: 64
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-30)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 8 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms). 시작 전 두 커밋(ROADMAP Phase 8 Notes)
+**Current focus:** Phase 08 — 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 
 ## Current Position
 
-Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — READY TO EXECUTE
-Plan: Not started
+Phase: 08 (이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)) — EXECUTING
+Plan: 2 of 7
 Status: Ready to execute
-Last activity: 2026-12-01 - Completed quick task 261201-b0w: 처리방침 첫 개정(LINE 이메일 조건, 완주 판정), 2026-11-30판 보관, 푸시·라이브 확인
+Last activity: 2026-12-01 — Phase 08 execution started
 
 Progress: [██████░░░░] 64%
 
@@ -146,6 +146,7 @@ Progress: [██████░░░░] 64%
 | Phase 07 P12 | 3min | 2 tasks | 2 files |
 | Phase 07 P13 | 9 min | 3 tasks | 8 files |
 | Phase 07 P14 | 6 min | 3 tasks | 2 files |
+| Phase 08 P01 | 약 13 min + 이어서 한 실행(재지 않음) | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -335,6 +336,9 @@ Recent decisions affecting current work:
 - [Phase 07]: UAT 7/7 통과(2026-11-30). 앱 HEAD의 「의견 보내기」는 앱 코드가 굳은 뒤 재기준하고 지인 배포 전 Phase 08.1에서 처리방침 개정(UAT 2). 보유 기간 공백 셋은 08.1로 넘김, GA 전제(표준 속성·BigQuery 링크 없음)는 사용자가 dev 콘솔에서 확인(UAT 3)
 - [Phase 07]: UAT 4·5: 보관 규칙 대상을 처리방침·약관(과 영문판)으로 좁히고(삭제 안내 보관 안 함), 삭제 안내 `#line` LINE 이메일 문장을 고침 — Phase 8 시작 전 이 순서로 따로 커밋
 - [Phase 07]: 재검증(2026-11-30, 데이터 목록 커밋으로 stale) 결과 58/59, G1 override(→ 08.1) 뒤 UAT 정규화로 passed. VoiceOver 실기기 확인은 UAT 1에서 실기기 없이 통과로 두고 Phase 10 Notes로 옮김
+- [Phase 08]: 08-01 (사용자, 2026-12-01): 앱에 홈 공지 배너가 있지만 약관 변경은 사이트 공지만 약속하고 배너는 공지 수단으로 약속하지 않음. 선택지 둘 가운데 오케스트레이터가 「내 의견」으로 보인 쪽을 사용자가 고름 (D-10 바로잡음, 66ff816)
+- [Phase 08]: 08-01: 두 약관이 쓸 사실은 앱 커밋 285cee49에서 확인해 데이터 목록 구간 J에 넣음. 기준 앱 커밋 f2c86631과 다른 구간의 행 번호는 그대로이고 재기준은 08.1. 해 보지 않은 일은 「확인할 것」에 둠
+- [Phase 08]: 08-01: 결정 목록 U1(D-51)·U8(D-53) 기록, U6·U7·U8은 Phase 8을 더 막지 않음. 요구사항은 완료 처리하지 않음(페이지를 아직 게시하지 않음)
 
 ### Pending Todos
 
@@ -349,8 +353,8 @@ Recent decisions affecting current work:
 
 사용자·법률 결정(Phase 1에서 결정 목록으로 넘김):
 - U11 영문 법인명 → Phase 9. 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
-- U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리(Phase 6에서 U6-가·U6-나 반영) → 약관은 Phase 8
-- U7 14세 미만 정책은 앱 반영됨(`e30e1727`) → Phase 8만 / U2 위치정보법 분류, U8 네이버 지도 고지 → Phase 8
+- U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리는 결정됨(Phase 6에서 U6-가·U6-나 반영, 이용약관도 그대로 씀. 막지 않음)
+- U7 14세 미만 정책(앱 반영됨 `e30e1727`)과 U8 네이버 지도 고지(D-53, 2026-12-01)는 결정됨(막지 않음) / U2 위치정보법 분류 → Phase 8
 - U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
 - Phase 08.1은 앱 Phase 8 코드 확정(지인 배포 빌드 커밋)을 기다림. 지인 배포 날짜는 받지 않음
 
@@ -403,6 +407,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-30T12:58:30.026Z
-Stopped at: Phase 8 context gathered
-Resume file: .planning/phases/08-terms-location-terms/08-CONTEXT.md
+Last session: 2026-12-01T01:46:07.498Z
+Stopped at: Completed 08-01-PLAN.md. 08-02는 길찾기 할 일(pending)을 정한 뒤 시작
+Resume file: None
