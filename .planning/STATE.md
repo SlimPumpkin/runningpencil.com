@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 08
 current_phase_name: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)
 status: executing
-stopped_at: Completed 08-01-PLAN.md. 08-02는 길찾기 할 일(pending)을 정한 뒤 시작
-last_updated: "2026-12-01T01:46:08.676Z"
+stopped_at: Phase 8 1/7 완료. 사용자 결정 ①~④ 끝남. 다음은 /gsd-quick으로 데이터 목록과 처리방침 두 번째 개정(2026-12-02 이후), 그 뒤 08-02
+last_updated: "2026-12-01T03:56:06.372Z"
 last_activity: 2026-12-01
 last_activity_desc: Phase 08 execution started
-state_head: ebddaa869cd7ee202950f32fd017d61933b9446d
+state_head: 926e9afa2bba4c29ba350daa951bd697e7b602eb
 progress:
   total_phases: 11
   completed_phases: 7
@@ -407,6 +407,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-01T01:46:07.498Z
-Stopped at: Completed 08-01-PLAN.md. 08-02는 길찾기 할 일(pending)을 정한 뒤 시작
-Resume file: None
+Last session: 2026-12-01T03:56:04.930Z
+Stopped at: Phase 8 1/7 완료. 사용자 결정 ①~④ 끝남. 다음은 /gsd-quick으로 데이터 목록과 처리방침 두 번째 개정(2026-12-02 이후), 그 뒤 08-02
+Resume file: .planning/todos/pending/2026-12-01-directions-location-use.md
