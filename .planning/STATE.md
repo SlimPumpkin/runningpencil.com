@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: planning
-stopped_at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 원본 맵 낡은 글 정리는 quick 261202-im9로, Phase 3·5·6·7 점검 보강 9건은 quick 261202-jr6으로 끝남. 96d39fd까지 2026-12-02에 푸시함
-last_updated: "2026-12-02T05:59:42.399Z"
+stopped_at: Phase 08.1 논의 끝남(CONTEXT 14d3ae2). 계획은 앱 확정 커밋, 앱 요청 두 건(익명 자동 정리·라우터 30일)의 답, 확정 커밋 뒤 질문을 기다림
+last_updated: "2026-12-02T12:29:27.184Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 08 complete, transitioned to Phase 08.1
-state_head: aee69f06913a331ec859bc3fa2e0b26c2cb5bf37
+state_head: 14d3ae237b84532704dd71c7b8a64e5d4427cfd6
 progress:
   total_phases: 11
   completed_phases: 8
@@ -379,7 +379,7 @@ Recent decisions affecting current work:
 - **확인자료의 취득경로 (2026-12-01 사용자 결정):** 달린 기록마다 Android인지 iOS인지 확인자료에 남깁니다. `purpose` 값은 그대로 두고 설명만 더합니다. 앱은 할 수 있고 부담이 작다고 답했습니다(2026-12-01). **아직 구현하지 않았고**, 사이트의 답장을 받은 뒤에 합니다. 앱의 계획은 이렇습니다. `runs/{runId}.osType`과 `location_use_records/{runId}.osType`에 `android` 또는 `ios`를 저장하고, 값이 없거나 다른 새 기록은 규칙이 거부합니다. `collectionMethod` 값은 `app_location_service_while_recording_run`으로 바꿉니다. 보유 기간과 삭제 방법은 바꾸지 않고, 이미 저장된 기록에는 소급하지 않습니다. 첫 스토어 빌드(앱 08-17) 전에 끝내는 것은 앱의 제안이고, 사이트도 이견이 없습니다. 늦어도 코드를 확정하기 전에는 끝냅니다(앱 08-20의 시작 조건). **`osType` 때문에 위치약관을 고치지는 않습니다(2026-12-01 사용자 결정).** 08.1에서 확정한 커밋을 확인해 데이터 목록과 처리방침에 넣고, 처리방침의 어느 행에 어떻게 적을지도 그때 정합니다. 앱이 구현한 커밋과 prod 배포를 알려 주기를 기다립니다(답장은 2026-12-01에 사용자에게 줌).
 - **지인 초대(앱 08-21) 전:** 앱이 08-20 전에 확정한 커밋을 알리면 그 커밋으로 08.1을 합니다. 08.1을 라이브에서 확인한 뒤, 확인한 앱 커밋을 적어 앱에 알립니다. 그 전에는 지인을 초대하지 않습니다(2026-12-01 사용자 결정). 08.1 전까지 처리방침에는 기록 중 안내가 없고, 라이브 위치약관에만 있습니다.
 - **위치기반서비스사업 신고:** 2026-12-01에 수리되었습니다(ACPT-02).
-- **08.1을 계획하기 전에 사용자에게 물을 것:** 지인 배포 때의 처리방침을 첫 버전으로 새로 시작할지입니다(quick 261201-i2q 결정 15).
+- **08.1 논의 (끝남, 2026-12-02, `14d3ae2`):** 이력의 첫 버전은 지금대로 두고 08.1은 세 번째 개정입니다(08.1-CONTEXT D-01, quick 261201-i2q 결정 15의 답). 앱에 보낼 요청 두 건(prod 익명 자동 정리 다시 켜기, 라우터 접속 기록 30일 상한)은 확정 커밋 전에 전합니다(D-13). 계획은 앱 확정 커밋, 요청 두 건의 답, 확정 커밋 뒤 질문을 기다립니다.
 - LINE 선행 개정은 끝났습니다(quick 261201-b0w, 2026-12-01 라이브). 08-01의 시작 조건 명령도 라이브에서 통과했습니다.
 
 ### Blockers/Concerns
@@ -465,6 +465,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-01T16:22:24.000Z
-Stopped at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 원본 맵 낡은 글 정리는 quick 261202-im9로, Phase 3·5·6·7 점검 보강 9건은 quick 261202-jr6으로 끝남. 96d39fd까지 2026-12-02에 푸시함
-Resume file: None
+Last session: 2026-12-02T12:29:25.519Z
+Stopped at: Phase 08.1 논의 끝남(CONTEXT 14d3ae2). 계획은 앱 확정 커밋, 앱 요청 두 건(익명 자동 정리·라우터 30일)의 답, 확정 커밋 뒤 질문을 기다림
+Resume file: .planning/phases/08.1-privacy-policy-revision/08.1-CONTEXT.md
