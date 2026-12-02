@@ -6,10 +6,10 @@
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
 #   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
 #   6. 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html, terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
-#   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있고, /support/ 링크가 있으면 그 페이지가 있다 (이메일 게이트)
+#   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있다 (이메일 게이트)
 #   8. 삭제 안내(/data-deletion/)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   9. 처리방침(/privacy-policy/)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다
-#   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄과 이메일(mailto) 줄이, 권리 조항(#rights)에 지원 이메일(mailto) 문단이, 본문에 「(이하 "회사")」 소개 문단이 있고, 검색 제외와 임시 표시가 없다. /location-terms/ 링크가 있으면 그 페이지가 있다
+#   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄과 이메일(mailto) 줄이, 권리 조항(#rights)에 지원 이메일(mailto) 문단이, 본문에 「(이하 "회사")」 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   11. 이용약관(/terms/)이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(/location-terms/, #앵커가 붙어도 된다)와 지원 이메일(mailto)이 있고, 검색 제외와 임시 표시가 없다
 #   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
 #   13. 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 <section id>로 있다
@@ -123,18 +123,11 @@ for f in index.html data-deletion/index.html privacy-policy/index.html location-
 done
 
 # ── 7. 지원 페이지와 연락처 (이메일 게이트, Phase 5 D-04) ──
-# 게이트 전에는 /support/ 문서도 그리로 가는 링크도 없으므로 이 항목은 그냥 지나간다.
-# 보류 묶음의 커밋이 main에 섞이면(연락처 없는 지원 페이지, 페이지 없는 링크) 여기서 푸시가 멈춘다.
+# 게이트 전에는 /support/ 문서가 없으므로 이 항목은 그냥 지나간다. 지원 페이지가 없으면 3번이 실패로 센다.
+# 보류 묶음의 커밋이 main에 섞이면(연락처 없는 지원 페이지) 여기서 푸시가 멈춘다.
 if [ -f "$DEST/support/index.html" ]; then
     grep -qF 'href="mailto:' "$DEST/support/index.html" \
         || problem '지원 페이지에 연락처(mailto)가 없습니다: 이메일 게이트 전의 /support/는 배포하지 않습니다 (D-04)'
-fi
-# 6번과 같은 이유로 grep 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
-sup_links=$(grep -rlF 'href="/support/' --include='*.html' "$DEST"); sup_rc=$?
-if [ "$sup_rc" -gt 1 ]; then
-    problem "점검 7번 grep이 실패했습니다 (종료 코드 ${sup_rc})"
-elif [ -n "$sup_links" ] && [ ! -f "$DEST/support/index.html" ]; then
-    problem "지원 페이지 없이 /support/ 링크가 있습니다: $(printf '%s ' ${sup_links//$DEST/})"
 fi
 
 # ── 8. 삭제 안내 본문 (요청 경로·개발자 이름, 검색 제외·임시 표시 없음, Phase 6) ──
@@ -203,7 +196,7 @@ extract_doc_body() {
     awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$1"
 }
 
-# ── 10. 위치약관 (사업자 정보·책임자 줄, 검색 제외·임시 표시 없음, 페이지 없는 링크 없음, Phase 8) ──
+# ── 10. 위치약관 (사업자 정보·책임자 줄, 검색 제외·임시 표시 없음, Phase 8) ──
 # 책임자 조항(#manager)과 공유 푸터에도 이메일과 사업자 값이 있다. 그 줄로 통과하지 않게 본문 전체가 아니라 조항 하나씩만 뽑아서 본다.
 # 상호·주소·지원 이메일·대표자 값을 지우면 그 줄이 사라지므로 여기서 푸시가 멈춘다. 전화(phone)는 필수가 아니다 (D-51).
 # 출력의 첫 글자가 공백이면 여기서도 막지만 로캘에 따라 다르다(LC_ALL=C에서는 전각 공백·줄바꿈 없는 공백을 놓치고, 폭 없는 공백은 늘 놓친다). 글자나 숫자가 없는 값은 12번이 원본 값으로 막는다.
@@ -247,13 +240,6 @@ if [ -f "$lt" ]; then
     if [ "$lt_rc" -gt 1 ]; then problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
     elif [ "$lt_rc" -eq 0 ]; then problem '위치약관에 임시 표시가 있습니다: /location-terms/ (U14)'
     fi
-fi
-# 7번의 /support/ 링크 점검과 같다. 페이지가 없을 때 걸려야 하므로 위의 if 밖에 둔다.
-lt_links=$(grep -rlF 'href="/location-terms/' --include='*.html' "$DEST"); lt_rc=$?
-if [ "$lt_rc" -gt 1 ]; then
-    problem "점검 10번 grep이 실패했습니다 (종료 코드 ${lt_rc})"
-elif [ -n "$lt_links" ] && [ ! -f "$lt" ]; then
-    problem "위치약관 페이지 없이 /location-terms/ 링크가 있습니다: $(printf '%s ' ${lt_links//$DEST/})"
 fi
 
 # ── 11. 이용약관 (본문의 위치약관 링크·지원 이메일, 검색 제외·임시 표시 없음, Phase 8) ──
