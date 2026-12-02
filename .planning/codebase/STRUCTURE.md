@@ -38,7 +38,7 @@ runningpencil.com/
 ├── images/
 │   └── app/                   # 「실제 앱 화면」 캡처 WebP (564w·846w)
 ├── scripts/
-│   └── check-site.sh          # 푸시 전 점검 열네 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·고정 앵커·보관본 검색 제외)
+│   └── check-site.sh          # 푸시 전 점검 열네 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·자리표시·고정 앵커·보관본 검색 제외)
 ├── .githooks/
 │   └── pre-push               # main 푸시마다 check-site.sh 실행 (git config core.hooksPath .githooks)
 ├── Gemfile                    # 로컬 빌드용 gem (jekyll = 3.10.0 고정)

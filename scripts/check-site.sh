@@ -4,14 +4,14 @@
 #   2. 빌드 결과에 내부 파일이 없다
 #   3. 기존 URL 문서 4개와 지원 페이지(/support/), 위치약관(/location-terms/)이 있고 <title>이 기대값과 같다
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
-#   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
+#   5. 출력 HTML에 tailwind라는 글자가 없다 (대소문자 무관. Play CDN, @tailwindcss/browser, text/tailwindcss 모두)
 #   6. 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html, terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
 #   7. 지원 페이지(/support/)가 있으면 문의 구간(#contact)에 연락처(mailto)가 있다 (이메일 게이트)
 #   8. 삭제 안내(/data-deletion/)가 있으면 요청 방법(#request)에 요청 경로(mailto)가, 본문에 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
-#   9. 처리방침(/privacy-policy/)이 있으면 보호책임자 조항(#officer)에 개인정보 보호책임자 줄과 이메일(mailto) 줄이, 개인위치정보 조항(#location)에 위치정보관리책임자 줄과 이메일(mailto) 줄이 있고, 본문 블록을 찾을 수 있고, 검색 제외와 임시 표시가 없다
+#   9. 처리방침(/privacy-policy/)이 있으면 보호책임자 조항(#officer)에 개인정보 보호책임자 줄과 이메일(mailto) 줄이, 개인위치정보 조항(#location)에 위치정보관리책임자 줄과 이메일(mailto) 줄이, 본문에 「(이하 "회사")」 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄과 이메일(mailto) 줄이, 권리 조항(#rights)에 지원 이메일(mailto) 문단이, 본문에 「(이하 "회사")」 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   11. 이용약관(/terms/)이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(/location-terms/, #앵커가 붙어도 된다)와 지원 이메일(mailto)이 있고, 검색 제외와 임시 표시가 없다
-#   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
+#   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
 #   13. 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 <section id>로 있다
 #   14. 보관본(privacy-policy/20*/, terms/20*/, location-terms/20*/)마다 검색 제외(noindex)가 있다
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
@@ -97,12 +97,13 @@ if [ "$raw_rc" -gt 1 ]; then problem "점검 4번 grep이 실패했습니다 (�
 elif [ -n "$raw" ]; then problem "Liquid가 처리되지 않은 출력: ${raw//$DEST/}"
 fi
 
-# ── 5. Tailwind Play CDN 없음 ──
+# ── 5. Tailwind 없음 (대소문자 무관, 03-REVIEW WR-02) ──
 # 법적 페이지는 정적 CSS(_includes/css/legal.css)로 그린다. 런타임 스크립트가 다시 들어오면 막는다.
+# Play CDN 주소만 보면 @tailwindcss/browser 스크립트나 <style type="text/tailwindcss">로 들어오는 Tailwind를 놓친다. 그래서 낱말 전체를 대소문자와 상관없이 막는다.
 # 4번과 같은 이유로 grep 종료 코드 2 이상은 실패로 센다 (03-REVIEW IN-04).
-tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST"); tw_rc=$?
+tw=$(grep -rliF -e 'tailwind' --include='*.html' "$DEST"); tw_rc=$?
 if [ "$tw_rc" -gt 1 ]; then problem "점검 5번 grep이 실패했습니다 (종료 코드 ${tw_rc})"
-elif [ -n "$tw" ]; then problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
+elif [ -n "$tw" ]; then problem "Tailwind가 출력에 남아 있습니다 (대소문자 무관): ${tw//$DEST/}"
 fi
 
 # ── 6. 랜딩·삭제 안내·처리방침·위치약관·이용약관에 출시 범위 밖 기능 이름 없음 ──
@@ -215,7 +216,8 @@ fi
 # ── 9. 처리방침 (책임자 조항의 책임자·이메일 줄, 본문 블록, 검색 제외·임시 표시 없음, Phase 7, 07-REVIEW WR-01·WR-02) ──
 # 공유 푸터와 다른 조항(#rights 등)에도 mailto가 있다. 그 줄로 거짓 통과하지 않게 본문 전체가 아니라 보호책임자 조항(#officer)과 개인위치정보 조항(#location)을 하나씩 뽑아 책임자 줄과 이메일 줄을 본다(PRIV-07, D-03, D-30, BIZ-06).
 # 대표자(representative) 값을 지우면 책임자 줄이, 지원 이메일(support_email) 값을 지우면 이메일 줄이 사라지므로 여기서 푸시가 멈춘다.
-# 레이아웃이 깨져 본문 블록(.rp-doc)의 시작이나 끝을 찾지 못하는 출력도 extract_doc_body의 종료 코드로 막는다.
+# 「회사」를 정의한 소개 문단은 section 밖 최상위 <p>라서 조항으로는 닿지 않는다. 본문 블록(.rp-doc)을 extract_doc_body로 뽑아서 보고(07-REVIEW WR-05), 본문의 시작이나 끝을 찾지 못하면 실패로 센다.
+# 소개 문단은 상호(trade_name) 값이 있을 때만 그리므로 그 값을 지우면 소개 문단이 사라지고 여기서 푸시가 멈춘다.
 # 6·7·8번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에는 줄 머리만 적고 값은 적지 않는다.
 pp="$DEST/privacy-policy/index.html"
 if [ -f "$pp" ]; then
@@ -225,7 +227,12 @@ if [ -f "$pp" ]; then
     check_row "$pp" 9 처리방침 /privacy-policy/ location '개인위치정보 조항' '이메일: ' '<a href="mailto:[^[:space:]"]'
     pp_body=$(extract_doc_body "$pp"); pp_rc=$?
     if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 awk가 실패했습니다 (종료 코드 ${pp_rc}, 본문)"
-    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문(.rp-doc)의 시작이나 끝을 찾지 못했습니다: /privacy-policy/'
+    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문(.rp-doc)의 시작이나 끝을 찾지 못해 「(이하 "회사")」 소개 문단을 확인할 수 없습니다: /privacy-policy/'
+    else
+        printf '%s\n' "$pp_body" | grep -qF '(이하 "회사")'; pp_rc=$?
+        if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc}, 소개 문단)"
+        elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 「(이하 "회사")」 소개 문단이 없습니다: /privacy-policy/'
+        fi
     fi
     grep -qF 'name="robots"' "$pp"; pp_rc=$?
     if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
@@ -310,16 +317,22 @@ if [ -f "$tm" ]; then
     fi
 fi
 
-# ── 12. 사실값 글자 (_data/company.yml 원본 값, 로캘과 무관, 08-REVIEW WR-01) ──
+# ── 12. 사실값 글자·자리표시 (_data/company.yml 원본 값, 로캘과 무관, 08-REVIEW WR-01·05-REVIEW IN-04) ──
 # 출력의 첫 글자를 보는 10·11번은 로캘에 따라 전각 공백(U+3000)·줄바꿈 없는 공백(U+00A0)을 놓치고 폭 없는 공백(U+200B)은 늘 놓친다.
-# 그래서 원본 값을 UTF-8로 읽어, 빈 문자열이 아니면서 글자나 숫자([[:alnum:]])가 하나도 없는 키를 찾는다. ruby는 키 이름만 찍고 값은 찍지 않는다.
+# 그래서 원본 값을 UTF-8로 읽어, 빈 문자열이 아니면서 글자나 숫자([[:alnum:]])가 하나도 없는 키를 찾는다.
+# 같은 ruby 한 번으로 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 든 키도 찾는다. 「추후 기재」 같은 자리표시 값을 쓰지 않는다는 규칙을 막는다.
+# LC_ALL=C에서는 ruby -e 원본이 US-ASCII로 읽혀 한국어 글자를 그대로 쓰면 오류가 나므로, 한국어 낱말은 \u escape로 쓴다.
+# ruby는 「blank 키」나 「placeholder 키」처럼 ASCII 표시와 키 이름만 찍고 값은 찍지 않는다. 메시지에도 낱말 목록과 값을 넣지 않는다.
 # 빈 값("")은 render-if-present로 행째 숨기므로 여기서 보지 않는다. 빠지면 안 되는 줄은 지금처럼 10·11번이 본다.
 # 출력이 아니라 원본만 보므로 3번이 문서를 찾지 못해도 이 항목은 늘 돈다.
-blank=$(ruby -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")); puts d.select { |_, v| v.to_s != "" && v.to_s !~ /[[:alnum:]]/ }.keys' "$SRC/_data/company.yml"); blank_rc=$?
-if [ "$blank_rc" -ne 0 ]; then
-    problem "점검 12번 ruby가 실패했습니다 (종료 코드 ${blank_rc})"
-elif [ -n "$blank" ]; then
-    problem "글자가 없는 사실값이 있습니다 (_data/company.yml): $(printf '%s' "$blank" | tr '\n' ' ')"
+facts=$(ruby -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")); ph = /\u{CD94}\u{D6C4}|\u{AE30}\u{C7AC}|\u{C608}\u{C2DC}|TBD|TODO|placeholder|lorem|example/i; d.each { |k, v| s = v.to_s; next if s == ""; puts "blank #{k}" if s !~ /[[:alnum:]]/; puts "placeholder #{k}" if s =~ ph }' "$SRC/_data/company.yml"); facts_rc=$?
+if [ "$facts_rc" -ne 0 ]; then
+    problem "점검 12번 ruby가 실패했습니다 (종료 코드 ${facts_rc})"
+else
+    blank=$(printf '%s\n' "$facts" | sed -n 's/^blank //p')
+    placeholder=$(printf '%s\n' "$facts" | sed -n 's/^placeholder //p')
+    [ -z "$blank" ] || problem "글자가 없는 사실값이 있습니다 (_data/company.yml): $(printf '%s' "$blank" | tr '\n' ' ')"
+    [ -z "$placeholder" ] || problem "자리표시로 보이는 사실값이 있습니다 (_data/company.yml): $(printf '%s' "$placeholder" | tr '\n' ' ')"
 fi
 
 # ── 13. 고정 앵커 62개 (콘솔·영문판·앱이 씀, D-22·Phase 5 D-13·Phase 8 D-62·D-63) ──
