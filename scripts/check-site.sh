@@ -6,9 +6,9 @@
 #   4. 출력 HTML에 처리되지 않은 Liquid({%, {{)가 없다
 #   5. 출력 HTML에 Tailwind Play CDN(cdn.tailwindcss.com, tailwind.config)이 없다
 #   6. 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(index.html, data-deletion/index.html, privacy-policy/index.html, location-terms/index.html, terms/index.html)에 출시 범위 밖 기능 이름(포인트·굿즈·코스북·배송지·전자상거래)이 없다
-#   7. 지원 페이지(/support/)가 있으면 연락처(mailto)가 있다 (이메일 게이트)
-#   8. 삭제 안내(/data-deletion/)가 있으면 본문에 요청 경로(mailto)와 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
-#   9. 처리방침(/privacy-policy/)이 있으면 본문에 지원 이메일 경로(mailto)와 개인정보 보호책임자·위치정보관리책임자 줄이 있고, 검색 제외와 임시 표시가 없다
+#   7. 지원 페이지(/support/)가 있으면 문의 구간(#contact)에 연락처(mailto)가 있다 (이메일 게이트)
+#   8. 삭제 안내(/data-deletion/)가 있으면 요청 방법(#request)에 요청 경로(mailto)가, 본문에 개발자 이름 소개 문단이 있고, 검색 제외와 임시 표시가 없다
+#   9. 처리방침(/privacy-policy/)이 있으면 보호책임자 조항(#officer)에 개인정보 보호책임자 줄과 이메일(mailto) 줄이, 개인위치정보 조항(#location)에 위치정보관리책임자 줄과 이메일(mailto) 줄이 있고, 본문 블록을 찾을 수 있고, 검색 제외와 임시 표시가 없다
 #   10. 위치약관(/location-terms/)이 있으면 사업자 정보 조항(#operator)에 상호·주소·이메일(mailto) 줄이, 책임자 조항(#manager)에 위치정보관리책임자 줄과 이메일(mailto) 줄이, 권리 조항(#rights)에 지원 이메일(mailto) 문단이, 본문에 「(이하 "회사")」 소개 문단이 있고, 검색 제외와 임시 표시가 없다
 #   11. 이용약관(/terms/)이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(/location-terms/, #앵커가 붙어도 된다)와 지원 이메일(mailto)이 있고, 검색 제외와 임시 표시가 없다
 #   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
@@ -91,13 +91,19 @@ TITLES
 
 # ── 4. 처리되지 않은 Liquid ──
 # {% raw %}로 일부러 내보내는 {{ 가 생기면 이 검사가 걸린다. 그때는 예외 규칙을 여기에 더한다.
-raw=$(grep -rlF -e '{%' -e '{{' --include='*.html' "$DEST" 2>/dev/null)
-[ -n "$raw" ] && problem "Liquid가 처리되지 않은 출력: ${raw//$DEST/}"
+# grep 종료 코드 2 이상은 오류다. grep -r는 찾은 파일을 찍으면서 2로 끝날 수도 있으므로 종료 코드를 먼저 보고, 오류를 「못 찾음」으로 여기지 않는다 (03-REVIEW IN-04).
+raw=$(grep -rlF -e '{%' -e '{{' --include='*.html' "$DEST"); raw_rc=$?
+if [ "$raw_rc" -gt 1 ]; then problem "점검 4번 grep이 실패했습니다 (종료 코드 ${raw_rc})"
+elif [ -n "$raw" ]; then problem "Liquid가 처리되지 않은 출력: ${raw//$DEST/}"
+fi
 
 # ── 5. Tailwind Play CDN 없음 ──
 # 법적 페이지는 정적 CSS(_includes/css/legal.css)로 그린다. 런타임 스크립트가 다시 들어오면 막는다.
-tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST" 2>/dev/null)
-[ -n "$tw" ] && problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
+# 4번과 같은 이유로 grep 종료 코드 2 이상은 실패로 센다 (03-REVIEW IN-04).
+tw=$(grep -rlF -e 'cdn.tailwindcss.com' -e 'tailwind.config' --include='*.html' "$DEST"); tw_rc=$?
+if [ "$tw_rc" -gt 1 ]; then problem "점검 5번 grep이 실패했습니다 (종료 코드 ${tw_rc})"
+elif [ -n "$tw" ]; then problem "Tailwind Play CDN이 출력에 남아 있습니다: ${tw//$DEST/}"
+fi
 
 # ── 6. 랜딩·삭제 안내·처리방침·위치약관·이용약관에 출시 범위 밖 기능 이름 없음 ──
 # 이번 마일스톤의 출시 앱에 없는 기능 이름(U10, SITE-01)이 랜딩·삭제 안내·처리방침·위치약관·이용약관에 다시 들어오면 막는다.
@@ -123,7 +129,7 @@ for f in index.html data-deletion/index.html privacy-policy/index.html location-
 done
 
 # ── 본문 블록·조항을 뽑는 함수 ──
-# 법적 레이아웃 출력에서 본문 블록(.rp-doc)을 찍는다: extract_doc_body <파일>. 10·11번이 쓴다.
+# 법적 레이아웃 출력에서 본문 블록(.rp-doc)을 찍는다: extract_doc_body <파일>. 8·9·10·11번이 쓴다.
 # 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지. 시작이나 끝을 찾지 못하면 awk가 1로 끝난다.
 # 푸터에도 16칸 들여쓴 </div>가 있다. 본문의 끝이 없을 때 그 줄을 끝으로 보지 않도록, 먼저 카드(</article>)나 </main>이 닫히면 끝을 찾지 못한 것으로 본다.
 # 함수의 종료 코드는 awk의 종료 코드다(2 이상은 awk 오류).
@@ -131,7 +137,7 @@ extract_doc_body() {
     awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$1"
 }
 
-# 법적 레이아웃 출력에서 조항 하나(<section id="…"> … </section>)를 찍는다: extract_section <파일> <조항 id>.
+# 법적 레이아웃 출력에서 조항 하나(<section id="…"> … </section>)를 찍는다: extract_section <파일> <조항 id>. 7·8번이 바로, 9·10번이 check_row를 거쳐 쓴다.
 # 시작을 찾지 못하거나, </section> 전에 다른 조항이 시작되거나 파일이 끝나면 awk가 1로 끝난다.
 # 함수의 종료 코드는 awk의 종료 코드다(2 이상은 awk 오류).
 extract_section() {
@@ -153,30 +159,48 @@ check_row() {
     fi
 }
 
-# ── 7. 지원 페이지와 연락처 (이메일 게이트, Phase 5 D-04) ──
+# ── 7. 지원 페이지 문의 구간의 연락처 (이메일 게이트, Phase 5 D-04, 05-REVIEW WR-01) ──
 # 게이트 전에는 /support/ 문서가 없으므로 이 항목은 그냥 지나간다. 지원 페이지가 없으면 3번이 실패로 센다.
 # 보류 묶음의 커밋이 main에 섞이면(연락처 없는 지원 페이지) 여기서 푸시가 멈춘다.
-if [ -f "$DEST/support/index.html" ]; then
-    grep -qF 'href="mailto:' "$DEST/support/index.html" \
-        || problem '지원 페이지에 연락처(mailto)가 없습니다: 이메일 게이트 전의 /support/는 배포하지 않습니다 (D-04)'
+# 공유 푸터에도 mailto가 있다. 파일 전체를 보면 문의 구간의 연락처가 빠져도 푸터 때문에 거짓 통과하므로 문의 조항(#contact)만 뽑아서 본다.
+# 앵커(#contact)가 있는지는 13번이 본다. grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
+sp="$DEST/support/index.html"
+if [ -f "$sp" ]; then
+    sp_sec=$(extract_section "$sp" contact); sp_rc=$?
+    if [ "$sp_rc" -gt 1 ]; then problem "점검 7번 awk가 실패했습니다 (종료 코드 ${sp_rc}, #contact)"
+    elif [ "$sp_rc" -eq 1 ]; then problem '지원 페이지 문의(#contact)의 시작이나 끝을 찾지 못해 연락처(mailto)를 확인할 수 없습니다: /support/'
+    else
+        printf '%s\n' "$sp_sec" | grep -qE '<a href="mailto:[^[:space:]"]'; sp_rc=$?
+        if [ "$sp_rc" -gt 1 ]; then problem "점검 7번 grep이 실패했습니다 (종료 코드 ${sp_rc}, #contact)"
+        elif [ "$sp_rc" -eq 1 ]; then problem '지원 페이지 문의(#contact)에 연락처(mailto)가 없습니다: 이메일 게이트 전의 /support/는 배포하지 않습니다 (D-04)'
+        fi
+    fi
 fi
 
-# ── 8. 삭제 안내 본문 (요청 경로·개발자 이름, 검색 제외·임시 표시 없음, Phase 6) ──
-# 공유 푸터에도 mailto가 있으므로 파일 전체가 아니라 본문 블록(.rp-doc, _layouts/legal.html)만 본다. 파일 전체를 보면 푸터 때문에 거짓 통과한다.
+# ── 8. 삭제 안내 (요청 방법의 요청 경로·본문의 개발자 이름, 검색 제외·임시 표시 없음, Phase 6, 06-REVIEW WR-01·WR-02) ──
+# 공유 푸터와 본문 끝의 문의처 조항에도 mailto가 있다. 그 링크로 거짓 통과하지 않게 요청 경로는 요청 방법 조항(#request)만 뽑아서 본다.
+# 개발자 이름 소개 문단은 section 밖 최상위 <p>라서 조항으로는 닿지 않는다. 본문 블록(.rp-doc)을 extract_doc_body로 뽑아서 보고, 본문의 시작이나 끝을 찾지 못하면 실패로 센다.
 # 지원 이메일이나 개발자 이름 값을 지우면 요청 경로와 소개 문단이 함께 사라지므로 여기서 푸시가 멈춘다.
-# 6·7번과 같은 이유로 grep 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
+# 6·7번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
 dd="$DEST/data-deletion/index.html"
 if [ -f "$dd" ]; then
-    # 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지
-    dd_body=$(awk '/<div class="rp-doc">/{f=1;next} f && /^                <\/div>$/{exit} f' "$dd"); dd_rc=$?
-    [ "$dd_rc" -eq 0 ] || problem "점검 8번 awk가 실패했습니다 (종료 코드 ${dd_rc})"
-    printf '%s\n' "$dd_body" | grep -qF 'href="mailto:'; dd_rc=$?
-    if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc})"
-    elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 본문에 지원 이메일 경로(mailto)가 없습니다: /data-deletion/ (D-20)'
+    dd_sec=$(extract_section "$dd" request); dd_rc=$?
+    if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 awk가 실패했습니다 (종료 코드 ${dd_rc}, #request)"
+    elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 요청 방법(#request)의 시작이나 끝을 찾지 못해 지원 이메일 경로(mailto)를 확인할 수 없습니다: /data-deletion/'
+    else
+        printf '%s\n' "$dd_sec" | grep -qE '<a href="mailto:[^[:space:]"]'; dd_rc=$?
+        if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc}, #request)"
+        elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 요청 방법(#request)에 지원 이메일 경로(mailto)가 없습니다: /data-deletion/ (D-20)'
+        fi
     fi
-    printf '%s\n' "$dd_body" | grep -qF '러닝펜슬(개발자 '; dd_rc=$?
-    if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc})"
-    elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 본문에 개발자 이름 소개 문단이 없습니다: /data-deletion/ (D-18)'
+    dd_body=$(extract_doc_body "$dd"); dd_rc=$?
+    if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 awk가 실패했습니다 (종료 코드 ${dd_rc}, 본문)"
+    elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 본문(.rp-doc)의 시작이나 끝을 찾지 못해 개발자 이름 소개 문단을 확인할 수 없습니다: /data-deletion/'
+    else
+        printf '%s\n' "$dd_body" | grep -qF '러닝펜슬(개발자 '; dd_rc=$?
+        if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc}, 소개 문단)"
+        elif [ "$dd_rc" -eq 1 ]; then problem '삭제 안내 본문에 개발자 이름 소개 문단이 없습니다: /data-deletion/ (D-18)'
+        fi
     fi
     grep -qF 'name="robots"' "$dd"; dd_rc=$?
     if [ "$dd_rc" -gt 1 ]; then problem "점검 8번 grep이 실패했습니다 (종료 코드 ${dd_rc})"
@@ -188,26 +212,20 @@ if [ -f "$dd" ]; then
     fi
 fi
 
-# ── 9. 처리방침 본문 (보호책임자·연락처, 검색 제외·임시 표시 없음, Phase 7) ──
-# 8번과 같은 이유로 공유 푸터를 빼고 본문 블록(.rp-doc)만 본다. 파일 전체를 보면 푸터의 mailto 때문에 거짓 통과한다.
-# 대표자(representative) 값을 지우면 보호책임자·위치정보관리책임자 조항이, 지원 이메일(support_email) 값을 지우면 본문 연락처가 함께 사라지므로 여기서 푸시가 멈춘다.
-# 6·7·8번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다.
+# ── 9. 처리방침 (책임자 조항의 책임자·이메일 줄, 본문 블록, 검색 제외·임시 표시 없음, Phase 7, 07-REVIEW WR-01·WR-02) ──
+# 공유 푸터와 다른 조항(#rights 등)에도 mailto가 있다. 그 줄로 거짓 통과하지 않게 본문 전체가 아니라 보호책임자 조항(#officer)과 개인위치정보 조항(#location)을 하나씩 뽑아 책임자 줄과 이메일 줄을 본다(PRIV-07, D-03, D-30, BIZ-06).
+# 대표자(representative) 값을 지우면 책임자 줄이, 지원 이메일(support_email) 값을 지우면 이메일 줄이 사라지므로 여기서 푸시가 멈춘다.
+# 레이아웃이 깨져 본문 블록(.rp-doc)의 시작이나 끝을 찾지 못하는 출력도 extract_doc_body의 종료 코드로 막는다.
+# 6·7·8번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에는 줄 머리만 적고 값은 적지 않는다.
 pp="$DEST/privacy-policy/index.html"
 if [ -f "$pp" ]; then
-    # 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지
-    pp_body=$(awk '/<div class="rp-doc">/{f=1;next} f && /^                <\/div>$/{exit} f' "$pp"); pp_rc=$?
-    [ "$pp_rc" -eq 0 ] || problem "점검 9번 awk가 실패했습니다 (종료 코드 ${pp_rc})"
-    printf '%s\n' "$pp_body" | grep -qF 'href="mailto:'; pp_rc=$?
-    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
-    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 지원 이메일 경로(mailto)가 없습니다: /privacy-policy/ (BIZ-06)'
-    fi
-    printf '%s\n' "$pp_body" | grep -qF '개인정보 보호책임자: '; pp_rc=$?
-    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
-    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 개인정보 보호책임자 줄이 없습니다: /privacy-policy/ (PRIV-07, D-03)'
-    fi
-    printf '%s\n' "$pp_body" | grep -qF '위치정보관리책임자: '; pp_rc=$?
-    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"
-    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문에 위치정보관리책임자 줄이 없습니다: /privacy-policy/ (D-30)'
+    check_row "$pp" 9 처리방침 /privacy-policy/ officer '보호책임자 조항' '개인정보 보호책임자: ' '[^[:space:]<(]'
+    check_row "$pp" 9 처리방침 /privacy-policy/ officer '보호책임자 조항' '이메일: ' '<a href="mailto:[^[:space:]"]'
+    check_row "$pp" 9 처리방침 /privacy-policy/ location '개인위치정보 조항' '위치정보관리책임자: ' '[^[:space:]<(]'
+    check_row "$pp" 9 처리방침 /privacy-policy/ location '개인위치정보 조항' '이메일: ' '<a href="mailto:[^[:space:]"]'
+    pp_body=$(extract_doc_body "$pp"); pp_rc=$?
+    if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 awk가 실패했습니다 (종료 코드 ${pp_rc}, 본문)"
+    elif [ "$pp_rc" -eq 1 ]; then problem '처리방침 본문(.rp-doc)의 시작이나 끝을 찾지 못했습니다: /privacy-policy/'
     fi
     grep -qF 'name="robots"' "$pp"; pp_rc=$?
     if [ "$pp_rc" -gt 1 ]; then problem "점검 9번 grep이 실패했습니다 (종료 코드 ${pp_rc})"

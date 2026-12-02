@@ -47,7 +47,7 @@ last_mapped_at: 2026-11-14
 - Recommendations: Pretendard에 `integrity` 추가 또는 self-host. CSP `<meta>` 도입 검토.
 
 **개인정보처리방침 필수 항목 누락 가능성 (해소됨):**
-- Risk: 해소됨. 처리방침은 Phase 7에서 다시 썼다. 개인정보 보호책임자(`#officer`)와 위치정보관리책임자(`#location`) 줄, 연락처(`support_email`·`phone`)가 본문에 있고, `scripts/check-site.sh` 9번 항목이 본문의 지원 이메일 경로(mailto)와 두 책임자 줄을 확인한다. 삭제 안내의 요청 경로(지원 이메일)는 Phase 6에서 넣었고 8번 항목이 확인한다.
+- Risk: 해소됨. 처리방침은 Phase 7에서 다시 썼다. 개인정보 보호책임자(`#officer`)와 위치정보관리책임자(`#location`) 줄, 연락처(`support_email`·`phone`)가 본문에 있고, `scripts/check-site.sh` 9번 항목이 두 조항(`#officer`·`#location`)마다 책임자 줄과 이메일(mailto) 줄을 확인한다. 삭제 안내의 요청 경로(지원 이메일)는 Phase 6에서 넣었고 8번 항목이 요청 방법 조항(`#request`)에서 확인한다.
 - Files: `privacy-policy/index.html` (`#officer`, `#location`), `data-deletion/index.html` (`#request`), `scripts/check-site.sh` (8·9·14번 항목)
 - Current mitigation: 검색 제외(`noindex`)와 「임시 게시본」 표시는 재작성 커밋에서 지웠다(삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8). 위치약관과 지원 페이지에는 처음부터 없다. 처리방침 보관본 두 개는 `noindex`를 계속 두고 14번 항목이 확인한다.
 - Recommendations: 해결: Phase 6·7·8. 스토어 정식 공개 전 법률 검토는 할 일 「스토어 정식 공개 전에 정식 법률 검토 받기」(`.planning/todos/pending/2026-12-01-prelaunch-legal-review.md`)에서 한다.
