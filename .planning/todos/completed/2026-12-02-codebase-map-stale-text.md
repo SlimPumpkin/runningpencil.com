@@ -46,3 +46,13 @@ Phase 5~8과 quick 261202-eku가 사이트와 점검을 바꿨다. 그런데 원
 6. 문서 커밋 하나로 한다(Conventional Commits, 제목은 한국어). 커밋 전에 `scripts/check-site.sh`를 통과시키고, 푸시는 하지 않는다.
 
 순서: 이 일을 먼저 하고, 점검 보강(`2026-12-02-check-hardening-phase3-7.md`)은 그 뒤에 한다. 두 일 모두 `TESTING.md`를 고친다.
+
+## 진행
+
+- **2026-12-02, 끝남 (quick 261202-im9):** 내용 커밋은 `836f30f`이고 네 파일(`CONCERNS.md`, `TESTING.md`, Phase 4·7 `deferred-items.md`)만 고쳤다. 푸시는 하지 않았다.
+  - 위 목록의 줄에 더해, 같은 사실이 남은 줄도 함께 고쳤다. CONCERNS 14행 「법적 3종」, 49~53행 「개인정보처리방침 필수 항목 누락 가능성」 전체(해소됨으로), 95행 「다섯 문서」, 113행 「법적 문서 본문에는 지원 이메일이 아직 없음」(「문의 채널」도 해소됨으로), 122행 점검 설명, TESTING 「이메일 주소 확인」 주석 두 줄이다.
+  - **사용자 결정:** CONCERNS의 `index.html:NNN` 줄 번호는 새 번호가 아니라 고정점으로 바꿨다. 고정점은 `index.html`에 한 번만 나오는 문자열이고, ARCHITECTURE와 같은 꼴이다. 다른 파일(`_layouts`·`_includes`·front matter)의 줄 번호는 지금도 맞아서 그대로 뒀다.
+  - TESTING은 검증 대상 그림에 지원 페이지, 처리방침 보관본 2개, `images/app/`을 더했다. 수동 점검 목록에는 10번 「실제 앱 화면」을 맨 끝에 붙여, 「점검 목록 6」·「점검 목록 9」 참조가 바뀌지 않게 했다. 「내부 링크 점검」 목록에는 보관본 2개와 WebP 6개를 더했다.
+  - 원본 맵의 `last_mapped_commit`, Analysis Date, 맨 끝 날짜 줄은 그대로 뒀다. 원본 맵을 다시 만든 것이 아니기 때문이다.
+  - `generate-claude-md`를 돌렸지만 두 CLAUDE.md는 바뀌지 않았다. `scripts/check-site.sh`는 통과했고, `audit-open`에 미룬 일(Deferred Items)은 나오지 않는다.
+  - STATE 406·433·436행은 끝난 것으로 고쳤다. 커밋은 할 일에 적은 「하나」가 아니라 두 개다. 내용 커밋 `836f30f`과 quick 기록 커밋(PLAN·SUMMARY·STATE·이 파일 이동)이다.

@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: planning
-stopped_at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 48b0781까지 2026-12-02에 푸시함
-last_updated: "2026-12-02T02:16:28.519Z"
+stopped_at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 48b0781까지 2026-12-02에 푸시함. 원본 맵 낡은 글 정리는 quick 261202-im9로 끝남(푸시 안 함). 다음 할 일은 점검 보강(2026-12-02-check-hardening-phase3-7.md)
+last_updated: "2026-12-02T04:50:55.830Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 08 complete, transitioned to Phase 08.1
-state_head: 28ff95215a9b2f55875a63e4a0bdb85c52b78b8d
+state_head: 836f30f34f6bc53f9d2d70fb9288ef633607b5e5
 progress:
   total_phases: 11
   completed_phases: 8
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 Phase: 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-12-02 - Completed quick task 261202-eku: Phase 8 코드 리뷰 후속(점검 12·13·14번 추가, 겹치는 조건 삭제, 경로 고정 URL 다섯 개)
+Last activity: 2026-12-02 - Completed quick task 261202-im9: 원본 맵 CONCERNS·TESTING의 낡은 글 정리, Phase 4·7 미룬 일 resolved
 
 Progress: [███████░░░] 73%
 
@@ -403,7 +403,7 @@ Phase 3에서 넘어온 것:
 
 Phase 4 후속:
 - [Phase 04] 04-09 사용자 예외(D-20): 랜딩 ③ 완주 결과 캡처는 원본에서 앱의 뱃지 창이 NAVER 로고를 덮은 채로 04-10·04-11에서 공개될 예정(SDK 가이드 위험은 사용자가 받아들임). 앱에서 로고 위치(logoAlign·logoMargin)나 뱃지 창 위치를 고치면 ③만 다시 찍어 교체 (단계를 막지 않는 후속)
-- [Phase 04] `deferred-items.md`의 원본 맵 정리 2건이 open: CONCERNS.md 랜딩 크기·줄 수(「72KB, 586줄」), TESTING.md에 `images/app/`과 「실제 앱 화면」 구간 점검 항목 없음. 단계 전환 때 Acknowledged Gaps로 기록(04-VERIFICATION.md). 다음 원본 맵 갱신이나 `/gsd-map-codebase` 때 고침
+- [Phase 04] `deferred-items.md`의 원본 맵 정리 2건은 끝남(quick 261202-im9, 2026-12-02, `836f30f`): CONCERNS.md의 랜딩 크기·줄 수를 지금 값으로 고치고, TESTING.md에 `images/app/`과 점검 목록 10번 「실제 앱 화면」을 더함. 두 항목 모두 `status: resolved`. 단계 전환 때는 Acknowledged Gaps로 기록했었음(04-VERIFICATION.md)
 
 Phase 5 후속:
 - [Phase 05] 코드 리뷰 처분 5건 open (`05-REVIEW-DISPOSITION.md`): WR-01 check-site 7번 mailto 확인이 공유 푸터에도 걸림, IN-01~04. WR-02(어두운 푸터의 포커스 테두리)는 fixed(`6d8a5a12c155`, 대비 2.08:1 → 7.49:1, 라이브). WR-03(7번의 겹치는 링크 조건)은 fixed(`1d0c2ad2d397`, quick 261202-eku). UI 감사: `/support/#report`로 바로 열면 지원 이메일이 화면 밖, 좁은 화면에서 「고객 지원」은 푸터에서만 닿음
@@ -430,10 +430,10 @@ Phase 8 후속:
 - [Phase 08] 사이트에서 공지를 올릴 자리를 정하지 않음. 약관 변경의 공지를 올릴 곳은 첫 개정 때 정하고(D-10), 서비스의 변경과 중단을 알릴 곳은 정한 것이 없음
 - [Phase 08] 공개 코스에 만든 사람의 이름이나 사진을 보이게 하려면 먼저 이용약관을 개정해야 함
 - [Phase 08] Apple 「이메일 가리기」 주소로 보내는 메일은 Phase 10의 설정을 마칠 때까지 닿지 않을 수 있음 → Phase 10
-- [Phase 08] Phase 7 `deferred-items.md`의 항목은 08-07 계획대로 `status: done`임. GSD의 미룬 일 점검은 `status: resolved`만 끝난 것으로 보므로 열린 일로 나올 수 있음
+- [Phase 08] Phase 7 `deferred-items.md`의 항목은 08-07 계획대로 `status: done`이었으나, GSD의 미룬 일 점검은 `status: resolved`(또는 `complete`)만 끝난 것으로 보므로 `resolved`로 바꿈(quick 261202-im9, `836f30f`). 이제 `audit-open`에 미룬 일(Deferred Items)이 나오지 않음
 - [Phase 08] 코드 리뷰 처분 open 0건 (`08-REVIEW-DISPOSITION.md`, quick 261202-eku, 2026-12-02): fixed 9건(점검 12·13·14번 추가, 10·11번 확장, 7·10번의 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 두 곳), deferred 2건(WR-03은 `_data` 값을 처음 바꾸기 전, IN-02는 위치약관 다음 개정 때). 사이트 출력은 바뀌지 않음
 - [Phase 08] UI 감사 16/24, BLOCKER 없음 (`08-UI-REVIEW.md`). 제안 9건은 아직 고치지 않음. `h3` 위 간격과 앵커 위 여백처럼 여러 페이지의 출력이 바뀌는 제안은 시각 변경으로 따로 정하고, 약관 파일을 바꾸는 제안은 다음 개정 때 봄
-- [Phase 08] 원본 맵 `CONCERNS.md`에 약관의 예전 임시 표시와 `noindex`, 페이지 수가 남아 있음(08-07 계획의 파일이 아님. 08-VERIFICATION의 경고). GSD의 원본 맵 변화 점검도 갱신(`/gsd-map-codebase`)을 권함(진행을 막지 않음). 다음 원본 맵 갱신 때 고침
+- [Phase 08] 원본 맵 `CONCERNS.md`에 남아 있던 약관의 예전 임시 표시와 `noindex`, 페이지 수는 고침(quick 261202-im9, `836f30f`. 08-VERIFICATION의 경고). 랜딩 위치는 줄 번호 대신 `index.html`에 한 번만 나오는 고정점으로 바꿈. 원본 맵을 다시 만든 것은 아니어서 `last_mapped_commit`은 그대로이고, GSD의 원본 맵 변화 점검은 계속 갱신(`/gsd-map-codebase`)을 권할 수 있음(진행을 막지 않음)
 
 ### Quick Tasks Completed
 
@@ -448,6 +448,7 @@ Phase 8 후속:
 | 7 | 확인자료 취득경로 결정(달린 기록마다 Android/iOS, purpose 값 유지)을 STATE, ROADMAP §08.1, 08-CONTEXT에 반영 (푸시 안 함) | 2026-12-01 | ffcce67 | — | — |
 | 8 | 앱의 답과 위치약관 결정(osType 때문에 고치지 않음)을 STATE와 ROADMAP §08.1에 반영 (푸시 안 함) | 2026-12-01 | 2955c63 | — | — |
 | 261202-eku | Phase 8 코드 리뷰 후속: 점검 12·13·14번 추가(사실값 글자·고정 앵커 62개·보관본 noindex), 10·11번 확장, 7·10번 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 수정. 05·06·07 처분 4건도 닫음 (푸시 안 함) | 2026-12-02 | 28ff952 | check-site 두 로캘 통과·출력 동일 (verifier 미실행) | [261202-eku-phase8-review-checks-rules](./quick/261202-eku-phase8-review-checks-rules/) |
+| 261202-im9 | 원본 맵 CONCERNS·TESTING의 낡은 글 정리(8페이지·점검 열네 가지·랜딩 크기, 랜딩 위치는 고정점, 「실제 앱 화면」 점검 10번), Phase 4·7 미룬 일 resolved (푸시 안 함) | 2026-12-02 | 836f30f | check-site 통과·audit-open 미룬 일 0건 (verifier 미실행) | [261202-im9-planning-codebase](./quick/261202-im9-planning-codebase/) |
 
 ### Roadmap Evolution
 
@@ -464,5 +465,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-01T16:22:24.000Z
-Stopped at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 48b0781까지 2026-12-02에 푸시함
+Stopped at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). 48b0781까지 2026-12-02에 푸시함. 원본 맵 낡은 글 정리는 quick 261202-im9로 끝남(푸시 안 함). 다음 할 일은 점검 보강(2026-12-02-check-hardening-phase3-7.md)
 Resume file: None
