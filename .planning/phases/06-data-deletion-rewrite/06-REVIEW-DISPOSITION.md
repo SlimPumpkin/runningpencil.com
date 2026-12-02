@@ -5,11 +5,11 @@ titles: json
 findings:
   - id: WR-01
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "점검 8번 본문 추출이 종료 줄을 못 찾으면 푸터까지 읽어 거짓 통과함 (fail-open)"
   - id: WR-02
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "점검 8번 mailto 검사는 `#request` 요청 경로(D-20)가 아니라 본문 아무 곳의 mailto로 통과함"
   - id: WR-03
     severity: warning
@@ -19,7 +19,7 @@ findings:
     severity: warning
     disposition: open
     title: "`support_email`이 비면 본문 참조가 어긋남 (「2~4번」·외톨이 ①·숨은 이메일을 가리키는 무조건 문장)"
-open: 3
+open: 1
 total: 4
 recorded: 2026-11-27T04:54:06.526Z
 ---
@@ -28,8 +28,8 @@ recorded: 2026-11-27T04:54:06.526Z
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
-| WR-01 | warning | open | - |
-| WR-02 | warning | open | - |
+| WR-01 | warning | fixed | 410f2a86e092 — 점검 8번 본문 추출을 fail-closed인 `extract_doc_body`로 바꿈. 본문의 시작이나 끝을 찾지 못하면 실패로 셈 (quick 261202-jr6) |
+| WR-02 | warning | fixed | 410f2a86e092 — 점검 8번이 요청 방법 조항(#request)만 뽑아 mailto를 봄. 문의처 조항의 mailto로는 통과하지 않음 (quick 261202-jr6) |
 | WR-03 | warning | fixed | 2b98f6521303 — 점검 13번이 삭제 안내의 고정 앵커 8개를 확인함(08-REVIEW WR-02와 함께) (quick 261202-eku) |
 | WR-04 | warning | open | - |
 
