@@ -122,6 +122,37 @@ for f in index.html data-deletion/index.html privacy-policy/index.html location-
     fi
 done
 
+# ── 본문 블록·조항을 뽑는 함수 ──
+# 법적 레이아웃 출력에서 본문 블록(.rp-doc)을 찍는다: extract_doc_body <파일>. 10·11번이 쓴다.
+# 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지. 시작이나 끝을 찾지 못하면 awk가 1로 끝난다.
+# 푸터에도 16칸 들여쓴 </div>가 있다. 본문의 끝이 없을 때 그 줄을 끝으로 보지 않도록, 먼저 카드(</article>)나 </main>이 닫히면 끝을 찾지 못한 것으로 본다.
+# 함수의 종료 코드는 awk의 종료 코드다(2 이상은 awk 오류).
+extract_doc_body() {
+    awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$1"
+}
+
+# 법적 레이아웃 출력에서 조항 하나(<section id="…"> … </section>)를 찍는다: extract_section <파일> <조항 id>.
+# 시작을 찾지 못하거나, </section> 전에 다른 조항이 시작되거나 파일이 끝나면 awk가 1로 끝난다.
+# 함수의 종료 코드는 awk의 종료 코드다(2 이상은 awk 오류).
+extract_section() {
+    awk -v start="<section id=\"$2\">" 'f && /<section/{exit} index($0,start){f=1} f{print} f && /<\/section>/{ok=1;exit} END{exit !ok}' "$1"
+}
+
+# 조항 하나를 뽑아 필수 줄이 있는지 확인한다:
+#   check_row <파일> <점검 번호> <문서 이름> <URL 경로> <조항 id> <조항 이름> <줄 머리> <줄 머리 다음 정규식> [줄을 감싼 요소, 기본 li]
+# 첫 글자가 공백이면 빈 값으로 본다(로캘에 따라 다르다, 12번 참고). grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에는 줄 머리만 적고 값은 적지 않는다.
+check_row() {
+    local sec rc
+    sec=$(extract_section "$1" "$5"); rc=$?
+    if [ "$rc" -gt 1 ]; then problem "점검 ${2}번 awk가 실패했습니다 (종료 코드 ${rc}, #${5})"; return
+    elif [ "$rc" -eq 1 ]; then problem "${3} ${6}(#${5})의 시작이나 끝을 찾지 못해 「${7}」 줄을 확인할 수 없습니다: ${4}"; return
+    fi
+    printf '%s\n' "$sec" | grep -qE "^[[:space:]]*<${9:-li}>${7}${8}"; rc=$?
+    if [ "$rc" -gt 1 ]; then problem "점검 ${2}번 grep이 실패했습니다 (종료 코드 ${rc}, #${5})"
+    elif [ "$rc" -eq 1 ]; then problem "${3} ${6}(#${5})에 「${7}」 줄이 없거나 값이 비어 있습니다: ${4}"
+    fi
+}
+
 # ── 7. 지원 페이지와 연락처 (이메일 게이트, Phase 5 D-04) ──
 # 게이트 전에는 /support/ 문서가 없으므로 이 항목은 그냥 지나간다. 지원 페이지가 없으면 3번이 실패로 센다.
 # 보류 묶음의 커밋이 main에 섞이면(연락처 없는 지원 페이지) 여기서 푸시가 멈춘다.
@@ -188,32 +219,15 @@ if [ -f "$pp" ]; then
     fi
 fi
 
-# 법적 레이아웃 출력에서 본문 블록(.rp-doc)을 찍는다: extract_doc_body <파일>. 10·11번이 쓴다.
-# 본문 블록: <div class="rp-doc"> 다음 줄부터 16칸 들여쓴 </div> 한 줄 앞까지. 시작이나 끝을 찾지 못하면 awk가 1로 끝난다.
-# 푸터에도 16칸 들여쓴 </div>가 있다. 본문의 끝이 없을 때 그 줄을 끝으로 보지 않도록, 먼저 카드(</article>)나 </main>이 닫히면 끝을 찾지 못한 것으로 본다.
-# 함수의 종료 코드는 awk의 종료 코드다(2 이상은 awk 오류).
-extract_doc_body() {
-    awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$1"
-}
-
 # ── 10. 위치약관 (사업자 정보·책임자 줄, 검색 제외·임시 표시 없음, Phase 8) ──
 # 책임자 조항(#manager)과 공유 푸터에도 이메일과 사업자 값이 있다. 그 줄로 통과하지 않게 본문 전체가 아니라 조항 하나씩만 뽑아서 본다.
 # 상호·주소·지원 이메일·대표자 값을 지우면 그 줄이 사라지므로 여기서 푸시가 멈춘다. 전화(phone)는 필수가 아니다 (D-51).
 # 출력의 첫 글자가 공백이면 여기서도 막지만 로캘에 따라 다르다(LC_ALL=C에서는 전각 공백·줄바꿈 없는 공백을 놓치고, 폭 없는 공백은 늘 놓친다). 글자나 숫자가 없는 값은 12번이 원본 값으로 막는다.
 # 8·9번과 같은 이유로 grep·awk 종료 코드 2 이상은 「못 찾음」이 아니라 실패로 센다. 메시지에는 줄 머리만 적고 값은 적지 않는다.
 lt="$DEST/location-terms/index.html"
-# 조항 하나를 뽑아 필수 줄이 있는지 확인한다: check_lt_row <조항 id> <조항 이름> <줄 머리> <줄 머리 다음 정규식> [줄을 감싼 요소, 기본 li]
-# awk는 시작을 찾지 못하거나, </section> 전에 다른 조항이 시작되거나 파일이 끝나면 1로 끝난다. 첫 글자가 공백이면 빈 값으로 본다(로캘에 따라 다르다, 12번 참고).
+# 위치약관 조항 하나의 필수 줄을 확인하는 감싸개: check_lt_row <조항 id> <조항 이름> <줄 머리> <줄 머리 다음 정규식> [줄을 감싼 요소, 기본 li]. 본체는 check_row(함수 구획)다.
 check_lt_row() {
-    local sec rc
-    sec=$(awk -v start="<section id=\"$1\">" 'f && /<section/{exit} index($0,start){f=1} f{print} f && /<\/section>/{ok=1;exit} END{exit !ok}' "$lt"); rc=$?
-    if [ "$rc" -gt 1 ]; then problem "점검 10번 awk가 실패했습니다 (종료 코드 ${rc}, #$1)"; return
-    elif [ "$rc" -eq 1 ]; then problem "위치약관 $2(#$1)의 시작이나 끝을 찾지 못해 「$3」 줄을 확인할 수 없습니다: /location-terms/"; return
-    fi
-    printf '%s\n' "$sec" | grep -qE "^[[:space:]]*<${5:-li}>$3$4"; rc=$?
-    if [ "$rc" -gt 1 ]; then problem "점검 10번 grep이 실패했습니다 (종료 코드 ${rc}, #$1)"
-    elif [ "$rc" -eq 1 ]; then problem "위치약관 $2(#$1)에 「$3」 줄이 없거나 값이 비어 있습니다: /location-terms/"
-    fi
+    check_row "$lt" 10 위치약관 /location-terms/ "$@"
 }
 if [ -f "$lt" ]; then
     check_lt_row operator '사업자 정보 조항' '상호: ' '[^[:space:]<]'
@@ -257,7 +271,7 @@ if [ -f "$tm" ]; then
     if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 grep이 실패했습니다 (종료 코드 ${tm_rc}, 임시 표시)"
     elif [ "$tm_rc" -eq 0 ]; then problem '이용약관에 임시 표시가 남아 있습니다: /terms/'
     fi
-    # 본문 블록은 extract_doc_body(10번 앞)로 뽑는다. 시작이나 끝을 찾지 못하면 1로 끝난다.
+    # 본문 블록은 extract_doc_body(7번 앞 함수 구획)로 뽑는다. 시작이나 끝을 찾지 못하면 1로 끝난다.
     tm_body=$(extract_doc_body "$tm"); tm_rc=$?
     if [ "$tm_rc" -gt 1 ]; then problem "점검 11번 awk가 실패했습니다 (종료 코드 ${tm_rc})"
     elif [ "$tm_rc" -eq 1 ]; then problem '이용약관 본문(.rp-doc)의 시작이나 끝을 찾지 못해 위치약관 링크와 지원 이메일을 확인할 수 없습니다: /terms/'
