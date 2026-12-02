@@ -33,7 +33,7 @@ last_mapped_at: 2026-11-14
 ## Frameworks
 
 **Core:**
-- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(처리방침·이용약관·위치약관·삭제 안내 4종과 보관본, 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-11 기준)
+- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(처리방침·이용약관·위치약관·삭제 안내 4종과 보관본, 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-12 기준)
 - 직접 쓴 정적 CSS `_includes/css/legal.css` - 법적 페이지 4종과 보관본, 지원 페이지. 레이아웃 `<style>`에 include로 인라인한다 (외부 `.css` 파일 없음). 토큰은 `:root`의 `--rp-ink #2B2B2B`·`--rp-accent #7C580D`·`--rp-muted #4A463F`·`--rp-muted-2 #57534C`·`--rp-line #E4E0D6`. Tailwind Play CDN은 Phase 3에서 제거했다
 
 **Testing:**

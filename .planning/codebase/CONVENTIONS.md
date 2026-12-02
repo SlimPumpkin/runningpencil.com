@@ -89,7 +89,7 @@ last_mapped_at: 2026-11-14
 - 이용약관 앵커는 18개다: `#contents`·`#purpose`·`#definitions`·`#changes`·`#service`·`#account`·`#withdrawal`·`#courses`·`#user-duties`·`#reports`·`#map-data`·`#location`·`#privacy`·`#safety`·`#service-changes`·`#disclaimer`·`#governing-law`·`#history`. 게시한 뒤에는 바꾸지 않는다. 영문판(Phase 9)과 콘솔 체크리스트(Phase 10)도 이 이름을 쓴다 (Phase 8 D-07·D-63).
 - 위치약관 앵커는 16개다: `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`. 게시한 뒤에는 바꾸지 않는다 (Phase 8 D-07·D-62).
 - 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a href="#<id>"`로 두고 CSS를 바꾸지 않는다. 링크 글은 그 조항의 `h2` 글과 같고, 본문 안에서 다른 조항을 가리킬 때는 번호 대신 앵커 링크를 쓴다 (처리방침, Phase 7 D-20·D-23). 이용약관과 위치약관에도 같은 목차를 두고, 조항 제목은 「제N조 (제목)」 꼴로 쓴다 (Phase 8 D-07).
-- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작해 출력에 빈 줄이 생기지 않게 한다 (처리방침, Phase 7).
+- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작한다. 주석 글은 출력에 나오지 않지만 그 자리에 빈 줄이 하나 남는다. 화면에는 차이가 없으므로 이 빈 줄 때문에 원본을 고치지 않는다 (처리방침, Phase 7. 빈 줄은 quick 261202-eku에서 처리방침 `#officer`와 위치약관 `#operator`의 빌드로 확인).
 - 문서 끝 안내는 `<footer>`(위 1px `line` 선, 위 여백 16px, 14px, `muted-2`), 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`(14px, `muted-2`, 구분선 없음)로 쓴다. 둘 다 클래스가 없다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 쓴다 (D-04).
 - `strong`과 `a`는 클래스 없이 기본 모양을 받는다. `strong`은 600·`ink`, `a`는 600·`ink`에 2px `accent` 밑줄(offset 4px), hover 때 글자색 `accent` (D-05).

@@ -131,9 +131,9 @@ last_mapped_at: 2026-11-14
 - **`privacy-policy/index.html`:** `/privacy-policy/`. 개인정보처리방침(Phase 7 재작성, 앵커 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 개인정보처리방침 URL. 개정하면 이전 버전을 `/privacy-policy/<시행일>/`에 보관한다(`CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」).
 - **`privacy-policy/<시행일>/index.html`:** `/privacy-policy/<시행일>/`. 처리방침 보관본(`2026-11-30/`은 2026-11-30판, `2026-12-01/`은 2026-12-01 첫 번째 개정판). front matter `layout: legal`, `noindex: true`. 현행 처리방침 `#history`에서 링크하고 콘솔에는 등록하지 않는다.
 - **`terms/index.html`:** `/terms/`. 이용약관(Phase 8 재작성, 앵커 18개). front matter `layout: legal`, `noindex` 없음. 앱 스토어 심사용.
-- **`location-terms/index.html`:** `/location-terms/`. 위치기반서비스 이용약관(Phase 8에서 새로 만듦, 앵커 16개). front matter `layout: legal`, `noindex` 없음. 모든 페이지의 푸터와 이용약관 `#location`에서 링크하고 콘솔에는 등록하지 않는다.
+- **`location-terms/index.html`:** `/location-terms/`. 위치기반서비스 이용약관(Phase 8에서 새로 만듦, 앵커 16개). front matter `layout: legal`, `noindex` 없음. 모든 페이지의 푸터와 이용약관 `#location`에서 링크하고 콘솔에는 등록하지 않는다. 경로를 바꾸지 않고 리디렉션도 걸지 않는다(Ground Rule, quick 261202-eku).
 - **`data-deletion/index.html`:** `/data-deletion/`. 계정·데이터 삭제 안내(Google Play 계정 삭제 URL, Facebook Data Deletion Instructions URL `#facebook`). front matter `layout: legal`, `noindex` 없음.
-- **`support/index.html`:** `/support/`. 고객 지원(문의·공개 코스 신고·FAQ, 앵커 `#contact`·`#report`·`#faq`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 지원 URL.
+- **`support/index.html`:** `/support/`. 고객 지원(문의·공개 코스 신고·FAQ, 앵커 `#contact`·`#report`·`#faq`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 지원 URL. 경로를 바꾸지 않고 리디렉션도 걸지 않는다(Ground Rule, quick 261202-eku).
 - **`favicon/site.webmanifest`:** PWA 매니페스트 (theme `#F2B134`).
 
 ## Architectural Constraints

@@ -17,7 +17,7 @@
 모든 단계에 적용하는 규칙입니다. GSD 밖에서 연 세션과 다른 도구도 지킵니다.
 
 - `main` 푸시가 곧 배포입니다 (CI 없음). 모든 단계는 그대로 라이브에 올라가도 되는 상태로 끝냅니다.
-- 기존 URL `/privacy-policy/`, `/terms/`, `/data-deletion/`은 경로를 바꾸지 않고 리디렉션도 걸지 않습니다. 배포할 때마다 세 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다.
+- 법적 문서와 지원 페이지의 URL 다섯 개 `/privacy-policy/`, `/terms/`, `/data-deletion/`, `/location-terms/`, `/support/`는 경로를 바꾸지 않고 리디렉션도 걸지 않습니다. 배포할 때마다 다섯 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다.
 - 리팩터, 시각 변경, 내용 변경을 한 단계나 한 커밋에 섞지 않습니다.
 - 푸시 전에 로컬 Jekyll 3.10.0 빌드가 성공하는지 확인합니다.
 - 사용자가 줄 사실값(사업자 정보, 지원 이메일, 보호책임자)은 추측해서 채우지 않습니다. 값이 없으면 행·문단을 숨깁니다 (render-if-present). 단, 빠지면 안 되는 조항이 있는 페이지는 값이 올 때까지 커밋을 보류합니다 (예: 처리방침의 보호책임자, 위치기반서비스 이용약관의 사업자 상호·주소·연락처).
@@ -72,7 +72,7 @@
 - Bundler (로컬 빌드 전용 Ruby gem). `package.json`은 없다
 - Lockfile: `Gemfile.lock` (커밋함, `CHECKSUMS` 포함). 운영(GitHub Pages)은 이 lock을 쓰지 않고 자체 github-pages gem 세트로 빌드한다
 ## Frameworks
-- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(처리방침·이용약관·위치약관·삭제 안내 4종과 보관본, 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-11 기준)
+- 없음 - 랜딩(`index.html`)과 법적 레이아웃을 쓰는 페이지(처리방침·이용약관·위치약관·삭제 안내 4종과 보관본, 지원 페이지) 모두 프레임워크 없이 직접 쓴 CSS다 (2026-12 기준)
 - 직접 쓴 정적 CSS `_includes/css/legal.css` - 법적 페이지 4종과 보관본, 지원 페이지. 레이아웃 `<style>`에 include로 인라인한다 (외부 `.css` 파일 없음). 토큰은 `:root`의 `--rp-ink #2B2B2B`·`--rp-accent #7C580D`·`--rp-muted #4A463F`·`--rp-muted-2 #57534C`·`--rp-line #E4E0D6`. Tailwind Play CDN은 Phase 3에서 제거했다
 - Not detected
 - Jekyll (GitHub Pages 내장, 운영 3.10.0, Liquid 4.0.4) - 배포할 때 `_layouts/legal.html`과 `_includes/`로 페이지를 조립한다. 로컬도 `Gemfile`로 같은 버전을 쓴다
@@ -185,7 +185,7 @@
 - 이용약관 앵커는 18개다: `#contents`·`#purpose`·`#definitions`·`#changes`·`#service`·`#account`·`#withdrawal`·`#courses`·`#user-duties`·`#reports`·`#map-data`·`#location`·`#privacy`·`#safety`·`#service-changes`·`#disclaimer`·`#governing-law`·`#history`. 게시한 뒤에는 바꾸지 않는다. 영문판(Phase 9)과 콘솔 체크리스트(Phase 10)도 이 이름을 쓴다 (Phase 8 D-07·D-63).
 - 위치약관 앵커는 16개다: `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`. 게시한 뒤에는 바꾸지 않는다 (Phase 8 D-07·D-62).
 - 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a href="#<id>"`로 두고 CSS를 바꾸지 않는다. 링크 글은 그 조항의 `h2` 글과 같고, 본문 안에서 다른 조항을 가리킬 때는 번호 대신 앵커 링크를 쓴다 (처리방침, Phase 7 D-20·D-23). 이용약관과 위치약관에도 같은 목차를 두고, 조항 제목은 「제N조 (제목)」 꼴로 쓴다 (Phase 8 D-07).
-- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작해 출력에 빈 줄이 생기지 않게 한다 (처리방침, Phase 7).
+- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%- if`로 시작한다. 주석 글은 출력에 나오지 않지만 그 자리에 빈 줄이 하나 남는다. 화면에는 차이가 없으므로 이 빈 줄 때문에 원본을 고치지 않는다 (처리방침, Phase 7. 빈 줄은 quick 261202-eku에서 처리방침 `#officer`와 위치약관 `#operator`의 빌드로 확인).
 - 문서 끝 안내는 `<footer>`(위 1px `line` 선, 위 여백 16px, 14px, `muted-2`), 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`(14px, `muted-2`, 구분선 없음)로 쓴다. 둘 다 클래스가 없다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 쓴다 (D-04).
 - `strong`과 `a`는 클래스 없이 기본 모양을 받는다. `strong`은 600·`ink`, `a`는 600·`ink`에 2px `accent` 밑줄(offset 4px), hover 때 글자색 `accent` (D-05).
@@ -420,9 +420,9 @@
 - **`privacy-policy/index.html`:** `/privacy-policy/`. 개인정보처리방침(Phase 7 재작성, 앵커 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 개인정보처리방침 URL. 개정하면 이전 버전을 `/privacy-policy/<시행일>/`에 보관한다(`CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」).
 - **`privacy-policy/<시행일>/index.html`:** `/privacy-policy/<시행일>/`. 처리방침 보관본(`2026-11-30/`은 2026-11-30판, `2026-12-01/`은 2026-12-01 첫 번째 개정판). front matter `layout: legal`, `noindex: true`. 현행 처리방침 `#history`에서 링크하고 콘솔에는 등록하지 않는다.
 - **`terms/index.html`:** `/terms/`. 이용약관(Phase 8 재작성, 앵커 18개). front matter `layout: legal`, `noindex` 없음. 앱 스토어 심사용.
-- **`location-terms/index.html`:** `/location-terms/`. 위치기반서비스 이용약관(Phase 8에서 새로 만듦, 앵커 16개). front matter `layout: legal`, `noindex` 없음. 모든 페이지의 푸터와 이용약관 `#location`에서 링크하고 콘솔에는 등록하지 않는다.
+- **`location-terms/index.html`:** `/location-terms/`. 위치기반서비스 이용약관(Phase 8에서 새로 만듦, 앵커 16개). front matter `layout: legal`, `noindex` 없음. 모든 페이지의 푸터와 이용약관 `#location`에서 링크하고 콘솔에는 등록하지 않는다. 경로를 바꾸지 않고 리디렉션도 걸지 않는다(Ground Rule, quick 261202-eku).
 - **`data-deletion/index.html`:** `/data-deletion/`. 계정·데이터 삭제 안내(Google Play 계정 삭제 URL, Facebook Data Deletion Instructions URL `#facebook`). front matter `layout: legal`, `noindex` 없음.
-- **`support/index.html`:** `/support/`. 고객 지원(문의·공개 코스 신고·FAQ, 앵커 `#contact`·`#report`·`#faq`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 지원 URL.
+- **`support/index.html`:** `/support/`. 고객 지원(문의·공개 코스 신고·FAQ, 앵커 `#contact`·`#report`·`#faq`). front matter `layout: legal`, `noindex` 없음. 앱·콘솔·스토어의 지원 URL. 경로를 바꾸지 않고 리디렉션도 걸지 않는다(Ground Rule, quick 261202-eku).
 - **`favicon/site.webmanifest`:** PWA 매니페스트 (theme `#F2B134`).
 ## Architectural Constraints
 

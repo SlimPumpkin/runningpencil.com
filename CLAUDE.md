@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 모든 단계에 적용하는 규칙입니다. GSD 밖에서 연 세션과 다른 도구도 지킵니다.
 
 - `main` 푸시가 곧 배포입니다 (CI 없음). 모든 단계는 그대로 라이브에 올라가도 되는 상태로 끝냅니다.
-- 기존 URL `/privacy-policy/`, `/terms/`, `/data-deletion/`은 경로를 바꾸지 않고 리디렉션도 걸지 않습니다. 배포할 때마다 세 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다.
+- 법적 문서와 지원 페이지의 URL 다섯 개 `/privacy-policy/`, `/terms/`, `/data-deletion/`, `/location-terms/`, `/support/`는 경로를 바꾸지 않고 리디렉션도 걸지 않습니다. 배포할 때마다 다섯 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다.
 - 리팩터, 시각 변경, 내용 변경을 한 단계나 한 커밋에 섞지 않습니다.
 - 푸시 전에 로컬 Jekyll 3.10.0 빌드가 성공하는지 확인합니다.
 - 사용자가 줄 사실값(사업자 정보, 지원 이메일, 보호책임자)은 추측해서 채우지 않습니다. 값이 없으면 행·문단을 숨깁니다 (render-if-present). 단, 빠지면 안 되는 조항이 있는 페이지는 값이 올 때까지 커밋을 보류합니다 (예: 처리방침의 보호책임자, 위치기반서비스 이용약관의 사업자 상호·주소·연락처).
@@ -53,9 +53,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `privacy-policy/index.html` | 개인정보처리방침 (Phase 7 재작성, 2026-12-01 첫 번째 개정과 두 번째 개정. `#history`에 이전 버전 링크와 최근 개정의 변경 전·후 비교 표. 앵커 `#contents`·`#purpose`·`#items`·`#providers`·`#children`·`#retention`·`#destruction`·`#third-party`·`#processors`·`#transfer`·`#location`·`#security`·`#auto-collection`·`#rights`·`#officer`·`#remedies`·`#history`(콘솔·영문판이 씀, 이름 고정). 보호책임자·위치정보관리책임자는 `representative`, 연락처는 `support_email`·`phone`. 검색 제외·임시 표시 없음) |
 | `privacy-policy/<시행일>/index.html` | 처리방침 보관본 두 개(`2026-11-30/`은 2026-11-30판, `2026-12-01/`은 2026-12-01 첫 번째 개정판). 맨 앞에 이전 버전 안내와 현행본 링크가 있고, 본문의 값은 글자로 고정(Liquid 없음), 푸터는 현재 값. 법적 레이아웃, 검색 제외(`noindex`, 계속 둠), 콘솔 등록 없음 |
 | `terms/index.html` | 서비스 이용약관 (Phase 8 재작성, 2026-12-01 제정·시행. 앵커 `#contents`·`#purpose`·`#definitions`·`#changes`·`#service`·`#account`·`#withdrawal`·`#courses`·`#user-duties`·`#reports`·`#map-data`·`#location`·`#privacy`·`#safety`·`#service-changes`·`#disclaimer`·`#governing-law`·`#history`(콘솔·영문판이 씀, 이름 고정). `#location`에서 위치약관으로 링크하고, `#reports`의 지원 이메일은 `support_email`. 검색 제외·임시 표시 없음) |
-| `location-terms/index.html` | 위치기반서비스 이용약관 (Phase 8에서 새로 만듦, 2026-12-01 제정·시행. 앵커 `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`(이름 고정). 사업자 정보 `#operator`는 `trade_name`·`address`·`support_email`·`phone`, 위치정보관리책임자 `#manager`는 `representative`, 연락처는 `support_email`·`phone`, 권리 행사 `#rights`의 지원 이메일은 `support_email`. 법적 레이아웃, 검색 제외·임시 표시 없음. 푸터와 이용약관에서 링크하고 콘솔 등록 없음) |
+| `location-terms/index.html` | 위치기반서비스 이용약관 (Phase 8에서 새로 만듦, 2026-12-01 제정·시행. 앵커 `#contents`·`#purpose`·`#changes`·`#service`·`#fees`·`#retention`·`#records`·`#third-party`·`#rights`·`#children`·`#manager`·`#damages`·`#disclaimer`·`#disputes`·`#operator`·`#history`(이름 고정). 사업자 정보 `#operator`는 `trade_name`·`address`·`support_email`·`phone`, 위치정보관리책임자 `#manager`는 `representative`, 연락처는 `support_email`·`phone`, 권리 행사 `#rights`의 지원 이메일은 `support_email`. 경로 고정(리디렉션 금지). 법적 레이아웃, 검색 제외·임시 표시 없음. 푸터와 이용약관에서 링크하고 콘솔 등록 없음) |
 | `data-deletion/index.html` | 계정·데이터 삭제 안내 (앱 스토어 심사용. Google Play 계정 삭제 URL·Facebook Data Deletion Instructions URL. 앵커 `#request`·`#location`·`#google`·`#apple`·`#facebook`·`#kakao`·`#naver`·`#line`(콘솔·이후 문서가 씀, 이름 고정). 검색 제외·임시 표시 없음, Phase 6) |
-| `support/index.html` | 고객 지원 — 문의(지원 이메일·응답 안내), 공개 코스 신고, 자주 묻는 질문. 앵커 `#contact`·`#report`·`#faq`(앱·콘솔이 씀, 이름 고정). 법적 레이아웃, 검색 제외·임시 표시 없음 |
+| `support/index.html` | 고객 지원 — 문의(지원 이메일·응답 안내), 공개 코스 신고, 자주 묻는 질문. 앵커 `#contact`·`#report`·`#faq`(앱·콘솔이 씀, 이름 고정). 경로 고정(리디렉션 금지). 법적 레이아웃, 검색 제외·임시 표시 없음 |
 
 모든 페이지가 함께 쓰는 공통 블록 네 가지는 각각 한 파일에 한 벌씩 있습니다. 공통 블록을 바꿀 때는 그 파일 한 곳만 고칩니다.
 
@@ -74,7 +74,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 문서 맨 앞 소개 문단은 `section` 밖 최상위 `<p>` 하나로 둘 수 있습니다(삭제 안내, Phase 6). 조항은 그 뒤에 `section`으로 씁니다. 보관본에서는 예외로 소개 문단 앞에 「이전 버전」 안내 `<p>`를 최상위로 하나 더 둘 수 있습니다. `_includes/css/legal.css` 머리 주석에는 이 줄을 아직 넣지 않았고, 다음에 `legal.css` 출력을 바꾸는 단계에서 함께 더합니다 (주석이 법적 레이아웃을 쓰는 모든 페이지 출력에 인라인됩니다. 보관본 포함).
 - 조항마다 `<section>` 하나를 두고 첫 자식은 `<h2>`입니다. 간격은 CSS가 주므로 본문에 간격 클래스나 `style`을 쓰지 않습니다 (D-02).
 - 목차는 `section id="contents"` > `h2` 「목차」(번호 없음) > `ul` > `li` > `a`로 두고 CSS를 바꾸지 않습니다. 링크 글은 그 조항의 `h2` 글과 같습니다 (처리방침, Phase 7). 이용약관과 위치약관에도 같은 목차를 두고, 조항 제목은 「제N조 (제목)」 꼴로 씁니다 (Phase 8 D-07).
-- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%-`로 시작해 출력에 빈 줄이 생기지 않게 합니다 (처리방침, Phase 7).
+- 원본에 남길 설명 주석은 출력에 남지 않는 Liquid 주석(`{% comment %}…{% endcomment %}`)으로 0열에 두고, 바로 다음 줄을 `{%-`로 시작합니다. 주석 글은 출력에 나오지 않지만 그 자리에 빈 줄이 하나 남습니다. 화면에는 차이가 없으므로 이 빈 줄 때문에 원본을 고치지 않습니다 (처리방침, Phase 7).
 - 문서 끝 안내는 `<footer>`, 조항 안 보충 설명(예: 표 아래 「※ …」)은 `<aside>`로 씁니다 (D-03).
 - 본문에 쓸 수 있는 요소는 `section` `h2` `h3` `p` `ul` `ol` `li` `dl` `dt` `dd` `table` `thead` `tbody` `tr` `th` `td` `figure` `strong` `a` `aside` `footer`가 전부이고, 모두 클래스 없이 씁니다 (D-04).
 - 표는 모두 `<figure tabindex="0" aria-label="표 이름">`으로 감쌉니다. 표가 본문 폭보다 넓으면 figure 안에서만 가로로 스크롤합니다. `<table>`에 `display: block`을 주지 않습니다 (D-07).
@@ -103,7 +103,7 @@ scripts/check-site.sh                          # 푸시 전 점검. 커밋을 �
 ## Architecture / styling notes
 
 - **랜딩(`index.html`)의 스타일**은 `<head>`의 `<style>` 한 블록(맨 위에 include로 들어오는 「공통」 묶음 + 「랜딩 전용」)과 각 요소의 인라인 `style`에 있습니다. 반응형 수치는 `clamp(28px, 4vw, 56px)`처럼 `vw`로 쓰고, 좁은 화면(860px 이하) 규칙은 `<style>` 끝의 `@media (max-width: 860px)` 블록에 모여 있습니다. 새 스타일은 「랜딩 전용」에 추가합니다.
-- **법적 페이지 4종은 정적 CSS**로 그립니다 (2026-11 기준). CSS는 `_includes/css/legal.css` 한 곳에 있고, `_layouts/legal.html`의 `<style>` 안에서 「공통」 다음에 include로 인라인됩니다. 외부 `.css` 파일, 런타임 스크립트, 빌드 도구는 없습니다. Tailwind Play CDN은 Phase 3에서 제거했습니다. 법적 페이지에만 쓰는 새 스타일은 `_includes/css/legal.css`에 더합니다.
+- **법적 페이지 4종은 정적 CSS**로 그립니다 (2026-12 기준). CSS는 `_includes/css/legal.css` 한 곳에 있고, `_layouts/legal.html`의 `<style>` 안에서 「공통」 다음에 include로 인라인됩니다. 외부 `.css` 파일, 런타임 스크립트, 빌드 도구는 없습니다. Tailwind Play CDN은 Phase 3에서 제거했습니다. 법적 페이지에만 쓰는 새 스타일은 `_includes/css/legal.css`에 더합니다.
   - 토큰은 `:root`의 CSS 변수 다섯 개입니다 (법적 레이아웃을 쓰는 페이지 공통): `--rp-ink #2B2B2B` 글자·제목 · `--rp-accent #7C580D` 작은 제목·링크 밑줄 · `--rp-muted #4A463F`, `--rp-muted-2 #57534C` 보조 글자 · `--rp-line #E4E0D6` 카드 테두리·구분선. 이 색은 `var(--rp-…)`로만 씁니다.
   - Preflight 대체는 `html`(line-height 1.5, tab-size 4, `-webkit-tap-highlight-color: transparent`)과 `.rp-doc` 범위 규칙만 씁니다. 본문 요소(h2·p·ul·table 등) 규칙은 모두 `.rp-doc` 아래 선택자로 쓰고, 범위 없는 요소 선택자로 쓰지 않습니다 (헤더·푸터로 샙니다). 토큰과 초기화 규칙을 「공통」(`_includes/css/common.css`)에 넣지 않습니다 (랜딩 출력이 바뀝니다).
   - 카드 껍데기는 레이아웃이 그리는 `.rp-legal-*` 클래스(`.rp-legal-wrap`·`.rp-legal-card`·`.rp-legal-eyebrow`·`.rp-legal-title`·`.rp-legal-updated`)이고, 본문은 `<div class="rp-doc">` 안에 들어갑니다. `.rp-grid`(32px 모눈종이 바탕)도 `_includes/css/legal.css`에 있습니다.
