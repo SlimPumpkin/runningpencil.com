@@ -37,12 +37,15 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 **Structure:**
 ```
 검증 대상
-├── index.html                   # 랜딩: 스크롤 연동, 달려 보기, 반응형
-├── privacy-policy/index.html    # 법적 페이지 (정적 CSS)
+├── index.html                             # 랜딩: 스크롤 연동, 달려 보기, 실제 앱 화면, 반응형
+├── images/app/                            # 「실제 앱 화면」 캡처 WebP 6개 screen-{draw,run,badge}-{564,846}.webp
+├── privacy-policy/index.html              # 법적 페이지 (정적 CSS)
+├── privacy-policy/<시행일>/index.html     # 처리방침 보관본 2개 (2026-11-30/, 2026-12-01/), noindex
 ├── terms/index.html
 ├── location-terms/index.html
 ├── data-deletion/index.html
-└── favicon/ + site.webmanifest  # 아이콘 경로
+├── support/index.html                     # 고객 지원 (법적 레이아웃)
+└── favicon/ + site.webmanifest            # 아이콘 경로
 ```
 
 ## Test Structure
@@ -71,6 +74,11 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 8. **브라우저 콘솔**에 오류가 없는지, 파비콘·`site.webmanifest`가 404 없이 뜨는지.
 9. **`CLAUDE.md` 두 사본의 방침 구간 일치**
    - 루트 `CLAUDE.md`와 `.claude/CLAUDE.md`의 「이번 마일스톤 방침」 구간(「작업 규칙」 포함)이 같은지. 아래 diff 명령으로 확인. 방침 구간을 고친 단계는 이 확인을 통과해야 끝난다.
+10. **「실제 앱 화면」(`#screens`)**
+    - 앱 화면 캡처 WebP 6개(`images/app/screen-{draw,run,badge}-{564,846}.webp`)가 404 없이 뜨는지 (아래 「내부 링크 점검」 명령).
+    - 860px 초과에서 캡처 세 장이 한 줄로 서는지, 860px 이하에서 화면 끝까지 닿는 가로 띠가 되어 옆으로 밀리는지 (CSS `scroll-snap`, 스크립트 없음).
+    - 키보드로 띠(`.rp-shots`)에 Tab으로 들어가 화살표 키로 밀리는지. 860px 초과에서는 밀 것이 없어도 띠가 탭 멈춤 자리로 하나 남는다(의도한 동작).
+    - 구간 바로 아래에 지도 출처 「지도 © NAVER Corp.」가 있는지, 아래 출시 안내(`#get`)가 구간의 둥근 아래 모서리 밑으로 들어가는지.
 
 **Patterns:**
 - Setup: `bundle exec jekyll serve --livereload`로 미리보기 띄우기 → Chrome DevTools 기기 모드로 폭·높이 바꾸기.
@@ -105,7 +113,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 
 **Integration Tests:** 없음.
 
-**E2E Tests:** Not used. 도입한다면 위 점검 목록 1~6을 Playwright 같은 도구로 옮기는 것이 가장 효과가 크다 (특히 reduced-motion 에뮬레이션, 860px 뷰포트, 링크 크롤링). Jekyll 빌드 결과(`_site`)를 대상으로 돌릴 수 있다. 저장소에 `package.json`은 없으므로 도입 전에 확인을 받는다.
+**E2E Tests:** Not used. 도입한다면 위 점검 목록 1~6과 10을 Playwright 같은 도구로 옮기는 것이 가장 효과가 크다 (특히 reduced-motion 에뮬레이션, 860px 뷰포트, 링크 크롤링). Jekyll 빌드 결과(`_site`)를 대상으로 돌릴 수 있다. 저장소에 `package.json`은 없으므로 도입 전에 확인을 받는다.
 
 ## Common Patterns
 
@@ -140,14 +148,14 @@ git grep -lF '/* ── 공통' -- '*.html' '*.css'              # 「공통」 
 **이메일 주소 확인 (이메일 게이트 뒤 기준, Phase 5부터):**
 ```bash
 grep -rnE "@[a-z0-9.-]+\.(com|kr)" --include='*.html' . | grep -v -e prepare/ -e _site/ -e vendor/
-# 원본(템플릿)에서는 출력이 없어야 통과. 주소는 _data/company.yml의 support_email에서만 읽는다
+# 원본(템플릿)에서는 처리방침 보관본(`privacy-policy/20*/index.html`)의 줄만 나와야 통과. 보관본 본문은 게시할 때의 값을 글자로 두고, 템플릿은 주소를 _data/company.yml의 support_email에서만 읽는다
 bundle exec jekyll build && grep -rhoE "[A-Za-z0-9._%+-]+@[a-z0-9.-]+\.(com|kr)" --include='*.html' _site | sort -u
-# 빌드 출력에는 지원 주소 하나만 나와야 통과 (푸터 이메일 행과 /support/)
+# 빌드 출력에는 지원 주소 하나만 나와야 통과 (푸터 이메일 행, /support/, 법적 문서 본문)
 ```
 
 **내부 링크 점검 (`bundle exec jekyll serve` 실행 중):**
 ```bash
-for p in / /privacy-policy/ /terms/ /location-terms/ /data-deletion/ /support/ /favicon/favicon.svg /favicon/site.webmanifest; do
+for p in / /privacy-policy/ /privacy-policy/2026-11-30/ /privacy-policy/2026-12-01/ /terms/ /location-terms/ /data-deletion/ /support/ /images/app/screen-{draw,run,badge}-{564,846}.webp /favicon/favicon.svg /favicon/site.webmanifest; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4000$p)" "$p"
 done
 ```
