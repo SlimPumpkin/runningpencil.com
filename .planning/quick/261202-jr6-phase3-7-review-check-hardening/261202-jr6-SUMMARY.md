@@ -285,3 +285,15 @@ DONE fails=0
 
 - 파일: `scripts/check-site.sh`, `README.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `.planning/codebase/{STACK,CONVENTIONS,ARCHITECTURE,STRUCTURE,TESTING,CONCERNS}.md` 모두 있음.
 - 커밋: `04a5b2c`, `410f2a8`, `aee69f0` 모두 HEAD의 조상.
+
+## 오케스트레이터 확인 (실행 뒤, 2026-12-02)
+
+실행자의 하네스와 따로, 같은 사본 방법으로 변형 셋을 `/bin/bash` 3.2의 두 로캘에서 돌렸다. 이전 스크립트는 `2958c28`의 것, 새 스크립트는 `aee69f0`의 것이다. 메시지에는 키 이름과 줄 머리만 나왔고 가짜 값은 로그에 없었다.
+
+| 변형 | 이전 스크립트 | 새 스크립트 |
+|---|---|---|
+| 지원 페이지 `#contact`의 mailto를 글자로 바꿈 | 통과 | 1건 실패, 「지원 페이지 문의(#contact)에 연락처(mailto)가 없습니다」 |
+| `address` 값을 가짜 자리표시로 바꿈 | 통과 | 1건 실패, 「자리표시로 보이는 사실값이 있습니다 (_data/company.yml): address」 |
+| 처리방침 `#location`의 「위치정보관리책임자: 」 줄을 지움 | 1건 실패(본문 전체 기준 옛 메시지) | 1건 실패, 「처리방침 개인위치정보 조항(#location)에 「위치정보관리책임자: 」 줄이 없거나 값이 비어 있습니다」 |
+
+셋째 변형은 이전 스크립트도 실패하므로 RED/GREEN 증거가 아니다. 위 「증명하지 못한 갈래」의 `#location` 줄은 이것으로 실패 쪽 갈래가 도는 것까지 확인했다. 7·8·9번의 awk·grep 종료 코드 2 이상, 7·8번 조항의 시작·끝을 찾지 못하는 갈래, 12번 ruby 실패 갈래는 여전히 증명하지 않았다.
