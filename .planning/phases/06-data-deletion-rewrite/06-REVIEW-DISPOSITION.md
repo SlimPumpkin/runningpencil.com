@@ -13,13 +13,13 @@ findings:
     title: "점검 8번 mailto 검사는 `#request` 요청 경로(D-20)가 아니라 본문 아무 곳의 mailto로 통과함"
   - id: WR-03
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "콘솔·스토어에 등록하는 고정 앵커가 있는지 점검하지 않음"
   - id: WR-04
     severity: warning
     disposition: open
     title: "`support_email`이 비면 본문 참조가 어긋남 (「2~4번」·외톨이 ①·숨은 이메일을 가리키는 무조건 문장)"
-open: 4
+open: 3
 total: 4
 recorded: 2026-11-27T04:54:06.526Z
 ---
@@ -30,7 +30,7 @@ recorded: 2026-11-27T04:54:06.526Z
 |---------|----------|-------------|--------|
 | WR-01 | warning | open | - |
 | WR-02 | warning | open | - |
-| WR-03 | warning | open | - |
+| WR-03 | warning | fixed | 2b98f6521303 — 점검 13번이 삭제 안내의 고정 앵커 8개를 확인함(08-REVIEW WR-02와 함께) (quick 261202-eku) |
 | WR-04 | warning | open | - |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.

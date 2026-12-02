@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: planning
-stopped_at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 작업으로 다루기로 함. b5aaaaa 뒤의 커밋은 모두 로컬에만 있음
-last_updated: "2026-12-01T16:20:59.602Z"
+stopped_at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). b5aaaaa 뒤의 커밋은 모두 로컬에만 있음
+last_updated: "2026-12-02T02:16:28.519Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 08 complete, transitioned to Phase 08.1
-state_head: db0cdea82a16bc7b9976d94af51728e3e0668160
+state_head: 28ff95215a9b2f55875a63e4a0bdb85c52b78b8d
 progress:
   total_phases: 11
   completed_phases: 8
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 Phase: 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-12-02 — Phase 08 complete, transitioned to Phase 08.1
+Last activity: 2026-12-02 - Completed quick task 261202-eku: Phase 8 코드 리뷰 후속(점검 12·13·14번 추가, 겹치는 조건 삭제, 경로 고정 URL 다섯 개)
 
 Progress: [███████░░░] 73%
 
@@ -373,7 +373,7 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 - **새 이용약관 게시 알림 (끝남):** 새 이용약관은 2026-12-01 22:36 KST에 게시했습니다(`https://runningpencil.com/terms/`, 푸시 `b5aaaaa`, 시행일 2026년 12월 1일). 사용자가 이 사실을 앱에 전했고, 앱이 `15fdea9f`(2026-12-01 22:53 KST)에 기록했습니다. 다시 보내지 않습니다. 경로와 앵커 18개는 바꾸지 않습니다.
-- **코드 리뷰 11건 (`08-REVIEW-DISPOSITION.md`, 모두 open):** quick 작업으로 다룹니다. 시작할 때 무엇을 고칠지 사용자에게 묻습니다. 점검 보강은 WR-01·WR-02와 IN-01·IN-03·IN-06, 문서 수정은 WR-04와 IN-04·IN-05입니다. WR-03은 `_data` 값을 처음 바꾸기 전에 정하고, WR-05(겹치는 점검을 지울지)는 사용자가 정합니다. IN-02는 다음에 위치약관을 개정할 때 봅니다. Phase 5·6·7에도 open이 18건 있고(6·4·8건), WR-02와 WR-05는 이전 단계에도 같은 종류의 항목이 있어 함께 볼 수 있습니다.
+- **코드 리뷰 11건 (끝남, quick 261202-eku, 2026-12-02):** 사용자가 네 질문 모두 권고를 듣고 받아들였습니다. `08-REVIEW-DISPOSITION.md`의 open은 0건입니다(fixed 9, deferred 2). WR-03은 `_data` 값을 처음 바꾸기 전에 정하고, IN-02는 다음에 위치약관을 개정할 때 봅니다. 같은 작업에서 05 WR-03, 06 WR-03, 07 WR-03·IN-01도 닫았고, Phase 5·6·7에 남은 open은 14건입니다(5·3·6건). 점검 스크립트와 두 CLAUDE.md를 고쳤으므로 Phase 8 검증이 `stale`로 나올 수 있습니다. 세 커밋은 푸시하지 않았습니다.
 - **푸시:** `b5aaaaa` 뒤의 커밋은 모두 로컬에만 있습니다. 푸시하려면 공개될 글을 모두 읽고 SHA를 새로 승인받아야 합니다. Phase 8에서 넘긴 내용은 `08-07-SUMMARY.md`의 「Next Phase Readiness」에 있습니다.
 - **앱 세션의 답 (2026-12-01에 받음):** 위치약관은 2026-12-01에 게시했습니다. `https://runningpencil.com/location-terms/`가 열립니다(19:42 KST, HTTP 200). 푸시한 SHA는 `6d8a5a1`이고, 경로와 앵커는 바꾸지 않습니다. 사용자가 같은 날 앱 세션에 주소와 앱에 남은 일을 전했다고 답했습니다(약 19:57 KST. 글과 답은 `08-EVIDENCE.md`의 「앱 세션에 전할 내용」과 「08-04 앱 전달 확인」에 있습니다). 같은 날 저녁에 사용자가 앱의 답을 전했습니다. 앱도 19:56 KST에 이 주소가 리디렉션 없이 HTTP 200인 것을 확인했고, 그대로 쓰겠다고 했습니다. 앱 08-15의 시작 조건은 모두 맞지만 아직 시작하지 않았습니다. 앱 08-21의 시작 조건에는 새 이용약관 게시 알림과 라이브 `/terms/` 확인을 더했습니다(앱 `dd119224`). **카카오맵은 `route`를 유지합니다.** 사용자가 2026-12-01에 앱 세션에서 Android와 iPhone 모두 그대로 두기로 정했습니다(앱 `d468bd12`). 이 결과 때문에 위치약관 제7조와 처리방침을 고칠 필요는 없습니다. 위치약관 동의를 따로 저장할지, 확인자료의 열람·고지 사실을 어떻게 기록할지, 일시 중지 기능이 필요한지, 지운 코스의 문구를 고칠지는 아직 정하지 않았고, 정하면 앱이 알립니다. 앱이 동의 결과를 저장하기로 하면 데이터 목록을 다시 맞춥니다. 앱이 위치 관련 동작을 바꾼다고 하면 먼저 공지하고 위치약관을 개정해야 할 수 있습니다.
 - **확인자료의 취득경로 (2026-12-01 사용자 결정):** 달린 기록마다 Android인지 iOS인지 확인자료에 남깁니다. `purpose` 값은 그대로 두고 설명만 더합니다. 앱은 할 수 있고 부담이 작다고 답했습니다(2026-12-01). **아직 구현하지 않았고**, 사이트의 답장을 받은 뒤에 합니다. 앱의 계획은 이렇습니다. `runs/{runId}.osType`과 `location_use_records/{runId}.osType`에 `android` 또는 `ios`를 저장하고, 값이 없거나 다른 새 기록은 규칙이 거부합니다. `collectionMethod` 값은 `app_location_service_while_recording_run`으로 바꿉니다. 보유 기간과 삭제 방법은 바꾸지 않고, 이미 저장된 기록에는 소급하지 않습니다. 첫 스토어 빌드(앱 08-17) 전에 끝내는 것은 앱의 제안이고, 사이트도 이견이 없습니다. 늦어도 코드를 확정하기 전에는 끝냅니다(앱 08-20의 시작 조건). **`osType` 때문에 위치약관을 고치지는 않습니다(2026-12-01 사용자 결정).** 08.1에서 확정한 커밋을 확인해 데이터 목록과 처리방침에 넣고, 처리방침의 어느 행에 어떻게 적을지도 그때 정합니다. 앱이 구현한 커밋과 prod 배포를 알려 주기를 기다립니다(답장은 2026-12-01에 사용자에게 줌).
@@ -406,17 +406,17 @@ Phase 4 후속:
 - [Phase 04] `deferred-items.md`의 원본 맵 정리 2건이 open: CONCERNS.md 랜딩 크기·줄 수(「72KB, 586줄」), TESTING.md에 `images/app/`과 「실제 앱 화면」 구간 점검 항목 없음. 단계 전환 때 Acknowledged Gaps로 기록(04-VERIFICATION.md). 다음 원본 맵 갱신이나 `/gsd-map-codebase` 때 고침
 
 Phase 5 후속:
-- [Phase 05] 코드 리뷰 처분 6건 open (`05-REVIEW-DISPOSITION.md`): WR-01 check-site 7번 mailto 확인이 공유 푸터에도 걸림, WR-03·IN-01~04. WR-02(어두운 푸터의 포커스 테두리)는 fixed(`6d8a5a12c155`, 대비 2.08:1 → 7.49:1, 라이브). UI 감사: `/support/#report`로 바로 열면 지원 이메일이 화면 밖, 좁은 화면에서 「고객 지원」은 푸터에서만 닿음
+- [Phase 05] 코드 리뷰 처분 5건 open (`05-REVIEW-DISPOSITION.md`): WR-01 check-site 7번 mailto 확인이 공유 푸터에도 걸림, IN-01~04. WR-02(어두운 푸터의 포커스 테두리)는 fixed(`6d8a5a12c155`, 대비 2.08:1 → 7.49:1, 라이브). WR-03(7번의 겹치는 링크 조건)은 fixed(`1d0c2ad2d397`, quick 261202-eku). UI 감사: `/support/#report`로 바로 열면 지원 이메일이 화면 밖, 좁은 화면에서 「고객 지원」은 푸터에서만 닿음
 - [Phase 05] 운영자 Gmail의 지원 주소 수신 스팸 방지 필터(저장소 밖 운영 설정)가 지워지면 iCloud·Outlook에서 온 메일이 다시 스팸함으로 갈 수 있음. 필터 때문에 실제 스팸도 받은편지함에 들어옴
 - [Phase 05] 로컬 브랜치 `p5-support-hold`와 `refs/p5-scratch/c4-cand`는 단계 검증이 끝났으니 사용자가 지움 (원격에는 없음)
 - [Phase 06] 06-06이 넘긴 것(단계를 막지 않음. `06-06-SUMMARY.md` 「열린 항목」): 06-13은 끝났음(아래 줄). prod를 만들 때 볼 것 — `D33_C8=proposal`의 전제(Firestore PITR·예약 백업·`mail` 대기열 발송을 켜려면 먼저 남는 데이터 표에 행을 더함, PITR·예약 백업은 `#location` 「지체 없이 파기」 문장도 다시 정함), prod에서 메일을 `mail` 대기열로 보낼지는 미정. 사용자가 정할 것 — D-26과 앱 문서의 익명 자동 정리 어긋남, App Check 토큰·기기 안 설정·installation ID를 Phase 7 처리방침에서 다룰지(06-13이 목록에 Phase 7 인계를 적는 것은 Firebase Authentication 로그 IP 하나). 앱 문서의 「stg·prod를 만들 때 자동 정리가 꺼져 있는지 보고 켜져 있으면 끈다」 문장은 데이터 목록에 없음. 앱 HEAD는 06-06 첫 실행 때 `a298289b50fa`(기준 뒤 26커밋, 삭제 관련 경로 변경 0, 파일 이름만 읽음)
 - [Phase 06] 06-13이 넘긴 것(단계를 막지 않음. `06-13-SUMMARY.md` 「사용자가 읽어 볼 것」): 06-07은 끝났음(아래 줄). 남는 데이터 표는 일곱 행이고, 더해진 두 행(Cloud Functions 로그 「최대 30일」, 지운 프로필 사진의 소프트 삭제 사본 「삭제 뒤 최대 7일」)은 prod 사실이 아니라 약속임(06-07 원고 승인 자료에 표와 함께 보였고 사용자가 approve로 답함). prod를 만들 때 볼 것은 데이터 목록 「prod 전제 (Phase 6 D-42)」의 번호 다섯과 D-33 ② 추가 전제 다섯. 계획이 글자로 주지 않아 실행자가 proposal 글자대로 쓴 문장 둘(`fcmTokens` 행, prod 추가 전제 글머리)은 사용자가 한 번 읽어 봄. 06-06이 연 항목 셋(prod의 `mail` 대기열 발송, App Check 토큰·기기 안 설정·installation ID의 Phase 7 처리, D-26과 앱 문서의 익명 자동 정리 어긋남)은 그대로 열려 있음. 문서 커밋(`a789cf9679ba` 등)은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
 - [Phase 06] 06-07이 넘긴 것(단계를 막지 않음. `06-07-SUMMARY.md` 「열린 항목」·「뒤 계획이 알아야 할 것」): `06-EVIDENCE.md`의 `DRAFT_APPROVED`·`DRAFT_BLOB`과 스크래치 ref `refs/p6-scratch/draft`는 그대로 있음. 원고 승인은 푸시 승인이 아님. Phase 7에서 다시 볼 것 셋(사용자 결정이 아니고 승인한 원고는 그대로) — 「공개하지 않은 코스(비공개·검수 대기 등)」의 「검수 대기」(목록 구간 G에 같은 낱말, D-39는 앞으로 생길 상태라고 적음), Google·Apple·Facebook 받는 항목의 회원번호(목록 구간 B 세 행에 없고 구간 A `linkedProviders` 행에는 있음. 고치려면 구간 B가 먼저이고 PRIV-10이 같은 표를 씀. 앱 코드는 이번에 확인하지 않음), 카카오·네이버 연결 해제 안내에 공식 도움말 링크가 없고 실제 메뉴 이름을 확인하지 못함. 승인한 원고의 모양으로 남은 것 — `#location` 「(2~4번)」은 지원 이메일 값이 없는 빌드에서만 번호가 어긋남, 낱말 「둘러보기」와 앱 화면 「게스트로 이용 중」이 다름, 375 폭에서 남는 데이터 표가 `figure` 안에서 가로로 밀림. 위치정보 조항은 법률 확인 전 초안으로 승인됨(D-36). 답이 나온 과정(오케스트레이터가 묻지 않은 권고를 덧붙였고 사용자가 그 뒤 approve로 답함)은 `06-EVIDENCE.md` 「06-07 승인」에 있음. 스크래치(저장소 옆 `-p6-scratch` 폴더)와 `refs/p6-scratch/draft`는 단계 검증 뒤 사용자가 지울 때까지 둠. 문서 커밋 `0255b12b7814` 등은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
-- [Phase 06] 단계 완료(UAT 6/6, 2026-11-27) 뒤에도 열린 것: 코드 리뷰 WR-01~04 open(`06-REVIEW-DISPOSITION.md`, 점검 8번 본문 추출 fail-open, mailto를 `#request` 안에서 보지 않음, 고정 앵커 점검 없음, `support_email` 빈 값일 때 「2~4번」 참조). 앱 HEAD가 2026-11-27에 `a7aa8ef9`까지 나아갔지만 삭제 관련 경로의 `92e986c3..HEAD` 차이는 0. 앱 저장소 문서 `docs/operator-delete-tool.md`의 `records` 「사이트 이름」 칸이 옛 이름 「위치 기록만」이고 라이브는 「뱃지와 기록 모두 삭제」(앱 저장소 일). 스크래치 폴더(`-p6-scratch`)와 `refs/p6-scratch/*`는 사용자가 지움(원격에는 없음)
+- [Phase 06] 단계 완료(UAT 6/6, 2026-11-27) 뒤에도 열린 것: 코드 리뷰 WR-01·02·04 open(`06-REVIEW-DISPOSITION.md`, 점검 8번 본문 추출 fail-open, mailto를 `#request` 안에서 보지 않음, `support_email` 빈 값일 때 「2~4번」 참조). WR-03(고정 앵커 점검 없음)은 fixed(`2b98f6521303`, quick 261202-eku). 앱 HEAD가 2026-11-27에 `a7aa8ef9`까지 나아갔지만 삭제 관련 경로의 `92e986c3..HEAD` 차이는 0. 앱 저장소 문서 `docs/operator-delete-tool.md`의 `records` 「사이트 이름」 칸이 옛 이름 「위치 기록만」이고 라이브는 「뱃지와 기록 모두 삭제」(앱 저장소 일). 스크래치 폴더(`-p6-scratch`)와 `refs/p6-scratch/*`는 사용자가 지움(원격에는 없음)
 - [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
 
 Phase 7 후속:
-- [Phase 07] 코드 리뷰 처분 8건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02~05, IN-01~03. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8)
+- [Phase 07] 코드 리뷰 처분 6건 open (`07-REVIEW-DISPOSITION.md`): WR-01 check-site 9번 awk 종료 줄 못 찾음이 실패로 잡히지 않음, WR-02·04·05, IN-02·03. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8). WR-03(고정 앵커 17개)과 IN-01(Liquid 주석 빈 줄 설명)은 fixed (`2b98f6521303`·`28ff95215a9b`, quick 261202-eku)
 - [Phase 07] 기록 커밋은 `b5aaaaa`까지 2026-12-01에 푸시함(quick 261201-i2q, 08-03, 08-06). 그 뒤의 커밋은 로컬에만 있고, 푸시하려면 SHA를 새로 승인받아야 함
 - [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
@@ -431,7 +431,7 @@ Phase 8 후속:
 - [Phase 08] 공개 코스에 만든 사람의 이름이나 사진을 보이게 하려면 먼저 이용약관을 개정해야 함
 - [Phase 08] Apple 「이메일 가리기」 주소로 보내는 메일은 Phase 10의 설정을 마칠 때까지 닿지 않을 수 있음 → Phase 10
 - [Phase 08] Phase 7 `deferred-items.md`의 항목은 08-07 계획대로 `status: done`임. GSD의 미룬 일 점검은 `status: resolved`만 끝난 것으로 보므로 열린 일로 나올 수 있음
-- [Phase 08] 코드 리뷰 처분 11건 open (`08-REVIEW-DISPOSITION.md`, Critical 0): WR-01 점검 10·11번이 로캘에 따라 전각 공백 같은 값을 통과시킴, WR-02 고정 앵커 34개를 점검하지 않음, WR-03 `_data` 값을 바꿀 때의 절차가 없음(값을 바꾸기 전에 정함), WR-04 `/location-terms/` 경로가 작업 규칙에 없음, WR-05 10번의 링크 점검이 3번과 겹침(뺄지는 사용자가 정함), IN-01~06. 지금 게시된 페이지의 결함은 아님. 단계를 먼저 완료하고 quick 작업으로 다루기로 함(사용자, 2026-12-02. 위 「Pending Todos」)
+- [Phase 08] 코드 리뷰 처분 open 0건 (`08-REVIEW-DISPOSITION.md`, quick 261202-eku, 2026-12-02): fixed 9건(점검 12·13·14번 추가, 10·11번 확장, 7·10번의 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 두 곳), deferred 2건(WR-03은 `_data` 값을 처음 바꾸기 전, IN-02는 위치약관 다음 개정 때). 사이트 출력은 바뀌지 않음
 - [Phase 08] UI 감사 16/24, BLOCKER 없음 (`08-UI-REVIEW.md`). 제안 9건은 아직 고치지 않음. `h3` 위 간격과 앵커 위 여백처럼 여러 페이지의 출력이 바뀌는 제안은 시각 변경으로 따로 정하고, 약관 파일을 바꾸는 제안은 다음 개정 때 봄
 - [Phase 08] 원본 맵 `CONCERNS.md`에 약관의 예전 임시 표시와 `noindex`, 페이지 수가 남아 있음(08-07 계획의 파일이 아님. 08-VERIFICATION의 경고). GSD의 원본 맵 변화 점검도 갱신(`/gsd-map-codebase`)을 권함(진행을 막지 않음). 다음 원본 맵 갱신 때 고침
 
@@ -447,6 +447,7 @@ Phase 8 후속:
 | 261201-nr9 | 기록 중 안내 결정을 08-02 전에 데이터 목록, 08-CONTEXT, 08-02-PLAN, ROADMAP §08.1에 반영하고 확인자료 답의 순서를 바로잡음 (푸시 안 함) | 2026-12-01 | b735761 | 계획 점검 통과 (verifier 미실행) | [261201-nr9-08-02-08-context-08-02-plan-roadmap-08-1](./quick/261201-nr9-08-02-08-context-08-02-plan-roadmap-08-1/) |
 | 7 | 확인자료 취득경로 결정(달린 기록마다 Android/iOS, purpose 값 유지)을 STATE, ROADMAP §08.1, 08-CONTEXT에 반영 (푸시 안 함) | 2026-12-01 | ffcce67 | — | — |
 | 8 | 앱의 답과 위치약관 결정(osType 때문에 고치지 않음)을 STATE와 ROADMAP §08.1에 반영 (푸시 안 함) | 2026-12-01 | 2955c63 | — | — |
+| 261202-eku | Phase 8 코드 리뷰 후속: 점검 12·13·14번 추가(사실값 글자·고정 앵커 62개·보관본 noindex), 10·11번 확장, 7·10번 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 수정. 05·06·07 처분 4건도 닫음 (푸시 안 함) | 2026-12-02 | 28ff952 | check-site 두 로캘 통과·출력 동일 (verifier 미실행) | [261202-eku-phase8-review-checks-rules](./quick/261202-eku-phase8-review-checks-rules/) |
 
 ### Roadmap Evolution
 
@@ -463,5 +464,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-01T16:22:24.000Z
-Stopped at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 작업으로 다루기로 함. b5aaaaa 뒤의 커밋은 모두 로컬에만 있음
+Stopped at: Phase 8 완료(2026-12-02, UAT 4/4). 다음 단계는 Phase 08.1이고 앱의 확정 커밋을 기다림. 코드 리뷰 11건은 quick 261202-eku로 처리함(open 0). b5aaaaa 뒤의 커밋은 모두 로컬에만 있음
 Resume file: None

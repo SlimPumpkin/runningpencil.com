@@ -13,7 +13,7 @@ findings:
     title: "어두운 푸터에서 포커스 테두리 대비가 약 2.1:1로, 새 이메일 링크와 「고객 지원」 링크에도 그대로 적용된다"
   - id: WR-03
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "Already-defended-elsewhere — 7번 점검의 「링크는 있는데 페이지가 없음」 분기는 3번 점검이 이미 잡는다"
   - id: IN-01
     severity: info
@@ -31,7 +31,7 @@ findings:
     severity: info
     disposition: open
     title: "`_data/company.yml`의 값 규칙(공백만 금지, 자리표시 금지)이 주석으로만 있고 점검이 없다"
-open: 6
+open: 5
 total: 7
 recorded: 2026-11-19T19:34:29.518Z
 ---
@@ -42,7 +42,7 @@ recorded: 2026-11-19T19:34:29.518Z
 |---------|----------|-------------|--------|
 | WR-01 | warning | open | - |
 | WR-02 | warning | fixed | 6d8a5a12c155 — Phase 8 D-61대로 푸터 링크의 포커스 테두리 색을 `#F2B134`로 바꿈(`.rp-foot a:focus-visible`). 푸터 바탕과의 대비가 2.08:1에서 7.49:1이 됨. 08-03 시각 커밋이고 2026-12-01(KST)에 게시함 |
-| WR-03 | warning | open | - |
+| WR-03 | warning | fixed | 1d0c2ad2d397 — 사용자 결정(2026-12-02, 08-REVIEW WR-05와 함께)으로 7번의 「지원 페이지 없이 /support/ 링크」 조건을 지움. 같은 경우를 3번이 먼저 잡음 (quick 261202-eku) |
 | IN-01 | info | open | - |
 | IN-02 | info | open | - |
 | IN-03 | info | open | - |
