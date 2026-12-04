@@ -5,6 +5,7 @@
 #   inv-facts [sha]: 08.1-02 새 처리 반영 커밋(sha가 없으면 EVIDENCE의 INV_FACTS_SHA). 파일·제목·trailer, INV_LINES_SHA가 조상, 인용 풀이·범위·빈 줄, 꼭 있을 낱말, 없어야 할 표기
 #   pp draft|commit [sha]: 08.1-03 처리방침 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 PP_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 pp_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
 #   dd draft|commit [sha]: 08.1-04 삭제 안내 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 DD_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 dd_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
+#   ops [sha]: 08.1-04 운영 문서 커밋(sha가 없으면 EVIDENCE의 OPS_SHA). 일곱 파일·제목·trailer·DD_SHA가 조상, TESTING·CONCERNS의 낡은 수 표기, URL 대장 새 행, 절차서 작업 13·14, N3, 리뷰 처분 네 항목
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -368,6 +369,52 @@ ddmode() { # ddmode <draft|commit> [sha]
     for f in "$PP" "$AR2"; do if [ -f "$W/db-t/$f" ] && [ -f "$W/db-p/$f" ]; then same "새 출력이 PP_SHA 빌드와 다르다: ${f}" "$W/db-p/$f" "$W/db-t/$f"; else bad "출력이 없다: ${f}"; fi; done
     if [ "$M" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$S" || bad 'check-site 실패'; fi
     dd_body "$W/db-tsrc" "$W/db-t" "$W/db-o" "$E"; }
+# ── 08.1-04 ── 운영 문서 커밋(절차서·결정 목록·URL 대장·보조 원본 맵·리뷰 처분). 임시 파일 이름은 op-로 시작한다. 파일은 커밋에서 꺼내 본다
+OPSF=(dec:.planning/baseline/DECISIONS.md url:.planning/baseline/URLS.md ut:.planning/baseline/USER-TASKS.md con:.planning/codebase/CONCERNS.md tst:.planning/codebase/TESTING.md
+    d06:.planning/phases/06-data-deletion-rewrite/06-REVIEW-DISPOSITION.md d07:.planning/phases/07-privacy-policy-rewrite/07-REVIEW-DISPOSITION.md)
+STALE='보관본 ?(두|2) ?개|\) 둘이다|(여덟|일곱|8|7) ?페이지|페이지는? ?(여덟|일곱|8|7) ?개'   # 08.1 공통 규칙 13
+# need <파일> <설명> <글자…>: 글자마다 한 줄 이상 있어야 한다 / none <파일> <설명> <글자…>: 0줄이어야 한다
+need() { nf=$1; nl=$2; shift 2; for x in "$@"; do count -F -- "$x" "$nf"; [ "$N" -ge 1 ] || bad "${nl}에 「${x}」가 없다"; done; }
+none() { nf=$1; nl=$2; shift 2; for x in "$@"; do count -F -- "$x" "$nf"; eq "${nl}에 「${x}」가 ${N}줄 있다" "$N" 0; done; }
+# opsec <파일> <머리 글> <출력>: 「## 머리 글」로 시작하는 절 하나(다음 「## 」 앞까지)를 꺼낸다
+opsec() { aw "$3" "절이 없다: $2" -v h="## $2" 'f&&/^## /{exit} index($0,h)==1{f=1} f{print} END{if(!f)exit 3}' "$1"; }
+# opdisp <처분 파일> <설명> <id> <기대 처분>: 머리의 disposition 줄
+opdisp() { v=$(awk -v id="  - id: $3" '$0==id{f=1;next} f&&/^    disposition: /{print $2;exit} f&&/^  - id: /{exit}' "$1") || die "awk: $2 $3"; eq "${2} 머리의 ${3} 처분이 ${v:-없음}이다 (기대 ${4})" "$v" "$4"; }
+# opopen <처분 파일> <설명>: 머리의 open 값이 disposition: open 줄 수와 같다
+opopen() { count -xF '    disposition: open' "$1"; v=$(sed -n 's/^open: //p' "$1"); eq "${2} 머리의 open ${v:-없음}이 open 처분 ${N}개와 다르다" "$v" "$N"; }
+opsmode() { # opsmode <sha>: 운영 문서 커밋 S
+    S=$1; D=$(ev DD_SHA); RF=$(ev REFACTOR_SHA); PS=$(ev PP_SHA)
+    for x in "DD_SHA:$D" "REFACTOR_SHA:$RF" "PP_SHA:$PS"; do v=${x#*:}
+        { [ "${#v}" = 40 ] && git cat-file -e "${v}^{commit}" 2> /dev/null; } || { bad "EVIDENCE의 ${x%%:*}가 커밋의 전체 해시가 아니다"; return; }; done
+    want=$(for x in "${OPSF[@]}"; do printf '%s\n' "${x#*:}"; done | LC_ALL=C sort | paste -s -d ' ' -)
+    eq "운영 문서 커밋의 파일 목록이 일곱 파일이 아니다: $(files "$S")" "$(files "$S")" "$want"
+    case "$(git log -1 --format=%s "$S")" in docs:*) ;; *) bad '운영 문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$S"
+    git merge-base --is-ancestor "$D" "$S" 2> /dev/null || bad 'EVIDENCE의 DD_SHA가 운영 문서 커밋의 조상이 아니다'
+    for x in "${OPSF[@]}"; do git show "${S}:${x#*:}" > "$W/op-${x%%:*}" 2> /dev/null || { bad "커밋에 파일이 없다: ${x#*:}"; return; }; done
+    # 낡은 수 표기(TESTING·CONCERNS)
+    for x in tst:TESTING con:CONCERNS; do count -E -- "$STALE" "$W/op-${x%%:*}"; eq "${x#*:}에 낡은 수 표기가 ${N}줄 있다" "$N" 0; done
+    # URL 대장의 새 보관본 행
+    grep -F '| `https://runningpencil.com/privacy-policy/2026-12-01-2/` | ko |' "$W/op-url" > "$W/op-urow"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count '' "$W/op-urow"; eq "URL 대장의 2026-12-01-2 보관본 행이 ${N}줄이다 (기대 1)" "$N" 1
+    [ "$N" = 1 ] && need "$W/op-urow" 'URL 대장의 새 보관본 행' '세 번째 개정' '리디렉션 금지' 'noindex' '콘솔 등록 없음' '#history'
+    # 절차서 작업 13·14
+    if opsec "$W/op-ut" '작업 13 — ' "$W/op-t13"; then
+        need "$W/op-t13" '절차서 작업 13' '1bfa4795' '매월 정리' '처리를 마친 날' 'records --apply' '<prod 프로젝트 ID>' '휴지통'
+        none "$W/op-t13" '절차서 작업 13' '92e986c3' '기기의 앱에 남아 있던 기록이 다시 올라올 수 있어'; fi
+    if opsec "$W/op-ut" '작업 14 — ' "$W/op-t14"; then need "$W/op-t14" '절차서 작업 14' '처리를 마친 날' '매월 정리'; fi
+    # 결정 목록 N3
+    grep '^| N3 |' "$W/op-dec" > "$W/op-n3"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count '' "$W/op-n3"; eq "결정 목록 N3 행이 ${N}줄이다 (기대 1)" "$N" 1
+    [ "$N" = 1 ] && need "$W/op-n3" '결정 목록 N3 행' '결정 바뀜' '08.1 D-07' 'Phase 6 D-26'
+    # 리뷰 처분: 07 IN-02(PP_SHA)·IN-03(REFACTOR_SHA)은 fixed, 07·06 WR-04는 REFACTOR_SHA와 고친 것·남은 것이 든 deferred
+    r=${RF:0:12}; p=${PS:0:12}
+    for x in "d07:IN-02:info:fixed:${p}" "d07:IN-03:info:fixed:${r}" "d07:WR-04:warning:deferred:${r}" "d06:WR-04:warning:deferred:${r}"; do
+        IFS=: read -r f id sv dp src <<< "$x"; opdisp "$W/op-${f}" "$f" "$id" "$dp"
+        count -E "^\| ${id} \| ${sv} \| ${dp} \| ${src} — " "$W/op-${f}"; eq "${f} 표의 ${id} 행이 ${dp}·Source ${src}가 아니다 (${N}줄)" "$N" 1
+        if [ "$dp" = deferred ]; then count -E "^\| ${id} \| .*고친 것: .*남은 것: " "$W/op-${f}"; eq "${f} 표의 ${id} Source에 고친 것과 남은 것이 함께 없다" "$N" 1; fi
+    done
+    opopen "$W/op-d07" d07; opopen "$W/op-d06" d06
+    printf 'OK 운영 문서 커밋 %s의 일곱 파일을 봤다\n' "${S:0:12}"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -383,7 +430,8 @@ case "$MODE" in
             commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev DD_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DD_SHA를 적는다' ;;
             *) printf '사용법: 08.1-verify.sh dd draft|commit [sha]\n' >&2; exit 2 ;;
         esac ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha]\n' >&2; exit 2 ;;
+    ops) [ -n "$SHA" ] || SHA=$(ev OPS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 OPS_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -394,6 +442,7 @@ case "$MODE" in
     inv-facts) invfacts "$SHA" ;;
     pp) ppmode "$PPM" "$SHA" ;;
     dd) ddmode "$DDM" "$SHA" ;;
+    ops) opsmode "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
