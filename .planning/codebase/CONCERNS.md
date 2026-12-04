@@ -11,13 +11,13 @@ last_mapped_at: 2026-11-14
 ## Tech Debt
 
 **공유 블록의 수동 복제 (해소됨):**
-- Issue: 해소됨. 공통 블록 네 가지(`<head>` 글꼴·파비콘 링크, 「공통」 CSS, 헤더, 푸터)가 `_includes/` 한 벌(`head-links.html`, `css/common.css`, `header.html`, `footer.html`)에서 나오고, 법적 레이아웃을 쓰는 일곱 페이지(법적 페이지 4종, 처리방침 보관본 2개, 지원 페이지)는 `_layouts/legal.html`로 그린다. 전환 전후 출력이 같다는 확인은 Phase 2 검증 기록(`.planning/phases/02-jekyll-shared-shell-refactor/02-EVIDENCE.md`)에 있다.
+- Issue: 해소됨. 공통 블록 네 가지(`<head>` 글꼴·파비콘 링크, 「공통」 CSS, 헤더, 푸터)가 `_includes/` 한 벌(`head-links.html`, `css/common.css`, `header.html`, `footer.html`)에서 나오고, 법적 레이아웃을 쓰는 모든 페이지(법적 페이지 4종, 처리방침 보관본 `privacy-policy/<시행일>/`, 지원 페이지)는 `_layouts/legal.html`로 그린다. 전환 전후 출력이 같다는 확인은 Phase 2 검증 기록(`.planning/phases/02-jekyll-shared-shell-refactor/02-EVIDENCE.md`)에 있다.
 - Files: `_includes/head-links.html`, `_includes/css/common.css`, `_includes/header.html`, `_includes/footer.html`, `_layouts/legal.html`
 - Impact: 공통 블록을 고칠 곳이 한 곳뿐이다. 페이지에 복사본이 다시 생기는지는 `TESTING.md`의 「공통 블록 한 벌 확인」 명령으로 본다.
 - Fix approach: 해결: Phase 2
 
 **법적 페이지의 Tailwind 런타임 의존 (해소됨):**
-- Issue: 해소됨. 법적 레이아웃을 쓰는 페이지(법적 페이지 4종, 처리방침 보관본 2개, 지원 페이지)는 정적 CSS(`_includes/css/legal.css`)로 그리고 외부 스크립트가 없다. 예전에는 Tailwind Play CDN(Phase 3에서 제거)을 브라우저에서 JIT 컴파일했다. 전환 전후 픽셀 0(두 엔진 × 세 폭)과 라이브 확인은 Phase 3 검증 기록(`.planning/phases/03-tailwind-cdn-removal/03-EVIDENCE.md`)에 있다.
+- Issue: 해소됨. 법적 레이아웃을 쓰는 페이지(법적 페이지 4종, 처리방침 보관본 `privacy-policy/<시행일>/`, 지원 페이지)는 정적 CSS(`_includes/css/legal.css`)로 그리고 외부 스크립트가 없다. 예전에는 Tailwind Play CDN(Phase 3에서 제거)을 브라우저에서 JIT 컴파일했다. 전환 전후 픽셀 0(두 엔진 × 세 폭)과 라이브 확인은 Phase 3 검증 기록(`.planning/phases/03-tailwind-cdn-removal/03-EVIDENCE.md`)에 있다.
 - Files: `_includes/css/legal.css` (토큰 `:root` `--rp-*`, Preflight 대체, `.rp-legal-*` 껍데기, `.rp-doc` 본문 규칙), `_layouts/legal.html:18`에서 include
 - Impact: 첫 렌더를 막는 스크립트와 CDN 장애 시 본문 스타일 상실 위험이 없어졌다. 출력 HTML에 Tailwind가 다시 들어오면 `scripts/check-site.sh` 5번 항목이 막는다.
 - Fix approach: 해결: Phase 3
@@ -33,7 +33,7 @@ last_mapped_at: 2026-11-14
 검증 가능한 기능 버그는 발견되지 않음. 관련 리스크:
 
 **법적 페이지 최종 업데이트 날짜 고정:**
-- Symptoms: "최종 업데이트" 날짜는 각 페이지 front matter `updated`에 손으로 적은 값이다. 법적 레이아웃을 쓰는 일곱 페이지 모두 같다.
+- Symptoms: "최종 업데이트" 날짜는 각 페이지 front matter `updated`에 손으로 적은 값이다. 법적 레이아웃을 쓰는 모든 페이지가 같다.
 - Files: 값은 각 페이지 front matter의 `updated` (`privacy-policy/index.html:6`, `terms/index.html:6`, `location-terms/index.html:6`, `data-deletion/index.html:7`, `support/index.html:7`, 보관본 `privacy-policy/2026-11-30/index.html:7`·`privacy-policy/2026-12-01/index.html:7`), 출력 줄은 `_layouts/legal.html:31`
 - Trigger: 처리방침·이용약관·위치약관을 개정하면서 `updated`와 변경 이력(`#history`) 첫 줄의 시행일을 함께 고치지 않거나, 삭제 안내·지원 페이지 본문을 고치고 날짜를 고치지 않을 때 (자동 갱신 장치 없음).
 - Workaround: 처리방침·이용약관·위치약관은 `CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」대로 시행일을 `updated`와 변경 이력 첫 줄에 같은 날짜로 적는다. 삭제 안내·지원 페이지는 본문을 고칠 때 손으로 고친다. 보관본의 `updated`는 게시할 때의 값으로 두고 고치지 않는다.
@@ -49,7 +49,7 @@ last_mapped_at: 2026-11-14
 **개인정보처리방침 필수 항목 누락 가능성 (해소됨):**
 - Risk: 해소됨. 처리방침은 Phase 7에서 다시 썼다. 개인정보 보호책임자(`#officer`)와 위치정보관리책임자(`#location`) 줄, 연락처(`support_email`·`phone`)가 본문에 있고, `scripts/check-site.sh` 9번 항목이 두 조항(`#officer`·`#location`)마다 책임자 줄과 이메일(mailto) 줄을 확인한다. 삭제 안내의 요청 경로(지원 이메일)는 Phase 6에서 넣었고 8번 항목이 요청 방법 조항(`#request`)에서 확인한다.
 - Files: `privacy-policy/index.html` (`#officer`, `#location`), `data-deletion/index.html` (`#request`), `scripts/check-site.sh` (8·9·14번 항목)
-- Current mitigation: 검색 제외(`noindex`)와 「임시 게시본」 표시는 재작성 커밋에서 지웠다(삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8). 위치약관과 지원 페이지에는 처음부터 없다. 처리방침 보관본 두 개는 `noindex`를 계속 두고 14번 항목이 확인한다.
+- Current mitigation: 검색 제외(`noindex`)와 「임시 게시본」 표시는 재작성 커밋에서 지웠다(삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8). 위치약관과 지원 페이지에는 처음부터 없다. 처리방침 보관본(`privacy-policy/<시행일>/`)은 `noindex`를 계속 두고 14번 항목이 확인한다.
 - Recommendations: 해결: Phase 6·7·8. 스토어 정식 공개 전 법률 검토는 할 일 「스토어 정식 공개 전에 정식 법률 검토 받기」(`.planning/todos/pending/2026-12-01-prelaunch-legal-review.md`)에서 한다.
 
 ## Performance Bottlenecks
@@ -91,7 +91,7 @@ last_mapped_at: 2026-11-14
 ## Scaling Limits
 
 **페이지 추가 비용:**
-- Current capacity: 8페이지 (랜딩, 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내), 처리방침 보관본 2개, 고객 지원). 랜딩을 뺀 일곱 페이지가 `layout: legal`을 쓴다.
+- Current capacity: 아홉 페이지 (랜딩, 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내), 처리방침 보관본 셋, 고객 지원). 랜딩을 뺀 모든 페이지가 `layout: legal`을 쓴다.
 - Limit: 공통 블록은 include 한 벌이라 페이지 수에 비례한 불일치 위험은 없어졌다. 새 페이지는 `scripts/check-site.sh` 맨 위 기대 제목 목록(`EXPECTED_TITLES`, 여섯 문서: 기존 URL 넷과 `/support/`, `/location-terms/`)에 자동으로 들어가지 않는다. 고정 앵커(13번)도 스크립트에 적은 문서별 목록만 보고, 보관본 검색 제외(14번)는 `privacy-policy/20*/`·`terms/20*/`·`location-terms/20*/` 경로만 본다.
 - Scaling path: Jekyll layout/include 도입은 해결: Phase 2. 새 법적·안내 페이지는 `layout: legal`과 front matter로 만든다.
 
@@ -120,7 +120,7 @@ last_mapped_at: 2026-11-14
 
 **전체:**
 - What's not tested: 랜딩 스크립트(스크롤 단계, 7초 달리기 데모 `index.html`의 `function startRun()`), 페이지 간 링크, HTML 유효성. 공통 블록은 include 한 벌이고(한 벌 확인은 `TESTING.md`의 `git grep` 명령), 빌드와 출력 내용 열네 가지는 `scripts/check-site.sh`가 본다(목록은 스크립트 머리 주석).
-- Files: `index.html`, 법적 레이아웃을 쓰는 일곱 페이지
+- Files: `index.html`, 법적 레이아웃을 쓰는 모든 페이지
 - Risk: 회귀가 배포 후에야 발견됨.
 - Priority: Medium
 

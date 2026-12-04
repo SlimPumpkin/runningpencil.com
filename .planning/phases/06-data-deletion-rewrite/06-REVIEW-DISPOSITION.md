@@ -17,9 +17,9 @@ findings:
     title: "콘솔·스토어에 등록하는 고정 앵커가 있는지 점검하지 않음"
   - id: WR-04
     severity: warning
-    disposition: open
+    disposition: deferred
     title: "`support_email`이 비면 본문 참조가 어긋남 (「2~4번」·외톨이 ①·숨은 이메일을 가리키는 무조건 문장)"
-open: 1
+open: 0
 total: 4
 recorded: 2026-11-27T04:54:06.526Z
 ---
@@ -31,7 +31,7 @@ recorded: 2026-11-27T04:54:06.526Z
 | WR-01 | warning | fixed | 410f2a86e092 — 점검 8번 본문 추출을 fail-closed인 `extract_doc_body`로 바꿈. 본문의 시작이나 끝을 찾지 못하면 실패로 셈 (quick 261202-jr6) |
 | WR-02 | warning | fixed | 410f2a86e092 — 점검 8번이 요청 방법 조항(#request)만 뽑아 mailto를 봄. 문의처 조항의 mailto로는 통과하지 않음 (quick 261202-jr6) |
 | WR-03 | warning | fixed | 2b98f6521303 — 점검 13번이 삭제 안내의 고정 앵커 8개를 확인함(08-REVIEW WR-02와 함께) (quick 261202-eku) |
-| WR-04 | warning | open | - |
+| WR-04 | warning | deferred | 071eac7eb40a — 고친 것: #location의 번호 범위를 값에 따라 바꿈. 남은 것: #request에 ① 제목만 남는 부분과 제공자 섹션 여섯의 지원 이메일 안내 문장은 D-12 범위 밖이라 그대로 두고, 다음에 삭제 안내를 고칠 때 본다 (Phase 08.1 D-12) |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
 Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.
