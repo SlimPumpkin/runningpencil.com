@@ -454,7 +454,7 @@ Plans:
   5. 개정 규칙대로 직전 현행본이 `/privacy-policy/<시행일>/`에 보관되고 변경 전·후 비교가 공개된다 (직전 현행본은 2026-12-01 두 번째 개정판이고 `/privacy-policy/2026-12-01-2/`에 보관. 이 단계보다 먼저 다시 개정하면 그 개정판)
   6. 처리방침에서 위치약관(`/location-terms/`)으로 링크된다 (Phase 8 D-08)
   7. 처리방침의 처리 목적에 기록 중 안내(내 위치, 진행률, 코스 이탈)가 있고 위치약관과 맞는다 (Phase 8 D-65의 기록 중 안내 덧붙임)
-**Plans**: 5/8 plans executed
+**Plans**: 6/8 plans executed
 
 Plans:
 **Wave 1**
@@ -473,7 +473,7 @@ Plans:
 - [x] 08.1-05-PLAN.md — 원본 맵·CLAUDE.md(tracer), 시행일과 푸시 전 점검, SHA 승인·푸시·라이브, 앱 알림
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 08.1-06-PLAN.md — 갭 닫기: 의견·문의 메일만 지우는 요청의 길을 데이터 목록과 절차서 작업 13에 먼저 적음(tracer, D-30)
+- [x] 08.1-06-PLAN.md — 갭 닫기: 의견·문의 메일만 지우는 요청의 길을 데이터 목록과 절차서 작업 13에 먼저 적음(tracer, D-30)
 
 **Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 08.1-07-PLAN.md — 갭 닫기: 처리방침 네 번째 개정 원고·보관본 `2026-12-04/`·비교 표와 삭제 안내 원고(tracer), 원고 승인, 내용 커밋 (D-28~D-34)
