@@ -3,6 +3,7 @@
 #   refactor [sha]: D-12 리팩터 커밋(sha가 없으면 EVIDENCE의 REFACTOR_SHA). 파일·제목·trailer, 부모와 출력 비교, 빈 값 사본 빌드 두 개
 #   inv-lines [sha]: 08.1-02 데이터 목록 재기준 커밋(sha가 없으면 EVIDENCE의 INV_LINES_SHA). 파일·제목·trailer, 머리 줄, 재기준 기록, 인용 풀이·범위·빈 줄, 옛 인용 대조(LIST)
 #   inv-facts [sha]: 08.1-02 새 처리 반영 커밋(sha가 없으면 EVIDENCE의 INV_FACTS_SHA). 파일·제목·trailer, INV_LINES_SHA가 조상, 인용 풀이·범위·빈 줄, 꼭 있을 낱말, 없어야 할 표기
+#   pp draft|commit [sha]: 08.1-03 처리방침 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 PP_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 pp_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -160,12 +161,143 @@ invfacts() {
     aw "$W/three" '「위치를 읽는 세 시점」 표가 없다' '/^### 위치를 읽는 세 시점$/{f=1;e=1;next} f&&/^#/{f=0} f&&/^\| /{n=split($0,c,"|"); for(i=2;i<n;i++){v=c[i]; gsub(/^ +| +$/,"",v); if(index(v,"저장하지 않음")==1 && length(v)==length("저장하지 않음"))k++}} END{if(!e)exit 3; print k+0}' "$W/inv" \
         && { read -r k < "$W/three"; eq "「위치를 읽는 세 시점」 표에 「저장하지 않음」뿐인 칸이 ${k}개 있다" "$k" 0; }
     printf 'OK 꼭 있을 낱말 %s개와 없어야 할 표기 %s개를 봤다\n' "${#INV_MUST[@]}" "${#INV_GONE[@]}"; }
+# ── 08.1-03 ── 처리방침 세 번째 개정 원고. 새 보관본은 원격 main(R) 빌드의 본문으로 만든다
+AR2=privacy-policy/2026-12-01-2/index.html
+# kr <YYYY-MM-DD>: 「YYYY년 M월 D일」(앞의 0 없음)
+kr() { printf '%s년 %d월 %d일' "${1:0:4}" "$((10#${1:5:2}))" "$((10#${1:8:2}))"; }
+# snap <대상 폴더>: 작업 트리에서 추적 파일과 무시하지 않은 새 파일만 복사한다(.git과 무시한 폴더는 복사하지 않는다)
+snap() { mkdir -p "$1"; git ls-files -z -c -o --exclude-standard > "$W/ls0" || die 'ls-files'
+    while IFS= read -r -d '' f; do [ -f "$f" ] && printf '%s\0' "$f"; done < "$W/ls0" > "$W/ls1"
+    tar -cf - --null -T "$W/ls1" | tar -xf - -C "$1" || die '작업 트리 복사'; }
+# ppcheck <T 처리방침 출력> <O 처리방침 출력> <KR 시행일>: 이력·비교 표·바꾸지 않을 조항·내용 낱말을 보고 FAIL·LIST·OK 줄을 쓴다
+ppcheck() { ruby -e '
+t, o, k = ARGV; out = []; fl = ->(m) { out << "FAIL #{m}" }; ls = ->(m) { out << "LIST #{m}" }
+ids = %w[contents purpose items providers children retention destruction third-party processors transfer location security auto-collection rights officer remedies history]
+keep = %w[contents children third-party auto-collection rights officer remedies]
+def rd(p) File.read(p, encoding: "UTF-8").lines.map(&:chomp) end
+def bodyl(a) i = a.index { |l| l.include?("<div class=\"rp-doc\">") } or abort("본문 시작이 없다"); j = a[(i + 1)..-1].index { |l| l == "                </div>" } or abort("본문 끝이 없다"); [i + 1, a[(i + 1)...(i + 1 + j)]] end
+def secs(b) h = {}; cur = nil; b.each_with_index { |l, i| if (m = l.match(/<section id="([^"]+)">/)) then cur = m[1]; h[cur] = [] end; h[cur] << [i, l] if cur; cur = nil if cur && l.include?("</section>") }; h end
+def rows(sec) r = []; cur = nil; sec.each { |_, s| x = s.strip; if x == "<tr>" then cur = [] elsif x == "</tr>" then r << cur if cur; cur = nil elsif cur && (m = x.match(/\A<td>(.*)<\/td>\z/)) then cur << m[1] end }; r.reject(&:empty?) end
+def lsd(a, b) # 두 줄 목록의 diff(normal): [[지운 줄 수, 더한 줄 수, 더한 줄의 b 안 번호(0부터)…]]
+  require "tempfile"; fa = Tempfile.new("a"); fb = Tempfile.new("b"); fa.write(a.join("\n") + "\n"); fb.write(b.join("\n") + "\n"); fa.close; fb.close
+  o = IO.popen(["diff", fa.path, fb.path], &:read).force_encoding("UTF-8"); abort("diff 실패") if $?.exitstatus > 1
+  d = 0; add = []; o.each_line { |l| if (m = l.match(/\A(\d+)(?:,(\d+))?([acd])(\d+)(?:,(\d+))?\n?\z/)) then d += (m[2] ? m[2].to_i - m[1].to_i + 1 : 1) if m[3] != "a"; (m[4].to_i..(m[5] || m[4]).to_i).each { |x| add << x - 1 } if m[3] != "d" end }; [d, add] end
+ta = rd(t); oa = rd(o); ts, tb = bodyl(ta); _, ob = bodyl(oa); tsec = secs(tb); osec = secs(ob)
+st = ->(h, x) { (h[x] || []).map { |_, s| s }.join("\n") }
+ids.each { |x| fl.("조항이 없다: ##{x}") unless tsec[x] && osec[x] }
+abort("조항이 없어 더 보지 않는다") unless ids.all? { |x| tsec[x] && osec[x] }
+keep.each { |x| fl.("바꾸지 않을 조항이 원격 main과 다르다: ##{x}") if st.(tsec, x) != st.(osec, x) }
+it = ->(b) { b.take_while { |s| !s.include?("<section id=") } }; fl.("소개 문단이 원격 main과 다르다") if it.(tb) != it.(ob)
+fl.("조항 제목(h2)이 원격 main과 다르다") if tb.grep(/<h2>/) != ob.grep(/<h2>/)
+pt = rows(tsec["providers"]); po = rows(osec["providers"])
+if pt.size != po.size then fl.("#providers 표의 행 수가 원격 main과 다르다 (#{pt.size}, 원격 #{po.size})")
+else pt.each_with_index { |r, i| fl.("#providers 표 #{i + 1}행의 「받는 항목」·「필수/선택」 칸이 원격 main과 다르다") if r[1, 2] != po[i][1, 2] } end
+tbs = tb.join("\n"); has = ->(x, w) { st.(tsec, x).include?(w) }
+fl.("본문에 위치약관 링크(href=\"/location-terms/)가 없다") unless tbs.include?("href=\"/location-terms/")
+%w[purpose location].each { |x| %w[진행률 이탈].each { |w| fl.("##{x}에 「#{w}」가 없다") unless has.(x, w) } }
+d03 = "만 14세 미만은 가입할 수 없어 법정대리인의 동의로 개인위치정보를 처리하는 경우가 없습니다. 회사는 보호의무자의 동의로 개인위치정보를 처리하는 서비스를 제공하지 않습니다."
+fl.("#location에 D-03 두 문장이 없다") unless has.("location", d03); fl.("#location에 「보호의무자의 권리」가 없다") unless has.("location", "보호의무자의 권리")
+%w[2개월 14개월 둘러보기 사용자\ 에이전트 경로\ 계산\ 서버 의견].each { |w| fl.("#retention에 「#{w}」가 없다") unless has.("retention", w) }
+fl.("#retention에 새 활동 때 기간을 다시 센다는 낱말(재설정·다시 셈·다시 셉)이 없다") unless %w[재설정 다시\ 셈 다시\ 셉].any? { |w| has.("retention", w) }
+fl.("#security에 「접속·오류 기록」이 없다") unless has.("security", "접속·오류 기록")
+ir = rows(tsec["items"]); ["위치 기록", "위치정보 수집·이용·제공사실 확인자료"].each { |c| r = ir.select { |x| x[0] == c }
+  fl.("#items 표에서 첫 칸이 「#{c}」인 행이 하나가 아니거나 「OS 종류」가 없다") unless r.size == 1 && r[0].join(" ").include?("OS 종류") }
+fl.("#items에 「의견」이 없다") unless has.("items", "의견"); fl.("본문에 「네이버㈜」가 없다") unless tbs.include?("네이버㈜")
+%w[processors transfer].each { |x| fl.("##{x}에 「Google Workspace」가 없다") unless has.(x, "Google Workspace") }
+%w[processors third-party].each { |x| fl.("##{x}에 「네이버㈜」가 있다") if has.(x, "네이버㈜") }
+# 이력
+h = tsec["history"].map { |_, s| s.strip }; ho = osec["history"].map { |_, s| s.strip }
+fl.("#history의 시행 문장이 「이 개인정보처리방침은 #{k}부터 시행합니다.」가 아니다") unless h.count("<p>이 개인정보처리방침은 #{k}부터 시행합니다.</p>") == 1
+uli = ->(a) { i = a.index("<ul>"); j = a.index("</ul>"); i && j && j > i ? a[(i + 1)...j] : [] }
+ol = uli.(ho); want = ["<li>#{k} 개정·시행</li>", "<li>2026년 12월 1일 두 번째 개정·시행(#{k} 개정 전까지 적용, <a href=\"/privacy-policy/2026-12-01-2/\">이전 버전 보기</a>)</li>"] + (ol[1, 2] || [])
+fl.("#history의 이력 네 줄이 정해진 글과 다르다") if ol.size != 3 || uli.(h) != want
+n = ta.count { |l| l.include?("이전 버전 보기") }; fl.("「이전 버전 보기」 #{n}줄 (기대 3)") if n != 3
+n = ta.count { |l| l.include?("전·후 비교</h3>") }; fl.("「전·후 비교</h3>」 #{n}줄 (기대 1)") if n != 1
+fl.("비교 표 제목(h3)이 「#{k} 개정 전·후 비교」가 아니다") unless h.count("<h3>#{k} 개정 전·후 비교</h3>") == 1
+fl.("비교 표 figure의 aria-label이 「#{k} 개정 전·후 비교」가 아니다") unless h.count("<figure tabindex=\"0\" aria-label=\"#{k} 개정 전·후 비교\">") == 1
+# 비교 표: 「항목」은 조항 링크로 시작, 「변경 전」은 원격 main 본문(#history 밖)의 한 줄 안 글이거나 「없음(새로 넣음)」, 「변경 후」는 새 본문(#history 밖)의 한 줄 안 글
+h2 = {}; ids.each { |x| tsec[x].each { |_, s| if (m = s.match(/<h2>(?:\d+\. )?(.*)<\/h2>/)) then h2[x] ||= m[1] end } }
+hi = tsec["history"].map(&:first); oi = osec["history"].map(&:first)
+tn = tb.each_with_index.reject { |_, i| hi.include?(i) }; on = ob.each_with_index.reject { |_, i| oi.include?(i) }.map(&:first)
+hk = h.index("<h3>#{k} 개정 전·후 비교</h3>"); cmp = hk ? rows(tsec["history"][hk..-1]) : []
+fl.("비교 표가 비었다") if cmp.empty?
+cmp.each_with_index { |r, i| q = "비교 표 #{i + 1}행"
+  if r.size != 3 then fl.("#{q}의 칸이 셋이 아니다"); next end
+  fl.("#{q}에 빈 칸이 있다") if r.any? { |c| c.strip.empty? }
+  m = r[0].match(/\A<a href="#([a-z-]+)">([^<]+)<\/a>: (.+)\z/)
+  fl.("#{q}의 「항목」이 17개 앵커 가운데 하나의 링크와 조항 이름으로 시작하지 않는다") unless m && ids.include?(m[1]) && h2[m[1]] == m[2]
+  fl.("#{q}의 「변경 전」이 「없음(새로 넣음)」도 아니고 원격 main 본문의 글도 아니다") unless r[1] == "없음(새로 넣음)" || on.any? { |s| s.include?(r[1]) }
+  fl.("#{q}의 「변경 후」가 새 본문의 글이 아니다") unless tn.any? { |s, _| s.include?(r[2]) }
+  fl.("#{q}의 「변경 전」과 「변경 후」가 같다") if r[1] == r[2] }
+# LIST: 「변경 후」가 덮지 않는 새 줄(글이 없는 구조 줄은 빼고), 「몇 주」·「90일」 줄, 조항별 바뀐 줄 수
+_, add = lsd(on, tn.map(&:first)); aft = cmp.map { |r| r[2] }.compact
+un = add.map { |x| tn[x] }.select { |s, _| tx = s.gsub(/<[^>]+>/, "").strip; !tx.empty? && aft.none? { |a| s.include?(a) } }.map { |_, i| ts + i + 1 }
+ls.("비교 표의 「변경 후」가 덮지 않는 새 줄 #{un.size}개: 출력 #{un.join(",")}행") unless un.empty?
+w = ta.each_with_index.select { |l, _| l.include?("몇 주") || l.include?("90일") }.map { |_, i| i + 1 }
+ls.("「몇 주」나 「90일」이 든 줄: 출력 #{w.join(",")}행") unless w.empty?
+ch = ids.map { |x| d, a = lsd(osec[x].map(&:last), tsec[x].map(&:last)); d + a.size > 0 ? "##{x} -#{d} +#{a.size}" : nil }.compact
+ls.("조항별 바뀐 줄: #{ch.join(", ")}") unless ch.empty?
+out << "OK 비교 표 #{cmp.size}행을 봤다"; puts out' "$1" "$2" "$3" > "$W/ppc" 2> "$W/ppc-err" || die "처리방침 점검 ruby: $(head -n 1 "$W/ppc-err")"
+    while IFS= read -r l; do case "$l" in FAIL\ *) bad "${l#FAIL }" ;; *) printf '%s\n' "$l" ;; esac; done < "$W/ppc"; }
+pp_body() { # pp_body <원본 폴더> <빌드 T> <빌드 O> <시행일 YYYY-MM-DD>: 새 출력 T를 원격 main 출력 O와 비교한다
+    ps=$1; pt=$2; po=$3; pk=$(kr "$4"); OLDAR=(privacy-policy/2026-12-01/index.html privacy-policy/2026-11-30/index.html)
+    for f in "$PP" "$AR2" "$DD" "${OLDAR[@]}"; do [ -f "$pt/$f" ] || { bad "출력이 없다: ${f}"; return; }; done; [ -f "$ps/$AR2" ] || { bad "보관본 원본이 없다: ${AR2}"; return; }
+    # 출력 차이는 처리방침, 새 보관본 폴더, 삭제 안내 안에만 있고, 처리방침과 새 보관본은 꼭 있다
+    LC_ALL=C diff -rq "$po" "$pt" > "$W/pdq"; rc=$?; [ "$rc" -le 1 ] || die "diff 종료 코드 ${rc}"
+    got=$(sed -e "s|^Files ${po}/||" -e 's| and .* differ$||' -e "s|^Only in ${pt}/\(.*\): |+\1/|" -e "s|^Only in ${po}/\(.*\): |-\1/|" -e "s|^Only in ${pt}: |+|" -e "s|^Only in ${po}: |-|" "$W/pdq" | LC_ALL=C sort | paste -s -d ' ' -)
+    n=0; for x in $got; do case "$x" in "$PP"|"$DD"|+privacy-policy/2026-12-01-2) ;; *) n=$((n + 1)) ;; esac; done
+    eq "출력 차이가 처리방침·새 보관본·삭제 안내 밖에 있다: ${got}" "$n" 0
+    case " $got " in *" $PP "*) ;; *) bad '처리방침 출력이 원격 main과 같다' ;; esac; case " $got " in *' +privacy-policy/2026-12-01-2 '*) ;; *) bad '새 보관본 폴더가 출력에 새로 생기지 않았다' ;; esac
+    # 새 보관본: 원본 = 정해진 front matter + 안내 줄 + O 본문, 출력 본문 = 안내 줄 + O 본문, 원본에 Liquid 없음
+    if body "$po/$PP" "$W/pb-ob" && body "$pt/$AR2" "$W/pb-ab"; then
+        { printf '%20s<p>이 문서는 2026년 12월 1일 두 번째 개정부터 %s 개정 전까지 적용된 이전 버전입니다. 지금 적용되는 내용은 <a href="/privacy-policy/">현행 개인정보처리방침</a>에서 볼 수 있습니다.</p>\n' '' "$pk"; cat "$W/pb-ob"; } > "$W/pb-x"
+        { printf '%s\n' --- 'layout: legal' 'title: "이전 개인정보처리방침(2026년 12월 1일 두 번째 개정)"' 'description: "2026년 12월 1일 두 번째 개정으로 시행한 러닝펜슬 개인정보처리방침의 이전 버전입니다."' \
+            'eyebrow: "PRIVACY POLICY"' 'heading: "개인정보처리방침"' 'updated: "2026년 12월 1일"' 'noindex: true' ---; cat "$W/pb-x"; } > "$W/pb-s"
+        same '보관본 원본이 정해진 front matter + 안내 줄 + 원격 main 본문과 다르다' "$W/pb-s" "$ps/$AR2"; same '보관본 출력 본문이 안내 줄 + 원격 main 본문과 다르다' "$W/pb-x" "$W/pb-ab"
+    fi
+    count -F -e '{%' -e '{{' "$ps/$AR2"; eq "보관본 원본에 Liquid가 있다 (${N}줄)" "$N" 0
+    for x in "0:$PP" "1:$AR2" "1:${OLDAR[0]}" "1:${OLDAR[1]}"; do count -F '<meta name="robots" content="noindex" />' "$pt/${x#*:}"; eq "검색 제외 ${N}줄 (기대 ${x%%:*}): ${x#*:}" "$N" "${x%%:*}"; done
+    count -F 'class="rp-legal-updated"' "$pt/$PP"; a=$N; count -F "class=\"rp-legal-updated\">최종 업데이트: ${pk}<" "$pt/$PP"; [ "$a" = 1 ] && [ "$N" = 1 ] || bad "처리방침 rp-legal-updated 줄에 ${pk}가 없다"
+    ppcheck "$pt/$PP" "$po/$PP" "$pk"
+    for x in GPS funnel_; do count -F -- "$x" "$pt/$PP"; eq "처리방침 출력에 「${x}」 ${N}줄" "$N" 0; done
+    for f in "$PP" "$AR2" "$DD"; do count '<figure' "$pt/$f"; n=$N; count -E '^ *<figure tabindex="0" aria-label="[^"]+">$' "$pt/$f"; eq "figure 속성: ${f} (${N}/${n})" "$N" "$n"; done
+    # 값을 모두 비운 빌드: 빈 값 분기(D-12)가 그대로이고, 「지원 이메일로」가 원격 main의 같은 빌드보다 많으면 LIST
+    variant "$ps" "$W/pb-tv" all; build "$W/pb-tv" "$W/pb-tvo"
+    lines '모든 값을 비운 빌드' "$W/pb-tvo/$PP" '1:방법을 함께 알려 드립니다.' '0:열람 청구의 접수와 처리는'
+    [ -d "$W/pb-osrc" ] || unpack "$R" "$W/pb-osrc"; variant "$W/pb-osrc" "$W/pb-ov" all; build "$W/pb-ov" "$W/pb-ovo"
+    count -F '지원 이메일로' "$W/pb-tvo/$PP"; a=$N; count -F '지원 이메일로' "$W/pb-ovo/$PP"
+    [ "$a" -le "$N" ] || printf 'LIST 값을 모두 비운 빌드의 「지원 이메일로」 %s줄 (원격 main %s줄, %s줄 많음)\n' "$a" "$N" "$((a - N))"
+    for f in "$PP" "$AR2"; do printf 'BLOB %s %s\n' "$(git hash-object "$ps/$f")" "$f"; done; }
+ppmode() { # ppmode <draft|commit> [sha]
+    M=$1; S=${2:-}; E=$(ev PP_EFF); A=$(ev ARCHIVE_SRC); L=$(ev INV_FACTS_SHA)
+    printf '%s\n' "$E" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad 'EVIDENCE의 PP_EFF가 날짜 꼴이 아니다'; return; }
+    { [ "${#A}" = 40 ] && git cat-file -e "${A}^{commit}" 2> /dev/null; } || { bad 'EVIDENCE의 ARCHIVE_SRC가 커밋의 전체 해시가 아니다'; return; }
+    unpack "$R" "$W/pb-osrc"; build "$W/pb-osrc" "$W/pb-o"
+    if [ "$A" != "$R" ]; then   # 보관본을 만든 커밋과 지금 원격 main의 처리방침 본문이 같아야 한다
+        unpack "$A" "$W/pb-asrc"; build "$W/pb-asrc" "$W/pb-a"
+        body "$W/pb-a/$PP" "$W/pb-a1" && body "$W/pb-o/$PP" "$W/pb-a2" && same 'ARCHIVE_SRC와 원격 main의 처리방침 본문이 다르다' "$W/pb-a1" "$W/pb-a2"; fi
+    if [ "$M" = draft ]; then snap "$W/pb-tsrc"; else
+        unpack "$S" "$W/pb-tsrc"
+        eq "내용 커밋의 파일 목록이 새 보관본과 처리방침이 아니다: $(files "$S")" "$(files "$S")" "${AR2} ${PP}"
+        case "$(git log -1 --format=%s "$S")" in feat:*) ;; *) bad '내용 커밋의 제목이 feat:로 시작하지 않는다' ;; esac; trailer "$S"
+        if [ "${#L}" = 40 ] && git merge-base --is-ancestor "$L" "$S" 2> /dev/null; then :; else bad 'EVIDENCE의 INV_FACTS_SHA가 내용 커밋의 조상이 아니다'; fi
+        for x in "PP_APPROVED:$PP" "AR_APPROVED:$AR2"; do b=$(git rev-parse --verify --quiet "${S}:${x#*:}") || b=
+            eq "커밋한 ${x#*:}의 blob이 EVIDENCE의 ${x%%:*}와 다르다" "$b" "$(ev "${x%%:*}")"; done
+    fi
+    build "$W/pb-tsrc" "$W/pb-t"
+    if [ "$M" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$S" || bad 'check-site 실패'; fi
+    pp_body "$W/pb-tsrc" "$W/pb-t" "$W/pb-o" "$E"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
     inv-lines) [ -n "$SHA" ] || SHA=$(ev INV_LINES_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV_LINES_SHA를 적는다' ;;
     inv-facts) [ -n "$SHA" ] || SHA=$(ev INV_FACTS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV_FACTS_SHA를 적는다' ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha]\n' >&2; exit 2 ;;
+    pp) PPM=$SHA; case "$PPM" in
+            draft) SHA=draft ;;
+            commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev PP_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 PP_SHA를 적는다' ;;
+            *) printf '사용법: 08.1-verify.sh pp draft|commit [sha]\n' >&2; exit 2 ;;
+        esac ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -174,6 +306,7 @@ case "$MODE" in
     refactor) refactor "$SHA" ;;
     inv-lines) invlines "$SHA" ;;
     inv-facts) invfacts "$SHA" ;;
+    pp) ppmode "$PPM" "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
