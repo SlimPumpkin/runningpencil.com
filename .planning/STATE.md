@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: executing
-stopped_at: Phase 08.1 계획 끝남(계획 5개, 계획 검사 통과). 다음은 /gsd-execute-phase 08.1
-last_updated: "2026-12-04T07:22:58.298Z"
+stopped_at: Completed 08.1-01-PLAN.md
+last_updated: "2026-12-04T08:09:14.215Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 08.1 execution started
-state_head: 0a7d8f14c8852be63c3ab537046150c775e296fa
+state_head: 27f0585b3004ca3949d4e39eb3bc7ff4578de418
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 96
-  completed_plans: 91
+  completed_plans: 92
   percent: 73
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
-Plan: 1 of 5
-Status: Executing Phase 08.1
+Plan: 2 of 5
+Status: Ready to execute
 Last activity: 2026-12-04 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
@@ -154,6 +154,7 @@ Progress: [███████░░░] 73%
 | Phase 08 P05 | 36 min (승인 대기 포함) | 3 tasks | 3 files |
 | Phase 08 P06 | 약 25 min (승인 대기 포함) | 3 tasks | 2 files |
 | Phase 08 P07 | 8min | 3 tasks | 13 files |
+| Phase 08.1 P01 | 11min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -369,6 +370,7 @@ Recent decisions affecting current work:
 - [Phase 08]: UAT 4/4 통과(2026-12-02, c3ecca5). 사용자가 푸터와 위치약관 권리 조항, 라이브 이용약관, 승인·전달 기록 여섯 건, 금지 사항 네 건을 확인함. 08-02·08-05의 「글이 사실과 맞다」는 두 원고 승인 기록을 확인하는 것으로 갈음함
 - [Phase 08]: UAT가 통과해 검증 상태를 passed로 바꾸고(db0cdea) 단계를 완료함. 바꾼 뒤 `phase uat-passed 08 --require-verification`이 통과함(막는 항목 0)
 - [Phase 08] (사용자, 2026-12-02): 코드 리뷰 11건을 고치기 전에 단계를 먼저 완료함(Claude가 권한 쪽). 점검 보강과 문서 수정은 quick 작업으로 하고, 무엇을 고칠지는 시작할 때 사용자에게 물음
+- [Phase 08.1]: 08.1-01: D-12 빈 값 분기 정리를 출력 불변 리팩터 커밋 071eac7로 냄(부모와 production 빌드 diff -r 0). 08.1-verify.sh의 check-site 호출은 모드 함수 안에 두고 유출 점검만 공통으로 먼저 돈다
 
 ### Pending Todos
 
@@ -466,6 +468,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-02T12:29:25.519Z
-Stopped at: Phase 08.1 논의 끝남(CONTEXT 14d3ae2). 계획은 앱 확정 커밋, 앱 요청 두 건(익명 자동 정리·라우터 30일)의 답, 확정 커밋 뒤 질문을 기다림
-Resume file: .planning/phases/08.1-privacy-policy-revision/08.1-CONTEXT.md
+Last session: 2026-12-04T08:09:13.456Z
+Stopped at: Completed 08.1-01-PLAN.md
+Resume file: None
