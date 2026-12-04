@@ -445,7 +445,7 @@ Plans:
 ### Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision) (INSERTED)
 **Goal**: 앱 지인 배포 빌드가 실제로 하는 개인정보 처리(「의견 보내기」 포함)가 데이터 목록과 처리방침에 빠짐없이 맞고, 개정 전·후 비교를 공개한 처리방침이 지인 배포 전에 라이브에 있다
 **Depends on**: Phase 8, 앱 Phase 8 코드 확정(지인 배포 빌드 커밋)
-**Requirements**: TBD (계획 때 PRIV-* 가운데 정함)
+**Requirements**: PRIV-01, PRIV-02, PRIV-03, PRIV-04, PRIV-05, PRIV-06, PRIV-08, PRIV-09, PRIV-11, DEL-03, DEL-05, DEL-06
 **Success Criteria** (what must be TRUE):
   1. 데이터 목록이 지인 배포 빌드의 앱 커밋으로 재기준되어 있고, 처리방침이 앱 안 「의견 보내기」(계정 식별자, 의견 글, 앱 버전, OS 종류, OS 버전, 만든 시각)의 목적·항목·보유 기간·파기를 적는다
   2. 처리방침 `#retention`에 둘러보기(익명) 계정, Firebase Authentication 사용자 에이전트, 경로 계산 서버 접속 기록의 보유 기간이 있다. 끝내 확인할 수 없는 값은 데이터 목록에 확인 방법과 함께 남고 처리방침에 짐작한 값을 쓰지 않는다
