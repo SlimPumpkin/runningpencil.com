@@ -4,10 +4,10 @@ current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: executing
 stopped_at: Phase 08.1 계획 끝남(계획 5개, 계획 검사 통과). 다음은 /gsd-execute-phase 08.1
-last_updated: "2026-12-04T06:49:02.329Z"
+last_updated: "2026-12-04T07:22:58.298Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 08.1 planned (5 plans)
-state_head: c82090db7727977cea7c737ea7f89ee5c21fbe37
+last_activity_desc: Phase 08.1 execution started
+state_head: 0a7d8f14c8852be63c3ab537046150c775e296fa
 progress:
   total_phases: 11
   completed_phases: 8
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision). 앱 확정 커밋 1bfa4795 기준 계획 끝남, 실행 준비
+**Current focus:** Phase 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 
 ## Current Position
 
-Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — READY TO EXECUTE
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-12-04 - Phase 08.1 계획 5개를 만들고 계획 검사를 통과함(연구 뒤 결정 D-25~D-27 포함)
+Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
+Plan: 1 of 5
+Status: Executing Phase 08.1
+Last activity: 2026-12-04 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
 
