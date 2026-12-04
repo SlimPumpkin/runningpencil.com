@@ -453,6 +453,7 @@
 - Google Analytics 보존 기간은 prod 속성의 설정값입니다(이벤트 데이터 2개월, 사용자 데이터 14개월, 2026-12-03 확인, Phase 6 D-24). Cloud Logging 보존 기간은 prod 로그 버킷을 읽은 값입니다 (prod 읽음 2026-12-04).
 - Firebase Authentication이 미국에서만 운영된다는 사실은 prod 리전과 상관없이 처리방침의 국외 이전 항목에 들어갑니다 (결정 목록 N2).
 - 국외 이전받는 자 (Phase 7 D-28 ⑧): Google LLC, 연락 경로 Firebase 지원 문의 페이지 https://firebase.google.com/support/troubleshooter/contact (2026-11-28). 법인 이름은 콘솔에서 읽은 값이 아니라 사용자가 고른 값이다: Firebase 데이터 처리 약관 당사자는 Google LLC·Google Ireland Limited·Google Asia Pacific Pte. Ltd.(as applicable)이고, dev 프로젝트가 연결된 Cloud 결제 계정의 2026-10 청구서 판매자는 Google Cloud Korea LLC였다. 연락 경로는 약관 12.1이 가리키는 Firebase 개인정보 도움말 페이지에서 유일한 연락 수단임을 확인한 뒤 사용자가 골랐다. 출처: 07-EVIDENCE `## 07-05 콘솔 답`
+- 국외 이전받는 자 — Google Workspace(지원 이메일) (Phase 08.1 D-04): Google LLC, 연락 경로 Google 개인정보 문의 양식 https://support.google.com/policies/contact/general_privacy_form (2026-12-04 조회). Workspace 하위처리자 목록(https://workspace.google.com/terms/subprocessors.html, 2026-11-16 수정)에 Google LLC(미국, 데이터센터 운영·서비스 유지·기술 지원)가 있다. 처리 위탁의 수탁자는 인보이스 판매자 Google Cloud Korea LLC다(구간 F 「문의 메일」 행). Cloud 데이터 처리 부속서의 Workspace 데이터 보호팀 창구는 관리자가 로그인했을 때만 쓸 수 있어 쓰지 않는다 (사용자 결정, 2026-12-04). 지원 이메일로 주고받은 메일은 회원탈퇴와 관계없이 처리를 마친 날부터 1년 보관한다: 탈퇴와 운영자 삭제 도구가 지우는 목록(구간 G)에 메일함이 없고, 메일은 운영자가 매월 지운다(구간 F 「문의 메일」 행). 지원 이메일로 하는 일은 문의 응대, 계정·데이터 삭제와 권리 요청, 공개 코스 신고 처리다(구간 F 「문의 메일」 행의 목적 칸, 절차서 작업 13·14). 공개 코스 신고는 지원 이메일로만 받는다(구간 J, 결정 목록 N7). 앱 안의 회원탈퇴와 삭제(구간 A·C의 삭제 방식 칸)는 메일 없이 할 수 있다.
 
 ### prod 전제 (Phase 6 D-42)
 
