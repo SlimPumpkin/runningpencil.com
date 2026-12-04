@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: executing
-stopped_at: Completed 08.1-02-PLAN.md
-last_updated: "2026-12-04T11:31:50.509Z"
+stopped_at: Completed 08.1-03-PLAN.md
+last_updated: "2026-12-04T12:41:04.384Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 08.1 execution started
-state_head: 148c9272df0df802372beeb71a1ee90e941f5e4d
+state_head: c0db2282463dc6f2228eeb8079b632895f5a5920
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 96
-  completed_plans: 93
+  completed_plans: 94
   percent: 73
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
-Plan: 3 of 5
-Status: Executing Phase 08.1
+Plan: 4 of 5
+Status: Ready to execute
 Last activity: 2026-12-04 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
@@ -156,6 +156,7 @@ Progress: [███████░░░] 73%
 | Phase 08 P07 | 8min | 3 tasks | 13 files |
 | Phase 08.1 P01 | 11min | 2 tasks | 4 files |
 | Phase 08.1 P02 | 2h45m | 3 tasks | 3 files |
+| Phase 08.1 P03 | 70min | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -374,6 +375,10 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 08.1-01: D-12 빈 값 분기 정리를 출력 불변 리팩터 커밋 071eac7로 냄(부모와 production 빌드 diff -r 0). 08.1-verify.sh의 check-site 호출은 모드 함수 안에 두고 유출 점검만 공통으로 먼저 돈다
 - [Phase 08.1]: 데이터 목록에 범주 태그 「문의·의견」을 더해 의견(feedback)과 지원 메일함 행을 구간 F에 둔다 (08.1-02)
 - [Phase 08.1]: 데이터 목록의 prod 값은 「prod 읽음 2026-12-04」로 표시하고 국외 이전·저장 위치 칸의 prod 리전 자리표시를 문서 전체에서 prod 값으로 바꾼다 (08.1-02)
+- [Phase 08.1]: Workspace 국외 이전받는 자는 Google LLC, 연락처는 Google 개인정보 문의 양식(데이터 목록 31edd9e) (08.1-03)
+- [Phase 08.1]: 의견 보내기의 처리 근거는 제15조제1항제6호, 문의 메일·기록 삭제 시각은 제4호 (08.1-03)
+- [Phase 08.1]: #transfer 이전 거부 문단에 지원 이메일의 거부 방법과 효과 문장을 더함 (08.1-03)
+- [Phase 08.1]: 네이버 검수 목적 없이 진행, #providers는 용도 칸을 두고 표 아래 문장으로 신고 알림 사용을 밝힘 (08.1-03)
 
 ### Pending Todos
 
@@ -471,6 +476,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T11:10:39.949Z
-Stopped at: Completed 08.1-02-PLAN.md
+Last session: 2026-12-04T12:41:03.609Z
+Stopped at: Completed 08.1-03-PLAN.md
 Resume file: None
