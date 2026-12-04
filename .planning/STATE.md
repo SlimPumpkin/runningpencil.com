@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
-status: executing
-stopped_at: Completed 08.1-04-PLAN.md
-last_updated: "2026-12-04T13:28:21.986Z"
+status: verifying
+stopped_at: Completed 08.1-05-PLAN.md
+last_updated: "2026-12-04T14:35:24.323Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 08.1 execution started
-state_head: 1a1d1f3c64cba0c0c5c518574eef48d36c39ea41
+state_head: 44566b5eb99776d39e5d12038ce696ab317300fb
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 96
-  completed_plans: 95
+  completed_plans: 96
   percent: 73
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
 Plan: 5 of 5
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-04 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
@@ -158,6 +158,7 @@ Progress: [███████░░░] 73%
 | Phase 08.1 P02 | 2h45m | 3 tasks | 3 files |
 | Phase 08.1 P03 | 70min | 3 tasks | 5 files |
 | Phase 08.1 P04 | 45min | 4 tasks | 11 files |
+| Phase 08.1 P05 | 1h2m | 4 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -383,6 +384,9 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 삭제 안내 #location 3번 항목의 기록 삭제 시각 문장은 목적 꼴(「…다시 저장되지 않게 합니다」)로 쓴다 (사용자 결정, D-22)
 - [Phase 08.1]: 결정 목록 N3은 08.1 D-07에 따라 prod에서 익명 계정 자동 정리를 켜지 않는 것으로 바꾸고 이전 결정(Phase 6 D-26)을 괄호로 남긴다
 - [Phase 08.1]: 07 IN-02·IN-03은 fixed, 07 WR-04와 06 WR-04는 고친 부분과 D-12 범위 밖으로 남긴 부분을 함께 적은 deferred로 둔다
+- [Phase 08.1]: 처리방침 세 번째 개정은 시행일 2026-12-04로 같은 날 승인한 SHA bb357f4 한 번 푸시로 게시했고 날짜 커밋은 없음 (08.1-05)
+- [Phase 08.1]: 푸시 전에 문서 커밋 13개를 다시 만들었고 사이트 파일과 승인 blob은 그대로임 (사용자 결정, 08.1-05)
+- [Phase 08.1]: final은 08.1-03·04에서 더한 데이터 목록 커밋 둘(INV_WS_SHA·INV_D11_SHA)만 좁게 허용함 (08.1-05)
 
 ### Pending Todos
 
@@ -480,6 +484,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T13:28:21.185Z
-Stopped at: Completed 08.1-04-PLAN.md
+Last session: 2026-12-04T14:35:23.527Z
+Stopped at: Completed 08.1-05-PLAN.md
 Resume file: None
