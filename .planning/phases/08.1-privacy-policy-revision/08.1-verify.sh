@@ -9,6 +9,9 @@
 #   docs [sha]: 08.1-05 원본 맵·CLAUDE.md 문서 커밋(sha가 없으면 EVIDENCE의 DOCS_SHA). 여덟 파일 안·제목·trailer·OPS_SHA가 조상, 방침 구간 두 사본, 생성 밖 구간, 다시 만든 .claude/CLAUDE.md, 낡은 수 표기, 보관본 원본 커밋, ROADMAP 요구사항 줄, 새 시행일 없음
 #   final [sha]: 08.1-05 푸시 후보(sha가 없으면 EVIDENCE의 PUSH_SHA). KST 오늘이 시행일. 원격 main·조상, 커밋 구성·순서, 앞 모드 재점검, pp_body·dd_body, 승인 blob과 시행일 자리만 다름, check-site. 끝에 공개될 커밋 수와 BLOB 세 줄
 #   live [sha]: 08.1-05 푸시 뒤(sha가 없으면 EVIDENCE의 PUSH_SHA). 원격 main과 Pages 빌드가 sha, 아홉 경로가 200이고 sha 빌드와 바이트까지 같음. 푸시한 뒤에만 돌린다
+#   inv4 [sha]: 08.1-06 D-30 데이터 목록 커밋(sha가 없으면 EVIDENCE의 INV4_SHA). invfacts, PUSH_SHA가 조상, 「개별 삭제 요청 반영 (Phase 08.1 D-30」 한 줄, 구간 F·G의 세 행과 「확인할 것」 의견 REST 행
+#   ut4 [sha]: 08.1-06 D-30 절차서 커밋(sha가 없으면 EVIDENCE의 UT4_SHA). c4one(절차서 하나·docs:·trailer·INV4_SHA가 조상), 작업 13의 17번 낱말, 남은 옛 문장, 「끝났는지 확인」의 17번
+#   08.1-06~08의 새 모드는 첫 dispatcher 줄에서 새 보관본(privacy-policy/2026-12-04)만 유출 점검에서 뺀다
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -535,6 +538,45 @@ livemode() { # livemode <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다
         eq "/${lvP} 상태 코드 ${lvC}" "$lvC" 200
         if [ -f "$W/lv-site/${lvP}index.html" ]; then same "/${lvP}가 sha 빌드와 다르다" "$W/lv-site/${lvP}index.html" "$W/lv-l"; else bad "sha 빌드에 /${lvP}index.html이 없다"; fi
     done; printf 'OK 아홉 경로를 봤다\n'; }
+# ── 08.1-06 ── 갭 닫기(08.1-06~08)의 공통 함수와 D-30 점검. 새 함수와 임시 파일 이름은 i4·u4·c4로 시작한다
+# c4one <sha> <제목 prefix> <앞 커밋의 EVIDENCE 이름> <파일…>: 바꾼 파일이 정확히 주어진 파일이고, 제목이 prefix로 시작하며, trailer가 있고, 그 EVIDENCE 값의 커밋이 sha의 조상이다. 08.1-07·08의 모드도 부른다
+c4one() {
+    c4s=$1; c4p=$2; c4e=$3; shift 3
+    c4w=$(printf '%s\n' "$@" | LC_ALL=C sort | paste -s -d ' ' -); c4f=$(files "$c4s")
+    eq "${c4s:0:12}의 파일 목록이 「${c4w}」가 아니다: ${c4f}" "$c4f" "$c4w"
+    case "$(git log -1 --format=%s "$c4s")" in "$c4p"*) ;; *) bad "${c4s:0:12}의 제목이 ${c4p}로 시작하지 않는다" ;; esac
+    trailer "$c4s"; c4a=$(ev "$c4e")
+    if [ "${#c4a}" = 40 ] && [ "$c4a" != "$c4s" ] && git merge-base --is-ancestor "$c4a" "$c4s" 2> /dev/null; then :; else bad "EVIDENCE의 ${c4e}가 ${c4s:0:12}의 조상이 아니다"; fi; }
+# c4rows <파일> <출력> <줄 머리>: 그 머리로 시작하는 줄만 꺼낸다(awk의 문자열 비교 대신 index). 줄 수를 C4N에 넣는다
+c4rows() { awk -v p="$3" 'index($0,p)==1' "$1" > "$2" || die "awk: ${3}"; C4N=$(awk 'END{print NR}' "$2"); }
+# inv4fn <sha>: D-30 데이터 목록 커밋. 줄 머리와 이름은 같은 순서다. 마지막 행(「확인할 것」)은 「17번」만 본다
+I4ROWS=('| `feedback/{feedbackId}`' '| 문의 메일 (' '| `feedback` 중 `uid == uid`' '| 의견 REST 삭제의 첫 실행 결과')
+I4NAMES=('구간 F 「의견」 행' '구간 F 「문의 메일」 행' '구간 G 「의견」 행' '「확인할 것」의 의견 REST 행')
+inv4fn() {
+    i4s=$1; invfacts "$i4s"; i4p=$(ev PUSH_SHA)
+    if [ "${#i4p}" = 40 ] && git merge-base --is-ancestor "$i4p" "$i4s" 2> /dev/null; then :; else bad "EVIDENCE의 PUSH_SHA가 ${i4s:0:12}의 조상이 아니다"; fi
+    git show "${i4s}:${INV}" > "$W/i4inv" || die "데이터 목록 읽기: ${i4s:0:12}"
+    count '^개별 삭제 요청 반영 (Phase 08\.1 D-30' "$W/i4inv"; eq "「개별 삭제 요청 반영 (Phase 08.1 D-30」 줄 ${N}줄 (기대 1)" "$N" 1
+    i4i=0; while [ "$i4i" -lt "${#I4ROWS[@]}" ]; do
+        c4rows "$W/i4inv" "$W/i4row" "${I4ROWS[$i4i]}"
+        if [ "$C4N" != 1 ]; then bad "${I4NAMES[$i4i]}이 ${C4N}줄이다 (기대 1)"
+        elif [ "$i4i" -lt 3 ]; then need "$W/i4row" "${I4NAMES[$i4i]}" D-30 17번
+        else need "$W/i4row" "${I4NAMES[$i4i]}" 17번; fi
+        i4i=$((i4i + 1)); done
+    printf 'OK D-30 기록 줄과 %s행을 봤다\n' "${#I4ROWS[@]}"; }
+# ut4fn <sha>: D-30 절차서 커밋. 작업 13 절만 꺼내 본다
+U4F=.planning/baseline/USER-TASKS.md
+U4NEED=('17. 요청한 항목만 지우기' '(17번)' '<확인한 계정의 uid>' 'EQUAL' 'stringValue' '<prod 프로젝트 ID>' '계정 없이')
+U4GONE=('메일로는 계정 전체 삭제와 「뱃지와 기록 모두 삭제」만 받습니다' '메일로 받지 않고 앱 메뉴를 안내합니다 (11번)')
+ut4fn() {
+    u4s=$1; c4one "$u4s" docs: INV4_SHA "$U4F"
+    git show "${u4s}:${U4F}" > "$W/u4ut" || die "절차서 읽기: ${u4s:0:12}"
+    if opsec "$W/u4ut" '작업 13 — 삭제 요청 처리 (운영자)' "$W/u4s13"; then
+        need "$W/u4s13" '작업 13' "${U4NEED[@]}"; none "$W/u4s13" '작업 13' "${U4GONE[@]}"
+        c4rows "$W/u4s13" "$W/u4done" '**끝났는지 확인:**'
+        if [ "$C4N" = 1 ]; then need "$W/u4done" '작업 13 「끝났는지 확인」 줄' 17번; else bad "작업 13 「끝났는지 확인」 줄이 ${C4N}줄이다 (기대 1)"; fi
+    fi
+    printf 'OK 작업 13의 있을 낱말 %s개와 없을 문장 %s개를 봤다\n' "${#U4NEED[@]}" "${#U4GONE[@]}"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -553,7 +595,9 @@ case "$MODE" in
     ops) [ -n "$SHA" ] || SHA=$(ev OPS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 OPS_SHA를 적는다' ;;
     docs) [ -n "$SHA" ] || SHA=$(ev DOCS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DOCS_SHA를 적는다' ;;
     final|live) [ -n "$SHA" ] || SHA=$(ev PUSH_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 PUSH_SHA를 적는다' ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live [sha]\n' >&2; exit 2 ;;
+    inv4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev INV4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV4_SHA를 적는다' ;;
+    ut4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev UT4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 UT4_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live|inv4|ut4 [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -568,6 +612,8 @@ case "$MODE" in
     docs) docsmode "$SHA" ;;
     final) finalmode "$SHA" ;;
     live) livemode "$SHA" ;;
+    inv4) inv4fn "$SHA" ;;
+    ut4) ut4fn "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
