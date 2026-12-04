@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: executing
-stopped_at: Completed 08.1-03-PLAN.md
-last_updated: "2026-12-04T12:41:04.384Z"
+stopped_at: Completed 08.1-04-PLAN.md
+last_updated: "2026-12-04T13:28:21.986Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 08.1 execution started
-state_head: c0db2282463dc6f2228eeb8079b632895f5a5920
+state_head: 1a1d1f3c64cba0c0c5c518574eef48d36c39ea41
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 96
-  completed_plans: 94
+  completed_plans: 95
   percent: 73
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 08.1 execution started
 
@@ -157,6 +157,7 @@ Progress: [███████░░░] 73%
 | Phase 08.1 P01 | 11min | 2 tasks | 4 files |
 | Phase 08.1 P02 | 2h45m | 3 tasks | 3 files |
 | Phase 08.1 P03 | 70min | 3 tasks | 5 files |
+| Phase 08.1 P04 | 45min | 4 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -379,6 +380,9 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 의견 보내기의 처리 근거는 제15조제1항제6호, 문의 메일·기록 삭제 시각은 제4호 (08.1-03)
 - [Phase 08.1]: #transfer 이전 거부 문단에 지원 이메일의 거부 방법과 효과 문장을 더함 (08.1-03)
 - [Phase 08.1]: 네이버 검수 목적 없이 진행, #providers는 용도 칸을 두고 표 아래 문장으로 신고 알림 사용을 밝힘 (08.1-03)
+- [Phase 08.1]: 삭제 안내 #location 3번 항목의 기록 삭제 시각 문장은 목적 꼴(「…다시 저장되지 않게 합니다」)로 쓴다 (사용자 결정, D-22)
+- [Phase 08.1]: 결정 목록 N3은 08.1 D-07에 따라 prod에서 익명 계정 자동 정리를 켜지 않는 것으로 바꾸고 이전 결정(Phase 6 D-26)을 괄호로 남긴다
+- [Phase 08.1]: 07 IN-02·IN-03은 fixed, 07 WR-04와 06 WR-04는 고친 부분과 D-12 범위 밖으로 남긴 부분을 함께 적은 deferred로 둔다
 
 ### Pending Todos
 
@@ -476,6 +480,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T12:41:03.609Z
-Stopped at: Completed 08.1-03-PLAN.md
+Last session: 2026-12-04T13:28:21.185Z
+Stopped at: Completed 08.1-04-PLAN.md
 Resume file: None
