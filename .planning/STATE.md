@@ -4,10 +4,10 @@ current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: planning
 stopped_at: Phase 08.1 논의 끝남(CONTEXT 14d3ae2). 계획은 앱 확정 커밋, 앱 요청 두 건(익명 자동 정리·라우터 30일)의 답, 확정 커밋 뒤 질문을 기다림
-last_updated: "2026-12-02T12:29:27.184Z"
+last_updated: "2026-12-04T03:03:39.610Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 08 complete, transitioned to Phase 08.1
-state_head: 14d3ae237b84532704dd71c7b8a64e5d4427cfd6
+state_head: fe94f5709d81ca9708f6c5326454682f52ad1fc4
 progress:
   total_phases: 11
   completed_phases: 8
@@ -450,6 +450,7 @@ Phase 8 후속:
 | 261202-eku | Phase 8 코드 리뷰 후속: 점검 12·13·14번 추가(사실값 글자·고정 앵커 62개·보관본 noindex), 10·11번 확장, 7·10번 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 수정. 05·06·07 처분 4건도 닫음 (푸시 안 함) | 2026-12-02 | 28ff952 | check-site 두 로캘 통과·출력 동일 (verifier 미실행) | [261202-eku-phase8-review-checks-rules](./quick/261202-eku-phase8-review-checks-rules/) |
 | 261202-im9 | 원본 맵 CONCERNS·TESTING의 낡은 글 정리(8페이지·점검 열네 가지·랜딩 크기, 랜딩 위치는 고정점, 「실제 앱 화면」 점검 10번), Phase 4·7 미룬 일 resolved (푸시 안 함) | 2026-12-02 | 836f30f | check-site 통과·audit-open 미룬 일 0건 (verifier 미실행) | [261202-im9-planning-codebase](./quick/261202-im9-planning-codebase/) |
 | 261202-jr6 | Phase 3·5·6·7 코드 리뷰 점검 보강 9건: check-site 4·5번 grep 오류를 실패로, 7·8·9번을 조항 단위·fail-closed로, 5번 tailwind 전체·9번 「회사」 소개 문단·12번 자리표시 낱말 추가 (푸시 안 함) | 2026-12-02 | aee69f0 | check-site 두 로캘·커밋 모드 통과, 하네스 98줄 OK, 출력 동일 (verifier 미실행) | [261202-jr6-phase3-7-review-check-hardening](./quick/261202-jr6-phase3-7-review-check-hardening/) |
+| 12 | 08.1 CONTEXT에 앱 확정 커밋 1bfa4795와 확정 커밋 뒤 결정 D-14~D-24 반영 | 2026-12-04 | fe94f57 | Done | — |
 
 ### Roadmap Evolution
 
