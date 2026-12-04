@@ -4,6 +4,7 @@
 #   inv-lines [sha]: 08.1-02 데이터 목록 재기준 커밋(sha가 없으면 EVIDENCE의 INV_LINES_SHA). 파일·제목·trailer, 머리 줄, 재기준 기록, 인용 풀이·범위·빈 줄, 옛 인용 대조(LIST)
 #   inv-facts [sha]: 08.1-02 새 처리 반영 커밋(sha가 없으면 EVIDENCE의 INV_FACTS_SHA). 파일·제목·trailer, INV_LINES_SHA가 조상, 인용 풀이·범위·빈 줄, 꼭 있을 낱말, 없어야 할 표기
 #   pp draft|commit [sha]: 08.1-03 처리방침 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 PP_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 pp_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
+#   dd draft|commit [sha]: 08.1-04 삭제 안내 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 DD_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 dd_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -287,6 +288,86 @@ ppmode() { # ppmode <draft|commit> [sha]
     build "$W/pb-tsrc" "$W/pb-t"
     if [ "$M" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$S" || bad 'check-site 실패'; fi
     pp_body "$W/pb-tsrc" "$W/pb-t" "$W/pb-o" "$E"; }
+# ── 08.1-04 ── 삭제 안내 원고. 임시 폴더 이름은 db-·dd·dl-로 시작한다
+# ddcheck <T 삭제 안내 출력> <O 삭제 안내 출력> <T 처리방침 출력>: 바꾸지 않을 조항·D-11·D-21·D-26을 보고 FAIL·LIST·OK 줄을 쓴다(본문 글은 찍지 않는다)
+ddcheck() { ruby -e '
+t, o, p = ARGV; out = []; fl = ->(m) { out << "FAIL #{m}" }; ls = ->(m) { out << "LIST #{m}" }
+def rd(x) File.read(x, encoding: "UTF-8").lines.map(&:chomp) end
+def bodyl(a) i = a.index { |l| l.include?("<div class=\"rp-doc\">") } or abort("본문 시작이 없다"); j = a[(i + 1)..-1].index { |l| l == "                </div>" } or abort("본문 끝이 없다"); [i + 1, a[(i + 1)...(i + 1 + j)]] end
+# 조항 이름은 id가 있으면 id, 없으면 「h2:<제목>」이다
+def secs(b) h = {}; buf = nil; key = nil
+  b.each { |l| if (m = l.match(/<section(?: id="([^"]+)")?>/)) then buf = []; key = m[1] end
+    next unless buf; buf << l; key ||= (x = l.match(/<h2>(.*)<\/h2>/)) && "h2:#{x[1]}"
+    if l.include?("</section>") then h[key || "?"] = buf.join("\n"); buf = nil; key = nil end }; h end
+def rows(s) r = []; cur = nil; s.split("\n").each { |x| x = x.strip; if x == "<tr>" then cur = [] elsif x == "</tr>" then r << cur if cur; cur = nil elsif cur && (m = x.match(/\A<td>(.*)<\/td>\z/)) then cur << m[1] end }; r.reject(&:empty?) end
+def lsd(a, b) # 두 줄 목록의 diff(normal): 더한 줄의 b 안 번호(0부터)
+  require "tempfile"; fa = Tempfile.new("a"); fb = Tempfile.new("b"); fa.write(a.join("\n") + "\n"); fb.write(b.join("\n") + "\n"); fa.close; fb.close
+  o = IO.popen(["diff", fa.path, fb.path], &:read).force_encoding("UTF-8"); abort("diff 실패") if $?.exitstatus > 1
+  add = []; o.each_line { |l| if (m = l.match(/\A(\d+)(?:,(\d+))?([acd])(\d+)(?:,(\d+))?\n?\z/)) && m[3] != "d" then (m[4].to_i..(m[5] || m[4]).to_i).each { |x| add << x - 1 } end }; add end
+ta = rd(t); ts, tb = bodyl(ta); _, ob = bodyl(rd(o)); tsec = secs(tb); osec = secs(ob)
+# D-18: 제공자 섹션 여섯, 「처리 기간과 완료 알림」, 「문의처」, 소개 문단은 원격 main과 같다
+%w[google apple facebook kakao naver line].each { |x| if tsec[x].nil? then fl.("조항이 없다: ##{x}") elsif tsec[x] != osec[x] then fl.("제공자 조항이 원격 main과 다르다: ##{x}") end }
+fl.("조항이 없다: 「처리 기간과 완료 알림」") unless tsec["h2:처리 기간과 완료 알림"]
+["처리 기간과 완료 알림", "문의처"].each { |x| fl.("조항이 원격 main과 다르다: 「#{x}」") if tsec["h2:#{x}"] != osec["h2:#{x}"] }
+it = ->(b) { b.take_while { |s| !s.include?("<section") } }; fl.("소개 문단이 원격 main과 다르다") if it.(tb) != it.(ob)
+# D-11: 「코스 삭제」 줄에 기록·제목·모양, D-21: 「의견」 두 줄 이상
+cd = tb.select { |l| l.include?("코스 삭제") }; fl.("「코스 삭제」가 든 줄이 없다") if cd.empty?
+cd.each { |l| %w[기록 제목 모양].each { |w| fl.("「코스 삭제」가 든 줄에 「#{w}」가 없다") unless l.include?(w) } }
+n = tb.count { |l| l.include?("의견") }; fl.("본문에 「의견」이 #{n}줄이다 (2줄 이상)") if n < 2
+# D-26: 「남는 데이터」 표의 Crashlytics 행 기간 칸이 처리방침 #retention에 그대로 있다
+rs = tsec["h2:남는 데이터"]; cr = rs ? rows(rs).select { |r| r[0].include?("Firebase Crashlytics") } : []
+fl.("「남는 데이터」 표에 첫 칸이 Firebase Crashlytics인 행이 없다") if cr.empty?
+_, pb = bodyl(rd(p)); ret = secs(pb)["retention"] or abort("처리방침 #retention이 없다")
+cr.each { |r| if ret.include?(r[-1]) then out << "OK Crashlytics 행의 기간 칸이 처리방침 #retention에 있다" else fl.("「남는 데이터」 표 Crashlytics 행의 기간 칸이 처리방침 #retention에 없다") end }
+# LIST: 원격 main에 없던 새 줄(글이 없는 구조 줄은 빼고), 「파일」이 든 줄
+nw = lsd(ob, tb).select { |x| !tb[x].gsub(/<[^>]+>/, "").strip.empty? }.map { |x| ts + x + 1 }
+ls.("원격 main에 없던 새 줄 #{nw.size}개: 출력 #{nw.join(",")}행") unless nw.empty?
+fi = tb.each_with_index.select { |l, _| l.include?("파일") }.map { |_, i| ts + i + 1 }
+ls.("「파일」이 든 줄: 출력 #{fi.join(",")}행") unless fi.empty?
+puts out' "$1" "$2" "$3" > "$W/ddc" 2> "$W/ddc-err" || die "삭제 안내 점검 ruby: $(head -n 1 "$W/ddc-err")"
+    while IFS= read -r l; do case "$l" in FAIL\ *) bad "${l#FAIL }" ;; *) printf '%s\n' "$l" ;; esac; done < "$W/ddc"; }
+# ddloc <삭제 안내 출력> <설명>: #location 첫 <ol>의 항목 수 N에 대해 「(2~N번)」이 #location에 한 번 있다
+ddloc() { sec "$1" location > "$W/dl-s" || { bad "#location이 없다: $2"; return; }
+    n=$(awk '/<ol>/ && !d {f=1; next} f && /<\/ol>/ {f=0; d=1} f && /<li>/ {c++} END {print c + 0}' "$W/dl-s") || die "awk: #location 항목 수"
+    count -F "(2~${n}번)" "$W/dl-s"; eq "#location 첫 <ol> 항목 ${n}개인데 「(2~${n}번)」이 ${N}줄이다: $2" "$N" 1
+    printf 'OK #location 첫 <ol> 항목 %s개, 「(2~%s번)」 %s줄: %s\n' "$n" "$n" "$N" "$2"; }
+dd_body() { # dd_body <원본 폴더> <빌드 T> <빌드 O> <시행일 YYYY-MM-DD>: 새 출력 T를 원격 main 출력 O와 비교한다
+    dS=$1; dT=$2; dO=$3; dk=$(kr "$4")
+    for f in "$DD" "$PP"; do [ -f "$dT/$f" ] || { bad "출력이 없다: ${f}"; return; }; done; [ -f "$dO/$DD" ] || { bad "원격 main 출력이 없다: ${DD}"; return; }
+    # 출력 차이는 처리방침, 새 보관본 폴더, 삭제 안내 안에만 있고, 삭제 안내는 꼭 있다
+    LC_ALL=C diff -rq "$dO" "$dT" > "$W/ddq"; rc=$?; [ "$rc" -le 1 ] || die "diff 종료 코드 ${rc}"
+    got=$(sed -e "s|^Files ${dO}/||" -e 's| and .* differ$||' -e "s|^Only in ${dT}/\(.*\): |+\1/|" -e "s|^Only in ${dO}/\(.*\): |-\1/|" -e "s|^Only in ${dT}: |+|" -e "s|^Only in ${dO}: |-|" "$W/ddq" | LC_ALL=C sort | paste -s -d ' ' -)
+    n=0; for x in $got; do case "$x" in "$PP"|"$DD"|+privacy-policy/2026-12-01-2) ;; *) n=$((n + 1)) ;; esac; done
+    eq "출력 차이가 처리방침·새 보관본·삭제 안내 밖에 있다: ${got}" "$n" 0
+    case " $got " in *" $DD "*) ;; *) bad '삭제 안내 출력이 원격 main과 같다' ;; esac
+    count -F 'class="rp-legal-updated"' "$dT/$DD"; a=$N; count -F "class=\"rp-legal-updated\">최종 업데이트: ${dk}<" "$dT/$DD"; [ "$a" = 1 ] && [ "$N" = 1 ] || bad "삭제 안내 rp-legal-updated 줄에 ${dk}가 없다"
+    count -F 'name="robots"' "$dT/$DD"; eq "삭제 안내에 검색 제외 줄이 있다 (${N}줄)" "$N" 0
+    ddcheck "$dT/$DD" "$dO/$DD" "$dT/$PP"; ddloc "$dT/$DD" '새 출력'
+    # 값을 모두 비운 빌드: #location 번호 범위가 맞고, 「지원 이메일로」가 원격 main의 같은 빌드보다 많지 않다
+    variant "$dS" "$W/db-tv" all; build "$W/db-tv" "$W/db-tvo"; ddloc "$W/db-tvo/$DD" '값을 모두 비운 새 출력'
+    [ -d "$W/db-osrc" ] || unpack "$R" "$W/db-osrc"; variant "$W/db-osrc" "$W/db-ov" all; build "$W/db-ov" "$W/db-ovo"
+    count -F '지원 이메일로' "$W/db-tvo/$DD"; a=$N; count -F '지원 이메일로' "$W/db-ovo/$DD"
+    [ "$a" -le "$N" ] || bad "값을 모두 비운 빌드의 삭제 안내 「지원 이메일로」 ${a}줄이 원격 main ${N}줄보다 많다"
+    count '<figure' "$dT/$DD"; n=$N; count -E '^ *<figure tabindex="0" aria-label="[^"]+">$' "$dT/$DD"; eq "figure 속성: ${DD} (${N}/${n})" "$N" "$n"
+    printf 'BLOB %s %s\n' "$(git hash-object "$dS/$DD")" "$DD"; }
+ddmode() { # ddmode <draft|commit> [sha]
+    M=$1; S=${2:-}; E=$(ev DD_EFF); P=$(ev PP_SHA)
+    printf '%s\n' "$E" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad 'EVIDENCE의 DD_EFF가 날짜 꼴이 아니다'; return; }
+    { [ "${#P}" = 40 ] && git cat-file -e "${P}^{commit}" 2> /dev/null; } || { bad 'EVIDENCE의 PP_SHA가 커밋의 전체 해시가 아니다'; return; }
+    unpack "$R" "$W/db-osrc"; build "$W/db-osrc" "$W/db-o"
+    if [ "$M" = draft ]; then snap "$W/db-tsrc"; else
+        unpack "$S" "$W/db-tsrc"
+        eq "내용 커밋의 파일 목록이 삭제 안내 하나가 아니다: $(files "$S")" "$(files "$S")" "$DD"
+        case "$(git log -1 --format=%s "$S")" in fix:*) ;; *) bad '내용 커밋의 제목이 fix:로 시작하지 않는다' ;; esac; trailer "$S"
+        git merge-base --is-ancestor "$P" "$S" 2> /dev/null || bad 'EVIDENCE의 PP_SHA가 내용 커밋의 조상이 아니다'
+        b=$(git rev-parse --verify --quiet "${S}:${DD}") || b=; eq "커밋한 ${DD}의 blob이 EVIDENCE의 DD_APPROVED와 다르다" "$b" "$(ev DD_APPROVED)"
+    fi
+    build "$W/db-tsrc" "$W/db-t"
+    # 새 출력의 처리방침과 새 보관본은 PP_SHA 빌드와 같다(날짜만 바꾼 커밋 뒤에는 다르므로 dd_body에 넣지 않는다)
+    unpack "$P" "$W/db-psrc"; build "$W/db-psrc" "$W/db-p"
+    for f in "$PP" "$AR2"; do if [ -f "$W/db-t/$f" ] && [ -f "$W/db-p/$f" ]; then same "새 출력이 PP_SHA 빌드와 다르다: ${f}" "$W/db-p/$f" "$W/db-t/$f"; else bad "출력이 없다: ${f}"; fi; done
+    if [ "$M" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$S" || bad 'check-site 실패'; fi
+    dd_body "$W/db-tsrc" "$W/db-t" "$W/db-o" "$E"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -297,7 +378,12 @@ case "$MODE" in
             commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev PP_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 PP_SHA를 적는다' ;;
             *) printf '사용법: 08.1-verify.sh pp draft|commit [sha]\n' >&2; exit 2 ;;
         esac ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha]\n' >&2; exit 2 ;;
+    dd) DDM=$SHA; case "$DDM" in
+            draft) SHA=draft ;;
+            commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev DD_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DD_SHA를 적는다' ;;
+            *) printf '사용법: 08.1-verify.sh dd draft|commit [sha]\n' >&2; exit 2 ;;
+        esac ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -307,6 +393,7 @@ case "$MODE" in
     inv-lines) invlines "$SHA" ;;
     inv-facts) invfacts "$SHA" ;;
     pp) ppmode "$PPM" "$SHA" ;;
+    dd) ddmode "$DDM" "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
