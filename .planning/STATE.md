@@ -2,16 +2,16 @@
 gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
-status: planning
-stopped_at: Phase 08.1 논의 끝남(CONTEXT 14d3ae2). 계획은 앱 확정 커밋, 앱 요청 두 건(익명 자동 정리·라우터 30일)의 답, 확정 커밋 뒤 질문을 기다림
-last_updated: "2026-12-04T03:03:39.610Z"
-last_activity: 2026-12-02
-last_activity_desc: Phase 08 complete, transitioned to Phase 08.1
-state_head: fe94f5709d81ca9708f6c5326454682f52ad1fc4
+status: executing
+stopped_at: Phase 08.1 계획 끝남(계획 5개, 계획 검사 통과). 다음은 /gsd-execute-phase 08.1
+last_updated: "2026-12-04T06:49:02.329Z"
+last_activity: 2026-12-04
+last_activity_desc: Phase 08.1 planned (5 plans)
+state_head: c82090db7727977cea7c737ea7f89ee5c21fbe37
 progress:
   total_phases: 11
   completed_phases: 8
-  total_plans: 91
+  total_plans: 96
   completed_plans: 91
   percent: 73
 ---
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision). 앱의 확정 커밋(지인 배포 빌드)을 기다림
+**Current focus:** Phase 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision). 앱 확정 커밋 1bfa4795 기준 계획 끝남, 실행 준비
 
 ## Current Position
 
-Phase: 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
+Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — READY TO EXECUTE
 Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-02 - Completed quick task 261202-jr6: Phase 3·5·6·7 코드 리뷰의 점검 보강 9건(check-site 4·5·7·8·9·12번)
+Status: Ready to execute
+Last activity: 2026-12-04 - Phase 08.1 계획 5개를 만들고 계획 검사를 통과함(연구 뒤 결정 D-25~D-27 포함)
 
 Progress: [███████░░░] 73%
 
