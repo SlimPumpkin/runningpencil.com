@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Phase 08.1 점검. 저장소와 원격을 바꾸지 않는다. 저장소 루트에서 bash로 실행한다 (macOS bash 3.2 가능).
 #   refactor [sha]: D-12 리팩터 커밋(sha가 없으면 EVIDENCE의 REFACTOR_SHA). 파일·제목·trailer, 부모와 출력 비교, 빈 값 사본 빌드 두 개
+#   inv-lines [sha]: 08.1-02 데이터 목록 재기준 커밋(sha가 없으면 EVIDENCE의 INV_LINES_SHA). 파일·제목·trailer, 머리 줄, 재기준 기록, 인용 풀이·범위·빈 줄, 옛 인용 대조(LIST)
+#   inv-facts [sha]: 08.1-02 새 처리 반영 커밋(sha가 없으면 EVIDENCE의 INV_FACTS_SHA). 파일·제목·trailer, INV_LINES_SHA가 조상, 인용 풀이·범위·빈 줄, 꼭 있을 낱말, 없어야 할 표기
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -74,16 +76,104 @@ refactor() { # refactor <sha>: D-12 리팩터 커밋 S와 부모 P
     lines 'representative만 비운 빌드' "$W/r-vro/$PP" '0:열람 청구의 접수와 처리는' '1:이의는 지원 이메일로 제기할 수 있습니다.'
     lines 'representative만 비운 빌드' "$W/r-vro/$DD" '1:(2~4번)'
     scripts/check-site.sh "$S" || bad 'check-site 실패'; }
+# ── 08.1-02 ── 데이터 목록 인용(`경로:행`) 점검. 앱 저장소는 확정 커밋을 git show로만 읽는다
+INV=.planning/baseline/DATA-INVENTORY.md; INV_APP="${HOME}/dv/woody/running_pencil"; INV_NEW=1bfa4795
+INV_HEAD='**기준 앱 커밋:** 앱 저장소 `running_pencil`의 `1bfa4795` (2026-12-04)'
+# cites <문서 커밋> <대조할 부모 커밋|-> <출력>: 인용을 풀어 FAIL·LIST·OK 줄을 쓴다(코드 줄은 쓰지 않는다)
+#   인용의 기준 커밋(옛 인용 대조용): 같은 줄의 「앱 `<8자>`」 하나면 그 커밋, 여럿이면 가장 나중 커밋, 없으면 f2c86631
+cites() { ruby -e '
+app, newc, s, p = ARGV; doc = ".planning/baseline/DATA-INVENTORY.md"; cit = /`([A-Za-z0-9_.\/-]+):([0-9]+(?:-[0-9]+)?(?:,[0-9]+(?:-[0-9]+)?)*)`/
+def rd(cmd) o = IO.popen(cmd, err: File::NULL, &:read).force_encoding("UTF-8"); $?.success? ? o : nil end
+def lines(o) a = o.split("\n", -1); a.pop if a.last == ""; a end
+$c = {}; def show(app, c, f) $c.fetch([c, f]) { $c[[c, f]] = (o = rd(["git", "-C", app, "show", "#{c}:#{f}"])) && lines(o) } end
+def anc(app, a, b) system("git", "-C", app, "merge-base", "--is-ancestor", a, b, out: File::NULL, err: File::NULL) end
+def nz(t) t.gsub(/\s+/, "") end
+def nums(spec) spec.split(",").map { |i| i.split("-").map(&:to_i) } end
+def parse(text, cit)
+  paths = []; sec = false; out = []
+  text.each_line { |l| l = l.chomp; if l.start_with?("## ") then sec = (l == "## 근거로 삼은 경로") elsif sec && (m = l.match(/\A- `([^` ]+)`\z/)) then paths << m[1] end }
+  text.each_line.with_index(1) { |l, n| l.scan(cit) { |f, sp| out << [n, f, sp, l.scan(/앱 `([0-9a-f]{8})`/).flatten] } }
+  [paths, out]; end
+def res(paths, f) return f if f.include?("/") || paths.include?(f); c = paths.select { |x| x.split("/").last == f }; c.size == 1 ? c[0] : nil end
+st = rd(["git", "show", "#{s}:#{doc}"]) or abort("데이터 목록을 읽지 못했다")
+sp, sc = parse(st, cit); dev = sc.count { |x| x[1] == "config/dev.json" }; sc = sc.reject { |x| x[1] == "config/dev.json" }
+sc.each { |n, f, spec, _|
+  q = res(sp, f); unless q then puts "FAIL 인용을 풀지 못했다: #{f}:#{spec} (데이터 목록 #{n}행)"; next end
+  nl = show(app, newc, q); unless nl then puts "FAIL #{newc}에 파일이 없다: #{q}"; next end
+  nums(spec).each { |e| if e.any? { |x| x < 1 || x > nl.size } then puts "FAIL 범위 밖: #{f}:#{spec} (파일 #{nl.size}줄, 데이터 목록 #{n}행)"
+    elsif e.size == 2 && e[0] > e[1] then puts "FAIL 역순: #{f}:#{spec} (데이터 목록 #{n}행)"
+    elsif nl[e[0] - 1].strip.empty? then puts "FAIL 빈 줄을 가리킨다: #{f}:#{spec} (데이터 목록 #{n}행)" end } }
+listed = 0
+if p != "-"
+  pt = rd(["git", "show", "#{p}:#{doc}"]) or abort("부모의 데이터 목록을 읽지 못했다")
+  pp, pc = parse(pt, cit); pc = pc.reject { |x| x[1] == "config/dev.json" }
+  if pc.map { |x| x[1] } != sc.map { |x| x[1] } then puts "FAIL 부모와 인용의 개수·경로 순서가 다르다 (부모 #{pc.size}곳, 커밋 #{sc.size}곳)"
+  else pc.each_with_index { |(n, f, spec, mk), i|
+    u = mk.uniq; base = u.size == 1 ? u[0] : (u.find { |m| u.all? { |o| anc(app, o, m) } } || "f2c86631")
+    q = res(pp, f) or next; ol = show(app, base, q) or next; nl = show(app, newc, q) or next
+    have = {}; nl.each { |l| have[nz(l)] = true }
+    cov = {}; nums(sc[i][2]).each { |e| (e[0]..e[-1]).each { |x| cov[nz(nl[x - 1])] = true if x >= 1 && x <= nl.size } }
+    miss = 0; nums(spec).each { |e| (e[0]..e[-1]).each { |x| next if x < 1 || x > ol.size; t = nz(ol[x - 1]); miss += 1 if t.length >= 8 && have[t] && !cov[t] } }
+    if miss > 0 then listed += 1; puts "LIST 옛 인용 대조 #{f}:#{spec} #{miss}줄 (기준 #{base[0, 8]}, 부모의 데이터 목록 #{n}행)" end } end
+end
+puts "OK 인용 #{sc.size}곳을 #{newc}에서 풀었다 (config/dev.json #{dev}곳 제외)#{p == "-" ? "" : ", 옛 인용 대조 #{listed}건"}"
+' "$INV_APP" "$INV_NEW" "$1" "$2" > "$3" 2> "$W/cites-err" || die "인용 점검 ruby: $(head -n 1 "$W/cites-err")"; }
+invlines() { # invlines <sha>: 데이터 목록 재기준 커밋 S와 부모 P
+    S=$1; P=$(git rev-parse --verify --quiet "${S}^1") || die "부모 커밋이 없다: ${S:0:12}"
+    git -C "$INV_APP" cat-file -e "${INV_NEW}^{commit}" 2> /dev/null || die "앱 확정 커밋 ${INV_NEW}를 읽지 못했다"
+    eq "재기준 커밋의 파일 목록이 데이터 목록 하나가 아니다: $(files "$S")" "$(files "$S")" "$INV"
+    case "$(git log -1 --format=%s "$S")" in docs:*) ;; *) bad '재기준 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$S"
+    git show "${S}:${INV}" > "$W/inv" || die "데이터 목록 읽기: ${S:0:12}"
+    count -xF -- "$INV_HEAD" "$W/inv"; eq "머리의 기준 앱 커밋 줄 ${N}줄 (기대 1)" "$N" 1
+    aw "$W/rule" '「재확인 규칙」 절이 없다' '/^## /{f=($0=="## 재확인 규칙"); if(f)e=1; next} f{print} END{if(!e)exit 3}' "$W/inv" || return 0
+    count -F "$INV_NEW" "$W/rule"; [ "$N" -ge 1 ] || bad "「재확인 규칙」에 ${INV_NEW}가 없다"
+    count '^재기준 (Phase 08\.1' "$W/rule"; eq "「재확인 규칙」의 「재기준 (Phase 08.1」 줄 ${N}줄 (기대 1)" "$N" 1
+    cites "$S" "$P" "$W/cites"
+    while IFS= read -r l; do case "$l" in FAIL\ *) bad "${l#FAIL }" ;; *) printf '%s\n' "$l" ;; esac; done < "$W/cites"; }
+# invfacts <sha>: 데이터 목록 새 처리 반영 커밋 S. 옛 인용 대조는 하지 않는다(cites의 둘째 인자 -)
+INV_MUST=(funnel_course_detail_view funnel_run_button_tap funnel_location_permission funnel_run_start_tap funnel_run_end funnel_badge_earned
+    funnel_editor_open funnel_editor_save funnel_editor_exit_unsaved funnel_course_publish funnel_awards_tab_open funnel_awards_locked_tap
+    funnel_login_sheet_open funnel_login_provider_tap funnel_login_sheet_result funnel_login_complete
+    feedback osType recordsDeletedAt isAtOrAfterRecordsDeleted app_location_service_while_recording_run 'roll_keep_for 27d'
+    myRunRecords runRecordPath announcement_banner_enabled AD_ID 'Google Workspace' kReleaseMode autodeleteAnonymousUsers)
+# 없어야 할 표기: Analytics 행의 설정 미확인, 머리의 prod·stg 없음, 구간 H·prod 전제의 prod 없음, dev_tools_test_event 미확인 (Task 1 전의 데이터 목록에서 옮김)
+INV_GONE=('설정 미확인' 'prod·stg 프로젝트는 아직 없습니다' 'prod와 stg 프로젝트는 아직 없고' 'prod 없음, prod 생성 때' 'prod는 아직 없다'
+    '`dev_tools_test_event`가 출시 빌드에서 보이는지는 확인하지 못했습니다')
+invfacts() {
+    S=$1; L=$(ev INV_LINES_SHA)
+    git -C "$INV_APP" cat-file -e "${INV_NEW}^{commit}" 2> /dev/null || die "앱 확정 커밋 ${INV_NEW}를 읽지 못했다"
+    eq "새 처리 반영 커밋의 파일 목록이 데이터 목록 하나가 아니다: $(files "$S")" "$(files "$S")" "$INV"
+    case "$(git log -1 --format=%s "$S")" in docs:*) ;; *) bad '새 처리 반영 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$S"
+    if [ "${#L}" = 40 ] && [ "$L" != "$S" ] && git merge-base --is-ancestor "$L" "$S" 2> /dev/null; then :; else bad 'EVIDENCE의 INV_LINES_SHA가 새 처리 반영 커밋의 조상이 아니다'; fi
+    git show "${S}:${INV}" > "$W/inv" || die "데이터 목록 읽기: ${S:0:12}"
+    count '^새 처리 반영 (Phase 08\.1' "$W/inv"; eq "「새 처리 반영 (Phase 08.1」 줄 ${N}줄 (기대 1)" "$N" 1
+    cites "$S" - "$W/cites"
+    while IFS= read -r l; do case "$l" in FAIL\ *) bad "${l#FAIL }" ;; *) printf '%s\n' "$l" ;; esac; done < "$W/cites"
+    for w in "${INV_MUST[@]}"; do count -F -- "$w" "$W/inv"; [ "$N" -ge 1 ] || bad "꼭 있을 낱말이 없다: ${w}"; done
+    count -E 'fcmTokens.*ACTIVE.*2026-12-04|fcmTokens.*2026-12-04.*ACTIVE|ACTIVE.*fcmTokens.*2026-12-04|ACTIVE.*2026-12-04.*fcmTokens|2026-12-04.*fcmTokens.*ACTIVE|2026-12-04.*ACTIVE.*fcmTokens' "$W/inv"
+    [ "$N" -ge 1 ] || bad '한 줄에 fcmTokens·ACTIVE·2026-12-04가 함께 있는 줄이 없다'
+    D=$(ev CONSOLE_READ); printf '%s\n' "$D" | grep -qE '^2026-[0-9]{2}-[0-9]{2}$' || bad 'EVIDENCE의 CONSOLE_READ가 날짜 꼴이 아니다'
+    if aw "$W/secb" '구간 B가 없다' '/^## /{f=(index($0,"## B. ")==1); if(f)e=1; next} f{print} END{if(!e)exit 3}' "$W/inv"; then
+        count -F -- "$D" "$W/secb"; [ "$N" -ge 1 ] || bad "구간 B에 CONSOLE_READ 날짜(${D})가 든 줄이 없다"; fi
+    for w in "${INV_GONE[@]}"; do count -F -- "$w" "$W/inv"; eq "없어야 할 표기가 ${N}줄 있다: ${w}" "$N" 0; done
+    # 「위치를 읽는 세 시점」 표: 칸 값이 「저장하지 않음」 하나뿐인 칸. awk의 문자열 == 는 로캘 정렬로 비교해 한글이 같다고 나올 수 있어 index·length로 본다
+    aw "$W/three" '「위치를 읽는 세 시점」 표가 없다' '/^### 위치를 읽는 세 시점$/{f=1;e=1;next} f&&/^#/{f=0} f&&/^\| /{n=split($0,c,"|"); for(i=2;i<n;i++){v=c[i]; gsub(/^ +| +$/,"",v); if(index(v,"저장하지 않음")==1 && length(v)==length("저장하지 않음"))k++}} END{if(!e)exit 3; print k+0}' "$W/inv" \
+        && { read -r k < "$W/three"; eq "「위치를 읽는 세 시점」 표에 「저장하지 않음」뿐인 칸이 ${k}개 있다" "$k" 0; }
+    printf 'OK 꼭 있을 낱말 %s개와 없어야 할 표기 %s개를 봤다\n' "${#INV_MUST[@]}" "${#INV_GONE[@]}"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
-    *) printf '사용법: 08.1-verify.sh refactor [sha]\n' >&2; exit 2 ;;
+    inv-lines) [ -n "$SHA" ] || SHA=$(ev INV_LINES_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV_LINES_SHA를 적는다' ;;
+    inv-facts) [ -n "$SHA" ] || SHA=$(ev INV_FACTS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV_FACTS_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
 leaks
 case "$MODE" in
     refactor) refactor "$SHA" ;;
+    inv-lines) invlines "$SHA" ;;
+    inv-facts) invfacts "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
