@@ -6,6 +6,9 @@
 #   pp draft|commit [sha]: 08.1-03 처리방침 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 PP_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 pp_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
 #   dd draft|commit [sha]: 08.1-04 삭제 안내 원고. draft는 작업 트리, commit은 커밋(sha가 없으면 EVIDENCE의 DD_SHA). 원격 main 빌드(O)와 비교하는 내용 점검은 함수 dd_body이고 08.1-05 final도 부른다. 끝에 BLOB 줄
 #   ops [sha]: 08.1-04 운영 문서 커밋(sha가 없으면 EVIDENCE의 OPS_SHA). 일곱 파일·제목·trailer·DD_SHA가 조상, TESTING·CONCERNS의 낡은 수 표기, URL 대장 새 행, 절차서 작업 13·14, N3, 리뷰 처분 네 항목
+#   docs [sha]: 08.1-05 원본 맵·CLAUDE.md 문서 커밋(sha가 없으면 EVIDENCE의 DOCS_SHA). 여덟 파일 안·제목·trailer·OPS_SHA가 조상, 방침 구간 두 사본, 생성 밖 구간, 다시 만든 .claude/CLAUDE.md, 낡은 수 표기, 보관본 원본 커밋, ROADMAP 요구사항 줄, 새 시행일 없음
+#   final [sha]: 08.1-05 푸시 후보(sha가 없으면 EVIDENCE의 PUSH_SHA). KST 오늘이 시행일. 원격 main·조상, 커밋 구성·순서, 앞 모드 재점검, pp_body·dd_body, 승인 blob과 시행일 자리만 다름, check-site. 끝에 공개될 커밋 수와 BLOB 세 줄
+#   live [sha]: 08.1-05 푸시 뒤(sha가 없으면 EVIDENCE의 PUSH_SHA). 원격 main과 Pages 빌드가 sha, 아홉 경로가 200이고 sha 빌드와 바이트까지 같음. 푸시한 뒤에만 돌린다
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류다. 값과 낱말은 실행할 때 읽고, 걸린 파일과 줄 수만 출력한다.
@@ -415,6 +418,123 @@ opsmode() { # opsmode <sha>: 운영 문서 커밋 S
     done
     opopen "$W/op-d07" d07; opopen "$W/op-d06" d06
     printf 'OK 운영 문서 커밋 %s의 일곱 파일을 봤다\n' "${S:0:12}"; }
+# ── 08.1-05 ── 문서 커밋(docs), 푸시 후보(final), 라이브(live). 임시 폴더 이름은 dc-·fn-·lv-로 시작하고, 앞 모드 함수가 쓰는 전역 이름과 겹치지 않게 변수는 dc·f·lv로 시작한다
+DOCSF=(.claude/CLAUDE.md .planning/PROJECT.md .planning/ROADMAP.md .planning/codebase/ARCHITECTURE.md .planning/codebase/CONVENTIONS.md .planning/codebase/STACK.md .planning/codebase/STRUCTURE.md CLAUDE.md)
+DOCS_REQ='**Requirements**: PRIV-01, PRIV-02, PRIV-03, PRIV-04, PRIV-05, PRIV-06, PRIV-08, PRIV-09, PRIV-11, DEL-03, DEL-05, DEL-06'
+LIVEP=('' privacy-policy/ privacy-policy/2026-12-01-2/ privacy-policy/2026-12-01/ privacy-policy/2026-11-30/ data-deletion/ terms/ location-terms/ support/)
+# full <이름…>: EVIDENCE의 값이 커밋의 전체 해시인지 본다(아니면 1)
+full() { for dcn in "$@"; do dcv=$(ev "$dcn"); { [ "${#dcv}" = 40 ] && git cat-file -e "${dcv}^{commit}" 2> /dev/null; } || { bad "EVIDENCE의 ${dcn}가 커밋의 전체 해시가 아니다"; return 1; }; done; }
+docsmode() { # docsmode <sha>: 원본 맵·CLAUDE.md 문서 커밋 K와 그 부모
+    dcK=$1; dcP=$(git rev-parse --verify --quiet "${dcK}^1") || die "부모 커밋이 없다: ${dcK:0:12}"
+    full OPS_SHA ARCHIVE_SRC || return 0; dcO=$(ev OPS_SHA); dcA=$(ev ARCHIVE_SRC); dcE=$(ev PP_EFF)
+    printf '%s\n' "$dcE" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad 'EVIDENCE의 PP_EFF가 날짜 꼴이 아니다'; return 0; }
+    dcF=$(files "$dcK"); dcn=0; for dcx in $dcF; do case " ${DOCSF[*]} " in *" ${dcx} "*) ;; *) dcn=$((dcn + 1)) ;; esac; done
+    eq "문서 커밋이 여덟 파일 밖을 바꿨다: ${dcF}" "$dcn" 0
+    for dcx in CLAUDE.md .claude/CLAUDE.md .planning/codebase/CONVENTIONS.md .planning/ROADMAP.md; do case " ${dcF} " in *" ${dcx} "*) ;; *) bad "문서 커밋이 ${dcx}를 바꾸지 않았다" ;; esac; done
+    case "$(git log -1 --format=%s "$dcK")" in docs:*) ;; *) bad '문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$dcK"
+    { [ "$dcO" != "$dcK" ] && git merge-base --is-ancestor "$dcO" "$dcK" 2> /dev/null; } || bad 'EVIDENCE의 OPS_SHA가 문서 커밋의 조상이 아니다'
+    # 문서 커밋은 새 시행일을 글자로 담지 않는다(날짜가 밀려도 사이트 파일만 고치도록)
+    git diff "${DIFF[@]}" "$dcP" "$dcK" > "$W/dc-diff" || die 'git diff 문서 커밋'
+    grep '^+' "$W/dc-diff" > "$W/dc-add"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count -F -e "$dcE" -e "$(kr "$dcE")" "$W/dc-add"; eq "문서 커밋이 새 시행일을 글자로 더했다 (${N}줄)" "$N" 0
+    unpack "$dcK" "$W/dc-src"; git show "${dcP}:.claude/CLAUDE.md" > "$W/dc-cl0" || die 'git show 부모의 .claude/CLAUDE.md'
+    dcA1='/^## 이번 마일스톤 방침/{f=1;print;next} f&&(/^## /||/^<!-- GSD/){exit} f{print;n++} END{if(!n)exit 3}'; dcB='/^<!-- GSD:skills-start/{f=1} f{print;n++} END{if(!n)exit 3}'
+    aw "$W/dc-a1" '루트 CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/CLAUDE.md" && aw "$W/dc-a2" '.claude/CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/.claude/CLAUDE.md" \
+        && same '두 CLAUDE.md의 방침 구간이 다르다' "$W/dc-a1" "$W/dc-a2"
+    aw "$W/dc-s0" 'skills 구간(부모)이 없다' "$dcB" "$W/dc-cl0" && aw "$W/dc-s1" 'skills 구간(커밋)이 없다' "$dcB" "$W/dc-src/.claude/CLAUDE.md" \
+        && same 'skills·workflow·profile 구간이 부모와 다르다' "$W/dc-s0" "$W/dc-s1"
+    cp -R "$W/dc-src" "$W/dc-gen" || die '복사: dc-gen'
+    node "${HOME}/.claude/gsd-core/bin/gsd-tools.cjs" generate-claude-md --project-dir "$W/dc-gen" > /dev/null 2>&1 || die 'generate-claude-md'
+    same '커밋 사본에서 .claude/CLAUDE.md를 다시 만들면 달라진다' "$W/dc-src/.claude/CLAUDE.md" "$W/dc-gen/.claude/CLAUDE.md"
+    cat "$W/dc-src/CLAUDE.md" "$W/dc-src/.claude/CLAUDE.md" "$W/dc-src/.planning/PROJECT.md" "$W/dc-src/.planning/codebase/"*.md > "$W/dc-all" || die '문서 모으기'
+    count -E -- "$STALE" "$W/dc-all"; eq "두 CLAUDE.md·PROJECT·원본 맵에 낡은 수 표기가 ${N}줄 있다" "$N" 0
+    count -F "\`${dcA:0:7}\`" "$W/dc-src/.planning/codebase/CONVENTIONS.md"; [ "$N" -ge 1 ] || bad "CONVENTIONS에 보관본 원본 커밋 ${dcA:0:7}이 없다"
+    if aw "$W/dc-req" 'ROADMAP §08.1에 요구사항 줄이 없다' '/^### Phase 08\.1:/{f=1;next} f&&/^### Phase /{exit} f&&/^\*\*Requirements\*\*:/{print;n++} END{if(!n)exit 3}' "$W/dc-src/.planning/ROADMAP.md"; then
+        count '' "$W/dc-req"; dcn=$N; count -xF -- "$DOCS_REQ" "$W/dc-req"; [ "$dcn" = 1 ] && [ "$N" = 1 ] || bad "ROADMAP §08.1 요구사항 줄이 정한 목록이 아니다 (${dcn}줄)"; fi
+    printf 'OK 문서 커밋 %s를 봤다\n' "${dcK:0:12}"; }
+# redate <pp|dd> <원본 파일> <옛 시행일> <새 시행일> <출력>: 시행일 자리 줄에서만 KR(옛)을 KR(새)로 바꾸고, 바꾼 자리 줄 수를 찍는다
+#   pp: front matter updated, #history 시행 문장, 이력 첫째·둘째 줄, 비교 표 h3와 figure aria-label, 보관본 안내 줄 / dd: front matter updated
+redate() { ruby -e '
+k, src, o, n, out = ARGV
+pats = [/\Aupdated: "/]
+pats += [/<p>이 개인정보처리방침은 [^<]*부터 시행합니다\.<\/p>/, /\A *<li>[^<(]* 개정·시행<\/li>\z/, /<li>2026년 12월 1일 두 번째 개정·시행\(/,
+  /<h3>[^<]* 개정 전·후 비교<\/h3>/, /<figure tabindex="0" aria-label="[^"]* 개정 전·후 비교">/, /<p>이 문서는 2026년 12월 1일 두 번째 개정부터 /] if k == "pp"
+c = 0
+r = File.read(src, encoding: "UTF-8").lines.map { |l| if l.include?(o) && pats.any? { |p| l.chomp.match?(p) } then c += 1; l.gsub(o, n) else l end }
+File.write(out, r.join); print c' "$1" "$2" "$(kr "$3")" "$(kr "$4")" "$5" 2> "$W/fn-rd-err" || die "시행일 바꾸기 ruby: $(head -n 1 "$W/fn-rd-err")"; }
+# fpos <sha>: R..푸시 후보에서 몇 번째 커밋인지(없으면 빈 값)
+fpos() { awk -v s="$1" '$1==s{print $2; exit}' "$W/fn-pos" || die 'awk fpos'; }
+# forder <앞 이름> <뒤 이름>: EVIDENCE의 두 커밋이 R..푸시 후보 안에 있고 앞 이름이 먼저다
+forder() { fa=$(fpos "$(ev "$1")"); fb=$(fpos "$(ev "$2")")
+    if [ -z "$fa" ] || [ -z "$fb" ]; then bad "순서: ${1}나 ${2}가 원격 main..푸시 후보에 없다"; elif [ "$fa" -ge "$fb" ]; then bad "순서: ${1}가 ${2}보다 앞서지 않는다"; fi; }
+finalmode() { # finalmode <sha>: 푸시 후보 FS
+    FS=$1; FT=$(TZ=Asia/Seoul date +%F) || die 'date'
+    full PUSH_BASE REFACTOR_SHA INV_LINES_SHA INV_FACTS_SHA INV_WS_SHA ARCHIVE_SRC PP_SHA INV_D11_SHA DD_SHA OPS_SHA DOCS_SHA || return 0
+    for fx in PP_APPROVED AR_APPROVED DD_APPROVED; do fv=$(ev "$fx"); { [ "${#fv}" = 40 ] && git cat-file -e "${fv}^{blob}" 2> /dev/null; } || { bad "EVIDENCE의 ${fx}가 blob의 전체 해시가 아니다"; return 0; }; done
+    for fx in PP_EFF DD_EFF; do printf '%s\n' "$(ev "$fx")" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad "EVIDENCE의 ${fx}가 날짜 꼴이 아니다"; return 0; }; done
+    FIX=0; if [ -n "$(ev INV_FIX_SHA)$(ev PP_FIX_SHA)" ]; then full INV_FIX_SHA PP_FIX_SHA || return 0; FIX=1; fi
+    printf 'OK 시행일로 볼 KST 오늘 %s\n' "$FT"
+    # 원격 main과 조상 관계, 푸시 후보 뒤에는 .planning/만
+    eq "원격 main이 EVIDENCE의 PUSH_BASE가 아니다" "$R" "$(ev PUSH_BASE)"
+    { [ "$R" != "$FS" ] && git merge-base --is-ancestor "$R" "$FS"; } || bad '원격 main이 푸시 후보의 조상이 아니다'
+    git merge-base --is-ancestor "$FS" HEAD || bad '푸시 후보가 HEAD의 조상이 아니다'
+    { git -c core.quotepath=off log --format= --name-only "${FS}..HEAD" && git -c core.quotepath=off status --porcelain --untracked-files=all | cut -c4-; } > "$W/fn-after" || die '푸시 후보 뒤 변경 목록'
+    grep -v -e '^$' -e '^\.planning/' "$W/fn-after" > "$W/fn-out"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count '' "$W/fn-out"; eq "푸시 후보 뒤 커밋이나 커밋하지 않은 변경이 .planning/ 밖에 있다 (${N}개)" "$N" 0
+    # 커밋 구성: 머지 없음, 모두 trailer, 사이트 파일과 다른 파일을 섞지 않음, 사이트 커밋과 데이터 목록 커밋은 정해진 것뿐
+    eq '원격 main..푸시 후보에 머지 커밋이 있다' "$(git rev-list --merges "${R}..${FS}")" ''
+    git rev-list --reverse "${R}..${FS}" > "$W/fn-revs" || die rev-list; awk '{print $1, NR}' "$W/fn-revs" > "$W/fn-pos" || die awk
+    fsite=" $(ev REFACTOR_SHA) $(ev PP_SHA) $(ev DD_SHA) $(ev PP_FIX_SHA) "; finv=" $(ev INV_LINES_SHA) $(ev INV_FACTS_SHA) $(ev INV_WS_SHA) $(ev INV_D11_SHA) $(ev INV_FIX_SHA) "
+    fdd=$(fpos "$(ev DD_SHA)"); fdates=0
+    while IFS= read -r fc; do
+        trailer "$fc"; ff=$(files "$fc"); fs=0; fo=0; fi_inv=0
+        for fp in $ff; do case "$fp" in .planning/*|CLAUDE.md|.claude/CLAUDE.md) fo=1; [ "$fp" = "$INV" ] && fi_inv=1 ;; *) fs=1 ;; esac; done
+        [ "$fs" = 1 ] && [ "$fo" = 1 ] && bad "커밋 ${fc:0:12}가 사이트 파일과 다른 파일을 함께 바꿨다"
+        if [ "$fs" = 1 ]; then case "$fsite" in *" ${fc} "*) ;; *)
+            # 날짜 커밋: DD_SHA 뒤, 제목 fix:, 세 사이트 파일 안
+            fbad=0; for fp in $ff; do case "$fp" in "$PP"|"$AR2"|"$DD") ;; *) fbad=1 ;; esac; done
+            case "$(git log -1 --format=%s "$fc")" in fix:*) ;; *) fbad=1 ;; esac
+            fq=$(fpos "$fc"); { [ -n "$fdd" ] && [ "$fq" -gt "$fdd" ]; } || fbad=1
+            if [ "$fbad" = 0 ]; then fdates=$((fdates + 1)); else bad "정하지 않은 사이트 커밋 ${fc:0:12}: $(git log -1 --format=%s "$fc")"; fi ;; esac; fi
+        if [ "$fi_inv" = 1 ]; then
+            case "$finv" in *" ${fc} "*) ;; *) bad "정하지 않은 데이터 목록 커밋 ${fc:0:12}" ;; esac
+            eq "데이터 목록 커밋 ${fc:0:12}의 파일 목록이 데이터 목록 하나가 아니다" "$ff" "$INV"
+            case "$(git log -1 --format=%s "$fc")" in docs:*) ;; *) bad "데이터 목록 커밋 ${fc:0:12}의 제목이 docs:로 시작하지 않는다" ;; esac
+        fi
+    done < "$W/fn-revs"
+    printf 'OK 커밋 %s개를 봤다 (날짜 커밋 %s개)\n' "$(awk 'END{print NR}' "$W/fn-revs")" "$fdates"
+    # 순서: 리팩터 → 데이터 목록 → 처리방침 → (데이터 목록 D-11) → 삭제 안내 → 운영 문서·원본 맵 문서. 고침 커밋은 INV_FIX → PP_FIX
+    forder REFACTOR_SHA INV_LINES_SHA; forder INV_LINES_SHA INV_FACTS_SHA; forder INV_FACTS_SHA INV_WS_SHA; forder INV_WS_SHA PP_SHA
+    forder PP_SHA INV_D11_SHA; forder INV_D11_SHA DD_SHA; forder DD_SHA OPS_SHA; forder DD_SHA DOCS_SHA
+    if [ "$FIX" = 1 ]; then forder INV_FACTS_SHA INV_FIX_SHA; forder INV_FIX_SHA PP_FIX_SHA; forder PP_SHA PP_FIX_SHA; fi
+    # 앞 모드를 다시 돌린다(데이터 목록 D-11 커밋도 inv-facts로 본다)
+    refactor "$(ev REFACTOR_SHA)"; invlines "$(ev INV_LINES_SHA)"; invfacts "$(ev INV_FACTS_SHA)"; invfacts "$(ev INV_D11_SHA)"; opsmode "$(ev OPS_SHA)"; docsmode "$(ev DOCS_SHA)"
+    # 푸시 후보 빌드를 원격 main 빌드와 비교한다(시행일은 KST 오늘)
+    unpack "$R" "$W/fn-osrc"; build "$W/fn-osrc" "$W/fn-o"; unpack "$FS" "$W/fn-src"; build "$W/fn-src" "$W/fn-t"
+    fa=$(ev ARCHIVE_SRC); if [ "$fa" != "$R" ]; then   # 보관본을 만든 커밋과 원격 main의 처리방침 본문이 같아야 한다
+        unpack "$fa" "$W/fn-asrc"; build "$W/fn-asrc" "$W/fn-a"
+        body "$W/fn-a/$PP" "$W/fn-a1" && body "$W/fn-o/$PP" "$W/fn-a2" && same 'ARCHIVE_SRC와 원격 main의 처리방침 본문이 다르다' "$W/fn-a1" "$W/fn-a2"; fi
+    pp_body "$W/fn-src" "$W/fn-t" "$W/fn-o" "$FT" > "$W/fn-ppo"; dd_body "$W/fn-src" "$W/fn-t" "$W/fn-o" "$FT" > "$W/fn-ddo"
+    grep -hv '^BLOB ' "$W/fn-ppo" "$W/fn-ddo"; grep -h '^BLOB ' "$W/fn-ppo" "$W/fn-ddo" > "$W/fn-blob"
+    # 승인 blob에서 시행일 자리의 날짜만 KST 오늘로 바꾼 것과 같다(같은 날이면 그대로 같다)
+    for fx in "PP_APPROVED:PP_EFF:pp:${PP}:6" "AR_APPROVED:PP_EFF:pp:${AR2}:1" "DD_APPROVED:DD_EFF:dd:${DD}:1"; do
+        IFS=: read -r fan fen fk fp fw <<< "$fx"
+        git cat-file blob "$(ev "$fan")" > "$W/fn-rd0" || die "blob 읽기: ${fan}"
+        fn=$(redate "$fk" "$W/fn-rd0" "$(ev "$fen")" "$FT" "$W/fn-rd1"); eq "${fan}에서 시행일 자리 ${fn}줄 (기대 ${fw})" "$fn" "$fw"
+        fb=$(git rev-parse --verify --quiet "${FS}:${fp}") || fb=
+        eq "푸시 후보의 ${fp}가 ${fan}에서 시행일 자리만 바꾼 것과 다르다" "$fb" "$(git hash-object "$W/fn-rd1")"; done
+    scripts/check-site.sh "$FS" || bad 'check-site 실패'
+    printf '공개될 커밋 %s개\n' "$(git rev-list --count "${R}..${FS}")"; cat "$W/fn-blob"; }
+livemode() { # livemode <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다
+    lvS=$1; eq "원격 main이 ${lvS:0:12}가 아니다" "$R" "$lvS"
+    lvB=$(gh api 'repos/{owner}/{repo}/pages/builds/latest' --jq '.status + " " + .commit') || die 'gh api pages/builds/latest'
+    eq "Pages 빌드가 이 커밋으로 끝나지 않았다: ${lvB}" "$lvB" "built ${lvS}"
+    unpack "$lvS" "$W/lv-src"; build "$W/lv-src" "$W/lv-site"
+    for lvP in "${LIVEP[@]}"; do
+        lvC=$(curl -sS -o "$W/lv-l" -w '%{http_code}' "https://runningpencil.com/${lvP}?cb=${lvS}") || die "curl /${lvP}"
+        eq "/${lvP} 상태 코드 ${lvC}" "$lvC" 200
+        if [ -f "$W/lv-site/${lvP}index.html" ]; then same "/${lvP}가 sha 빌드와 다르다" "$W/lv-site/${lvP}index.html" "$W/lv-l"; else bad "sha 빌드에 /${lvP}index.html이 없다"; fi
+    done; printf 'OK 아홉 경로를 봤다\n'; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -431,7 +551,9 @@ case "$MODE" in
             *) printf '사용법: 08.1-verify.sh dd draft|commit [sha]\n' >&2; exit 2 ;;
         esac ;;
     ops) [ -n "$SHA" ] || SHA=$(ev OPS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 OPS_SHA를 적는다' ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops [sha]\n' >&2; exit 2 ;;
+    docs) [ -n "$SHA" ] || SHA=$(ev DOCS_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DOCS_SHA를 적는다' ;;
+    final|live) [ -n "$SHA" ] || SHA=$(ev PUSH_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 PUSH_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -443,6 +565,9 @@ case "$MODE" in
     pp) ppmode "$PPM" "$SHA" ;;
     dd) ddmode "$DDM" "$SHA" ;;
     ops) opsmode "$SHA" ;;
+    docs) docsmode "$SHA" ;;
+    final) finalmode "$SHA" ;;
+    live) livemode "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
