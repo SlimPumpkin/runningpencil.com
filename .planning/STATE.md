@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
 status: executing
-stopped_at: Completed 08.1-01-PLAN.md
-last_updated: "2026-12-04T08:25:30.333Z"
+stopped_at: Completed 08.1-02-PLAN.md
+last_updated: "2026-12-04T11:10:40.713Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 08.1 execution started
-state_head: 583a076566f46ac5ed29e17c4a8d478ded401b86
+state_head: f0a4dfc89311b1fdbbfb6dd3945211796c5d6d6f
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 96
-  completed_plans: 92
+  completed_plans: 93
   percent: 73
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
-Plan: 2 of 5
-Status: Executing Phase 08.1
+Plan: 3 of 5
+Status: Ready to execute
 Last activity: 2026-12-04 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
@@ -155,6 +155,7 @@ Progress: [███████░░░] 73%
 | Phase 08 P06 | 약 25 min (승인 대기 포함) | 3 tasks | 2 files |
 | Phase 08 P07 | 8min | 3 tasks | 13 files |
 | Phase 08.1 P01 | 11min | 2 tasks | 4 files |
+| Phase 08.1 P02 | 2h45m | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -371,6 +372,8 @@ Recent decisions affecting current work:
 - [Phase 08]: UAT가 통과해 검증 상태를 passed로 바꾸고(db0cdea) 단계를 완료함. 바꾼 뒤 `phase uat-passed 08 --require-verification`이 통과함(막는 항목 0)
 - [Phase 08] (사용자, 2026-12-02): 코드 리뷰 11건을 고치기 전에 단계를 먼저 완료함(Claude가 권한 쪽). 점검 보강과 문서 수정은 quick 작업으로 하고, 무엇을 고칠지는 시작할 때 사용자에게 물음
 - [Phase 08.1]: 08.1-01: D-12 빈 값 분기 정리를 출력 불변 리팩터 커밋 071eac7로 냄(부모와 production 빌드 diff -r 0). 08.1-verify.sh의 check-site 호출은 모드 함수 안에 두고 유출 점검만 공통으로 먼저 돈다
+- [Phase 08.1]: 데이터 목록에 범주 태그 「문의·의견」을 더해 의견(feedback)과 지원 메일함 행을 구간 F에 둔다 (08.1-02)
+- [Phase 08.1]: 데이터 목록의 prod 값은 「prod 읽음 2026-12-04」로 표시하고 국외 이전·저장 위치 칸의 prod 리전 자리표시를 문서 전체에서 prod 값으로 바꾼다 (08.1-02)
 
 ### Pending Todos
 
@@ -468,6 +471,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T08:09:13.456Z
-Stopped at: Completed 08.1-01-PLAN.md
+Last session: 2026-12-04T11:10:39.949Z
+Stopped at: Completed 08.1-02-PLAN.md
 Resume file: None
