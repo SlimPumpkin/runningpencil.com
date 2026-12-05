@@ -14,7 +14,7 @@
 #   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
 #   13. 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 <section id>로 있다
 #   14. 보관본(privacy-policy/20*/, terms/20*/, location-terms/20*/)마다 검색 제외(noindex)가 있다
-#   15. 출력의 모든 HTML 페이지에서 헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 있고(태그를 걷어낸 글자, 대소문자 그대로) 영문 줄이 속성·클래스를 더하지 않은 <span class="rp-brand-en">RunningPencil</span> 꼴이며, rp-brand를 선택자에 쓴 규칙에 숨김 선언(display: none, visibility: hidden, font-size: 0, opacity: 0)이 없다. 그 밖의 숨김(rp-brand가 없는 선택자의 규칙, 부모 요소의 속성, clip 등)은 잡지 못하고, 푸터 로고 묶음의 영문 줄은 보지 않는다(요구 NAME-01은 헤더로 채워짐). _data/company.yml의 legal_name_en 값이 있으면 모든 페이지 푸터 사업자 줄(.rp-foot-legal)의 상호 바로 뒤 괄호에 그 값이 있다 (메시지에는 키 이름만 적는다)
+#   15. 출력의 모든 HTML 페이지에서 헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 있고(태그를 걷어낸 글자, 대소문자 그대로) 영문 줄이 속성·클래스를 더하지 않은 <span class="rp-brand-en">RunningPencil</span> 꼴이며 홈 링크 블록 안에 HTML 주석이 없고, rp-brand를 선택자에 쓴 규칙에 숨김 선언(display: none, visibility: hidden, font-size: 0, opacity: 0. 대소문자 무관, 0은 단위 없이 쓰거나 px·em·rem·%를 붙인 것과 소수 꼴, 뒤에 !important가 붙어도 잡는다)이 없다. 그 밖의 숨김(rp-brand가 없는 선택자의 규칙, 부모 요소의 속성, 홈 링크 앞 줄에서 시작해 링크 전체를 감싸는 주석, px·em·rem·% 밖의 단위를 붙인 0, clip 등)은 잡지 못하고, 푸터 로고 묶음의 영문 줄은 보지 않는다(요구 NAME-01은 헤더로 채워짐). _data/company.yml의 legal_name_en 값이 있으면 모든 페이지 푸터 사업자 줄(.rp-foot-legal)의 상호 바로 뒤 괄호에 그 값이 있다 (메시지에는 키 이름만 적는다)
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
 #         scripts/check-site.sh <커밋>   그 커밋의 추적 파일만 내보내 빌드해 점검한다 (pre-push 훅이 이렇게 부른다)
 # macOS 기본 /bin/bash 3.2에서도 돌도록 연관 배열·mapfile을 쓰지 않는다.
@@ -371,11 +371,12 @@ done
 # ── 15. 영문 이름 (Phase 9 D-12) ──
 # ① 출력의 모든 HTML 페이지에서 헤더 홈 링크(<a class="rp-brand" 줄부터 처음 나오는 </a> 줄까지)의 화면 글자에 대소문자 그대로의 RunningPencil이 있는지 본다.
 #    접근 이름(aria-label)에도 RunningPencil이 있으므로(D-13) 속성만으로 통과하지 않게, 태그를 걷어낸 글자로 본다.
+#    화면 글자를 보기 전에 홈 링크 블록 안에 HTML 주석(<!--)이 있는지 본다. 태그를 걷어내는 sed는 주석을 지우지 못해(<!--부터 첫 >까지만 지움) 주석으로 감싼 영문 줄이 화면 글자와 span 꼴 확인을 모두 통과하기 때문이다. 주석이 있으면 화면 글자와 span 꼴은 보지 않으므로 페이지마다 한 건만 센다 (09-REVIEW WR-02).
 #    화면 글자가 있으면 영문 줄이 속성·클래스를 더하지 않은 <span class="rp-brand-en">RunningPencil</span> 꼴인지도 본다. hidden 속성, 인라인 style, 덧붙인 클래스(sr-only 등)를 막는다.
 #    화면 글자가 없을 때는 이 꼴을 보지 않으므로 페이지마다 한 건만 센다 (09-REVIEW WR-01).
-#    선택자에 rp-brand가 든 규칙의 선언 블록 안 숨김 선언 넷(display: none, visibility: hidden, font-size: 0, opacity: 0)도 막는다. 0은 단위 없이 쓴 것만 본다.
+#    선택자에 rp-brand가 든 규칙의 선언 블록 안 숨김 선언 넷(display: none, visibility: hidden, font-size: 0, opacity: 0)도 막는다. 대소문자를 가리지 않고(grep -i) 찾는다. 0은 단위 없이 쓰거나 px·em·rem·%를 붙인 것과 소수 꼴(0.0, .0)을 보고, 0 뒤에 ;·}·공백·!·줄 끝이 오면 잡는다. 0.75em·0.5·letter-spacing: 0은 걸리지 않는다 (09-REVIEW IN-05).
 #    「공통」은 규칙 하나를 한 줄에 쓰므로 줄 단위로 보되, 선언 블록({…}) 하나 안에서만 찾으므로 같은 줄의 다른 규칙(860px 미디어 줄의 메뉴 숨김)은 잡지 않는다.
-#    잡지 못하는 것: rp-brand가 없는 선택자의 규칙, .rp-brand-text나 홈 링크 자체의 속성·인라인 style, clip, 단위를 붙인 0(font-size: 0px 등).
+#    잡지 못하는 것: rp-brand가 없는 선택자의 규칙, .rp-brand-text나 홈 링크 자체의 속성·인라인 style, <a class="rp-brand" 줄 앞 줄에서 시작해 링크 전체를 감싸는 주석, clip, px·em·rem·% 밖의 단위를 붙인 0(0pt·0vw 등).
 #    푸터 로고 묶음의 영문 줄은 보지 않는다(요구 NAME-01은 헤더로 채워짐, 09-REVIEW IN-03).
 # ② _data/company.yml의 legal_name_en 값이 있으면 모든 페이지 푸터 사업자 줄(<div class="rp-foot-legal"> 줄부터 처음 나오는 </div> 줄까지)에서 상호 span 끝까지 묶은 「(값)</span>」을 찾는다.
 #    그래서 상호 뒤 괄호가 빠지고 블록의 다른 줄에 같은 글자가 있어도 통과하지 않는다 (09-REVIEW IN-04).
@@ -384,7 +385,7 @@ done
 #    키가 없거나 빈 값이면 ②를 건너뛴다. 새 키의 빈 글자·자리표시는 12번이 이미 본다.
 #    영문 법인명은 상호 <span> 안에서만 그리므로, 상호를 비우고 영문 법인명만 남기면 ②가 푸시를 멈춘다. 그때 다시 정한다(Phase 9 재량 「상호 없이 영문 법인명만 있을 때」).
 # 페이지마다 같은 종류의 실패는 한 건만 센다. grep·awk 종료 코드 2 이상, find·ruby의 0이 아닌 종료 코드는 「못 찾음」이 아니라 실패로 센다.
-EN_HIDE='rp-brand[^{}]*[{][^{}]*(display: *none|visibility: *hidden|font-size: *0[;} ]|opacity: *0[;} ])'
+EN_HIDE='rp-brand[^{}]*[{][^{}]*(display: *none|visibility: *hidden|font-size: *0+(\.0*)?(px|em|rem|%)?([;} !]|$)|opacity: *0*\.?0+%?([;} !]|$))'
 EN_SPAN='<span class="rp-brand-en">RunningPencil</span>'
 en_legal=$(ruby -rcgi/escape -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")) || {}; v = d["legal_name_en"].to_s; print CGI.escapeHTML(v) unless v.empty?' "$SRC/_data/company.yml"); en_rc=$?
 if [ "$en_rc" -ne 0 ]; then problem "점검 15번 ruby가 실패했습니다 (종료 코드 ${en_rc})"; en_legal=''; fi
@@ -400,17 +401,22 @@ else
         if [ "$en_rc" -gt 1 ]; then problem "점검 15번 awk가 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
         elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)를 찾지 못했습니다: ${en_path}"
         else
-            printf '%s\n' "$en_a" | sed 's/<[^>]*>//g' | grep -qF RunningPencil; en_rc=$?
+            printf '%s\n' "$en_a" | grep -qF '<!--'; en_rc=$?
             if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
-            elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 없습니다: ${en_path}"
+            elif [ "$en_rc" -eq 0 ]; then problem "헤더 홈 링크(.rp-brand) 안에 HTML 주석이 있습니다: ${en_path}"
             else
-                printf '%s\n' "$en_a" | grep -qF "$EN_SPAN"; en_rc=$?
+                printf '%s\n' "$en_a" | sed 's/<[^>]*>//g' | grep -qF RunningPencil; en_rc=$?
                 if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
-                elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)의 영문 줄이 정해진 꼴(<span class=\"rp-brand-en\">RunningPencil</span>, 속성·클래스 없음)이 아닙니다: ${en_path}"
+                elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 없습니다: ${en_path}"
+                else
+                    printf '%s\n' "$en_a" | grep -qF "$EN_SPAN"; en_rc=$?
+                    if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+                    elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)의 영문 줄이 정해진 꼴(<span class=\"rp-brand-en\">RunningPencil</span>, 속성·클래스 없음)이 아닙니다: ${en_path}"
+                    fi
                 fi
             fi
         fi
-        grep -qE "$EN_HIDE" "$f"; en_rc=$?
+        grep -qiE "$EN_HIDE" "$f"; en_rc=$?
         if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
         elif [ "$en_rc" -eq 0 ]; then problem "헤더 홈 링크(.rp-brand)를 숨기는 규칙이 있습니다: ${en_path}"
         fi
