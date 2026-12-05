@@ -1,13 +1,13 @@
 ---
 gsd_state_version: "1.0"
 current_phase: 9
-current_phase_name: 영문판 (English Versions)
+current_phase_name: 영문 이름 표기 (English Names on Korean Pages)
 status: planning
 stopped_at: Phase 08.1 complete, ready to plan Phase 9
-last_updated: "2026-12-05T06:34:57.596Z"
+last_updated: "2026-12-05T09:40:43.612Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 08.1 complete, transitioned to Phase 9
-state_head: a1d840a989d92d787e1d02b38b77c063e1fa74e1
+last_activity_desc: Completed quick task 261205-p11 (Phase 9 범위 축소 반영)
+state_head: 5fda3170a81b376706691ca7041a82db980fd879
 progress:
   total_phases: 11
   completed_phases: 8
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 9 — 영문판 (English Versions)
+**Current focus:** Phase 9 — 영문 이름 표기 (English Names on Korean Pages)
 
 ## Current Position
 
-Phase: 9 — 영문판 (English Versions)
+Phase: 9 — 영문 이름 표기 (English Names on Korean Pages)
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-12-05 — Phase 08.1 complete, transitioned to Phase 9
+Last activity: 2026-12-05 - Completed quick task 261205-p11: Phase 9를 국문 페이지 영문 이름 표기로 줄이고 영문판 4종을 v2로 미룸
 
 Progress: [███████░░░] 73%
 
@@ -398,6 +398,7 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 08.1-08: 리뷰 IN-01·IN-02는 고치지 않고 deferred(Phase 08.1 「미룸」), 처분 open 0·total 8. VERIFICATION frontmatter에 override 넷(08.1-02 truth 5, 08.1-03 truth 6, 08.1-05 truth 1·4)
 - [Phase 08.1]: UAT 5/5 통과(2026-12-05, `865dd66`). 목표의 「지인 배포 전에」는 게시 시각으로 판정함(비교를 공개한 개정판이 라이브에 있음). 재리뷰 IN-06은 fixed(데이터 목록 `339033c`, 두 삭제 모두에 걸림), IN-07은 deferred(ROADMAP Phase 9 Notes). 절차서 작업 13의 16·17번 첫 실행 결과는 데이터 목록 「확인할 것」 두 행에 맡김
 - [Phase 08.1]: 재검증 passed 65/65(`a1d840a`). 08.1-08 truth 3(`total` 8)은 기록 커밋 기준으로 VERIFIED로 받아들임(사용자). 단계 완료 2026-12-05
+- [Quick 261205-p11]: Phase 9를 「국문 페이지에 영문 서비스명 RunningPencil·영문 법인명 표기」로 줄이고 영문판 4종(I18N-01~04)은 출시 뒤나 언어 때문에 반려됐을 때로 미룸(2026-12-05, 사용자 결정, Claude 권고 확신 중간). 공식 문서 조사에서 제공자 6곳·스토어 2곳 모두 웹페이지 영어 요구가 없고, 걸리는 것은 이름 일치(Google 동의 화면·Play 등록정보)와 URL 하나. 두 CLAUDE.md 방침 구간·PROJECT·ROADMAP(999.2 백로그)·REQUIREMENTS(NAME-01~03)·URL 대장·이름 표·원본 맵 반영(`bdf20d2`, `5fda317`). 표기 자리와 개정 해당 여부는 `/gsd-discuss-phase 9`에서 정함. IN-07 메모는 새 Phase 9 Notes와 999.2에 남음
 
 ### Pending Todos
 
@@ -480,10 +481,12 @@ Phase 08.1 후속:
 | 261202-im9 | 원본 맵 CONCERNS·TESTING의 낡은 글 정리(8페이지·점검 열네 가지·랜딩 크기, 랜딩 위치는 고정점, 「실제 앱 화면」 점검 10번), Phase 4·7 미룬 일 resolved (푸시 안 함) | 2026-12-02 | 836f30f | check-site 통과·audit-open 미룬 일 0건 (verifier 미실행) | [261202-im9-planning-codebase](./quick/261202-im9-planning-codebase/) |
 | 261202-jr6 | Phase 3·5·6·7 코드 리뷰 점검 보강 9건: check-site 4·5번 grep 오류를 실패로, 7·8·9번을 조항 단위·fail-closed로, 5번 tailwind 전체·9번 「회사」 소개 문단·12번 자리표시 낱말 추가 (푸시 안 함) | 2026-12-02 | aee69f0 | check-site 두 로캘·커밋 모드 통과, 하네스 98줄 OK, 출력 동일 (verifier 미실행) | [261202-jr6-phase3-7-review-check-hardening](./quick/261202-jr6-phase3-7-review-check-hardening/) |
 | 12 | 08.1 CONTEXT에 앱 확정 커밋 1bfa4795와 확정 커밋 뒤 결정 D-14~D-24 반영 | 2026-12-04 | fe94f57 | Done | — |
+| 261205-p11 | Phase 9 범위 축소 반영: 영문판 4종(I18N-01~04)을 v2·백로그 999.2로 미루고 Phase 9를 「국문 페이지에 영문 서비스명 RunningPencil·영문 법인명 표기」(NAME-01~03)로 바꿈. 두 CLAUDE.md, PROJECT, ROADMAP, REQUIREMENTS, URL 대장 등 11개 문서와 조사 요약(.planning/research/SITE-LANGUAGE-REQUIREMENTS.md) | 2026-12-05 | 5fda317 | verify.sh post 79건·check-site 통과 (verifier 미실행) | [261205-p11-phase9-english-names-scope](./quick/261205-p11-phase9-english-names-scope/) |
 
 ### Roadmap Evolution
 
 - Phase 08.1 inserted after Phase 8: 처리방침 개정 — 앱 지인 배포 빌드 기준. 07-UAT 2·3·4(2026-11-30)에서 넘긴 일(의견 보내기, 보유 기간 공백, LINE 칸, Analytics 문장)
+- Phase 9 범위 축소 (2026-12-05, quick 261205-p11): 「영문판 (English Versions)」을 「영문 이름 표기 (English Names on Korean Pages)」로 바꾸고 요구사항을 NAME-01~03으로 둠. 옛 Phase 9 본문은 백로그 Phase 999.2로, I18N-01~04는 v2로 옮김. 근거 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`
 
 ## Deferred Items
 
