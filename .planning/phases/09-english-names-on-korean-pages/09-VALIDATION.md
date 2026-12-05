@@ -59,6 +59,8 @@ validated: "2026-12-06"
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
+> **재감사 (2026-12-06, quick 261206-1mq 뒤).** 09-UAT 4에서 정한 리뷰 처분대로 quick 261206-1mq가 점검 15번을 강화했다(`193a84c` build: 영문 span을 속성·클래스 없는 꼴로 요구, 숨김 선언에 0 크기·투명도, ②는 `(값)</span>`로 묶음, `-rcgi/escape`. `def84a6` docs: 문서의 15번 범위 문구). 그 뒤 HEAD(`3053092`)에서 다시 돌린 결과: `check15` pass(M1·M2a·M2b·M3 각 10건, M2c 통과), `buildc` pass(기본값 `BUILD_SHA` 커밋), `check-site.sh HEAD` 통과. quick의 실행자는 `buildc 193a84c…`도 통과시켰고, 저장소 밖 하네스에서 망가뜨린 사본 여섯(`hidden` 속성, 인라인 style, 덧붙인 클래스, `font-size: 0`, `opacity: 0`, 푸터 괄호를 다른 문단으로 옮김)이 고치기 전 0건에서 고친 뒤 각 10건으로 바뀌는 것을 확인했다(quick SUMMARY). `final`은 `PUSH_SHA`(`ead9cda`) 범위를 보는 푸시 전 모드라 그 뒤의 quick 커밋 셋(`.planning` 밖 파일 셋)을 「sha 뒤 변경」으로 세어 `RESULT fail final 1건`을 낸다. 설계대로이고 회귀가 아니다(유출 점검은 커밋 18개에 통과). 09-04-01의 ✅는 Phase 9 푸시 때의 판정이고, quick 커밋은 다음 푸시 때 pre-push 훅의 check-site가 본다.
+
 ---
 
 ## Wave 0 Requirements
