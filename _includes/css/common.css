@@ -10,6 +10,8 @@
         .rp-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #2B2B2B; }
         .rp-brand-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #FAFAF7; }
         .rp-brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+        .rp-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .rp-brand-en { font-size: 12px; font-weight: 700; letter-spacing: 0; }
         .rp-nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 600; }
         .rp-nav a { text-decoration: none; color: #2B2B2B; }
         .rp-nav a:hover { text-decoration: underline; }
