@@ -7,6 +7,10 @@
 #     M2b 860px 미디어 줄에 숨김 규칙, M3 푸터 틀 없이 legal_name_en 값)에서 페이지마다 한 건씩 실패하고, 숨김이 아닌 규칙을 같은 미디어 줄에 더한 사본(M2c)은 통과하는지 본다
 #   buildc [sha]: 09-02 build 커밋(없으면 EVIDENCE의 BUILD_SHA). 파일·제목·trailer·조상, 그 커밋의 check-site.sh의 bash -n·머리 주석·15번 블록 자리·사실값 없음, check15, 그 커밋 점검 통과
 #   feat value: 09-02 작업 트리 _data/company.yml의 legal_name_en 줄과 값(빈 글자·글자 없음·자리표시 아님), .planning 밖 추적 변경, store_developer_name과의 일치 여부(NAME_MATCH)
+#   feat draft: 09-02 작업 트리의 두 파일(차이 모양, feat value), HEAD 빌드 대비 사본 셋(V0 빈 값이면 출력이 같음, V1 시험 값이면 모든 페이지 상호 뒤 괄호 하나·check-site 통과,
+#     V2 상호가 비면 영문 법인명도 없음), 음성 대조 둘, 작업 트리 빌드의 괄호 삽입과 check-site
+#   feat commit [sha]: 09-02 feat 커밋(없으면 EVIDENCE의 FEAT_SHA). 파일·제목·trailer·BUILD_SHA 조상, 부모와의 차이 모양, 부모 빌드 대비 괄호 삽입, 빈 값 사본의 출력 동일, check-site, NAME_MATCH
+#     feat에 하위 모드를 주지 않으면 EVIDENCE에 FEAT_SHA가 있을 때 commit, 없을 때 draft로 돈다
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(09-02~04)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
@@ -261,7 +265,139 @@ puts(v == d["store_developer_name"].to_s ? "same" : "different")' "$fy" > "$W/fv
     count -x placeholder "$W/fv-r"; eq 'legal_name_en 값이 자리표시로 보인다' "$N" 0
     fm=$(tail -n 1 "$W/fv-r") || die 'tail: feat value'
     case "$fm" in same|different) printf 'NAME_MATCH %s\n' "$fm" ;; *) die 'store_developer_name 대조 결과를 읽지 못했다' ;; esac; }
-usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat value\n' >&2; exit 2; }
+FEATF='_data/company.yml _includes/footer.html'   # feat 커밋이 바꾸는 두 파일 (정렬한 순서)
+TNTAG='{{ site.data.company.trade_name | escape }}'   # 푸터 상호 출력 태그
+FRAG='{% if site.data.company.legal_name_en.size > 0 %}({{ site.data.company.legal_name_en | escape }}){% endif %}'   # 그 바로 뒤에 넣는 조각 (D-10)
+# featrun <기준 사이트> <대상 사이트> <yml> <ins|hidden>: ruby 하나로 두 빌드의 HTML 목록이 같은지 보고, yml의 trade_name·legal_name_en을 CGI.escapeHTML(Liquid escape와 같음)한 뒤
+#   ins는 모든 페이지에서 기준에 「<span>상호 상호값</span>」이 정확히 한 번 있고 대상이 그 자리만 「<span>상호 상호값(영문 법인명)</span>」으로 바꾼 것과 바이트까지 같은지,
+#   hidden은 대상의 어느 HTML에도 escape 한 영문 법인명이 없는지 본다. ins는 두 값이 다 있어야, hidden은 영문 법인명만 있고 상호가 빈 글자여야 한다(시험 사본이 헛돌지 않게).
+#   결과(p 페이지 수, n 맞은 페이지 수, bad 걸린 것과 경로)를 $W/fr-o에만 쓰고 값은 쓰지 않는다. 0 통과, 3 걸림, 그 밖은 도구 오류. 한국어 낱말은 \u escape로 쓴다
+featrun() {
+    ruby -rcgi -ryaml -e '
+a, t, y, m = ARGV
+d = YAML.safe_load(File.read(y, encoding: "UTF-8")) || {}
+tn = CGI.escapeHTML(d["trade_name"].to_s).b; ln = CGI.escapeHTML(d["legal_name_en"].to_s).b
+pa = Dir.chdir(a) { Dir.glob("**/*.html").sort }; pt = Dir.chdir(t) { Dir.glob("**/*.html").sort }
+bad = []; bad << "list" if pa != pt || pt.empty?
+bad << "value" if ln.empty? || (m == "ins" && tn.empty?) || (m == "hidden" && !tn.empty?)
+n = 0
+if bad.empty?
+  old = "<span>\u{C0C1}\u{D638} ".b + tn + "</span>".b
+  rep = "<span>\u{C0C1}\u{D638} ".b + tn + "(".b + ln + ")</span>".b
+  pt.each do |p|
+    tb = File.binread(File.join(t, p))
+    if m == "ins"
+      ab = File.binread(File.join(a, p))
+      if ab.scan(old).size != 1 then bad << "base #{p}"; next end
+      if tb == ab.sub(old) { rep } then n += 1 else bad << "page #{p}" end
+    elsif tb.include?(ln) then bad << "page #{p}"
+    else n += 1
+    end
+  end
+end
+puts "p #{pt.size}"; puts "n #{n}"; bad.each { |b| puts "bad #{b}" }
+exit(bad.empty? ? 0 : 3)' "$1" "$2" "$3" "$4" > "$W/fr-o" 2> /dev/null; rc=$?
+    case "$rc" in 0|3) return "$rc" ;; *) die "featrun ruby 종료 코드 ${rc}" ;; esac; }
+# featcheck <기준 사이트> <대상 사이트> <yml> <ins|hidden>: featrun이 걸린 경로만 찍는다. 맞은 페이지 수를 OUTN에 넣는다
+featcheck() {
+    featrun "$@"; frc=$?; OUTN=$(awk '$1=="n"{print $2}' "$W/fr-o") || die 'awk: featcheck'
+    while read -r fk fx; do
+        [ "$fk" = bad ] || continue
+        case "$fx" in
+            list) bad "featcheck ${4}: 두 빌드의 HTML 목록이 다르거나 비었다" ;;
+            value) bad "featcheck ${4}: yml의 trade_name·legal_name_en이 이 모드의 조건에 맞지 않는다" ;;
+            base\ *) bad "featcheck ${4}: 기준 페이지에 상호 <span>이 한 번이 아니다: ${fx#base }" ;;
+            *) if [ "$4" = ins ]; then bad "featcheck ins: 대상이 상호 값 뒤에 괄호 하나만 넣은 꼴이 아니다: ${fx#page }"; else bad "featcheck hidden: 대상에 legal_name_en 값이 있다: ${fx#page }"; fi ;;
+        esac
+    done < "$W/fr-o"
+    [ "$frc" -eq 0 ] && printf 'OK featcheck %s: HTML %s개 페이지\n' "$4" "$OUTN"; return 0; }
+# featneg <이름> <기준 사이트> <대상 사이트> <yml> <ins|hidden>: 음성 대조. featrun이 모든 페이지에서 page로 걸려야 한다
+featneg() {
+    fn=$1; shift; featrun "$@"; frc=$?
+    fnp=$(awk '$1=="p"{print $2}' "$W/fr-o") && fnb=$(awk '$1=="bad"&&$2=="page"{n++} END{print n+0}' "$W/fr-o") && fno=$(awk '$1=="bad"&&$2!="page"{n++} END{print n+0}' "$W/fr-o") || die 'awk: featneg'
+    if [ "$frc" -eq 3 ] && [ "$fno" -eq 0 ] && [ "$fnb" -ge 1 ] && [ "$fnb" -eq "$fnp" ]; then printf 'OK 음성 대조 %s: %s개 페이지 모두 걸림\n' "$fn" "$fnb"
+    else bad "음성 대조 ${fn}: featrun 종료 코드 ${frc}, 페이지 ${fnp}개 가운데 ${fnb}개 걸림, 다른 걸림 ${fno}건"; fi; }
+# featshape <기준 footer> <대상 footer> <기준 yml> <대상 yml>: footer는 기준의 상호 출력 태그(한 번) 바로 뒤에 FRAG만 넣은 것과 바이트까지 같고 끝이 줄바꿈이 아니다.
+#   yml은 기준에 legal_name_en이 없고, 대상이 store_developer_name 주석 줄 다음에 「# - legal_name_en 」 주석 한 줄, 맨 끝에 「legal_name_en: "」 키 줄 한 줄만 더한 꼴이다
+featshape() {
+    ruby -e '
+fb, fa, yb, ya, tag, frag = ARGV
+b = File.binread(fb); a = File.binread(fa); tag = tag.b; frag = frag.b; r = []
+r << "footer-tag" if b.scan(tag).size != 1
+r << "footer-body" unless a == b.sub(tag) { tag + frag }
+r << "footer-nl" if a.end_with?("\n")
+lb = File.binread(yb).lines; la = File.binread(ya).lines
+i = lb.index { |l| l.start_with?("# - store_developer_name ") }
+r << "yml-anchor" if i.nil? || lb.any? { |l| l.include?("legal_name_en") }
+if i
+  r << "yml-comment" unless la[i + 1].to_s.start_with?("# - legal_name_en ")
+  r << "yml-key" unless la[-1].to_s.start_with?("legal_name_en: \"") && la[-1].to_s.end_with?("\n")
+  r << "yml-rest" unless la.size == lb.size + 2 && la[0..i] == lb[0..i] && la[(i + 2)..-2] == lb[(i + 1)..-1]
+end
+r.each { |x| puts x }; exit(r.empty? ? 0 : 3)' "$1" "$2" "$3" "$4" "$TNTAG" "$FRAG" > "$W/fs-o" 2> /dev/null; rc=$?
+    case "$rc" in 0|3) ;; *) die "featshape ruby 종료 코드 ${rc}" ;; esac
+    while IFS= read -r fx; do
+        case "$fx" in
+            footer-tag) bad '기준 footer.html에 상호 출력 태그가 한 번이 아니다' ;;
+            footer-body) bad 'footer.html 차이가 상호 출력 태그 바로 뒤에 영문 법인명 조각만 넣은 꼴이 아니다' ;;
+            footer-nl) bad 'footer.html 끝이 줄바꿈이다' ;;
+            yml-anchor) bad '기준 _data/company.yml에 store_developer_name 주석 줄이 없거나 legal_name_en이 이미 있다' ;;
+            yml-comment) bad '_data/company.yml의 store_developer_name 주석 다음 줄이 legal_name_en 주석이 아니다' ;;
+            yml-key) bad '_data/company.yml의 마지막 줄이 legal_name_en 키 줄이 아니다' ;;
+            yml-rest) bad '_data/company.yml 차이가 더한 두 줄(주석, 맨 끝 키 줄)뿐이 아니다' ;;
+            *) bad "featshape: ${fx}" ;;
+        esac
+    done < "$W/fs-o"
+    [ "$rc" -eq 0 ] && printf 'OK 두 파일의 차이 모양 (footer 조각 한 군데, yml 두 줄)\n'; return 0; }
+# featcopy <커밋> <폴더> [overlay]: 커밋을 풀고, 셋째 인자를 주면 작업 트리의 두 파일을 덮는다
+featcopy() { unpack "$1" "$2"; if [ -n "${3:-}" ]; then { cp _data/company.yml "$2/_data/company.yml" && cp _includes/footer.html "$2/_includes/footer.html"; } || die '복사: 두 파일'; fi; }
+# featempty <기준 사이트> <사본 폴더> <이름>: 사본의 legal_name_en을 빈 글자로 바꿔 빌드하고 기준 빌드와 diff -r로 같은지 본다 (NAME-03)
+featempty() {
+    setkey "$2/_data/company.yml" legal_name_en ''; build "$2" "${2}-b"; diff -r "$1" "${2}-b" > /dev/null 2>&1; rc=$?
+    case "$rc" in 0) printf 'OK %s: legal_name_en을 빈 글자로 바꾼 사본의 출력이 기준과 같다\n' "$3" ;; 1) bad "${3}: legal_name_en을 빈 글자로 바꾼 사본의 출력이 기준과 다르다" ;; *) die "diff 종료 코드 ${rc}" ;; esac; }
+featdraft() { # 기준 A는 HEAD 빌드, 대상은 작업 트리. 사본 셋(V0 빈 값, V1 시험 값, V2 상호 빈 글자 + 시험 값)과 음성 대조 둘
+    git -c core.quotepath=off diff --name-only HEAD -- . ':(exclude).planning' > "$W/fd-ch" || die 'git diff'
+    fch=$(LC_ALL=C sort "$W/fd-ch" | paste -s -d ' ' -)
+    eq "작업 트리의 .planning 밖 추적 변경이 두 파일이 아니다: ${fch}" "$fch" "$FEATF"
+    { git show HEAD:_includes/footer.html > "$W/fd-fb" && git show HEAD:_data/company.yml > "$W/fd-yb"; } || die 'git show HEAD'
+    featshape "$W/fd-fb" _includes/footer.html "$W/fd-yb" _data/company.yml
+    featvalue
+    featcopy HEAD "$W/fd-as"; build "$W/fd-as" "$W/fd-a"
+    featcopy HEAD "$W/fd-v0" overlay; featempty "$W/fd-a" "$W/fd-v0" V0
+    featcopy HEAD "$W/fd-v1" overlay; synth "$W/fd-s1"; setkey "$W/fd-v1/_data/company.yml" legal_name_en "$W/fd-s1"; build "$W/fd-v1" "$W/fd-v1-b"
+    featcheck "$W/fd-a" "$W/fd-v1-b" "$W/fd-v1/_data/company.yml" ins
+    fm=$(mkobj HEAD "_data/company.yml=${W}/fd-v1/_data/company.yml" "_includes/footer.html=${W}/fd-v1/_includes/footer.html") || exit 2
+    bash scripts/check-site.sh "$fm" > "$W/fd-c1" 2>&1; rc=$?; if [ "$rc" -eq 0 ]; then printf 'OK V1 사본 커밋을 check-site가 통과시킨다\n'; else bad "V1 사본 커밋의 check-site 종료 코드 ${rc}"; fi
+    featcopy HEAD "$W/fd-v2" overlay; synth "$W/fd-s2"; setkey "$W/fd-v2/_data/company.yml" trade_name ''; setkey "$W/fd-v2/_data/company.yml" legal_name_en "$W/fd-s2"
+    build "$W/fd-v2" "$W/fd-v2-b"; featcheck "$W/fd-a" "$W/fd-v2-b" "$W/fd-v2/_data/company.yml" hidden
+    # 음성 대조: 괄호가 없는 출력(V0)을 V1 값으로 ins 판정하면, 값이 든 출력(V1)을 상호만 비운 V1 값으로 hidden 판정하면 모든 페이지가 걸려야 한다
+    featneg 'ins(V0 출력)' "$W/fd-a" "$W/fd-v0-b" "$W/fd-v1/_data/company.yml" ins
+    cp "$W/fd-v1/_data/company.yml" "$W/fd-n2.yml" || die '복사: 음성 대조'; setkey "$W/fd-n2.yml" trade_name ''
+    featneg 'hidden(V1 출력)' "$W/fd-a" "$W/fd-v1-b" "$W/fd-n2.yml" hidden
+    build "$TOP" "$W/fd-t"; featcheck "$W/fd-a" "$W/fd-t" _data/company.yml ins
+    scripts/check-site.sh || bad 'check-site 실패 (작업 트리)'
+    printf 'OK feat draft: 작업 트리 빌드에서 바뀐 페이지 %s개\n' "$OUTN"; }
+# namematch <yml>: legal_name_en과 store_developer_name의 글자가 같은지만 찍는다 (값은 찍지 않음)
+namematch() {
+    nm=$(ruby -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")) || {}; print(d["legal_name_en"].to_s == d["store_developer_name"].to_s ? "same" : "different")' "$1" 2> /dev/null) || die "namematch: ${1##*/}"
+    case "$nm" in same|different) printf 'NAME_MATCH %s\n' "$nm" ;; *) die 'store_developer_name 대조 결과를 읽지 못했다' ;; esac; }
+featcommit() { # featcommit <sha>: feat 커밋의 파일·제목·trailer·조상, 부모와의 차이 모양, 부모 빌드 대비 괄호 삽입, 빈 값 사본의 출력 동일, check-site, NAME_MATCH
+    fs=$1; fp=$(git rev-parse --verify --quiet "${fs}^1") || die "부모 커밋이 없다: ${fs:0:12}"
+    eq "feat 커밋의 파일 목록이 두 파일이 아니다: $(files "$fs")" "$(files "$fs")" "$FEATF"
+    case "$(git log -1 --format=%s "$fs")" in feat:*) ;; *) bad 'feat 커밋의 제목이 feat:로 시작하지 않는다' ;; esac; trailer "$fs"
+    fb=$(ev BUILD_SHA); [ "${#fb}" = 40 ] || die 'EVIDENCE에 BUILD_SHA가 없다'
+    git merge-base --is-ancestor "$fb" "$fs"; rc=$?
+    case "$rc" in 0) ;; 1) bad 'BUILD_SHA가 feat 커밋의 조상이 아니다' ;; *) die "merge-base 종료 코드 ${rc}" ;; esac
+    { git show "${fp}:_includes/footer.html" > "$W/fc-fb" && git show "${fs}:_includes/footer.html" > "$W/fc-fa" \
+        && git show "${fp}:_data/company.yml" > "$W/fc-yb" && git show "${fs}:_data/company.yml" > "$W/fc-ya"; } || die 'git show: feat 커밋'
+    featshape "$W/fc-fb" "$W/fc-fa" "$W/fc-yb" "$W/fc-ya"
+    featcopy "$fp" "$W/fc-ps"; build "$W/fc-ps" "$W/fc-p"; featcopy "$fs" "$W/fc-ss"; build "$W/fc-ss" "$W/fc-s"
+    featcheck "$W/fc-p" "$W/fc-s" "$W/fc-ss/_data/company.yml" ins; fcn=$OUTN
+    featcopy "$fs" "$W/fc-v0"; featempty "$W/fc-p" "$W/fc-v0" V0
+    scripts/check-site.sh "$fs" || bad 'check-site 실패'
+    namematch "$W/fc-ss/_data/company.yml"
+    printf 'OK feat 커밋 %s: 부모 빌드 대비 바뀐 페이지 %s개\n' "${fs:0:7}" "$fcn"; }
+usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat [value|draft|commit] [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     wordmark)
@@ -273,7 +409,14 @@ case "$MODE" in
         esac ;;
     check15) SHA=${SUB:-scripts/check-site.sh}; [ -f "$SHA" ] || die "점검할 스크립트가 없다" ;;
     buildc) SHA=${SUB:-$(ev BUILD_SHA)}; { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die "build 커밋의 전체 해시를 주거나 EVIDENCE에 BUILD_SHA를 적는다" ;;
-    feat) case "$SUB" in value) SHA=value ;; *) usage ;; esac ;;
+    feat)
+        if [ -z "$SUB" ]; then if [ -n "$(ev FEAT_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
+        case "$SUB" in
+            value) SHA=value ;;
+            draft) SHA=draft ;;
+            commit) [ -n "$SHA" ] || SHA=$(ev FEAT_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die 'feat 커밋의 전체 해시를 주거나 EVIDENCE에 FEAT_SHA를 적는다' ;;
+            *) usage ;;
+        esac ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
@@ -282,7 +425,7 @@ case "$MODE" in
     wordmark) wordmark "$SUB" "$SHA" ;;
     check15) check15 "$SHA" ;;
     buildc) buildc "$SHA" ;;
-    feat) featvalue ;;
+    feat) case "$SUB" in value) featvalue ;; draft) featdraft ;; commit) featcommit "$SHA" ;; esac ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"

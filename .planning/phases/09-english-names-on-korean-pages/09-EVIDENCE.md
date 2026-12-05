@@ -21,8 +21,24 @@ STYLE_SHA=0d50c46662d6374ae000ecc36d3135756d4e8e65
 - 2026-12-05: `scripts/check-site.sh`에 15번(헤더 홈 링크의 화면 글자 RunningPencil과 숨김 선언 없음, `legal_name_en` 값이 있으면 푸터 사업자 줄에 그 값)을 더하고, 그 파일 하나만 `build:` 커밋 `c1a8699`로 냈다. 머리 2행은 「열다섯 가지」다. 사이트 출력은 바뀌지 않는다.
 - 점검 모드 `check15`, `buildc`, `feat value`를 `09-verify.sh`에 더했다. 09-01이 만든 모드와 공통부는 고치지 않았고, 사용법 글과 머리 주석, 모드를 고르는 두 `case`에 새 모드만 더했다.
 - 사본 대조(기준은 `STYLE_SHA`, 출력 HTML 페이지 수 P는 10): 기준 통과. M1(헤더 영문 줄 요소만 지움, 접근 이름은 남음) 10건, M2a(영문 줄 규칙 맨 앞에 숨김 선언) 10건, M2b(860px 미디어 줄에 영문 줄 숨김 규칙) 10건, M3(푸터 틀 없이 `legal_name_en` 시험 값) 10건으로, 넷 모두 종료 코드 1, 기대 메시지 10줄, 끝 줄 「실패 — 10건」이었다. M2c(같은 미디어 줄에 글자 크기만 바꾸는 영문 줄 규칙)는 통과했다.
-- 음성 대조: 15번을 더하기 전 `scripts/check-site.sh`(HEAD판)로 `check15`를 돌리면 M1·M2a·M2b·M3이 모두 통과해 버려 `RESULT fail`이 나왔다. 사본 대조가 15번이 있을 때만 통과한다.
+- 음성 대조: 15번을 더하기 전 `scripts/check-site.sh`로 `check15`를 돌리면 M1·M2a·M2b·M3이 모두 통과해 버려 `RESULT fail`이 나왔다. 사본 대조가 15번이 있을 때만 통과한다.
 - `buildc` 통과: 커밋 파일 하나, 제목 `build:`, trailer 한 줄, `STYLE_SHA`가 조상, 그 커밋 스크립트의 `bash -n`·머리 주석 15번 줄 하나·15번 블록 하나(14번 블록 뒤, 마지막 `errors` 줄 앞)·사실값 없음, 그 스크립트로 `check15` 통과와 build 커밋 점검 통과. 이 기록과 점검 스크립트는 따로 문서 커밋으로 냈고, 그 뒤 `buildc`를 한 번 더 돌렸다.
 - `feat value`는 아직 키가 없어 실패(종료 코드 1)하는 것을 확인했다. 값 판정(빈 글자·글자 없음·자리표시·`store_developer_name`과의 대조)은 저장소 밖 사본에 시험 값을 넣어 따로 확인했다.
 
 BUILD_SHA=c1a8699bcdab9f93460c85c6869fd17247468d27
+
+## 09-02 영문 법인명
+
+- 값 받기 (b), 2026-12-05: 오케스트레이터가 한 메시지에 하나만 물었다(Apple Developer 멤버십 「법인명」 글자 그대로, D-03에 따라 Play 개발자 이름과도 같은 글자, 모든 페이지 푸터 사업자 줄 상호 뒤 괄호에 공개, `.planning` 문서·커밋 메시지·기록에는 적지 않음, `store_developer_name`이나 다른 파일에서 옮기지 않음). 사용자가 대화에서 값을 직접 적어 줬고, 오케스트레이터가 작업 트리 `_data/company.yml` 맨 끝에 `legal_name_en` 키 줄 하나로 넣었다(스테이징하지 않음). 값은 이 문서에 적지 않는다.
+- `feat value` 통과: 키 줄 하나가 맨 끝에 있고, 지운 줄이 없고, 빈 글자·자리표시가 아니다. 받은 값을 넣은 뒤 `store_developer_name`과 대조한 결과 글자가 같다(D-03과 일치, 옮겨 채운 것이 아니다).
+
+VALUE_RECEIVED=2026-12-05
+NAME_MATCH=same
+
+- 2026-12-05: `_includes/footer.html` 상호 `<span>` 안, 상호 출력 태그 바로 뒤에 줄 안 분기 하나(`legal_name_en.size > 0`일 때 괄호 안에 `| escape` 한 값)를 넣고, `_data/company.yml` 머리 주석의 `store_developer_name` 줄 다음에 `legal_name_en` 설명 한 줄을 더했다. 키 줄은 값 받기 (b)에서 넣은 그대로 두었다. 두 파일만 `feat:` 커밋 `48bd05f`로 냈다. 값은 이 커밋의 `_data/company.yml`에만 있고 커밋 메시지에는 없다.
+- 점검 모드 `feat draft`, `feat commit`과 함수 `featrun`·`featcheck`·`featneg`·`featshape`·`featcopy`·`featempty`·`namematch`를 `09-verify.sh`에 더했다. 앞 모드와 공통부는 고치지 않았고, 사용법 글과 머리 주석, 모드를 고르는 두 `case`의 `feat` 갈래에 새 하위 모드만 더했다(`feat value`의 동작은 그대로). `feat`에 하위 모드를 주지 않으면 `FEAT_SHA`가 있을 때 commit, 없을 때 draft로 돈다.
+- `feat draft` 통과 (커밋 전, 기준은 HEAD 빌드): 차이 모양(footer 조각 한 군데, 끝 줄바꿈 없음, yml은 주석 한 줄과 맨 끝 키 줄만 더함), `feat value`(`NAME_MATCH same`). 사본 셋: V0(`legal_name_en` 빈 글자) 출력이 기준과 `diff -r`로 같음, V1(`&`·`'`가 든 시험 값) HTML 10개 페이지 모두 상호 뒤 괄호 하나만 바뀌고 그 사본 커밋을 check-site가 통과시킴, V2(상호 빈 글자 + 시험 값) 10개 페이지 어디에도 영문 법인명이 없음. 음성 대조 둘: 괄호가 없는 V0 출력을 ins로, 값이 든 V1 출력을 hidden으로 판정하면 둘 다 10개 페이지 모두 걸렸다. 작업 트리 빌드도 10개 페이지에 괄호 삽입, check-site 통과.
+- `feat commit` 통과: 파일 둘, 제목 `feat:`, trailer 한 줄, `BUILD_SHA`가 조상, 부모와의 차이 모양이 draft와 같음, 부모 빌드 대비 HTML 10개 페이지 모두 상호 뒤 괄호 하나만 바뀜(바뀐 페이지 10개), 그 커밋에서 `legal_name_en`만 빈 글자로 바꾼 사본의 출력이 부모 빌드와 `diff -r`로 같음(NAME-03), `scripts/check-site.sh <sha>` 통과(15번 ② 포함), `NAME_MATCH same`. 커밋 뒤에도 `feat value`가 같은 판정(`NAME_MATCH same`, 통과)을 냈다. 이 기록과 점검 스크립트는 따로 문서 커밋으로 냈고, 그 뒤 `feat commit`을 한 번 더 돌렸다.
+- 이 문서 커밋에서 `## 09-02 점검 15번` 절 음성 대조 줄의 「(HEAD판)」을 지웠다(그 뒤 HEAD가 움직여 낡은 말이 됨). 그 절의 다른 글은 고치지 않았다.
+
+FEAT_SHA=48bd05f9f3686b227757a944d1139cca77d76ead
