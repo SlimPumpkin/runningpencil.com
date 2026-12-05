@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: "08.1"
 current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
-status: executing
-stopped_at: Completed 08.1-07-PLAN.md
-last_updated: "2026-12-05T00:09:00.785Z"
+status: verifying
+stopped_at: Completed 08.1-08-PLAN.md
+last_updated: "2026-12-05T02:34:17.713Z"
 last_activity: 2026-12-05
 last_activity_desc: Phase 08.1 execution started
-state_head: b749cbc9277f2ae1de360a8acf386d1a4b610402
+state_head: 5ed59dd69439a56056ababd6017a2224ef18e651
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 99
-  completed_plans: 98
+  completed_plans: 99
   percent: 73
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
 Plan: 8 of 8
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-05 — Phase 08.1 execution started
 
 Progress: [███████░░░] 73%
@@ -161,6 +161,7 @@ Progress: [███████░░░] 73%
 | Phase 08.1 P05 | 1h2m | 4 tasks | 11 files |
 | Phase 08.1 P06 | 10 min | 2 tasks | 4 files |
 | Phase 08.1 P07 | 3min | 3 tasks | 6 files |
+| Phase 08.1 P08 | 2h 15m | 4 tasks | 15 files |
 
 ## Accumulated Context
 
@@ -392,6 +393,8 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 08.1-06: D-30 개별 삭제 경로(의견·문의 메일)를 데이터 목록 82c9b6a와 절차서 작업 13의 17번 3d9ac43에 적었고 새 앱 인용은 두지 않음
 - [Phase 08.1]: 08.1-07: 삭제 안내 #request의 「요청 종류」 줄은 고치지 않고, D-30 새 문장이 두 가지 삭제는 #request로, 그 밖의 삭제 요구는 처리방침 #rights로 나눈다
 - [Phase 08.1]: 08.1-07: 처리방침 네 번째 개정은 승인한 세 blob 그대로 10c1173(처리방침·새 보관본)과 9a6ed07(삭제 안내)로 커밋했고 rev4 commit이 통과했다. 푸시는 08.1-08
+- [Phase 08.1]: 08.1-08: 사용자가 커밋 32개와 공개될 글을 보고 승인한 3425f35를 2026-12-05 10:00 KST에 한 번 푸시했고 live4가 열 경로를 빌드와 바이트까지 같다고 확인함(날짜 커밋 없음)
+- [Phase 08.1]: 08.1-08: 리뷰 IN-01·IN-02는 고치지 않고 deferred(Phase 08.1 「미룸」), 처분 open 0·total 8. VERIFICATION frontmatter에 override 넷(08.1-02 truth 5, 08.1-03 truth 6, 08.1-05 truth 1·4)
 
 ### Pending Todos
 
@@ -489,6 +492,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T00:08:59.954Z
-Stopped at: Completed 08.1-07-PLAN.md
+Last session: 2026-12-05T02:34:16.809Z
+Stopped at: Completed 08.1-08-PLAN.md
 Resume file: None
