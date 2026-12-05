@@ -3,6 +3,10 @@
 #   wordmark [draft|commit] [sha]: 09-01 두 줄 워드마크. draft는 HEAD 빌드(기준)와 작업 트리 빌드(대상), commit은 sha(없으면 EVIDENCE의 STYLE_SHA)의 부모(기준)와 sha(대상)를 비교한다.
 #     하위 모드를 주지 않으면 EVIDENCE에 STYLE_SHA가 있을 때 commit, 없을 때 draft로 돈다. 바뀐 파일, 원본의 클래스·접근 이름·두 이름 사이 공백·끝 줄바꿈·숨김 선언,
 #     출력 차이 범위(rp-brand·rp-foot-logo 줄뿐), 모든 페이지의 화면 글자, 음성 대조 둘(기준 빌드, 영문 줄을 지운 랜딩 사본), check-site
+#   check15 [스크립트]: 09-02 점검 15번. 스크립트(없으면 scripts/check-site.sh)가 STYLE_SHA를 통과시키고, 일부러 망가뜨린 사본 넷(M1 헤더 영문 줄 요소를 지움, M2a 영문 줄 규칙에 숨김,
+#     M2b 860px 미디어 줄에 숨김 규칙, M3 푸터 틀 없이 legal_name_en 값)에서 페이지마다 한 건씩 실패하고, 숨김이 아닌 규칙을 같은 미디어 줄에 더한 사본(M2c)은 통과하는지 본다
+#   buildc [sha]: 09-02 build 커밋(없으면 EVIDENCE의 BUILD_SHA). 파일·제목·trailer·조상, 그 커밋의 check-site.sh의 bash -n·머리 주석·15번 블록 자리·사실값 없음, check15, 그 커밋 점검 통과
+#   feat value: 09-02 작업 트리 _data/company.yml의 legal_name_en 줄과 값(빈 글자·글자 없음·자리표시 아님), .planning 밖 추적 변경, store_developer_name과의 일치 여부(NAME_MATCH)
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(09-02~04)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
@@ -173,7 +177,91 @@ EOF
     printf 'OK 음성 대조: 기준 빌드 %s/%s개 페이지에 RunningPencil 없음, 영문 줄을 지운 랜딩 사본 %s\n' "$wng" "$wpg" "$wneg"
     if [ "$1" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$wS" || bad 'check-site 실패'; fi
     printf 'OK 페이지 %s개 (바뀐 페이지 %s개)\n' "$wpg" "$OUTN"; }
-usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha]\n' >&2; exit 2; }
+# ── 09-02 ── 점검 15번과 영문 법인명
+P15=0
+# c15 <이름> <스크립트> <커밋> <기대 메시지|빈 글자>: 스크립트로 커밋을 점검한다. 메시지를 주면 종료 코드 1, 그 메시지 줄이 P15개, 끝 줄이 「실패 — P15건」인지 보고,
+#   빈 글자면 통과하는지 본다. 스크립트 출력·시험 값·사본 해시는 찍지 않는다
+c15() {
+    ce=$ERR; bash "$2" "$3" > "$W/c15-o" 2>&1; crc=$?
+    if [ -z "$4" ]; then
+        if [ "$crc" -eq 0 ]; then printf 'OK %s 통과\n' "$1"; else bad "${1}: check-site가 통과하지 않았다 (종료 코드 ${crc})"; fi
+        return 0
+    fi
+    eq "${1}: check-site 종료 코드 ${crc} (기대 1)" "$crc" 1
+    count -F -- "$4" "$W/c15-o"; eq "${1}: 기대 메시지 ${N}줄 (기대 ${P15})" "$N" "$P15"
+    cl=$(tail -n 1 "$W/c15-o") || die 'tail: c15'
+    case "$cl" in "check-site: 실패 — ${P15}건 ("*) ;; *) bad "${1}: 끝 줄이 「실패 — ${P15}건」이 아니다" ;; esac
+    [ "$ERR" -eq "$ce" ] && printf 'OK %s %s건\n' "$1" "$P15"; return 0; }
+check15() { # check15 <스크립트>: STYLE_SHA를 기준으로, 기준 통과와 일부러 망가뜨린 사본 넷(M1·M2a·M2b·M3)의 페이지마다 한 건 실패, M2c 통과를 본다
+    cs=$1; [ -f "$cs" ] || die '점검할 스크립트가 없다'
+    cb=$(ev STYLE_SHA); { [ "${#cb}" = 40 ] && git cat-file -e "${cb}^{commit}" 2> /dev/null; } || die 'EVIDENCE에 STYLE_SHA가 없다'
+    unpack "$cb" "$W/c15-s"; build "$W/c15-s" "$W/c15-b"; pages "$W/c15-b" > "$W/c15-p"
+    P15=$(awk 'END{print NR}' "$W/c15-p") || die 'awk: check15'; [ "$P15" -ge 1 ] || bad '기준 빌드에 HTML 페이지가 없다'
+    c15 기준 "$cs" "$cb" ''
+    ch=_includes/header.html; cc=_includes/css/common.css; cy=_data/company.yml
+    # 사본 원고. 바꾼 것이 실제로 들어갔는지 먼저 본다
+    occ "$EN" "$W/c15-s/$ch"; eq "M1 원본 헤더의 영문 줄 요소 ${N}번 (기대 1)" "$N" 1
+    LC_ALL=C sed 's|<span class="rp-brand-en">RunningPencil</span>||' "$W/c15-s/$ch" > "$W/c15-m1" || die 'sed: M1'
+    occ 'rp-brand-en' "$W/c15-m1"; eq "M1 사본에 영문 줄 요소가 남았다 (${N}번)" "$N" 0
+    occ "$LABEL" "$W/c15-m1"; eq "M1 사본에 접근 이름이 없다 (${N}번)" "$N" 1
+    LC_ALL=C sed 's|^\( *\)\.rp-brand-en { |\1.rp-brand-en { display: none; |' "$W/c15-s/$cc" > "$W/c15-m2a" || die 'sed: M2a'
+    count -E '^ *\.rp-brand-en \{ display: none; [^{}]*\}$' "$W/c15-m2a"; eq "M2a 사본의 숨김 규칙 ${N}줄 (기대 1)" "$N" 1
+    cn=$(hidden "$W/c15-m2a") || exit 2; eq "M2a 사본의 HIDE 줄 ${cn}줄 (기대 1)" "$cn" 1
+    LC_ALL=C sed 's|^\( *@media (max-width: 860px) {.*\) }$|\1 .rp-brand-en { visibility: hidden; } }|' "$W/c15-s/$cc" > "$W/c15-m2b" || die 'sed: M2b'
+    count -E '^ *@media \(max-width: 860px\) \{ \.rp-nav \{ display: none; \} \.rp-brand-en \{ visibility: hidden; \} \}$' "$W/c15-m2b"; eq "M2b 사본의 860px 미디어 줄 숨김 규칙 ${N}줄 (기대 1)" "$N" 1
+    cn=$(hidden "$W/c15-m2b") || exit 2; eq "M2b 사본의 HIDE 줄 ${cn}줄 (기대 1)" "$cn" 1
+    LC_ALL=C sed 's|^\( *@media (max-width: 860px) {.*\) }$|\1 .rp-brand-en { font-size: 11px; } }|' "$W/c15-s/$cc" > "$W/c15-m2c" || die 'sed: M2c'
+    count -E '^ *@media \(max-width: 860px\) \{ \.rp-nav \{ display: none; \} \.rp-brand-en \{ font-size: 11px; \} \}$' "$W/c15-m2c"; eq "M2c 사본의 860px 미디어 줄 워드마크 규칙 ${N}줄 (기대 1)" "$N" 1
+    cn=$(hidden "$W/c15-m2c") || exit 2; eq "M2c 사본의 HIDE 줄 ${cn}줄 (기대 0)" "$cn" 0
+    cp "$W/c15-s/$cy" "$W/c15-m3" || die '복사: M3'; count -E '^legal_name_en:' "$W/c15-m3"; eq "M3 원본에 legal_name_en 줄이 있다 (${N}줄)" "$N" 0
+    synth "$W/c15-v"; setkey "$W/c15-m3" legal_name_en "$W/c15-v"
+    count -E '^legal_name_en: "' "$W/c15-m3"; eq "M3 사본의 legal_name_en 줄 ${N}줄 (기대 1)" "$N" 1
+    # 사본마다 기준에서 파일 하나만 바꾼 매달린 커밋을 만들어 점검한다
+    cm=$(mkobj "$cb" "${ch}=${W}/c15-m1") || exit 2; c15 M1 "$cs" "$cm" '헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 없습니다: '
+    cm=$(mkobj "$cb" "${cc}=${W}/c15-m2a") || exit 2; c15 M2a "$cs" "$cm" '헤더 홈 링크(.rp-brand)를 숨기는 규칙이 있습니다: '
+    cm=$(mkobj "$cb" "${cc}=${W}/c15-m2b") || exit 2; c15 M2b "$cs" "$cm" '헤더 홈 링크(.rp-brand)를 숨기는 규칙이 있습니다: '
+    cm=$(mkobj "$cb" "${cy}=${W}/c15-m3") || exit 2; c15 M3 "$cs" "$cm" '푸터 사업자 줄(.rp-foot-legal)에 legal_name_en 값이 없습니다: '
+    cm=$(mkobj "$cb" "${cc}=${W}/c15-m2c") || exit 2; c15 M2c "$cs" "$cm" ''
+    printf 'OK 점검 15번 사본 대조: 페이지 %s개 (P)\n' "$P15"; }
+buildc() { # buildc <sha>: build 커밋의 파일·제목·trailer·조상, 그 커밋의 check-site.sh의 문법·머리 주석·블록 자리·사실값 없음, check15, 그 커밋 점검 통과
+    bs=$1
+    eq "build 커밋의 파일 목록이 scripts/check-site.sh 하나가 아니다: $(files "$bs")" "$(files "$bs")" scripts/check-site.sh
+    case "$(git log -1 --format=%s "$bs")" in build:*) ;; *) bad 'build 커밋의 제목이 build:로 시작하지 않는다' ;; esac; trailer "$bs"
+    bb=$(ev STYLE_SHA); [ "${#bb}" = 40 ] || die 'EVIDENCE에 STYLE_SHA가 없다'
+    git merge-base --is-ancestor "$bb" "$bs"; rc=$?
+    case "$rc" in 0) ;; 1) bad 'STYLE_SHA가 build 커밋의 조상이 아니다' ;; *) die "merge-base 종료 코드 ${rc}" ;; esac
+    git show "${bs}:scripts/check-site.sh" > "$W/bc-s" || die 'git show: scripts/check-site.sh'
+    bash -n "$W/bc-s" 2> "$W/bc-n" || bad 'build 커밋의 check-site.sh가 bash -n을 통과하지 않는다'
+    sed -n 2p "$W/bc-s" > "$W/bc-2" || die 'sed: buildc'; count -F '열다섯 가지' "$W/bc-2"; eq "2행의 「열다섯 가지」 ${N}번 (기대 1)" "$N" 1
+    count -E '^#   15\. ' "$W/bc-s"; eq "머리 주석 15번 줄 ${N}개 (기대 1)" "$N" 1
+    count -E '^# ── 15\.' "$W/bc-s"; eq "15번 블록 머리 ${N}개 (기대 1)" "$N" 1
+    bl=$(awk '/^# ── 14\./{a=NR} /^# ── 15\./{b=NR} /^\[ "\$errors" -eq 0 \]/{c=NR} END{print a+0, b+0, c+0}' "$W/bc-s") || die 'awk: buildc'
+    b14=0; b15=0; bend=0; read -r b14 b15 bend <<EOF
+$bl
+EOF
+    { [ "$b14" -gt 0 ] && [ "$b14" -lt "$b15" ] && [ "$b15" -lt "$bend" ]; } || bad "15번 블록이 14번 블록 뒤, 마지막 errors 줄 앞에 있지 않다 (${b14} ${b15} ${bend}행)"
+    vals "$W/bc-v"; if [ -s "$W/bc-v" ]; then count -F -f "$W/bc-v" "$W/bc-s"; eq "build 커밋의 check-site.sh에 사실값이 든 줄 ${N}줄" "$N" 0; fi
+    check15 "$W/bc-s"
+    bash "$W/bc-s" "$bs" > "$W/bc-o" 2>&1; rc=$?; eq "build 커밋을 그 커밋의 check-site.sh로 점검한 종료 코드 ${rc} (기대 0)" "$rc" 0
+    printf 'OK build 커밋 %s 점검\n' "${bs:0:7}"; }
+featvalue() { # 작업 트리 _data/company.yml의 legal_name_en 줄(하나, 맨 끝, 지운 줄 없음)과 값(빈 글자·글자 없음·자리표시 아님), .planning 밖 추적 변경, store_developer_name과의 일치 여부
+    fy=_data/company.yml
+    count -E '^legal_name_en: "' "$fy"; eq "${fy}의 legal_name_en 줄 ${N}개 (기대 1)" "$N" 1
+    fl=$(tail -n 1 "$fy") || die "tail: ${fy}"; case "$fl" in 'legal_name_en: "'*) ;; *) bad "legal_name_en 줄이 ${fy}의 마지막 줄이 아니다" ;; esac
+    git diff --numstat HEAD -- "$fy" > "$W/fv-n" || die 'git diff --numstat'
+    fd=$(awk '{d += $2} END{print d+0}' "$W/fv-n") || die 'awk: feat value'; eq "${fy}에서 HEAD 대비 지운 줄 ${fd}줄" "$fd" 0
+    git -c core.quotepath=off diff --name-only HEAD -- . ':(exclude).planning' > "$W/fv-c" || die 'git diff --name-only'
+    while IFS= read -r p; do case "$p" in _data/company.yml|_includes/footer.html) ;; *) bad "허용하지 않은 추적 변경: ${p}" ;; esac; done < "$W/fv-c"
+    ruby -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")) || {}; v = d["legal_name_en"].to_s
+ph = /\u{CD94}\u{D6C4}|\u{AE30}\u{C7AC}|\u{C608}\u{C2DC}|TBD|TODO|placeholder|lorem|example/i
+puts "empty" if v.empty?; puts "blank" if !v.empty? && v !~ /[[:alnum:]]/; puts "placeholder" if v =~ ph
+puts(v == d["store_developer_name"].to_s ? "same" : "different")' "$fy" > "$W/fv-r" 2> /dev/null || die "${fy} 읽기"
+    count -x empty "$W/fv-r"; eq 'legal_name_en 값이 빈 글자다' "$N" 0
+    count -x blank "$W/fv-r"; eq 'legal_name_en 값에 글자나 숫자가 없다' "$N" 0
+    count -x placeholder "$W/fv-r"; eq 'legal_name_en 값이 자리표시로 보인다' "$N" 0
+    fm=$(tail -n 1 "$W/fv-r") || die 'tail: feat value'
+    case "$fm" in same|different) printf 'NAME_MATCH %s\n' "$fm" ;; *) die 'store_developer_name 대조 결과를 읽지 못했다' ;; esac; }
+usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat value\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     wordmark)
@@ -183,12 +271,18 @@ case "$MODE" in
             commit) [ -n "$SHA" ] || SHA=$(ev STYLE_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die '커밋의 전체 해시를 주거나 EVIDENCE에 STYLE_SHA를 적는다' ;;
             *) usage ;;
         esac ;;
+    check15) SHA=${SUB:-scripts/check-site.sh}; [ -f "$SHA" ] || die "점검할 스크립트가 없다" ;;
+    buildc) SHA=${SUB:-$(ev BUILD_SHA)}; { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die "build 커밋의 전체 해시를 주거나 EVIDENCE에 BUILD_SHA를 적는다" ;;
+    feat) case "$SUB" in value) SHA=value ;; *) usage ;; esac ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 leaks
 case "$MODE" in
     wordmark) wordmark "$SUB" "$SHA" ;;
+    check15) check15 "$SHA" ;;
+    buildc) buildc "$SHA" ;;
+    feat) featvalue ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
