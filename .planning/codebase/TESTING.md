@@ -70,7 +70,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 6. **공통 블록 한 벌 확인**
    - `<head>` 글꼴·파비콘 링크, `<style>` 「공통」 묶음, 헤더·푸터 마크업이 include에 한 벌만 있고 페이지 파일에 복사본이 다시 생기지 않았는지. 아래 `git grep` 명령으로 확인.
 7. **콘텐츠 규칙**
-   - 서비스 이름이 이름 표(`.planning/baseline/NAMES.md`)와 같은지 (한국어 페이지는 러닝펜슬, Phase 9 영문판은 `RunningPencil`). 이메일 게이트 뒤에는 지원 주소 하나만 HTML에 있는지(값은 `_data/company.yml`의 `support_email` 한 곳, 템플릿에는 주소를 글자로 적지 않음). 현행 페이지에 `noindex`와 「임시 게시본」 표시가 없고, 처리방침 보관본에는 `noindex`가 있는지 (U14).
+   - 서비스 이름이 이름 표(`.planning/baseline/NAMES.md`)와 같은지 (한국어 이름은 러닝펜슬. Phase 9부터 국문 페이지의 영문 표기는 `RunningPencil`). 이메일 게이트 뒤에는 지원 주소 하나만 HTML에 있는지(값은 `_data/company.yml`의 `support_email` 한 곳, 템플릿에는 주소를 글자로 적지 않음). 현행 페이지에 `noindex`와 「임시 게시본」 표시가 없고, 처리방침 보관본에는 `noindex`가 있는지 (U14).
 8. **브라우저 콘솔**에 오류가 없는지, 파비콘·`site.webmanifest`가 404 없이 뜨는지.
 9. **`CLAUDE.md` 두 사본의 방침 구간 일치**
    - 루트 `CLAUDE.md`와 `.claude/CLAUDE.md`의 「이번 마일스톤 방침」 구간(「작업 규칙」 포함)이 같은지. 아래 diff 명령으로 확인. 방침 구간을 고친 단계는 이 확인을 통과해야 끝난다.

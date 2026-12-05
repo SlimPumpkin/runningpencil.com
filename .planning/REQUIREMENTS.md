@@ -29,7 +29,7 @@
 - [x] **SITE-01**: 심사자는 홈페이지의 소개 문구·메타 설명·OG에서 출시 시점 앱에 없는 기능(포인트·기념 굿즈·코스북)을 보지 않는다
 - [x] **SITE-02**: 심사자는 홈페이지 푸터에서 처리방침(Google 동의 화면에 등록하는 URL과 같은 문자열)·이용약관·데이터 삭제 안내·지원·위치기반서비스 이용약관으로 이동할 수 있고, 모두 `runningpencil.com` 한 도메인 안에 있다
 - [x] **SITE-03**: Google은 Search Console에서 `runningpencil.com`의 도메인 소유권(도메인 속성, DNS TXT)을 확인된 상태로 본다 (가비아 DNS 작업은 사용자가 함)
-- [ ] **SITE-04**: 콘솔에 이미 등록된 기존 URL(`/privacy-policy/`, `/terms/`, `/data-deletion/`)과 새 URL(`/support/`, 위치약관, `/en/…`)이 모두 200으로 열리고, 이번 마일스톤 동안 경로가 바뀌지 않는다
+- [ ] **SITE-04**: 콘솔에 이미 등록된 기존 URL(`/privacy-policy/`, `/terms/`, `/data-deletion/`)과 새 URL(`/support/`, 위치약관)이 모두 200으로 열리고, 이번 마일스톤 동안 경로가 바뀌지 않는다
 - [x] **SITE-05**: 심사자는 법적 페이지에서 「임시 게시본」 같은 미완성 표시를 보지 않고, 법적 페이지는 검색에 노출된다 (`noindex` 해제, `robots.txt`로 막지 않음)
 - [x] **SITE-06**: 심사자는 홈페이지에서 실제 앱 화면(스크린샷)과 출시 전임을 알리는 표시(현재 「출시 준비 중」)를 보고, 출시 전이어도 서비스 내용을 확인할 수 있다
 
@@ -87,16 +87,15 @@
 - [x] **LOC-03**: 사용자는 위치약관에서 동의 철회, 수집·이용 일시 중지 요구, 확인자료 열람·고지·정정 요구 방법을 안다
 - [x] **LOC-04**: 위치약관에 시행일과 변경 이력이 있다
 
-### 영문판 (I18N)
+### 영문 이름 표기 (NAME)
 
-- [ ] **I18N-01**: 영어 사용자는 `/en/privacy-policy/`, `/en/terms/`, `/en/data-deletion/`, `/en/support/`에서 국문과 같은 내용을 영어로 읽는다 (서비스명 RunningPencil)
-- [ ] **I18N-02**: 영어 사용자는 `/en/` 영문 홈페이지에서 RunningPencil이 무엇을 하는 앱인지 확인한다
-- [ ] **I18N-03**: 방문자는 짝이 있는 문서마다 언어 전환 링크로 다른 언어판으로 이동하고, 각 페이지는 자기 참조를 포함한 `hreflang`(전체 URL)을 갖는다. 언어 자동 리디렉션은 없다
-- [ ] **I18N-04**: 영문판은 「한국어판이 우선한다」는 문구와 국문판 시행일을 표시하고, 국문이 바뀌었는데 영문이 뒤처지면 운영자가 알 수 있다
+- [ ] **NAME-01**: Google 동의 화면 확인자는 홈페이지(`/`)에서 콘솔의 영어 앱 이름과 같은 `RunningPencil`을 화면에 보이는 글자로 찾는다
+- [ ] **NAME-02**: Google Play 확인자는 처리방침과 삭제 안내에서 Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름을 찾는다
+- [ ] **NAME-03**: 영문 법인명은 `_data/company.yml` 한 곳에서 읽어 국문 페이지에 표시하고, 값이 없으면 자리표시 없이 그리지 않는다 (U11)
 
 ### 제출 준비 (SUBMIT)
 
-- [ ] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·언어판·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
+- [ ] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
 - [ ] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
 - [ ] **SUBMIT-03**: 운영자는 배포 후 URL 대장의 모든 URL이 200으로 열리는지 확인하는 절차와, 심사 중 푸시 자제 같은 운영 규칙을 따른다
 
@@ -122,6 +121,15 @@
 - **LOC-05**: 위치정보사업(제5조 등록) 대상으로 분류되면 제18조① 항목(수집사실 확인자료 보유 근거·기간 등)을 위치약관에 추가
 - **LOC-06**: 위치기반서비스 이용약관 영문판 (필요성이 확인되면)
 
+### 영문판 (출시 뒤 또는 언어 반려 때)
+
+2026-12-05 범위 축소로 v1에서 옮겼습니다. 근거는 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`입니다.
+
+- **I18N-01**: 영어 사용자는 `/en/privacy-policy/`, `/en/terms/`, `/en/data-deletion/`, `/en/support/`에서 국문과 같은 내용을 영어로 읽는다 (서비스명 RunningPencil)
+- **I18N-02**: 영어 사용자는 `/en/` 영문 홈페이지에서 RunningPencil이 무엇을 하는 앱인지 확인한다
+- **I18N-03**: 방문자는 짝이 있는 문서마다 언어 전환 링크로 다른 언어판으로 이동하고, 각 페이지는 자기 참조를 포함한 `hreflang`(전체 URL)을 갖는다. 언어 자동 리디렉션은 없다
+- **I18N-04**: 영문판은 「한국어판이 우선한다」는 문구와 국문판 시행일을 표시하고, 국문이 바뀌었는데 영문이 뒤처지면 운영자가 알 수 있다
+
 ### 도메인·판매
 
 - **SITE-07**: Apple Services ID에 `runningpencil.com`을 등록하게 되면 `/.well-known/` 도메인 검증 파일 게시 (Jekyll `include:` 필요)
@@ -139,7 +147,7 @@
 |---------|--------|
 | 웹 소셜 로그인, 내 기록 보기, 웹 코스 그리기·올리기, 코스 공유 상세 | 오픈 후 웹 연동 범위를 「로그인 없는 공개 데이터 보기」로 한정하기로 결정 |
 | 히어로 쿼터뷰 그림의 애니메이션 교체 | 이번 범위에서 제외 |
-| 일본어판 | 한국어와 영어만 제공 |
+| 일본어판 | 이번 마일스톤은 한국어만. 영문판도 v2로 미룸 |
 | App Store·Google Play 심사 통과 자체 | 앱을 제출하는 출시 시점의 일이고 앱 저장소 범위. 이번에는 웹사이트 쪽 요건만 다룸 |
 | 전화번호 공개 | 이번에는 이메일만 공개하고 칸만 마련 (BIZ-03). 법률 확인이나 심사에서 요구하면 추가 |
 | 이메일 수집 폼, 외부 폼 서비스(Google Forms 등) | 정적 호스팅이라 서버 처리 불가. 외부 폼은 처리 위탁과 국외 이전을 늘림 |
@@ -209,19 +217,18 @@
 | LOC-02 | Phase 8 | Complete |
 | LOC-03 | Phase 8 | Complete |
 | LOC-04 | Phase 8 | Complete |
-| I18N-01 | Phase 9 | Pending |
-| I18N-02 | Phase 9 | Pending |
-| I18N-03 | Phase 9 | Pending |
-| I18N-04 | Phase 9 | Pending |
+| NAME-01 | Phase 9 | Pending |
+| NAME-02 | Phase 9 | Pending |
+| NAME-03 | Phase 9 | Pending |
 | SUBMIT-01 | Phase 10 | Pending |
 | SUBMIT-02 | Phase 10 | Pending |
 | SUBMIT-03 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 58 total
-- Mapped to phases: 58
+- v1 requirements: 57 total
+- Mapped to phases: 57
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-14*
-*Last updated: 2026-11-20 after Phase 5 UAT (BIZ-02·BIZ-03을 Phase 5 범위로 줄이고 법적 문서 범위를 BIZ-05·BIZ-06·BIZ-07로 나눔)*
+*Last updated: 2026-12-05 after quick 261205-p11 (Phase 9 범위 축소: I18N-01~04를 v2로 옮기고 NAME-01~03을 더함)*

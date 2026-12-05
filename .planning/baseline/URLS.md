@@ -2,12 +2,13 @@
 
 **작성일:** 2026-11-15
 **기준:** BASE-02 — 사이트의 공개 URL과 URL마다 등록할 콘솔 필드(범주)의 정본
-**읽는 곳:** Phase 8 푸터 링크, Phase 9 `hreflang`, Phase 10 콘솔 제출 체크리스트와 URL 점검
+**읽는 곳:** Phase 8 푸터 링크, Phase 9 이름 표기, Phase 10 콘솔 제출 체크리스트와 URL 점검
 
 > - 모든 주소는 apex 호스트(`www` 없음), https 스킴, 끝 슬래시를 붙인 형식으로 씁니다. 콘솔에도 이 표의 문자열을 그대로 넣습니다 (D-16).
 > - 「등록할 콘솔 필드(범주)」 열은 **범주 수준**입니다. 콘솔마다 실제 필드명은 이 표에 확정된 것처럼 적지 않았고, 정확한 필드명은 Phase 10 연구에서 확정합니다 (D-17).
 > - 이미 라이브인 세 주소(개인정보처리방침, 이용약관, 데이터 삭제 안내)는 경로를 바꾸지 않고 리디렉션도 걸지 않습니다 (출처: `.planning/ROADMAP.md` Ground Rules).
 > - 이 대장에는 이 저장소가 서빙하는 주소만 넣습니다. 외부 문서 링크는 넣지 않습니다.
+> - `/en/` 행은 모두 예약입니다. 영문판은 2026-12-05에 v2로 미뤘습니다(I18N-01~04, 위치약관은 LOC-06). Google 동의 화면과 Google Play는 처리방침·삭제 URL을 하나만 받으므로 콘솔에는 국문 URL을 넣습니다 (`.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`).
 
 | URL | 언어 | 현재 상태 | 만드는 단계 | 등록할 콘솔 필드(범주) |
 |---|---|---|---|---|
@@ -21,11 +22,11 @@
 | `https://runningpencil.com/data-deletion/` | ko | 라이브, 경로 고정(리디렉션 금지) | 기존, Phase 6 재작성 | Google Play — 계정 삭제 URL / Facebook — Data Deletion Instructions URL(앵커 `#facebook`) |
 | `https://runningpencil.com/support/` | ko | 라이브, 경로 고정(리디렉션 금지, 사용자 결정 2026-12-02, quick 261202-eku) | Phase 5 | App Store Connect — Support URL |
 | `https://runningpencil.com/location-terms/` | ko | 라이브, 경로 고정(D-15) | Phase 8 | 콘솔 등록 없음. 홈페이지 푸터에서 링크한다 (LOC-01) |
-| `https://runningpencil.com/en/` | en | 없음 | Phase 9 | 영어 심사용 홈페이지 (콘솔별 칸은 Phase 10에서 확정) |
-| `https://runningpencil.com/en/privacy-policy/` | en | 없음 | Phase 9 | Facebook·LINE·App Store Connect 등 영어 개인정보처리방침 URL을 받는 칸 (Phase 10에서 확정) |
-| `https://runningpencil.com/en/terms/` | en | 없음 | Phase 9 | Facebook·LINE 등 영어 이용약관 URL을 받는 칸 (Phase 10에서 확정) |
-| `https://runningpencil.com/en/data-deletion/` | en | 없음 | Phase 9 | Facebook — Data Deletion Instructions URL 후보 (Phase 10에서 확정) |
-| `https://runningpencil.com/en/support/` | en | 없음 | Phase 9 | App Store Connect — Support URL(영어 현지화) 후보 (Phase 10에서 확정) |
+| `https://runningpencil.com/en/` | en | 예약 (v2 I18N-01~04) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록하지 않음. 국문 URL을 등록한다. 만들면 영어 심사용 홈페이지 |
+| `https://runningpencil.com/en/privacy-policy/` | en | 예약 (v2 I18N-01~04) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록하지 않음. 국문 URL을 등록한다. 만들면 Facebook·LINE·App Store Connect 등 영어 개인정보처리방침 URL을 받는 칸 |
+| `https://runningpencil.com/en/terms/` | en | 예약 (v2 I18N-01~04) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록하지 않음. 국문 URL을 등록한다. 만들면 Facebook·LINE 등 영어 이용약관 URL을 받는 칸 |
+| `https://runningpencil.com/en/data-deletion/` | en | 예약 (v2 I18N-01~04) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록하지 않음. 국문 URL을 등록한다. 만들면 Facebook — Data Deletion Instructions URL 후보 |
+| `https://runningpencil.com/en/support/` | en | 예약 (v2 I18N-01~04) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록하지 않음. 국문 URL을 등록한다. 만들면 App Store Connect — Support URL(영어 현지화) 후보 |
 | `https://runningpencil.com/en/location-terms/` | en | 예약 (v2 LOC-06) | 이번 마일스톤에서는 만들지 않음 | 이번 마일스톤에서는 등록할 곳 없음. 영문 위치약관을 낼 때 정한다 |
 
 ## 도메인만 등록하는 칸

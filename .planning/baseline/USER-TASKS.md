@@ -264,7 +264,7 @@ Workspace 인증 TXT와 Search Console TXT는 둘 다 `google-site-verification=
 
 ## 작업 9 — 사업자 값 준비
 
-**막는 단계:** Phase 5·8·9 (U11. 푸터 사업자 정보, 위치약관, 영문판)
+**막는 단계:** Phase 5·8·9 (U11. 푸터 사업자 정보, 위치약관, 영문 법인명 표기)
 
 **순서:**
 1. 사업자등록증을 꺼내 아래 일곱 항목을 준비합니다. 항목 이름은 이름 표(`.planning/baseline/NAMES.md`)의 사업자 값 항목과 같습니다.

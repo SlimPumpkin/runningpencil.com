@@ -2,7 +2,7 @@
 
 ## Overview
 
-이번 마일스톤(1단계: 티저 유지 + 심사 대응)은 빌드 없는 GitHub Pages 정적 사이트를 소셜 로그인 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 심사자가 확인할 수 있는 공식 웹사이트로 정비합니다. 순서는 「기준 → 리팩터(refactor) → 시각 → 내용 → 번역 → 제출」입니다. 먼저 이름 표·URL 대장·데이터 목록·결정 목록으로 기준을 세우고 `CLAUDE.md` 방침을 바꿉니다(Phase 1). 그다음 출력이 바뀌지 않는 Jekyll 공유 셸(shared shell) 전환(Phase 2)과 모양이 바뀌지 않는 정적 CSS 전환(Phase 3)으로 구조를 다집니다. 이어 홈페이지 소개를 앱의 실제 범위로 고치고(Phase 4), 사업자 정보를 표시하고 실제로 받히는 지원 이메일을 열어 이메일 게이트(email gate)를 통과합니다(Phase 5). 그 위에서 한국어 법적 문서를 데이터 목록 기준으로 문서별로 다시 쓰고(Phase 6~8), 국문이 확정된 뒤 영문판을 붙이고(Phase 9), 콘솔별 제출 체크리스트와 전체 URL 점검으로 마칩니다(Phase 10). 사용자·법률 값이 늦게 와도 구조 작업은 먼저 배포할 수 있도록, 값이 필요한 지점을 각 단계의 `External gates`에 적었습니다.
+이번 마일스톤(1단계: 티저 유지 + 심사 대응)은 빌드 없는 GitHub Pages 정적 사이트를 소셜 로그인 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 심사자가 확인할 수 있는 공식 웹사이트로 정비합니다. 순서는 「기준 → 리팩터(refactor) → 시각 → 내용 → 영문 이름 → 제출」입니다. 먼저 이름 표·URL 대장·데이터 목록·결정 목록으로 기준을 세우고 `CLAUDE.md` 방침을 바꿉니다(Phase 1). 그다음 출력이 바뀌지 않는 Jekyll 공유 셸(shared shell) 전환(Phase 2)과 모양이 바뀌지 않는 정적 CSS 전환(Phase 3)으로 구조를 다집니다. 이어 홈페이지 소개를 앱의 실제 범위로 고치고(Phase 4), 사업자 정보를 표시하고 실제로 받히는 지원 이메일을 열어 이메일 게이트(email gate)를 통과합니다(Phase 5). 그 위에서 한국어 법적 문서를 데이터 목록 기준으로 문서별로 다시 쓰고(Phase 6~8), 국문 페이지에 콘솔·스토어와 같은 영문 이름을 표기하고(Phase 9. 영문판은 백로그 999.2로 미룸), 콘솔별 제출 체크리스트와 전체 URL 점검으로 마칩니다(Phase 10). 사용자·법률 값이 늦게 와도 구조 작업은 먼저 배포할 수 있도록, 값이 필요한 지점을 각 단계의 `External gates`에 적었습니다.
 
 ## Ground Rules
 
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: 개인정보처리방침 재작성 (Privacy Policy Rewrite)** - 데이터 목록 기준의 처리방침(위탁·국외 이전·보호책임자·제공자별 수신 항목) (completed 2026-11-30)
 - [x] **Phase 8: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)** - 약관 재작성, 위치약관 신설, 법적 페이지 정식 게시 (completed 2026-12-02)
 - [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
-- [ ] **Phase 9: 영문판 (English Versions)** - `/en/` 홈페이지와 영문 법적 문서·지원 페이지, 언어 전환
+- [ ] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05)
 - [ ] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검
 
 ## Phase Details
@@ -482,36 +482,37 @@ Plans:
 - [x] 08.1-08-PLAN.md — 갭 닫기: 원본 맵·CLAUDE.md(tracer), override 넷과 리뷰 처분, 시행일과 푸시 전 점검, SHA 승인·푸시·라이브, 앱 알림
 **Notes**: 07-UAT 테스트 2·3·4(2026-11-30)에서 넘긴 일입니다. 데이터 목록도 함께 정리합니다: `dev_tools_test_event`의 「미확인」을 「release 빌드에 없음」(앱 `app_router.dart`의 `if (!kReleaseMode)`)으로 고치고, Analytics 「설정 미확인」이 남은 행을 「확인할 것」 표의 확인값(2026-11-30, dev 속성)과 맞춥니다. prod Firebase·GA 속성이 생겼으면 보관 설정, 360 여부, BigQuery 링크, 익명 계정 자동 정리 값을 다시 확인합니다. LINE 이메일 조건과 완주 판정 목적은 2026-12-01 첫 번째 개정(quick 261201-b0w)에서, 장소 검색·출발 확인·길찾기, 전달과 통보, 위치를 받는 방법은 같은 날 두 번째 개정(quick 261201-i2q)에서 먼저 넣었으므로, 이 단계는 처리방침의 세 번째 개정입니다. 변경 전·후 비교에는 첫 번째 개정과 같은 모양(현행본 `#history`의 변경 이력 아래에 둔 「항목」「변경 전」「변경 후」 표)을 쓰고, 현행본에는 새 표만 둡니다(quick 261201-i2q 결정 5). 다른 날 개정하면 이력과 표 이름에 순번을 쓰지 않습니다(결정 13). 지인 배포 때의 판을 첫 버전으로 새로 시작할지는 이 단계를 계획할 때 사용자에게 묻습니다(결정 15). 기록 중 안내(내 위치, 진행률, 코스 이탈)를 처리방침의 처리 목적에 넣습니다. 위치약관에는 Phase 8에서 먼저 넣습니다(Phase 8 D-65의 기록 중 안내 덧붙임). 서버 확인자료의 목적은 완주 판정과 기록 보관이고, `purpose` 값은 바꾸지 않고 설명만 더합니다. 확인자료의 취득경로로는 달린 기록마다 Android인지 iOS인지 남깁니다(2026-12-01 사용자 결정). 앱은 이 값을 `runs/{runId}.osType`과 `location_use_records/{runId}.osType` 두 곳에 저장하고 `collectionMethod` 값도 바꿀 계획이라고 답했습니다(2026-12-01, 아직 구현하지 않음). 앱은 코드를 확정하기 전에 반영하고, 이 단계에서는 확정한 커밋에서 새로 저장하는 항목(OS 종류)을 확인해 데이터 목록과 처리방침에 넣습니다. `osType` 때문에 위치약관을 고치지는 않습니다(2026-12-01 사용자 결정). 앱이 08-20 전에 확정한 코드의 커밋을 알리면 그 커밋으로 이 단계를 하고, 라이브에서 확인한 뒤 앱 08-21(지인 초대)을 시작합니다. 게시를 앱에 알릴 때는 사이트가 확인한 앱 커밋을 함께 적습니다. 앱은 이 커밋이 확정한 커밋과 같고, 라이브 처리방침에 `funnel_*` 이벤트(이름 대신 말로 설명해도 됨)와 기록 중 안내가 있을 때만 08-21을 시작합니다(앱 quick 261201-nt4). 앱이 코드를 확정한 뒤에는 빌드 번호만 바뀝니다. 다른 앱·서버 코드(라우터 서버 설정 포함)가 바뀌면 앱이 새 커밋을 알리고, 사이트는 그 커밋으로 다시 확인합니다. 이 단계가 라이브에 올라가기 전에는 지인을 초대하지 않습니다. 시작 전 출발 확인과 길찾기 용도는 길찾기 할 일(`.planning/todos/completed/2026-12-01-directions-location-use.md`)에서 정한 대로 두 번째 개정 때 `#location`에 넣었습니다. 데이터 목록 「위치를 읽는 세 시점」 표의 에디터 행에 있는 「저장하지 않음」은 재기준할 때 다른 행의 「좌표를 따로 저장하지 않음」과 맞춥니다. 처리방침에서 위치약관으로 가는 링크는 이 단계의 개정에 넣습니다(Phase 8 D-08). 이 단계가 앱 코드 확정을 오래 기다리게 되면 D-08을 다시 봅니다. Phase 8에서 넘어온 일이 셋 더 있습니다. 첫째, 데이터 목록 구간 E의 Remote Config 행에 홈 공지 배너 용도를 넣습니다(Phase 8 D-10의 2026-12-01 바로잡음). 둘째, 처리방침에 네이버㈜를 어떻게 적을지 정합니다. 이용약관에는 네이버㈜를 쓰고 처리방침에는 쓰지 않았으므로, 정할 때까지 두 문서가 다릅니다(Phase 8 D-53). 셋째, 처리방침 `#location`의 보호의무자 문장을 고칠지 검토합니다(Phase 8 D-56). 2026-12-01에 앱 세션이 알린 두 가지도 지인 배포 전에 데이터 목록과 처리방침에 넣습니다. ① 이용 분석 이벤트: 앱 코드에 `funnel_*` 이벤트 16개와 매개변수 키 6개(`course_id`·`result`·`outcome`·`source`·`provider`·`entry`)가 정의되어 있지만, 데이터 목록과 처리방침에는 「온보딩 완료」와 「화면 조회」만 있습니다. 앱 `b5374f35`의 `lib/shared/analytics/funnel_events.dart`에서 이름과 키의 정의를 확인했습니다. 호출하는 곳, 실제 전송, 이용 분석을 끄면 이 이벤트도 멈추는지는 확인하지 않았습니다(앱도 DebugView로 아직 보지 않음). ② 장소 검색의 지도 중심: 처리방침 수집 항목 표의 「검색과 경로 맞춤 요청」 행과 데이터 목록은 두 번째 개정(quick 261201-i2q)에서 고쳤으므로 이 단계에서 할 일이 없습니다.
 
-### Phase 9: 영문판 (English Versions)
-**Goal**: 영어 사용자와 해외 제공자 심사자가 `/en/` 아래에서 RunningPencil이 무엇인지와 처리방침·약관·삭제 안내·지원 내용을 국문과 같은 내용으로 읽고, 언어판 사이를 링크로 오간다
-**Depends on**: Phase 8 (국문 법적 문서 확정, 두 번 번역하지 않음), Phase 4 (국문 홈페이지 확정)
-**Requirements**: I18N-01, I18N-02, I18N-03, I18N-04
+### Phase 9: 영문 이름 표기 (English Names on Korean Pages)
+**Goal**: Google·Google Play가 콘솔·스토어의 영문 이름(RunningPencil, 영문 법인명)을 사이트와 대조할 때 국문 페이지에서 같은 글자를 찾는다. 국문 URL과 `lang="ko"`는 그대로다
+**Depends on**: Phase 08.1 (처리방침 현행본), Phase 6 (삭제 안내)
+**Requirements**: NAME-01, NAME-02, NAME-03
 **Success Criteria** (what must be TRUE):
-  1. `/en/privacy-policy/`, `/en/terms/`, `/en/data-deletion/`, `/en/support/`가 국문판과 같은 조항·표·제공자 앵커를 영어로 보여 주고, 서비스명은 RunningPencil, `<html lang="en">`이다
-  2. `/en/`에서 영어 사용자가 RunningPencil이 무엇을 하는 앱인지(지도 위 GPS 아트 코스를 걷거나 달려 완주하면 코스 모양 뱃지를 모음) 확인하고, 출시 예정 표시와 영문 법적 문서 링크를 본다
-  3. 짝이 있는 문서마다 보이는 언어 전환 링크가 있고, 각 문서의 `<head>`에 자기 참조를 포함한 전체 URL `hreflang`이 있으며, 어떤 페이지도 브라우저 언어에 따라 자동으로 이동시키지 않는다
-  4. 영문 문서마다 「한국어판이 우선한다」는 문구와 국문판 시행일이 보이고, 국문판이 영문판의 `source_updated`보다 나중에 바뀌면 로컬 검사가 이를 알린다
+  1. 홈페이지(`/`)에 Google 동의 화면의 앱 이름으로 쓸 `RunningPencil`이 화면에 보이는 글자로 있다 (동의 화면의 앱 이름은 홈페이지에 보이는 이름과 같아야 함, support.google.com/cloud/answer/13804963)
+  2. 처리방침에 Google Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름이 있다 (support.google.com/googleplay/android-developer/answer/10144311)
+  3. 삭제 안내에 Google Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름이 있다 (support.google.com/googleplay/android-developer/answer/13327111)
+  4. 영문 법인명은 `_data/company.yml` 한 곳에서 읽고, 값이 없으면 자리표시 없이 그리지 않는다 (render-if-present, U11)
+  5. `/en/` 페이지를 만들지 않고, 다섯 고정 URL과 `lang="ko"`가 그대로이며 `scripts/check-site.sh`가 통과한다
 **Plans**: TBD
 **UI hint**: yes
-**External gates**: 영문 법인명(이름 표, U11)이 있어야 영문 푸터와 영문 문서의 주체 표기를 채울 수 있습니다. 영문 서비스명은 RunningPencil로 결정됐습니다.
-**Research flag**: 아니요. 구조(`doc_key` 짝짓기, `lang-switch` include)는 확정됐고, 남은 것은 번역 품질입니다.
-**Notes**: 언어 전환 include(짝이 없으면 아무것도 그리지 않음)를 먼저 배포한 뒤 삭제 안내 → 처리방침 → 약관 → 지원 → 홈 순서로 한 장씩 올립니다. 위치약관 영문판은 v2(LOC-06)입니다. 삭제 안내를 번역하기 전에, 의견이나 문의 메일만 지우려는 사람이 메일에 적을 것을 「일부만 지우기」에 한 줄 더할지 정합니다. `#request`의 「요청 종류」 줄은 고치지 않습니다(08.1-REVIEW IN-07 `deferred`, 08.1-UAT 3, 2026-12-05).
+**External gates**: 영문 법인명(이름 표, U11)과, 콘솔·스토어에 실제로 넣었거나 넣을 영어 앱 이름·개발자 이름 표기가 있어야 국문 페이지의 표기를 맞출 수 있습니다.
+**Research flag**: 아니요. 조사는 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`(2026-12-05)에 있습니다.
+**Notes**: 옛 Phase 9(영문판 4종)는 2026-12-05에 백로그 999.2로 옮겼습니다. 이름을 넣을 정확한 자리(푸터·`<title>`·`og:site_name`·소개 문단 등)는 `/gsd-discuss-phase 9`에서 정합니다. 처리방침·약관 본문에 이름을 넣는 것이 보관 규칙의 개정(보관본·비교 표)에 해당하는지도 그 논의에서 정합니다. 영문판(백로그 999.2)을 만들 때 삭제 안내를 번역하기 전에, 의견이나 문의 메일만 지우려는 사람이 메일에 적을 것을 「일부만 지우기」에 한 줄 더할지 정합니다. `#request`의 「요청 종류」 줄은 고치지 않습니다(08.1-REVIEW IN-07 `deferred`, 08.1-UAT 3, 2026-12-05).
 
 ### Phase 10: 제출 준비와 최종 점검 (Submission Readiness)
 **Goal**: 운영자가 체크리스트만 따라 제공자 6곳과 스토어 2곳 콘솔에 같은 이름·URL·문구를 한 번에 제출할 수 있고, 제출하는 시점에 URL 대장의 모든 주소가 라이브에서 열린다
 **Depends on**: Phase 9, Phase 5 (지원 메일)
 **Requirements**: SUBMIT-01, SUBMIT-02, SUBMIT-03, SITE-04, SUP-05
 **Success Criteria** (what must be TRUE):
-  1. 운영자는 카카오·네이버·Google·Apple·Facebook·LINE·App Store·Google Play 콘솔별 체크리스트에서 필드마다 넣을 URL(언어판 포함)·이름·로고·설명 문구·담당 이메일·도메인 인증 절차를 보고, 필수 사실값과 이메일 게이트가 충족됐는지 항목별로 확인한다
+  1. 운영자는 카카오·네이버·Google·Apple·Facebook·LINE·App Store·Google Play 콘솔별 체크리스트에서 필드마다 넣을 URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차를 보고, 필수 사실값과 이메일 게이트가 충족됐는지 항목별로 확인한다
   2. 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록(화면 캡처 등)을 받는다
-  3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관, `/en/` 5개)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
+  3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관. 이번 마일스톤에서 만들지 않는 `/en/` 예약 행은 뺌)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
   4. 운영자는 배포 후 URL 전체를 확인하는 절차와 「심사 중 푸시 자제」 같은 운영 규칙을 `CLAUDE.md`에서 찾아 따를 수 있다
   5. Apple로 로그인한 사용자의 릴레이(Private Email Relay) 주소로 보낸 지원 답장이 반송되지 않았다는 시험 기록이 있다. 답장을 보내는 도메인의 SPF·DKIM이 `dig`로 확인되고, 그 도메인과 주소가 Apple Developer에 발신처로 등록돼 있다
 **Plans**: TBD
 **UI hint**: no
 **External gates**: U9(Meta Advanced Access에 비즈니스 인증이 필요한지)와 U13(Google 브랜드 검증 신청 여부) 결정이 체크리스트 내용을 정합니다. 릴레이 답장 시험에는 사용자 작업이 필요합니다. Apple Developer에 발신 도메인과 지원 주소를 등록하고, Apple 계정으로 「이메일 가리기」 로그인을 해서 릴레이 주소를 만듭니다. 답장 발신 도메인 `runningpencil.com`의 DKIM(`.planning/baseline/USER-TASKS.md` 작업 6, 가비아 DNS 2차 방문)도 이 단계의 게이트입니다. 작업 시점은 Phase 5 무렵이지만, 릴레이 답장 시험 전에는 끝나 있어야 합니다(D-11). 실제 제출과 심사 통과는 이 단계의 성공 기준이 아닙니다(아래 Milestone Acceptance).
-**Research flag**: 예. 콘솔별 실제 필드명과 언어 요건(카카오·네이버·LINE·Meta·App Store), Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지 확인합니다.
-**Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 언어판 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다. 실기기 iPhone Safari에서 VoiceOver로 법적 페이지의 표(`figure`)를 읽고 가로로 밀어 보는 확인도 이 단계 점검에 넣습니다. Phase 3부터 넘어온 확인이고, 07-UAT 테스트 1(2026-11-30)에서 실기기 확인 없이 통과로 두었습니다.
+**Research flag**: 예. 언어 요건은 조사를 마쳤습니다(`.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`, 2026-12-05). 남은 것은 콘솔별 실제 필드명, Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지이고, 이 단계에서 확인합니다.
+**Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다. 실기기 iPhone Safari에서 VoiceOver로 법적 페이지의 표(`figure`)를 읽고 가로로 밀어 보는 확인도 이 단계 점검에 넣습니다. Phase 3부터 넘어온 확인이고, 07-UAT 테스트 1(2026-11-30)에서 실기기 확인 없이 통과로 두었습니다.
 
 ## External Gates
 
@@ -539,7 +540,7 @@ Claude가 하지 않고 사용자나 법률 확인이 주는 값·작업입니�
 | U9 Meta 비즈니스 인증 필요 여부 | 사용자(콘솔 확인) | Phase 10 |
 | U13 Google 브랜드 검증 신청 여부 | 사용자 | Phase 10 |
 
-이미 결정된 항목: U1(전화번호는 이번에 공개하지 않고 칸만 마련. Phase 8 D-51(2026-12-01): 번호를 받지 않고 `phone`은 빈 값으로 두며, 위치약관의 연락처는 `support_email`만 씀. 선택, 확인한 사실, 남은 위험은 결정 목록 U1), U4(영문 서비스명 RunningPencil), U10(포인트·굿즈·코스북 제거), U12(Google Workspace 사용자 별칭 도메인으로 지원 주소를 받고 그 주소에서 답장), U14(법적 문서 `noindex` 해제, `/en/` 홈페이지 포함), P1(prod 리전: prod를 dev와 같은 서울 리전으로 만든다는 전제로 닫음, Phase 7 D-11. 전제는 데이터 목록 「prod 전제」 절).
+이미 결정된 항목: U1(전화번호는 이번에 공개하지 않고 칸만 마련. Phase 8 D-51(2026-12-01): 번호를 받지 않고 `phone`은 빈 값으로 두며, 위치약관의 연락처는 `support_email`만 씀. 선택, 확인한 사실, 남은 위험은 결정 목록 U1), U4(영문 서비스명 RunningPencil), U10(포인트·굿즈·코스북 제거), U12(Google Workspace 사용자 별칭 도메인으로 지원 주소를 받고 그 주소에서 답장), U14(법적 문서 `noindex` 해제, `/en/` 홈페이지 포함. `/en/` 홈페이지는 영문판과 함께 백로그 999.2로 미룸, 2026-12-05), P1(prod 리전: prod를 dev와 같은 서울 리전으로 만든다는 전제로 닫음, Phase 7 D-11. 전제는 데이터 목록 「prod 전제」 절).
 
 ## Milestone Acceptance
 
@@ -567,7 +568,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
-| 9. 영문판 (English Versions) | 0/TBD | Not started | - |
+| 9. 영문 이름 표기 (English Names on Korean Pages) | 0/TBD | Not started | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
 
 ## Backlog
@@ -583,6 +584,26 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 - 위험: 도메인이 같아 심사 콘솔에 등록한 URL은 그대로 유효하다. DNS 전환 때 SSL 인증서 발급을 기다리는 동안 오류가 날 수 있어 TTL을 미리 낮춘다. 메일(MX)은 영향 없음
 - 같이 정할 것: Firebase/GCP 프로젝트를 슬림펌킨 Google Workspace 조직 아래에 둘지, 앱 prod 프로젝트에 둘지 별도 프로젝트로 둘지, 빌드·배포 경로(GitHub Actions에서 Jekyll 빌드 뒤 `firebase deploy`)
 - 이번 마일스톤에서는 하지 않는다 (Constraints: GitHub Pages 정적 호스팅)
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
+
+### Phase 999.2: 영문판 (English Versions) (BACKLOG)
+
+**Goal:** [Captured for future planning] 영어 사용자와 해외 제공자 심사자가 `/en/` 아래에서 RunningPencil이 무엇인지와 처리방침·약관·삭제 안내·지원 내용을 국문과 같은 내용으로 읽고, 언어판 사이를 링크로 오간다
+**Requirements:** I18N-01, I18N-02, I18N-03, I18N-04 (v2)
+**Plans:** 0 plans
+**Notes (2026-12-05 범위 축소, 옛 Phase 9 본문):**
+- 다시 꺼낼 때: 출시 뒤, 또는 제공자·스토어가 언어 때문에 반려했을 때 (2026-12-05 결정, 근거 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`). 이번 마일스톤의 Phase 9는 국문 페이지의 영문 이름 표기로 줄였다
+- 옛 의존: Phase 8 (국문 법적 문서 확정, 두 번 번역하지 않음), Phase 4 (국문 홈페이지 확정). UI hint: yes
+- 옛 성공 기준 1: `/en/privacy-policy/`, `/en/terms/`, `/en/data-deletion/`, `/en/support/`가 국문판과 같은 조항·표·제공자 앵커를 영어로 보여 주고, 서비스명은 RunningPencil, `<html lang="en">`이다
+- 옛 성공 기준 2: `/en/`에서 영어 사용자가 RunningPencil이 무엇을 하는 앱인지(지도 위 GPS 아트 코스를 걷거나 달려 완주하면 코스 모양 뱃지를 모음) 확인하고, 출시 예정 표시와 영문 법적 문서 링크를 본다
+- 옛 성공 기준 3: 짝이 있는 문서마다 보이는 언어 전환 링크가 있고, 각 문서의 `<head>`에 자기 참조를 포함한 전체 URL `hreflang`이 있으며, 어떤 페이지도 브라우저 언어에 따라 자동으로 이동시키지 않는다
+- 옛 성공 기준 4: 영문 문서마다 「한국어판이 우선한다」는 문구와 국문판 시행일이 보이고, 국문판이 영문판의 `source_updated`보다 나중에 바뀌면 로컬 검사가 이를 알린다
+- External gates: 영문 법인명(이름 표, U11)이 있어야 영문 푸터와 영문 문서의 주체 표기를 채울 수 있습니다. 영문 서비스명은 RunningPencil로 결정됐습니다.
+- Research flag: 아니요. 구조(`doc_key` 짝짓기, `lang-switch` include)는 확정됐고, 남은 것은 번역 품질입니다.
+- 게시 순서: 언어 전환 include(짝이 없으면 아무것도 그리지 않음)를 먼저 배포한 뒤 삭제 안내 → 처리방침 → 약관 → 지원 → 홈 순서로 한 장씩 올립니다. 위치약관 영문판은 v2(LOC-06)입니다.
+- 삭제 안내를 번역하기 전에, 의견이나 문의 메일만 지우려는 사람이 메일에 적을 것을 「일부만 지우기」에 한 줄 더할지 정합니다. `#request`의 「요청 종류」 줄은 고치지 않습니다(08.1-REVIEW IN-07 `deferred`, 08.1-UAT 3, 2026-12-05).
 
 Plans:
 - [ ] TBD (promote with /gsd-review-backlog when ready)
