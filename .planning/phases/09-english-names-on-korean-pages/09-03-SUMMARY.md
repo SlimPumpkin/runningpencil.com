@@ -17,7 +17,7 @@ provides:
 affects: [09-04, 10-console-checklist]
 
 actuals:
-  tokens: 33968
+  tokens: 20802
   tasks: 3
   commits: 2
 plan_head_before: d1598412e02fbf64eb199922d96fdabdf3eaf1fc
