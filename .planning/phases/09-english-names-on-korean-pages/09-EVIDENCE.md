@@ -53,3 +53,12 @@ FEAT_SHA=48bd05f9f3686b227757a944d1139cca77d76ead
 - `docs` (commit) 통과: 제목 `docs:`, trailer 한 줄, 부모와의 사이에 바뀐 파일은 열한 문서, `FEAT_SHA`가 부모의 조상, 두 방침 구간 같음, skills 구간 이후 그대로, 커밋 사본에서 다시 만든 `.claude/CLAUDE.md` 같음, `STALE14`·`STALE9` 0줄, 「열다섯」 14줄(RunningPencil도 든 줄 12줄), 사실값이 든 줄의 순증 없음. 유출 점검은 원격 main 뒤 커밋 20개(이 기록 커밋 전). 이 기록과 점검 스크립트는 따로 문서 커밋으로 냈고, 그 뒤 `docs`를 한 번 더 돌렸다.
 
 DOCS_SHA=e3ccbded6d83dcff7323681a3f25aed7c2250173
+
+## 09-04 푸시 전 점검
+
+- 2026-12-05: 점검 모드 `final [sha]`, `live [sha]`와 함수 `name02`·`n2body`·`n2lines`·`n2esc`·`livecheck`·`lvfetch`를 `09-verify.sh`에 더했다. 앞 모드와 공통부는 고치지 않았고, 머리 주석과 사용법 글, 모드를 고르는 두 `case`에 새 모드만 더했다. `final`·`live`에 sha를 주지 않으면 EVIDENCE의 `PUSH_SHA`를 쓴다. `livecheck`(여섯 경로의 제목, 랜딩 헤더 홈 링크 글자의 RunningPencil, 열 경로 푸터 사업자 줄의 `legal_name_en` 값)는 `final`이 sha 빌드에서 먼저 돌려 푸시 전에 확인한다.
+- 기준 `PUSH_BASE`는 `git ls-remote origin refs/heads/main`의 해시다(아래 줄).
+- 커밋 전 시험 (이 기록 커밋 전): 그때 HEAD(`db20436`)를 sha로 주고 `final`을 돌려 통과했다. 원격 main은 푸시 전(PUSH_BASE), 커밋 24개 가운데 `.planning` 밖을 바꾼 커밋은 STYLE·BUILD·FEAT·DOCS 넷(이 순서)이고 바뀐 파일은 여덟, 이 단계 계획 커밋 16개에 trailer 한 줄씩(trailer 없는 다른 커밋 0개), 앞 모드 넷 재점검 통과, PUSH_BASE 빌드 대비 출력 파일 23개·HTML 10개가 모두 허용 범위 안에서 바뀜, `<html lang="ko">` 10개·`en/` 경로 0개, `name02` 처리방침 1줄·삭제 안내 1줄, 음성 대조(삭제 안내 사본의 「러닝펜슬(개발자 」를 바꿈)에서 `name02`가 삭제 안내 0줄로 걸림, check-site 통과.
+- `live`는 푸시 전에는 원격 main이 sha가 아니라서 빌드 전에 `RESULT fail live 1건`으로 끝나는 것을 확인했다. 라이브 받기 방식은 지금 라이브(PUSH_BASE)로 미리 확인했다: Pages 빌드 조회가 `built <PUSH_BASE 전체 해시>`를 돌려주고, 열 경로를 `?cb=` 붙은 주소로 받으면 모두 200이고 PUSH_BASE production 빌드와 바이트까지 같았다.
+
+PUSH_BASE=ac87a93ecc9f6b032fbc2eb6218b68f8222a5592

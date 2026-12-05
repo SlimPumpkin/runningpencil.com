@@ -14,6 +14,13 @@
 #   docs [draft|commit] [sha]: 09-03 문서 동기화. draft는 열한 문서를 작업 트리 것으로 바꾼 매달린 커밋(대상)과 HEAD(기준), commit은 sha(없으면 EVIDENCE의 DOCS_SHA)와 그 부모를 비교한다.
 #     하위 모드를 주지 않으면 EVIDENCE에 DOCS_SHA가 있을 때 commit, 없을 때 draft로 돈다. 바뀐 파일(열한 파일), FEAT_SHA 조상, 두 방침 구간 같음, skills 구간 이후 그대로,
 #     사본에서 다시 만든 .claude/CLAUDE.md 같음, 낡은 표기(STALE14·STALE9) 없음, 「열다섯」 줄 수, 새 키·클래스 이름, 이름 표·결정 목록 행, 파일마다·값마다 사실값이 든 줄의 순증 없음
+#   final [sha]: 09-04 푸시 후보(없으면 EVIDENCE의 PUSH_SHA). 기준은 언제나 EVIDENCE의 PUSH_BASE다. 원격 main은 푸시 전에는 PUSH_BASE, 푸시 뒤에는 sha이고, sha는 HEAD이거나 그 조상이며
+#     sha 뒤 커밋과 커밋하지 않은 변경은 .planning/ 안에만 있다. PUSH_BASE..sha에서 .planning/ 밖을 바꾼 커밋은 STYLE·BUILD·FEAT·DOCS 넷(이 순서)이고 바꾼 파일은 여덟,
+#     이 단계 계획 커밋의 trailer, 앞 모드 재점검(wordmark commit·buildc·feat commit·docs commit), PUSH_BASE 빌드 대비 출력 차이 범위, lang="ko"와 en/ 없음,
+#     name02(처리방침·삭제 안내 본문의 이름 문장)와 그 음성 대조, check-site. 끝에 공개될 커밋 수와 목록을 찍는다
+#   live [sha]: 09-04 푸시한 커밋(없으면 EVIDENCE의 PUSH_SHA). 원격 main이 sha가 아니면 1. 스크립트를 시작한 때부터 480초 안에서 30초마다 Pages 빌드와 라이브 열 경로(LIVEP)를 보고,
+#     열 경로가 200이고 sha 빌드와 바이트까지 같으면 여섯 경로의 제목(PUSH_BASE 빌드와 같음), 랜딩 헤더 홈 링크 글자의 RunningPencil, 열 경로 푸터 사업자 줄의 legal_name_en 값을 본다.
+#     Pages 빌드가 errored면 1, 시간 안에 맞지 않으면 마지막으로 어긋난 경로와 이유를 찍고 3
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(09-02~04)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
@@ -456,7 +463,152 @@ docsrun() { # docsrun <draft|commit> <draft|sha>: 대상 K와 기준 P를 정하
     scan "$W/dc-diff"; while read -r dcn dcx; do bad "사실값: ${dcx} ${dcn}줄"; done < "$W/hit"
     if [ "$1" = draft ]; then printf 'OK 문서 원고: 「열다섯」 %s줄 (RunningPencil도 든 줄 %s줄)\n' "$dc15" "$dcR"
     else printf 'OK 문서 커밋 %s: 「열다섯」 %s줄 (RunningPencil도 든 줄 %s줄)\n' "${dcK:0:7}" "$dc15" "$dcR"; fi; }
-usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat [value|draft|commit] [sha] | docs [draft|commit] [sha]\n' >&2; exit 2; }
+# ── 09-04 ── 푸시 전 점검(final)과 라이브 확인(live). 임시 파일 이름은 x4-·n2-·lv-로, 변수는 x4·n2·lv(전역은 N2·LIVEP·SITE8)로 시작한다(앞 함수가 쓰는 전역 이름과 겹치지 않게)
+SITE8=$(printf '%s\n' _includes/header.html _includes/footer.html _includes/css/common.css _data/company.yml scripts/check-site.sh CLAUDE.md .claude/CLAUDE.md README.md | LC_ALL=C sort | paste -s -d ' ' -)   # 네 사이트 커밋이 바꾸는 .planning 밖 파일 여덟 (정렬한 순서)
+LIVEP=('' privacy-policy/ terms/ data-deletion/ location-terms/ support/ privacy-policy/2026-11-30/ privacy-policy/2026-12-01/ privacy-policy/2026-12-01-2/ privacy-policy/2026-12-04/)   # 라이브 열 경로. 앞 여섯이 제목을 보는 경로다
+TRL='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+# n2body <파일> <출력>: scripts/check-site.sh의 extract_doc_body와 같은 awk로 본문 블록(.rp-doc)을 뽑는다. 못 찾으면 1, 그 밖의 0 아닌 값은 도구 오류
+n2body() { awk '/^ *<div class="rp-doc">$/{f=1;next} f && /<\/(article|main)>/{exit} f && /^                <\/div>$/{ok=1;exit} f{print} END{exit !ok}' "$1" > "$2"; rc=$?; [ "$rc" -le 1 ] || die "awk 종료 코드 ${rc}: n2body"; return "$rc"; }
+# n2lines <바늘 파일> <파일>: 바늘 파일 첫 줄의 글자가 든 줄 수를 N에 넣는다(바이트 비교). 값을 셸 변수나 awk -v로 넘기지 않는다
+n2lines() { N=$(LC_ALL=C awk 'NR==FNR{if(FNR==1)s=$0;next} s!="" && index($0,s){n++} END{print n+0}' "$1" "$2") || die 'awk: n2lines'; }
+# n2esc <키> <출력>: _data/company.yml의 그 키 값을 Liquid escape와 같은 CGI.escapeHTML로 바꿔 출력 파일에만 쓴다. 값이 비었으면 3, 그 밖의 0 아닌 값은 도구 오류
+n2esc() { ruby -rcgi -ryaml -e 'd = YAML.safe_load(File.read("_data/company.yml", encoding: "UTF-8")) || {}; v = d[ARGV[0]].to_s; exit 3 if v.empty?; print CGI.escapeHTML(v)' "$1" > "$2" 2> /dev/null; rc=$?
+    case "$rc" in 0|3) return "$rc" ;; *) die "n2esc: 키 ${1} (ruby 종료 코드 ${rc})" ;; esac; }
+# name02 <사이트>: 처리방침 본문 블록에서 「는 러닝펜슬 앱(이하 "서비스")」가 든 줄 수를 N2P에, 삭제 안내 본문 블록에서 「<p>러닝펜슬(개발자 」+ escape 한 store_developer_name 값 +「) 앱의」가
+#   든 줄 수를 N2D에 넣는다. 둘 다 1이면 0, 아니면 3을 돌려준다. 값은 실행할 때 읽어 임시 파일에만 쓰고 찍지 않는다 (NAME-02, D-02, D-09)
+name02() {
+    N2P=0; N2D=0
+    printf '%s\n' '는 러닝펜슬 앱(이하 "서비스")' > "$W/n2-pn" || die '쓰기: n2-pn'
+    if n2body "$1/privacy-policy/index.html" "$W/n2-pb"; then n2lines "$W/n2-pn" "$W/n2-pb"; N2P=$N; fi
+    if n2esc store_developer_name "$W/n2-v"; then
+        { printf '%s' '<p>러닝펜슬(개발자 ' && cat "$W/n2-v" && printf '%s\n' ') 앱의'; } > "$W/n2-dn" || die '쓰기: n2-dn'
+        if n2body "$1/data-deletion/index.html" "$W/n2-db"; then n2lines "$W/n2-dn" "$W/n2-db"; N2D=$N; fi
+    fi
+    [ "$N2P" = 1 ] && [ "$N2D" = 1 ] && return 0; return 3; }
+# livecheck <sha 사이트> <PUSH_BASE 사이트>: 라이브에서 볼 내용. 여섯 경로의 <title> 줄이 PUSH_BASE 빌드와 같고, 랜딩 헤더 홈 링크 글자에 RunningPencil이 있고,
+#   열 경로의 푸터 사업자 줄(.rp-foot-legal)에 escape 한 legal_name_en 값이 있다. 값은 찍지 않는다
+livecheck() {
+    lve=$ERR; lvi=0
+    for lvp in "${LIVEP[@]}"; do
+        lvi=$((lvi + 1)); lvf="$1/${lvp}index.html"
+        [ -f "$lvf" ] || { bad "sha 빌드에 /${lvp}index.html이 없다"; continue; }
+        if [ "$lvi" -le 6 ]; then
+            [ -f "$2/${lvp}index.html" ] || { bad "PUSH_BASE 빌드에 /${lvp}index.html이 없다"; continue; }
+            grep -F '<title>' "$lvf" > "$W/lv-t1"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+            grep -F '<title>' "$2/${lvp}index.html" > "$W/lv-t0"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+            lvn=$(awk 'END{print NR}' "$W/lv-t1") || die 'awk: livecheck'
+            eq "/${lvp}의 <title> 줄 ${lvn}줄 (기대 1)" "$lvn" 1; same "/${lvp}의 <title>이 PUSH_BASE 빌드와 다르다" "$W/lv-t0" "$W/lv-t1"
+        fi
+        if grab '<div class="rp-foot-legal">' '</div>' "$lvf" > "$W/lv-fl"; then n2lines "$W/lv-ln" "$W/lv-fl"; [ "$N" -ge 1 ] || bad "/${lvp}의 푸터 사업자 줄에 legal_name_en 값이 없다"
+        else bad "/${lvp}에 푸터 사업자 줄(.rp-foot-legal)이 없다"; fi
+    done
+    if brandtext "$1/index.html" > "$W/lv-bt"; then occ RunningPencil "$W/lv-bt"; [ "$N" -ge 1 ] || bad '/의 헤더 홈 링크 글자에 RunningPencil이 없다'; else bad '/에 헤더 홈 링크가 없다'; fi
+    [ "$ERR" -eq "$lve" ] && printf 'OK 라이브에서 볼 내용: 여섯 경로의 제목이 PUSH_BASE 빌드와 같음, / 헤더 홈 링크 글자에 RunningPencil, 열 경로 푸터 사업자 줄에 legal_name_en 값\n'; return 0; }
+finalmode() { # finalmode <sha>: 푸시 후보 x4S. 범위와 비교 빌드는 언제나 PUSH_BASE(x4B) 기준이다
+    x4S=$1; x4B=$(ev PUSH_BASE)
+    { [ "${#x4B}" = 40 ] && git cat-file -e "${x4B}^{commit}" 2> /dev/null; } || die 'EVIDENCE에 PUSH_BASE가 없다'
+    x4ST=$(ev STYLE_SHA); x4BU=$(ev BUILD_SHA); x4FE=$(ev FEAT_SHA); x4DO=$(ev DOCS_SHA)
+    for x4x in "$x4ST" "$x4BU" "$x4FE" "$x4DO"; do
+        { [ "${#x4x}" = 40 ] && git cat-file -e "${x4x}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 STYLE_SHA·BUILD_SHA·FEAT_SHA·DOCS_SHA 가운데 커밋의 전체 해시가 아닌 것이 있다'; done
+    # 원격 main과 조상 관계. 푸시 전에는 PUSH_BASE, 푸시 뒤에는 sha
+    if [ "$R" = "$x4B" ]; then printf 'OK 원격 main: 푸시 전 (PUSH_BASE)\n'; elif [ "$R" = "$x4S" ]; then printf 'OK 원격 main: 푸시 뒤 (sha)\n'; else bad "원격 main ${R:0:12}이 PUSH_BASE도 sha도 아니다"; fi
+    if [ "$x4B" != "$x4S" ] && git merge-base --is-ancestor "$x4B" "$x4S" 2> /dev/null; then :; else bad 'PUSH_BASE가 sha의 조상이 아니다'; fi
+    git merge-base --is-ancestor "$x4S" HEAD 2> /dev/null || bad 'sha가 HEAD도 HEAD의 조상도 아니다'
+    git -c core.quotepath=off log --format= --name-only "${x4S}..HEAD" > "$W/x4-after" || die 'sha 뒤 커밋 목록'
+    git -c core.quotepath=off status --porcelain --untracked-files=all > "$W/x4-st" || die 'git status'
+    cut -c4- "$W/x4-st" >> "$W/x4-after" || die 'cut: x4-st'
+    grep -v -e '^$' -e '^\.planning/' "$W/x4-after" > "$W/x4-out"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    x4n=$(awk 'END{print NR}' "$W/x4-out") || die 'awk: final'; eq "sha 뒤 커밋이나 커밋하지 않은 변경이 .planning/ 밖에 있다 (${x4n}개)" "$x4n" 0
+    # 커밋 구성: 머지 없음, .planning 밖을 바꾼 커밋은 STYLE·BUILD·FEAT·DOCS 넷(이 순서), 바꾼 파일은 여덟, 이 단계 계획 커밋의 trailer
+    git rev-list --merges "${x4B}..${x4S}" > "$W/x4-mg" || die 'rev-list --merges'; x4n=$(awk 'END{print NR}' "$W/x4-mg") || die 'awk: final'
+    eq "PUSH_BASE..sha에 머지 커밋 ${x4n}개" "$x4n" 0
+    git rev-list --reverse "${x4B}..${x4S}" > "$W/x4-revs" || die rev-list
+    : > "$W/x4-site"; : > "$W/x4-sf"; x4t=0; x4u=0
+    while IFS= read -r x4c; do
+        git -c core.quotepath=off diff-tree --no-commit-id --name-only -r "$x4c" > "$W/x4-cf" || die diff-tree
+        grep -v '^\.planning/' "$W/x4-cf" > "$W/x4-co"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+        if [ -s "$W/x4-co" ]; then printf '%s\n' "$x4c" >> "$W/x4-site"; cat "$W/x4-co" >> "$W/x4-sf" || die 'cat: x4-co'; fi
+        x4sub=$(git log -1 --format=%s "$x4c") || die log; x4m=0
+        case " ${x4ST} ${x4BU} ${x4FE} ${x4DO} " in *" ${x4c} "*) x4m=1 ;; esac
+        case "$x4sub" in 'docs(09-01):'*|'docs(09-02):'*|'docs(09-03):'*|'docs(09-04):'*) x4m=1 ;; esac
+        if [ "$x4m" = 1 ]; then trailer "$x4c"; x4t=$((x4t + 1))
+        else
+            git log -1 --format=%B "$x4c" > "$W/x4-msg" || die log; count -xF "$TRL" "$W/x4-msg"
+            [ "$N" = 1 ] || { printf 'NOTE trailer 없음: %s %s\n' "${x4c:0:7}" "$x4sub"; x4u=$((x4u + 1)); }
+        fi
+    done < "$W/x4-revs"
+    x4got=$(paste -s -d ' ' "$W/x4-site") || die 'paste: x4-site'
+    eq ".planning 밖을 바꾼 커밋이 STYLE·BUILD·FEAT·DOCS 넷(이 순서)이 아니다: $(awk '{printf "%s ", substr($1,1,7)}' "$W/x4-site")" "$x4got" "${x4ST} ${x4BU} ${x4FE} ${x4DO}"
+    for x4x in "${x4ST}:${x4BU}" "${x4BU}:${x4FE}" "${x4FE}:${x4DO}"; do
+        git merge-base --is-ancestor "${x4x%%:*}" "${x4x#*:}" 2> /dev/null || bad "${x4x:0:7}이 ${x4x:41:7}의 조상이 아니다"; done
+    x4sf=$(LC_ALL=C sort -u "$W/x4-sf" | paste -s -d ' ' -) || die 'sort: x4-sf'
+    eq ".planning 밖에서 바뀐 파일이 여덟 파일이 아니다: ${x4sf}" "$x4sf" "$SITE8"
+    printf 'OK 커밋 %s개를 봤다 (사이트 커밋 4개, 이 단계 계획 커밋의 trailer %s개, trailer 없는 다른 커밋 %s개)\n' "$(awk 'END{print NR}' "$W/x4-revs")" "$x4t" "$x4u"
+    # 앞 모드를 다시 돈다
+    wordmark commit "$x4ST"; buildc "$x4BU"; featcommit "$x4FE"; docsrun commit "$x4DO"
+    # PUSH_BASE 빌드 대비 출력 차이 범위, lang="ko", en/ 없음
+    unpack "$x4B" "$W/x4-bs"; build "$W/x4-bs" "$W/x4-b"; unpack "$x4S" "$W/x4-ss"; build "$W/x4-ss" "$W/x4-s"
+    pages "$W/x4-b" > "$W/x4-pb"; pages "$W/x4-s" > "$W/x4-ps"; same 'PUSH_BASE 빌드와 sha 빌드의 HTML 페이지 목록이 다르다' "$W/x4-pb" "$W/x4-ps"
+    outdiff "$W/x4-b" "$W/x4-s" 'rp-brand|rp-foot-logo|<span>상호 '
+    x4lg=0; x4pg=0
+    while IFS= read -r x4p; do
+        x4pg=$((x4pg + 1)); count -F '<html lang="ko">' "$W/x4-s/$x4p"; x4k=$N; count -E '<html[ >]' "$W/x4-s/$x4p"
+        if [ "$x4k" = 1 ] && [ "$N" = 1 ]; then x4lg=$((x4lg + 1)); else bad "${x4p}: <html> 줄이 <html lang=\"ko\"> 하나가 아니다"; fi
+    done < "$W/x4-ps"
+    (cd "$W/x4-s" && find . -path ./en -o -path './en/*') > "$W/x4-en" || die 'find: en'
+    x4n=$(awk 'END{print NR}' "$W/x4-en") || die 'awk: final'; eq "sha 빌드에 en/ 경로 ${x4n}개" "$x4n" 0
+    printf 'OK 페이지 %s개 가운데 <html lang="ko"> %s개, en/ 경로 %s개\n' "$x4pg" "$x4lg" "$x4n"
+    # name02와 음성 대조(삭제 안내 사본에서 「러닝펜슬(개발자 」를 바꾸면 걸린다)
+    if name02 "$W/x4-s"; then printf 'OK name02: 처리방침 소개 문장 %s줄, 삭제 안내 소개 문장 %s줄\n' "$N2P" "$N2D"
+    else bad "name02: 처리방침 소개 문장 ${N2P}줄, 삭제 안내 소개 문장 ${N2D}줄 (기대 1·1)"; fi
+    mkdir -p "$W/x4-neg/privacy-policy" "$W/x4-neg/data-deletion" || die 'mkdir: x4-neg'
+    cp "$W/x4-s/privacy-policy/index.html" "$W/x4-neg/privacy-policy/index.html" || die '복사: 음성 대조'
+    LC_ALL=C sed 's|러닝펜슬(개발자 |러닝펜슬(만든이 |g' "$W/x4-s/data-deletion/index.html" > "$W/x4-neg/data-deletion/index.html" || die 'sed: 음성 대조'
+    occ '러닝펜슬(개발자 ' "$W/x4-neg/data-deletion/index.html"; eq "음성 대조: 사본에 「러닝펜슬(개발자 」가 남았다 (${N}번)" "$N" 0
+    if name02 "$W/x4-neg"; then bad '음성 대조: 이름 문장을 바꾼 삭제 안내 사본을 name02가 통과시켰다'
+    elif [ "$N2P" = 1 ] && [ "$N2D" = 0 ]; then printf 'OK 음성 대조: 이름 문장을 바꾼 삭제 안내 사본에서 name02가 걸림 (처리방침 %s줄, 삭제 안내 %s줄)\n' "$N2P" "$N2D"
+    else bad "음성 대조: name02가 다른 이유로 걸렸다 (처리방침 ${N2P}줄, 삭제 안내 ${N2D}줄)"; fi
+    # 라이브에서 볼 내용을 sha 빌드에서 먼저 본다
+    n2esc legal_name_en "$W/lv-ln" || bad 'legal_name_en 값이 없다'
+    livecheck "$W/x4-s" "$W/x4-b"
+    scripts/check-site.sh "$x4S" || bad 'check-site 실패'
+    git rev-list --count "${x4B}..${x4S}" > "$W/x4-cnt" || die 'rev-list --count'; git log --format='%h %s' "${x4B}..${x4S}" > "$W/x4-log" || die 'git log'
+    printf '공개될 커밋 %s개\n' "$(cat "$W/x4-cnt")"; cat "$W/x4-log" || die 'cat: x4-log'; }
+# lvfetch <sha>: 라이브 열 경로를 받아 모두 200이고 sha 빌드와 바이트까지 같으면 0, 아니면 lvwhy에 첫 어긋남을 넣고 1
+lvfetch() {
+    for lvp in "${LIVEP[@]}"; do
+        lvc=$(curl -sS -o "$W/lv-l" -w '%{http_code}' "https://runningpencil.com/${lvp}?cb=${1}" 2> /dev/null); rc=$?
+        [ "$rc" -eq 0 ] || { lvwhy="/${lvp}: curl 종료 코드 ${rc}"; return 1; }
+        [ "$lvc" = 200 ] || { lvwhy="/${lvp}: 상태 코드 ${lvc}"; return 1; }
+        cmp -s "$W/lv-s/${lvp}index.html" "$W/lv-l"; rc=$?
+        case "$rc" in 0) ;; 1) lvwhy="/${lvp}: sha 빌드와 다르다"; return 1 ;; *) die "cmp 종료 코드 ${rc}: /${lvp}" ;; esac
+    done; return 0; }
+livemode() { # livemode <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다. 시간은 스크립트를 시작한 때부터 잰다(SECONDS)
+    lvS=$1
+    if [ "$R" != "$lvS" ]; then bad "원격 main ${R:0:12}이 ${lvS:0:12}가 아니다"; return 0; fi
+    lvB=$(ev PUSH_BASE); { [ "${#lvB}" = 40 ] && git cat-file -e "${lvB}^{commit}" 2> /dev/null; } || die 'EVIDENCE에 PUSH_BASE가 없다'
+    unpack "$lvS" "$W/lv-ss"; build "$W/lv-ss" "$W/lv-s"; unpack "$lvB" "$W/lv-bs"; build "$W/lv-bs" "$W/lv-b"
+    for lvp in "${LIVEP[@]}"; do [ -f "$W/lv-s/${lvp}index.html" ] || die "sha 빌드에 /${lvp}index.html이 없다"; done
+    n2esc legal_name_en "$W/lv-ln" || { bad 'legal_name_en 값이 없다'; return 0; }
+    lvwhy='아직 보지 않았다'
+    while :; do
+        lvg=$(gh api 'repos/{owner}/{repo}/pages/builds/latest' --jq '.status + " " + .commit' 2> /dev/null); rc=$?
+        if [ "$rc" -ne 0 ]; then lvwhy="gh api 종료 코드 ${rc}"
+        else
+            case "$lvg" in
+                "built ${lvS}") if lvfetch "$lvS"; then break; fi ;;
+                errored|errored\ *) bad "Pages 빌드가 errored다: ${lvg}"; return 0 ;;
+                *) lvwhy="Pages 빌드: ${lvg}" ;;
+            esac
+        fi
+        if [ $((SECONDS + 30)) -ge 480 ]; then
+            printf 'LIVE 어긋남: %s\n' "$lvwhy"; bad "480초 안에 라이브가 맞지 않았다 (${SECONDS}초)"; printf 'RESULT fail live %s건\n' "$ERR"; exit 3
+        fi
+        sleep 30
+    done
+    printf 'OK 라이브 열 경로가 200이고 sha 빌드와 바이트까지 같다 (%s초)\n' "$SECONDS"
+    livecheck "$W/lv-s" "$W/lv-b"; }
+usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat [value|draft|commit] [sha] | docs [draft|commit] [sha] | final [sha] | live [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     wordmark)
@@ -483,6 +635,7 @@ case "$MODE" in
             commit) [ -n "$SHA" ] || SHA=$(ev DOCS_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die '문서 커밋의 전체 해시를 주거나 EVIDENCE에 DOCS_SHA를 적는다' ;;
             *) usage ;;
         esac ;;
+    final|live) SHA=${SUB:-$(ev PUSH_SHA)}; { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die '푸시 후보의 전체 해시를 주거나 EVIDENCE에 PUSH_SHA를 적는다' ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
@@ -493,6 +646,8 @@ case "$MODE" in
     buildc) buildc "$SHA" ;;
     feat) case "$SUB" in value) featvalue ;; draft) featdraft ;; commit) featcommit "$SHA" ;; esac ;;
     docs) docsrun "$SUB" "$SHA" ;;
+    final) finalmode "$SHA" ;;
+    live) livemode "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
