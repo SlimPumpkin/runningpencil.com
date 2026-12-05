@@ -1,0 +1,1 @@
+No external API integration: Phase 08.1 revises static legal pages, planning docs and a verify script; no API/SDK calls (detector hits are prose forbidding REST/Gmail commands and `gh api` Pages status checks).
