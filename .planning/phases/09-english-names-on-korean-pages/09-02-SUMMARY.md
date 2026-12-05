@@ -46,7 +46,7 @@ key-decisions:
 patterns-established:
   - "값 checkpoint 뒤 사이트 커밋은 두 파일만 담고, 점검 스크립트와 기록은 따로 docs 커밋으로 낸 뒤 commit 모드를 다시 돌려 기록 커밋도 유출 점검에 넣는다"
 
-duration: 15min
+duration: 24min
 completed: 2026-12-05
 ---
 
