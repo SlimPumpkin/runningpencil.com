@@ -12,6 +12,7 @@
 #   inv4 [sha]: 08.1-06 D-30 데이터 목록 커밋(sha가 없으면 EVIDENCE의 INV4_SHA). invfacts, PUSH_SHA가 조상, 「개별 삭제 요청 반영 (Phase 08.1 D-30」 한 줄, 구간 F·G의 세 행과 「확인할 것」 의견 REST 행
 #   ut4 [sha]: 08.1-06 D-30 절차서 커밋(sha가 없으면 EVIDENCE의 UT4_SHA). c4one(절차서 하나·docs:·trailer·INV4_SHA가 조상), 작업 13의 17번 낱말, 남은 옛 문장, 「끝났는지 확인」의 17번
 #   rev4 draft|commit [sha]: 08.1-07 네 번째 개정 원고. draft는 작업 트리, commit은 삭제 안내 커밋(sha가 없으면 EVIDENCE의 DD4_SHA). REV4_EFF·ARCHIVE4_SRC, c4one 두 번과 승인 blob(commit), check-site, 원격 main 빌드(O)와 비교하는 내용 점검은 함수 rev4_body이고 08.1-08 final4도 부른다. 끝에 BLOB 세 줄
+#   docs4 [sha]: 08.1-08 원본 맵·CLAUDE.md·URL 대장 문서 커밋(sha가 없으면 EVIDENCE의 DOCS4_SHA). 열 파일 안·docs:·trailer·DD4_SHA가 조상, 새 시행일 없음, 방침 구간 두 사본, 생성 밖 구간, 다시 만든 .claude/CLAUDE.md, 낡은 수 표기(STALE·STALE4), 네 번째 보관본 원본 커밋, URL 대장 새 행
 #   08.1-06~08의 새 모드는 첫 dispatcher 줄에서 새 보관본(privacy-policy/2026-12-04)만 유출 점검에서 뺀다
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
@@ -753,6 +754,48 @@ r4mode() { # r4mode <draft|commit> [sha]: draft는 작업 트리, commit은 DD4_
     build "$W/r4-tsrc" "$W/r4-t"
     if [ "$M" = draft ]; then scripts/check-site.sh || bad 'check-site 실패'; else scripts/check-site.sh "$S" || bad 'check-site 실패'; fi
     rev4_body "$W/r4-tsrc" "$W/r4-t" "$W/r4-o" "$E"; }
+# ── 08.1-08 ── 원본 맵 문서(docs4). 새 함수와 임시 파일 이름은 d4로 시작하고, 앞 모드 함수가 쓰는 전역 이름과 겹치지 않게 변수도 d4로 시작한다
+D4F=(.claude/CLAUDE.md .planning/PROJECT.md .planning/baseline/URLS.md .planning/codebase/ARCHITECTURE.md .planning/codebase/CONCERNS.md .planning/codebase/CONVENTIONS.md
+    .planning/codebase/STACK.md .planning/codebase/STRUCTURE.md .planning/codebase/TESTING.md CLAUDE.md)
+STALE4='보관본 ?(셋|3 ?개)|\| 셋\. |\) 셋이다|(아홉|9) ?페이지|페이지는? ?(아홉|9) ?개'   # 08.1-08 context. 공통 규칙 13의 STALE도 함께 본다
+D4URL='| `https://runningpencil.com/privacy-policy/2026-12-04/` | ko | '
+# docs4fn <sha>: 원본 맵·PROJECT·두 CLAUDE.md·URL 대장 문서 커밋 d4K와 그 부모. 내용 실패는 bad로만 알리고 끝까지 본다
+docs4fn() {
+    d4K=$1; d4P=$(git rev-parse --verify --quiet "${d4K}^1") || die "부모 커밋이 없다: ${d4K:0:12}"
+    d4E=$(ev REV4_EFF); printf '%s\n' "$d4E" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad 'EVIDENCE의 REV4_EFF가 날짜 꼴이 아니다'; return 0; }
+    d4A=$(ev ARCHIVE4_SRC); [ "${#d4A}" = 40 ] || { bad 'EVIDENCE의 ARCHIVE4_SRC가 전체 해시가 아니다'; return 0; }
+    d4F=$(files "$d4K"); d4n=0; for d4x in $d4F; do case " ${D4F[*]} " in *" ${d4x} "*) ;; *) d4n=$((d4n + 1)) ;; esac; done
+    eq "문서 커밋이 열 파일 밖을 바꿨다: ${d4F}" "$d4n" 0
+    for d4x in CLAUDE.md .claude/CLAUDE.md .planning/codebase/CONVENTIONS.md .planning/baseline/URLS.md; do case " ${d4F} " in *" ${d4x} "*) ;; *) bad "문서 커밋이 ${d4x}를 바꾸지 않았다" ;; esac; done
+    case "$(git log -1 --format=%s "$d4K")" in docs:*) ;; *) bad '문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$d4K"
+    d4D=$(ev DD4_SHA); if [ "${#d4D}" = 40 ] && [ "$d4D" != "$d4K" ] && git merge-base --is-ancestor "$d4D" "$d4K" 2> /dev/null; then :; else bad "EVIDENCE의 DD4_SHA가 ${d4K:0:12}의 조상이 아니다"; fi
+    # 문서 커밋은 새 시행일을 글자로 담지 않는다(날짜가 밀려도 사이트 파일만 고치도록)
+    git diff "${DIFF[@]}" "$d4P" "$d4K" > "$W/d4-diff" || die 'git diff 문서 커밋'
+    grep '^+' "$W/d4-diff" > "$W/d4-add"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count -F -e "$d4E" -e "$(kr "$d4E")" "$W/d4-add"; eq "문서 커밋이 새 시행일을 글자로 더했다 (${N}줄)" "$N" 0
+    # 방침 구간 두 사본, 생성 밖 구간(skills·workflow·profile), 커밋 사본에서 다시 만든 .claude/CLAUDE.md (docsmode와 같은 awk)
+    unpack "$d4K" "$W/d4-src"; git show "${d4P}:.claude/CLAUDE.md" > "$W/d4-cl0" || die 'git show 부모의 .claude/CLAUDE.md'
+    d4A1='/^## 이번 마일스톤 방침/{f=1;print;next} f&&(/^## /||/^<!-- GSD/){exit} f{print;n++} END{if(!n)exit 3}'; d4B='/^<!-- GSD:skills-start/{f=1} f{print;n++} END{if(!n)exit 3}'
+    aw "$W/d4-a1" '루트 CLAUDE.md 방침 구간이 없다' "$d4A1" "$W/d4-src/CLAUDE.md" && aw "$W/d4-a2" '.claude/CLAUDE.md 방침 구간이 없다' "$d4A1" "$W/d4-src/.claude/CLAUDE.md" \
+        && same '두 CLAUDE.md의 방침 구간이 다르다' "$W/d4-a1" "$W/d4-a2"
+    aw "$W/d4-s0" 'skills 구간(부모)이 없다' "$d4B" "$W/d4-cl0" && aw "$W/d4-s1" 'skills 구간(커밋)이 없다' "$d4B" "$W/d4-src/.claude/CLAUDE.md" \
+        && same 'skills·workflow·profile 구간이 부모와 다르다' "$W/d4-s0" "$W/d4-s1"
+    cp -R "$W/d4-src" "$W/d4-gen" || die '복사: d4-gen'
+    node "${HOME}/.claude/gsd-core/bin/gsd-tools.cjs" generate-claude-md --project-dir "$W/d4-gen" > /dev/null 2>&1 || die 'generate-claude-md'
+    same '커밋 사본에서 .claude/CLAUDE.md를 다시 만들면 달라진다' "$W/d4-src/.claude/CLAUDE.md" "$W/d4-gen/.claude/CLAUDE.md"
+    # 낡은 수 표기(STALE, STALE4)
+    cat "$W/d4-src/CLAUDE.md" "$W/d4-src/.claude/CLAUDE.md" "$W/d4-src/.planning/PROJECT.md" "$W/d4-src/.planning/codebase/"*.md > "$W/d4-all" || die '문서 모으기'
+    count -E -- "$STALE" "$W/d4-all"; eq "두 CLAUDE.md·PROJECT·원본 맵에 낡은 수 표기(STALE)가 ${N}줄 있다" "$N" 0
+    count -E -- "$STALE4" "$W/d4-all"; eq "두 CLAUDE.md·PROJECT·원본 맵에 낡은 수 표기(STALE4)가 ${N}줄 있다" "$N" 0
+    # 네 번째 보관본의 원본 커밋과 폴더 이름
+    count -F "\`${d4A:0:7}\`" "$W/d4-src/.planning/codebase/CONVENTIONS.md"; [ "$N" -ge 1 ] || bad "CONVENTIONS에 보관본 원본 커밋 ${d4A:0:7}이 없다"
+    count -F '2026-12-04' "$W/d4-src/.planning/codebase/CONVENTIONS.md"; [ "$N" -ge 1 ] || bad 'CONVENTIONS에 2026-12-04가 없다'
+    for d4x in .planning/codebase/ARCHITECTURE.md .planning/codebase/STRUCTURE.md CLAUDE.md; do count -F '2026-12-04/' "$W/d4-src/${d4x}"; [ "$N" -ge 1 ] || bad "${d4x}에 2026-12-04/가 없다"; done
+    # URL 대장의 새 보관본 행
+    c4rows "$W/d4-src/.planning/baseline/URLS.md" "$W/d4-urow" "$D4URL"
+    eq "URL 대장의 2026-12-04 보관본 행이 ${C4N}줄이다 (기대 1)" "$C4N" 1
+    [ "$C4N" = 1 ] && need "$W/d4-urow" 'URL 대장의 2026-12-04 보관본 행' '네 번째 개정'
+    printf 'OK 문서 커밋 %s를 봤다\n' "${d4K:0:12}"; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -774,7 +817,8 @@ case "$MODE" in
     inv4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev INV4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 INV4_SHA를 적는다' ;;
     ut4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev UT4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 UT4_SHA를 적는다' ;;
     rev4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); R4M=$SHA; case "$R4M" in draft) SHA=draft ;; commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev DD4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DD4_SHA를 적는다' ;; *) printf '사용법: 08.1-verify.sh rev4 draft|commit [sha]\n' >&2; exit 2 ;; esac ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live|inv4|ut4 [sha] | rev4 draft|commit [sha]\n' >&2; exit 2 ;;
+    docs4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev DOCS4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DOCS4_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live|inv4|ut4|docs4 [sha] | rev4 draft|commit [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -792,6 +836,7 @@ case "$MODE" in
     inv4) inv4fn "$SHA" ;;
     ut4) ut4fn "$SHA" ;;
     rev4) r4mode "$R4M" "$SHA" ;;
+    docs4) docs4fn "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
