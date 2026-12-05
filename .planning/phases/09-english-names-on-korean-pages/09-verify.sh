@@ -11,6 +11,9 @@
 #     V2 상호가 비면 영문 법인명도 없음), 음성 대조 둘, 작업 트리 빌드의 괄호 삽입과 check-site
 #   feat commit [sha]: 09-02 feat 커밋(없으면 EVIDENCE의 FEAT_SHA). 파일·제목·trailer·BUILD_SHA 조상, 부모와의 차이 모양, 부모 빌드 대비 괄호 삽입, 빈 값 사본의 출력 동일, check-site, NAME_MATCH
 #     feat에 하위 모드를 주지 않으면 EVIDENCE에 FEAT_SHA가 있을 때 commit, 없을 때 draft로 돈다
+#   docs [draft|commit] [sha]: 09-03 문서 동기화. draft는 열한 문서를 작업 트리 것으로 바꾼 매달린 커밋(대상)과 HEAD(기준), commit은 sha(없으면 EVIDENCE의 DOCS_SHA)와 그 부모를 비교한다.
+#     하위 모드를 주지 않으면 EVIDENCE에 DOCS_SHA가 있을 때 commit, 없을 때 draft로 돈다. 바뀐 파일(열한 파일), FEAT_SHA 조상, 두 방침 구간 같음, skills 구간 이후 그대로,
+#     사본에서 다시 만든 .claude/CLAUDE.md 같음, 낡은 표기(STALE14·STALE9) 없음, 「열다섯」 줄 수, 새 키·클래스 이름, 이름 표·결정 목록 행, 파일마다·값마다 사실값이 든 줄의 순증 없음
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(09-02~04)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
@@ -397,7 +400,63 @@ featcommit() { # featcommit <sha>: feat 커밋의 파일·제목·trailer·조�
     scripts/check-site.sh "$fs" || bad 'check-site 실패'
     namematch "$W/fc-ss/_data/company.yml"
     printf 'OK feat 커밋 %s: 부모 빌드 대비 바뀐 페이지 %s개\n' "${fs:0:7}" "$fcn"; }
-usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat [value|draft|commit] [sha]\n' >&2; exit 2; }
+# ── 09-03 ── 문서 동기화(docs). 임시 파일 이름은 dc-로, 변수는 dc로 시작한다(앞 함수가 쓰는 전역 이름과 겹치지 않게)
+DOCSA=(CLAUDE.md .claude/CLAUDE.md README.md .planning/codebase/ARCHITECTURE.md .planning/codebase/CONCERNS.md .planning/codebase/CONVENTIONS.md .planning/codebase/STACK.md
+    .planning/codebase/STRUCTURE.md .planning/codebase/TESTING.md .planning/baseline/NAMES.md .planning/baseline/DECISIONS.md)   # 문서 커밋의 열한 파일
+DOCSF=$(printf '%s\n' "${DOCSA[@]}" | LC_ALL=C sort | paste -s -d ' ' -)   # 같은 열한 파일 (정렬한 순서)
+STALE14='열네 가지|열넷'   # 낡은 점검 개수
+STALE9='Phase 9에서 국문 페이지에도? 표기합니다|Phase 9는 국문 페이지에|Phase 9부터 국문 페이지에도|본문\)에는 한국어 이름만|영문 표기는 Phase 9'   # Phase 9 전의 미래형 문장
+docsrun() { # docsrun <draft|commit> <draft|sha>: 대상 K와 기준 P를 정하고, 바뀐 파일·조상·방침 구간·생성 구간·낡은 표기·새 이름·사실값 순증을 본다
+    if [ "$1" = draft ]; then
+        git -c core.quotepath=off diff --name-only HEAD -- . ':(exclude).planning' > "$W/dc-ch" || die 'git diff'
+        dcch=$(LC_ALL=C sort "$W/dc-ch" | paste -s -d ' ' -)
+        eq "작업 트리의 .planning 밖 추적 변경이 세 문서가 아니다: ${dcch}" "$dcch" '.claude/CLAUDE.md CLAUDE.md README.md'
+        dcP=$(git rev-parse --verify HEAD) || die 'HEAD'
+        dca=(); for dcx in "${DOCSA[@]}"; do dca+=("${dcx}=${dcx}"); done
+        dcK=$(mkobj HEAD "${dca[@]}") || exit 2   # 열한 파일만 작업 트리 것으로 바꾼 매달린 커밋. ref는 만들지 않는다
+    else
+        dcK=$2; dcP=$(git rev-parse --verify --quiet "${dcK}^1") || die "부모 커밋이 없다: ${dcK:0:12}"
+        case "$(git log -1 --format=%s "$dcK")" in docs:*) ;; *) bad '문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$dcK"
+    fi
+    git -c core.quotepath=off diff --name-only "$dcP" "$dcK" > "$W/dc-f" || die 'git diff 문서'
+    dcf=$(LC_ALL=C sort "$W/dc-f" | paste -s -d ' ' -)
+    eq "기준과 대상 사이에 바뀐 파일이 열한 문서가 아니다: ${dcf}" "$dcf" "$DOCSF"
+    dcF=$(ev FEAT_SHA); [ "${#dcF}" = 40 ] || die 'EVIDENCE에 FEAT_SHA가 없다'
+    git merge-base --is-ancestor "$dcF" "$dcP"; rc=$?
+    case "$rc" in 0) ;; 1) bad 'FEAT_SHA가 문서 커밋 기준의 조상이 아니다' ;; *) die "merge-base 종료 코드 ${rc}" ;; esac
+    # 방침 구간 두 사본, skills 구간 이후, 사본에서 다시 만든 .claude/CLAUDE.md
+    unpack "$dcK" "$W/dc-src"; git show "${dcP}:.claude/CLAUDE.md" > "$W/dc-cl0" || die 'git show 기준의 .claude/CLAUDE.md'
+    dcA1='/^## 이번 마일스톤 방침/{f=1;print;next} f&&(/^## /||/^<!-- GSD/){exit} f{print;n++} END{if(!n)exit 3}'; dcB='/^<!-- GSD:skills-start/{f=1} f{print;n++} END{if(!n)exit 3}'
+    aw "$W/dc-a1" '루트 CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/CLAUDE.md" && aw "$W/dc-a2" '.claude/CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/.claude/CLAUDE.md" \
+        && same '두 CLAUDE.md의 방침 구간이 다르다' "$W/dc-a1" "$W/dc-a2"
+    aw "$W/dc-s0" 'skills 구간(기준)이 없다' "$dcB" "$W/dc-cl0" && aw "$W/dc-s1" 'skills 구간(대상)이 없다' "$dcB" "$W/dc-src/.claude/CLAUDE.md" \
+        && same 'skills·workflow·profile 구간이 기준과 다르다' "$W/dc-s0" "$W/dc-s1"
+    cp -R "$W/dc-src" "$W/dc-gen" || die '복사: dc-gen'
+    node "${HOME}/.claude/gsd-core/bin/gsd-tools.cjs" generate-claude-md --project-dir "$W/dc-gen" > /dev/null 2>&1 || die 'generate-claude-md'
+    dce=$ERR; same '대상 사본에서 .claude/CLAUDE.md를 다시 만들면 달라진다' "$W/dc-src/.claude/CLAUDE.md" "$W/dc-gen/.claude/CLAUDE.md"
+    [ "$ERR" -eq "$dce" ] && printf 'OK 대상 사본에서 다시 만든 .claude/CLAUDE.md가 같다\n'
+    # 낡은 표기, 「열다섯」 줄 수, 새 키·클래스 이름, 이름 표·결정 목록 행
+    cat "$W/dc-src/README.md" "$W/dc-src/CLAUDE.md" "$W/dc-src/.claude/CLAUDE.md" "$W/dc-src/.planning/codebase/"*.md > "$W/dc-all" || die '문서 모으기'
+    count -E -- "$STALE14" "$W/dc-all"; eq "README·두 CLAUDE.md·원본 맵에 STALE14가 ${N}줄 있다" "$N" 0
+    count -E -- "$STALE9" "$W/dc-all"; eq "README·두 CLAUDE.md·원본 맵에 STALE9가 ${N}줄 있다" "$N" 0
+    count -F 열다섯 "$W/dc-all"; dc15=$N; [ "$dc15" -ge 14 ] || bad "「열다섯」이 든 줄 ${dc15}줄 (기대 14줄 이상)"
+    grep -F 열다섯 "$W/dc-all" > "$W/dc-15"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count -F RunningPencil "$W/dc-15"; dcR=$N; [ "$dcR" -ge 12 ] || bad "「열다섯」과 RunningPencil이 함께 든 줄 ${dcR}줄 (기대 12줄 이상)"
+    for dcx in CLAUDE.md .claude/CLAUDE.md .planning/codebase/CONVENTIONS.md .planning/codebase/STACK.md .planning/baseline/NAMES.md .planning/baseline/DECISIONS.md; do
+        count -F legal_name_en "$W/dc-src/$dcx"; [ "$N" -ge 1 ] || bad "${dcx}에 legal_name_en이 없다"; done
+    for dcx in CLAUDE.md .planning/codebase/CONVENTIONS.md .planning/codebase/ARCHITECTURE.md; do
+        count -F rp-brand-en "$W/dc-src/$dcx"; [ "$N" -ge 1 ] || bad "${dcx}에 rp-brand-en이 없다"; done
+    count -E '^\| 영문 법인명 \|.*`legal_name_en`' "$W/dc-src/.planning/baseline/NAMES.md"; eq "이름 표의 영문 법인명 행(legal_name_en) ${N}줄 (기대 1)" "$N" 1
+    count -E '^\| U11 \|.*\| 결정됨' "$W/dc-src/.planning/baseline/DECISIONS.md"; eq "결정 목록의 U11 결정됨 행 ${N}줄 (기대 1)" "$N" 1
+    # 사실값: 열한 파일마다, 값마다 「대상에서 그 값이 든 줄 수 − 기준에서 그 값이 든 줄 수」가 0보다 크면 걸린다 (leaks와 같은 scan 셈법)
+    git -c core.quotepath=off diff "${DIFF[@]}" "$dcP" "$dcK" -- "${DOCSA[@]}" > "$W/dc-diff" || die 'git diff 문서 사실값'
+    vals "$W/v"; [ -s "$W/v" ] || die '사실값 점검: _data/company.yml에 값이 하나도 없다'   # leaks가 남긴 경로 표지를 값으로 다시 쓴다
+    mark t < "$W/v" > "$W/t"; scan "$W/t"; dcn=0; read -r dcn dcx < "$W/hit"
+    [ "${dcn:-0}" -ge "$(awk 'END{print NR}' "$W/v")" ] || die '사실값 점검이 시험 줄을 잡지 못했다'
+    scan "$W/dc-diff"; while read -r dcn dcx; do bad "사실값: ${dcx} ${dcn}줄"; done < "$W/hit"
+    if [ "$1" = draft ]; then printf 'OK 문서 원고: 「열다섯」 %s줄 (RunningPencil도 든 줄 %s줄)\n' "$dc15" "$dcR"
+    else printf 'OK 문서 커밋 %s: 「열다섯」 %s줄 (RunningPencil도 든 줄 %s줄)\n' "${dcK:0:7}" "$dc15" "$dcR"; fi; }
+usage() { printf '사용법: 09-verify.sh wordmark [draft|commit] [sha] | check15 [스크립트] | buildc [sha] | feat [value|draft|commit] [sha] | docs [draft|commit] [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     wordmark)
@@ -417,6 +476,13 @@ case "$MODE" in
             commit) [ -n "$SHA" ] || SHA=$(ev FEAT_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die 'feat 커밋의 전체 해시를 주거나 EVIDENCE에 FEAT_SHA를 적는다' ;;
             *) usage ;;
         esac ;;
+    docs)
+        if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
+        case "$SUB" in
+            draft) SHA=draft ;;
+            commit) [ -n "$SHA" ] || SHA=$(ev DOCS_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die '문서 커밋의 전체 해시를 주거나 EVIDENCE에 DOCS_SHA를 적는다' ;;
+            *) usage ;;
+        esac ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
@@ -426,6 +492,7 @@ case "$MODE" in
     check15) check15 "$SHA" ;;
     buildc) buildc "$SHA" ;;
     feat) case "$SUB" in value) featvalue ;; draft) featdraft ;; commit) featcommit "$SHA" ;; esac ;;
+    docs) docsrun "$SUB" "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"

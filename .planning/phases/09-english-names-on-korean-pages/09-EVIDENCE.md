@@ -42,3 +42,14 @@ NAME_MATCH=same
 - 이 문서 커밋에서 `## 09-02 점검 15번` 절 음성 대조 줄의 「(HEAD판)」을 지웠다(그 뒤 HEAD가 움직여 낡은 말이 됨). 그 절의 다른 글은 고치지 않았다.
 
 FEAT_SHA=48bd05f9f3686b227757a944d1139cca77d76ead
+
+## 09-03 문서
+
+- 2026-12-05: 원본 맵 여섯(ARCHITECTURE·CONCERNS·CONVENTIONS·STACK·STRUCTURE·TESTING)을 고친 뒤 `generate-claude-md`로 `.claude/CLAUDE.md` 생성 구간을 다시 만들었다(손으로 고치지 않음). 방침 구간과 skills 구간 이후는 HEAD와 같았다. 이어 두 `CLAUDE.md` 방침 구간(같은 글), 루트 `CLAUDE.md`의 나머지, README, 이름 표, 결정 목록을 고쳤다. 값은 적지 않고 키 이름 `legal_name_en`으로만 가리켰다.
+- 점검 모드 `docs draft`, `docs commit`과 함수 `docsrun`을 `09-verify.sh`에 더했다. 앞 모드와 공통부는 고치지 않았고, 머리 주석과 사용법 글, 모드를 고르는 두 `case`에 새 모드만 더했다. `docs`에 하위 모드를 주지 않으면 `DOCS_SHA`가 있을 때 commit, 없을 때 draft로 돈다.
+- `docs draft` 통과 (커밋 전): `.planning` 밖 추적 변경은 `CLAUDE.md`·`.claude/CLAUDE.md`·`README.md` 셋, 기준(HEAD)과 대상(열한 파일만 작업 트리 것으로 바꾼 매달린 커밋) 사이에 바뀐 파일은 열한 문서, 두 방침 구간 같음, skills 구간 이후 그대로, 대상 사본에서 다시 만든 `.claude/CLAUDE.md` 같음, `STALE14`·`STALE9` 0줄, 「열다섯」 14줄(그 가운데 RunningPencil도 든 줄 12줄), 사실값이 든 줄의 순증 없음.
+- 음성 대조: HEAD 위에 열한 문서를 얹고 이름 표에 `store_developer_name` 값이 든 시험 줄 하나, README에 낡은 점검 개수 줄 하나를 더한 매달린 커밋을 `docs commit`으로 돌리면 `STALE14` 1줄과 「사실값: .planning/baseline/NAMES.md」로 걸려 `RESULT fail docs 2건`이 나왔다(그 시험 줄은 저장소 밖 사본에만 있었다).
+- 커밋, 2026-12-05: 열한 파일만 `docs:` 커밋 `e3ccbde`로 냈다(11개 파일, 이 단계의 문서 동기화 커밋은 이것 하나).
+- `docs` (commit) 통과: 제목 `docs:`, trailer 한 줄, 부모와의 사이에 바뀐 파일은 열한 문서, `FEAT_SHA`가 부모의 조상, 두 방침 구간 같음, skills 구간 이후 그대로, 커밋 사본에서 다시 만든 `.claude/CLAUDE.md` 같음, `STALE14`·`STALE9` 0줄, 「열다섯」 14줄(RunningPencil도 든 줄 12줄), 사실값이 든 줄의 순증 없음. 유출 점검은 원격 main 뒤 커밋 20개(이 기록 커밋 전). 이 기록과 점검 스크립트는 따로 문서 커밋으로 냈고, 그 뒤 `docs`를 한 번 더 돌렸다.
+
+DOCS_SHA=e3ccbded6d83dcff7323681a3f25aed7c2250173
