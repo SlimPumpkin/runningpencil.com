@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 열네 가지를 확인한다.
+# 푸시 전 점검. 운영(GitHub Pages)과 같은 Jekyll 3.10.0으로 빌드하고 열다섯 가지를 확인한다.
 #   1. 빌드가 성공한다
 #   2. 빌드 결과에 내부 파일이 없다
 #   3. 기존 URL 문서 4개와 지원 페이지(/support/), 위치약관(/location-terms/)이 있고 <title>이 기대값과 같다
@@ -14,6 +14,7 @@
 #   12. _data/company.yml의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없다 (원본 값으로 판정해 로캘과 무관하다. 메시지에는 키 이름만 적는다)
 #   13. 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 <section id>로 있다
 #   14. 보관본(privacy-policy/20*/, terms/20*/, location-terms/20*/)마다 검색 제외(noindex)가 있다
+#   15. 출력의 모든 HTML 페이지에서 헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 있고(태그를 걷어낸 글자, 대소문자 그대로) 그 링크를 숨기는 규칙이 없다. _data/company.yml의 legal_name_en 값이 있으면 모든 페이지 푸터 사업자 줄(.rp-foot-legal)에 그 값이 있다 (메시지에는 키 이름만 적는다)
 # 사용법: scripts/check-site.sh          작업 트리를 빌드해 점검한다
 #         scripts/check-site.sh <커밋>   그 커밋의 추적 파일만 내보내 빌드해 점검한다 (pre-push 훅이 이렇게 부른다)
 # macOS 기본 /bin/bash 3.2에서도 돌도록 연관 배열·mapfile을 쓰지 않는다.
@@ -366,6 +367,53 @@ for f in "$DEST"/privacy-policy/20*/index.html "$DEST"/terms/20*/index.html "$DE
     elif [ "$ar_rc" -eq 1 ]; then problem "보관본에 검색 제외(noindex)가 없습니다: ${ar_path}"
     fi
 done
+
+# ── 15. 영문 이름 (Phase 9 D-12) ──
+# ① 출력의 모든 HTML 페이지에서 헤더 홈 링크(<a class="rp-brand" 줄부터 처음 나오는 </a> 줄까지)의 화면 글자에 대소문자 그대로의 RunningPencil이 있는지 본다.
+#    접근 이름(aria-label)에도 RunningPencil이 있으므로(D-13) 속성만으로 통과하지 않게, 태그를 걷어낸 글자로 본다.
+#    선택자에 rp-brand가 든 규칙의 선언 블록 안 숨김 선언(display: none, visibility: hidden)도 막는다. 「공통」은 규칙 하나를 한 줄에 쓰므로 줄 단위로 보되,
+#    선언 블록({…}) 하나 안에서만 찾으므로 같은 줄의 다른 규칙(860px 미디어 줄의 메뉴 숨김)은 잡지 않는다.
+# ② _data/company.yml의 legal_name_en 값이 있으면 모든 페이지 푸터 사업자 줄(<div class="rp-foot-legal"> 줄부터 처음 나오는 </div> 줄까지)에 그 값이 있는지 본다.
+#    값은 실행할 때 원본에서 읽어 Liquid escape와 같은 CGI.escapeHTML로 바꾼 뒤 셸 변수에만 담아 비교하고, 화면에 찍지 않는다. ruby 원본에는 한국어를 쓰지 않는다(12번 주석의 이유).
+#    키가 없거나 빈 값이면 ②를 건너뛴다. 새 키의 빈 글자·자리표시는 12번이 이미 본다.
+#    영문 법인명은 상호 <span> 안에서만 그리므로, 상호를 비우고 영문 법인명만 남기면 ②가 푸시를 멈춘다. 그때 다시 정한다(Phase 9 재량 「상호 없이 영문 법인명만 있을 때」).
+# 페이지마다 같은 종류의 실패는 한 건만 센다. grep·awk 종료 코드 2 이상, find·ruby의 0이 아닌 종료 코드는 「못 찾음」이 아니라 실패로 센다.
+EN_HIDE='rp-brand[^{}]*[{][^{}]*(display: *none|visibility: *hidden)'
+en_legal=$(ruby -rcgi -ryaml -e 'd = YAML.safe_load(File.read(ARGV[0], encoding: "UTF-8")) || {}; v = d["legal_name_en"].to_s; print CGI.escapeHTML(v) unless v.empty?' "$SRC/_data/company.yml"); en_rc=$?
+if [ "$en_rc" -ne 0 ]; then problem "점검 15번 ruby가 실패했습니다 (종료 코드 ${en_rc})"; en_legal=''; fi
+find "$DEST" -type f -name '*.html' > "$WORK/en-found"; en_rc=$?
+if [ "$en_rc" -ne 0 ]; then
+    problem "점검 15번 find가 실패했습니다 (종료 코드 ${en_rc})"
+else
+    LC_ALL=C sort "$WORK/en-found" > "$WORK/en-pages"
+    [ -s "$WORK/en-pages" ] || problem '점검 15번: 출력에 HTML 페이지가 없습니다'
+    while IFS= read -r f; do
+        en_path=${f#"$DEST"}
+        en_a=$(awk 'index($0, "<a class=\"rp-brand\""){f=1} f{print} f && index($0, "</a>"){ok=1;exit} END{exit !ok}' "$f"); en_rc=$?
+        if [ "$en_rc" -gt 1 ]; then problem "점검 15번 awk가 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+        elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)를 찾지 못했습니다: ${en_path}"
+        else
+            printf '%s\n' "$en_a" | sed 's/<[^>]*>//g' | grep -qF RunningPencil; en_rc=$?
+            if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+            elif [ "$en_rc" -eq 1 ]; then problem "헤더 홈 링크(.rp-brand)에 화면 글자 RunningPencil이 없습니다: ${en_path}"
+            fi
+        fi
+        grep -qE "$EN_HIDE" "$f"; en_rc=$?
+        if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+        elif [ "$en_rc" -eq 0 ]; then problem "헤더 홈 링크(.rp-brand)를 숨기는 규칙이 있습니다: ${en_path}"
+        fi
+        [ -n "$en_legal" ] || continue
+        en_l=$(awk 'index($0, "<div class=\"rp-foot-legal\">"){f=1} f{print} f && index($0, "</div>"){ok=1;exit} END{exit !ok}' "$f"); en_rc=$?
+        if [ "$en_rc" -gt 1 ]; then problem "점검 15번 awk가 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+        elif [ "$en_rc" -eq 1 ]; then problem "푸터 사업자 줄(.rp-foot-legal)을 찾지 못했습니다: ${en_path}"
+        else
+            printf '%s\n' "$en_l" | grep -qF -- "$en_legal"; en_rc=$?
+            if [ "$en_rc" -gt 1 ]; then problem "점검 15번 grep이 실패했습니다 (종료 코드 ${en_rc}, ${en_path})"
+            elif [ "$en_rc" -eq 1 ]; then problem "푸터 사업자 줄(.rp-foot-legal)에 legal_name_en 값이 없습니다: ${en_path}"
+            fi
+        fi
+    done < "$WORK/en-pages"
+fi
 
 [ "$errors" -eq 0 ] || fail "${errors}건 (${label})"
 printf 'check-site: 통과 (%s, %s)\n' "$label" "$got"
