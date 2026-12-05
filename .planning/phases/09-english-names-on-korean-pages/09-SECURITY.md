@@ -55,6 +55,8 @@ created: "2026-12-06"
 *Severity: critical > high > medium > low — only open threats at or above workflow.security_block_on count toward threats_open*
 *Disposition: mitigate (implementation required) · accept (documented risk) · transfer (third-party)*
 
+> **재감사 (2026-12-06, quick 261206-1mq 뒤, ASVS L1).** 09-UAT 4의 리뷰 처분대로 quick 261206-1mq가 check-site 15번을 강화했다(`193a84c` build, `def84a6` docs). 그 뒤 HEAD에서 완화책을 다시 확인했고 열다섯 모두 closed 그대로다. 위 Evidence 칸의 check-site 줄 번호는 강화 전 것이고, 지금은 `EN_HIDE` 387행(0 크기·투명도를 더함, T-09-04), 영문 span 꼴 검사 `EN_SPAN` 388·407행(hidden 속성·인라인 style·덧붙인 클래스를 막음, T-09-04), 값을 실행할 때 읽는 ruby 389행(`-rcgi/escape -ryaml`, 표준 라이브러리만이라 T-09-SC 그대로), ② 비교 422행(`(값)</span>`로 묶음, T-09-07은 그대로 키 이름만 찍음)이다. `_includes/footer.html` 24행의 `| escape`(T-09-06) 그대로. `check15` 재실행 pass(M1·M2a·M2b·M3 각 10건, M2c 통과, T-09-08). `final`의 유출 점검은 원격 main 뒤 커밋 18개에 통과했고(T-09-02·07·10·14), `ac87a93..HEAD` 커밋 메시지에 사실값이 없다. `final` 자체는 `PUSH_SHA` 뒤의 quick 커밋을 「sha 뒤 변경」으로 세어 fail을 내는데, 푸시 전 모드의 설계대로다(09-VALIDATION 재감사 메모). `PUSH_BASE..HEAD`에서 `Gemfile`·`Gemfile.lock` 변경 없음.
+
 ---
 
 ## Accepted Risks Log
@@ -83,3 +85,11 @@ created: "2026-12-06"
 - [x] `status: verified` set in frontmatter
 
 **Approval:** verified 2026-12-06
+
+## Security Audit 2026-12-06
+
+| Metric | Count |
+|---|---|
+| Threats found | 15 |
+| Closed | 15 |
+| Open | 0 |
