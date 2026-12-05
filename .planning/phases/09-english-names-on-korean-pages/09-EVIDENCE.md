@@ -62,3 +62,14 @@ DOCS_SHA=e3ccbded6d83dcff7323681a3f25aed7c2250173
 - `live`는 푸시 전에는 원격 main이 sha가 아니라서 빌드 전에 `RESULT fail live 1건`으로 끝나는 것을 확인했다. 라이브 받기 방식은 지금 라이브(PUSH_BASE)로 미리 확인했다: Pages 빌드 조회가 `built <PUSH_BASE 전체 해시>`를 돌려주고, 열 경로를 `?cb=` 붙은 주소로 받으면 모두 200이고 PUSH_BASE production 빌드와 바이트까지 같았다.
 
 PUSH_BASE=ac87a93ecc9f6b032fbc2eb6218b68f8222a5592
+PUSH_SHA=ead9cdaa98f5e9026fdea069476b41cfafe8c2fc
+PUSH_APPROVED=ead9cdaa98f5e9026fdea069476b41cfafe8c2fc
+
+## 09-04 푸시와 라이브
+
+- 푸시 SHA 승인 (c), 2026-12-05: 오케스트레이터가 `final`을 다시 돌려 통과시키고, 공개될 커밋 25개의 추가된 글과 메시지를 모두 읽었다(앞 19개는 검토 에이전트, 뒤 6개는 오케스트레이터. 차단 낱말·사업자 값 순증·로컬 경로 0건, 판단 후보는 모두 이미 공개된 꼴). 현재 라이브로 `live`를 읽기만 하는 시험(열 경로 200·바이트 동일까지 통과 뒤 예상대로 실패)도 돌렸다. 전체 SHA, 커밋 목록과 수, 바뀐 파일 여덟, `RESULT pass final` 줄, 라이브에서 볼 내용을 보이고 사실과 「내 의견」(푸시 권고, 확신 높음)을 나눠 물었다. 사용자가 「push (권고)」를 골랐다.
+- 승인 기록 뒤 `final`을 한 번 더 돌려 통과했다. `core.hooksPath`가 `.githooks`인 것을 보고 `git push origin <PUSH_SHA>:refs/heads/main`을 한 번 실행했다(2026-12-05 23:47:09 KST, `ac87a93..ead9cda`). pre-push 훅의 check-site가 통과했고, 원격 main이 `PUSH_SHA`가 됐다.
+- `live` 통과 (2026-12-05 23:47:58 KST, 40초): Pages 빌드가 `PUSH_SHA`이고, 라이브 열 경로가 모두 200이며 `PUSH_SHA` production 빌드와 바이트까지 같다. 여섯 경로의 제목이 `PUSH_BASE` 빌드와 같고, `/` 헤더 홈 링크 글자에 RunningPencil이, 열 경로 푸터 사업자 줄에 `legal_name_en` 값이 있다.
+- 이 기록 커밋은 푸시하지 않는다.
+
+LIVE=2026-12-05 23:47 pass
