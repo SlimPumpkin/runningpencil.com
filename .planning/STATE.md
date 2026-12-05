@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 09
 current_phase_name: 영문 이름 표기 (English Names on Korean Pages)
 status: executing
-stopped_at: Completed 09-01-PLAN.md
-last_updated: "2026-12-05T13:44:13.839Z"
+stopped_at: Completed 09-02-PLAN.md
+last_updated: "2026-12-05T14:09:01.940Z"
 last_activity: 2026-12-05
 last_activity_desc: Phase 09 execution started
-state_head: 6f4eaacda26da8bb2fd4c5b3d1ea2e678a3db649
+state_head: 9f1ad5712586b0e8afb6185c152b8bffc31de4b2
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 103
-  completed_plans: 100
+  completed_plans: 101
   percent: 73
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 ## Current Position
 
 Phase: 09 (영문 이름 표기 (English Names on Korean Pages)) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 Status: Ready to execute
 Last activity: 2026-12-05 — Phase 09 execution started
 
@@ -164,6 +164,7 @@ Progress: [███████░░░] 73%
 | Phase 08.1 P07 | 3min | 3 tasks | 6 files |
 | Phase 08.1 P08 | 2h 15m | 4 tasks | 15 files |
 | Phase 09 P01 | 15min | 3 tasks | 5 files |
+| Phase 09 P02 | 24min | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -401,6 +402,8 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 재검증 passed 65/65(`a1d840a`). 08.1-08 truth 3(`total` 8)은 기록 커밋 기준으로 VERIFIED로 받아들임(사용자). 단계 완료 2026-12-05
 - [Quick 261205-p11]: Phase 9를 「국문 페이지에 영문 서비스명 RunningPencil·영문 법인명 표기」로 줄이고 영문판 4종(I18N-01~04)은 출시 뒤나 언어 때문에 반려됐을 때로 미룸(2026-12-05, 사용자 결정, Claude 권고 확신 중간). 공식 문서 조사에서 제공자 6곳·스토어 2곳 모두 웹페이지 영어 요구가 없고, 걸리는 것은 이름 일치(Google 동의 화면·Play 등록정보)와 URL 하나. 두 CLAUDE.md 방침 구간·PROJECT·ROADMAP(999.2 백로그)·REQUIREMENTS(NAME-01~03)·URL 대장·이름 표·원본 맵 반영(`bdf20d2`, `5fda317`). 표기 자리와 개정 해당 여부는 `/gsd-discuss-phase 9`에서 정함. IN-07 메모는 새 Phase 9 Notes와 999.2에 남음
 - [Phase 09]: 09-01 워드마크는 출발값(영문 줄 12px·700·자간 0, 줄 간격 1.15) 그대로 승인됨. style 커밋 0d50c46, 기록 커밋 30e5e07
+- [Phase 09]: 09-02: 영문 법인명은 새 키 legal_name_en에 두고 푸터 사업자 줄의 상호 값 바로 뒤 괄호에만 그린다(이름표·조사 없음, 상호가 비면 그리지 않음). 값은 사용자가 대화로 줬고 store_developer_name과 글자가 같다(NAME_MATCH same)
+- [Phase 09]: 09-02: NAME-03 완료 표시는 라이브 확인(09-04) 뒤로 미룬다
 
 ### Pending Todos
 
@@ -500,6 +503,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T13:44:12.754Z
-Stopped at: Completed 09-01-PLAN.md
+Last session: 2026-12-05T14:09:00.851Z
+Stopped at: Completed 09-02-PLAN.md
 Resume file: None
