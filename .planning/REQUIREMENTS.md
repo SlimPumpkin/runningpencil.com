@@ -89,9 +89,9 @@
 
 ### 영문 이름 표기 (NAME)
 
-- [ ] **NAME-01**: Google 동의 화면 확인자는 홈페이지(`/`)에서 콘솔의 영어 앱 이름과 같은 `RunningPencil`을 화면에 보이는 글자로 찾는다
-- [ ] **NAME-02**: Google Play 확인자는 처리방침과 삭제 안내에서 Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름을 찾는다
-- [ ] **NAME-03**: 영문 법인명은 `_data/company.yml` 한 곳에서 읽어 국문 페이지에 표시하고, 값이 없으면 자리표시 없이 그리지 않는다 (U11)
+- [x] **NAME-01**: Google 동의 화면 확인자는 홈페이지(`/`)에서 콘솔의 영어 앱 이름과 같은 `RunningPencil`을 화면에 보이는 글자로 찾는다
+- [x] **NAME-02**: Google Play 확인자는 처리방침과 삭제 안내에서 Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름을 찾는다
+- [x] **NAME-03**: 영문 법인명은 `_data/company.yml` 한 곳에서 읽어 국문 페이지에 표시하고, 값이 없으면 자리표시 없이 그리지 않는다 (U11)
 
 ### 제출 준비 (SUBMIT)
 
@@ -217,9 +217,9 @@
 | LOC-02 | Phase 8 | Complete |
 | LOC-03 | Phase 8 | Complete |
 | LOC-04 | Phase 8 | Complete |
-| NAME-01 | Phase 9 | Pending |
-| NAME-02 | Phase 9 | Pending |
-| NAME-03 | Phase 9 | Pending |
+| NAME-01 | Phase 9 | Complete |
+| NAME-02 | Phase 9 | Complete |
+| NAME-03 | Phase 9 | Complete |
 | SUBMIT-01 | Phase 10 | Pending |
 | SUBMIT-02 | Phase 10 | Pending |
 | SUBMIT-03 | Phase 10 | Pending |

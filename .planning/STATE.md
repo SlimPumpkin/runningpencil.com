@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 09
 current_phase_name: 영문 이름 표기 (English Names on Korean Pages)
-status: executing
-stopped_at: Completed 09-03-PLAN.md
-last_updated: "2026-12-05T14:24:30.395Z"
+status: verifying
+stopped_at: Completed 09-04-PLAN.md
+last_updated: "2026-12-05T14:52:23.969Z"
 last_activity: 2026-12-05
 last_activity_desc: Phase 09 execution started
-state_head: c4c79cb67f3fd19a60078a8efce6da794446463c
+state_head: 89882bc50954265bab298851357b45e6f63560b7
 progress:
   total_phases: 11
   completed_phases: 8
   total_plans: 103
-  completed_plans: 102
+  completed_plans: 103
   percent: 73
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 
 Phase: 09 (영문 이름 표기 (English Names on Korean Pages)) — EXECUTING
 Plan: 4 of 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-05 — Phase 09 execution started
 
 Progress: [███████░░░] 73%
@@ -166,6 +166,7 @@ Progress: [███████░░░] 73%
 | Phase 09 P01 | 15min | 3 tasks | 5 files |
 | Phase 09 P02 | 24min | 3 tasks | 5 files |
 | Phase 09 P03 | 11min | 3 tasks | 13 files |
+| Phase 09 P04 | 20min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -406,6 +407,8 @@ Recent decisions affecting current work:
 - [Phase 09]: 09-02: 영문 법인명은 새 키 legal_name_en에 두고 푸터 사업자 줄의 상호 값 바로 뒤 괄호에만 그린다(이름표·조사 없음, 상호가 비면 그리지 않음). 값은 사용자가 대화로 줬고 store_developer_name과 글자가 같다(NAME_MATCH same)
 - [Phase 09]: 09-02: NAME-03 완료 표시는 라이브 확인(09-04) 뒤로 미룬다
 - [Phase 09]: U11 결정됨(2026-12-05): 영문 법인명은 legal_name_en, 값은 문서에 적지 않음. NAME-01·NAME-03 완료 표시는 09-04가 함
+- [Phase 09]: 09-04: 사용자가 커밋 25개와 공개될 글을 보고 승인한 PUSH_SHA ead9cda를 2026-12-05 23:47:09 KST에 한 번 푸시했고(ac87a93..ead9cda) live가 23:47:58 KST에 열 경로를 빌드와 바이트까지 같다고 확인함. 기록 커밋 b8ca6c4는 푸시하지 않음
+- [Phase 09]: 09-04: NAME-01·NAME-02·NAME-03을 라이브 확인 뒤 완료로 표시함. 단계 완료 표시는 단계 검증 뒤
 
 ### Pending Todos
 
@@ -505,6 +508,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:24:29.332Z
-Stopped at: Completed 09-03-PLAN.md
+Last session: 2026-12-05T14:52:22.899Z
+Stopped at: Completed 09-04-PLAN.md
 Resume file: None
