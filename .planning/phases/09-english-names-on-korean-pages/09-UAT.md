@@ -24,12 +24,12 @@ result: [pending]
 expected: 개발자 이름이 같고 D-02가 그대로다. 그러면 처리방침(푸터의 `legal_name_en` 괄호와 소개 문장 「러닝펜슬 앱」)과 삭제 안내(소개 문장의 개발자 이름)가 성공 기준 2·3을 채운다
 result: [pending]
 
-### 3. 판단 단계 금지 사항 11건(09-VERIFICATION.md frontmatter `prohibitions.items`)을 하나씩 읽고 지켜졌는지 정한다
+### 3. 판단 단계 금지 사항 11건(frontmatter `prohibitions.items`)을 하나씩 읽고 지켜졌는지 정한다
 expected: 11건 모두 지켜졌다
 result: [pending]
 
 ### 4. 코드 리뷰 처분 정하기: 09-REVIEW의 WR-01(점검 15번이 `hidden` 속성·인라인 style·글자 크기 0 숨김을 통과시킴)과 IN-01~04가 모두 `open`이다. 각각 fixed·deferred·skipped 가운데 무엇으로 둘지 정한다
-expected: 다섯 항목에 처분과 이유가 적힌다(09-REVIEW-DISPOSITION.md)
+expected: 다섯 항목에 처분과 이유가 적힌다
 result: [pending]
 
 ## Summary
