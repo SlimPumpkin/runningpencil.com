@@ -1,43 +1,43 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 09
-current_phase_name: 영문 이름 표기 (English Names on Korean Pages)
-status: verifying
-stopped_at: Completed 09-04-PLAN.md
-last_updated: "2026-12-05T17:26:05.076Z"
+current_phase: 10
+current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
+status: planning
+stopped_at: Phase 09 complete, ready to plan Phase 10
+last_updated: "2026-12-05T19:56:15.590Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 09 execution started
-state_head: d63f8cef19ad4f8e5e22d98ce2faf87f6f89759a
+last_activity_desc: Phase 09 complete, transitioned to Phase 10
+state_head: 150bdc80c1e945605894d77d107f13c863092e5a
 progress:
   total_phases: 11
-  completed_phases: 8
+  completed_phases: 9
   total_plans: 103
   completed_plans: 103
-  percent: 73
+  percent: 82
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-05)
+See: .planning/PROJECT.md (updated 2026-12-06)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 09 — 영문 이름 표기 (English Names on Korean Pages)
+**Current focus:** Phase 10 — 제출 준비와 최종 점검 (Submission Readiness)
 
 ## Current Position
 
-Phase: 09 (영문 이름 표기 (English Names on Korean Pages)) — EXECUTING
-Plan: 4 of 4
-Status: Phase complete — ready for verification
-Last activity: 2026-12-06 - Completed quick task 261206-2u9: Phase 9 재리뷰 WR-02·IN-05 고침 (점검 15번)
+Phase: 10 — 제출 준비와 최종 점검 (Submission Readiness)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-06 — Phase 09 complete, transitioned to Phase 10
 
-Progress: [███████░░░] 73%
+Progress: [████████░░] 82%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 99
+- Total plans completed: 103
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -54,6 +54,7 @@ Progress: [███████░░░] 73%
 | 7 | 14 | - | - |
 | 08 | 7 | - | - |
 | 08.1 | 8 | - | - |
+| 09 | 4 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -409,6 +410,9 @@ Recent decisions affecting current work:
 - [Phase 09]: U11 결정됨(2026-12-05): 영문 법인명은 legal_name_en, 값은 문서에 적지 않음. NAME-01·NAME-03 완료 표시는 09-04가 함
 - [Phase 09]: 09-04: 사용자가 커밋 25개와 공개될 글을 보고 승인한 PUSH_SHA ead9cda를 2026-12-05 23:47:09 KST에 한 번 푸시했고(ac87a93..ead9cda) live가 23:47:58 KST에 열 경로를 빌드와 바이트까지 같다고 확인함. 기록 커밋 b8ca6c4는 푸시하지 않음
 - [Phase 09]: 09-04: NAME-01·NAME-02·NAME-03을 라이브 확인 뒤 완료로 표시함. 단계 완료 표시는 단계 검증 뒤
+- [Phase 09]: UAT 4/4 통과(2026-12-06, `5c8e231`). 승인·전달 기록은 사용자가 실제와 같다고 확인했고, Play Console을 읽기만 해서 개발자 이름이 `store_developer_name`과 같고 기본 스토어 등록정보 초안이 기본 언어 한국어·앱 이름 「러닝펜슬」임을 확인함(게시 전). 금지 사항 11건은 모두 지켜짐(amend 여부는 reflog로 확인)
+- [Phase 09]: 코드 리뷰 처분은 사용자가 권고를 듣고 받아들임(09-UAT 4). quick 261206-1mq(`193a84c`·`def84a6`)가 WR-01·IN-01·IN-03·IN-04를, 재리뷰(`c77649f`) 뒤 quick 261206-2u9(`fa815ed`·`5a9c959`)가 WR-02·IN-05를 고침. 처분 open 0(fixed 6, IN-02 deferred → Phase 10). 사이트 출력은 바뀌지 않음
+- [Phase 09]: 재검증 passed 25/25(`150bdc8`, Nyquist·보안 재감사 포함, UI 감사는 출력이 그대로라 기존 보고서). 단계 완료 2026-12-06
 
 ### Pending Todos
 
@@ -429,7 +433,7 @@ Recent decisions affecting current work:
 - Apple Developer에 지원 메일 발신 도메인 등록, 릴레이 답장 시험 → Phase 10
 
 사용자·법률 결정(Phase 1에서 결정 목록으로 넘김):
-- U11 영문 법인명 → Phase 9. 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
+- U11 영문 법인명은 결정됨(Phase 9, `legal_name_en`, 푸터 상호 바로 뒤 괄호). 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
 - U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리는 결정됨(Phase 6에서 U6-가·U6-나 반영, 이용약관도 그대로 씀. 막지 않음)
 - U7 14세 미만 정책(앱 반영됨 `e30e1727`)과 U8 네이버 지도 고지(D-53, 2026-12-01)는 결정됨(막지 않음) / U2는 결정 목록대로 초안으로 진행했고, 신고는 2026-12-01에 수리됨(ACPT-02, 막지 않음)
 - U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
@@ -470,10 +474,16 @@ Phase 8 후속:
 - [Phase 08] 원본 맵 `CONCERNS.md`에 남아 있던 약관의 예전 임시 표시와 `noindex`, 페이지 수는 고침(quick 261202-im9, `836f30f`. 08-VERIFICATION의 경고). 랜딩 위치는 줄 번호 대신 `index.html`에 한 번만 나오는 고정점으로 바꿈. 원본 맵을 다시 만든 것은 아니어서 `last_mapped_commit`은 그대로이고, GSD의 원본 맵 변화 점검은 계속 갱신(`/gsd-map-codebase`)을 권할 수 있음(진행을 막지 않음)
 
 Phase 08.1 후속:
-- [Phase 08.1] 코드 리뷰 처분 open 0건 (`08.1-REVIEW-DISPOSITION.md`): fixed 7건, deferred 3건(IN-01은 다음에 처리방침을 고칠 때, IN-02는 로그인 접속 IP·사용자 에이전트 사실을 확인한 뒤, IN-07은 Phase 9에서 삭제 안내를 번역하기 전. ROADMAP Phase 9 Notes)
+- [Phase 08.1] 코드 리뷰 처분 open 0건 (`08.1-REVIEW-DISPOSITION.md`): fixed 7건, deferred 3건(IN-01은 다음에 처리방침을 고칠 때, IN-02는 로그인 접속 IP·사용자 에이전트 사실을 확인한 뒤, IN-07은 영문판(백로그 999.2)에서 삭제 안내를 번역하기 전. ROADMAP Phase 9 Notes·999.2)
 - [Phase 08.1] 절차서 작업 13의 16번 「매월 정리」와 17번 「요청한 항목만 지우기」의 첫 실행 결과는 데이터 목록 「확인할 것」 두 행에 적음(사이트 커밋을 막지 않음)
 - [Phase 08.1] UI 감사 15/24, BLOCKER 없음 (`08.1-UI-REVIEW.md`, 세 번째 개정 빌드 `bb357f4` 기준). 네 번째 개정은 원고 승인 때 1280·375px 미리보기로 봄. 제안은 아직 고치지 않음
 - [Phase 08.1] 원격 main은 `3425f35`(네 번째 개정)이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
+
+Phase 9 후속:
+- [Phase 09] 원격 main은 `ead9cda`이고 그 뒤 로컬 커밋은 푸시하지 않음. 이 가운데 `.planning` 밖을 바꾼 것은 quick 둘의 `build:`·`docs:` 커밋 넷(`scripts/check-site.sh` 점검 15번 강화와 두 `CLAUDE.md`·원본 맵 문구, 사이트 출력은 그대로)임. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음. `09-verify.sh final`은 `PUSH_SHA`에 묶인 모드라 이 커밋들 때문에 fail을 내는 것이 설계대로임
+- [Phase 09] 코드 리뷰 IN-02 deferred(`09-REVIEW-DISPOSITION.md`): Phase 10에서 콘솔 소유권 확인용 HTML 파일을 더하면 점검 15번 앞에 예외 목록을 두고 주석·문서 범위도 함께 고침 → Phase 10
+- [Phase 09] Play 기본 스토어 등록정보는 초안만 있음(2026-12-06 확인). 게시하고 제출할 때 등록정보의 앱 이름·개발자 이름을 처리방침·삭제 안내 글자와 대조 → Phase 10
+- [Phase 09] UI 감사 19/24, BLOCKER 없음(`09-UI-REVIEW.md`). 제안은 아직 고치지 않음
 
 ### Quick Tasks Completed
 
@@ -510,6 +520,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:52:22.899Z
-Stopped at: Completed 09-04-PLAN.md
+Last session: 2026-12-05T19:57:29Z
+Stopped at: Phase 09 complete, ready to plan Phase 10
 Resume file: None

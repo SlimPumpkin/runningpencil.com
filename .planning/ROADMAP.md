@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: 개인정보처리방침 재작성 (Privacy Policy Rewrite)** - 데이터 목록 기준의 처리방침(위탁·국외 이전·보호책임자·제공자별 수신 항목) (completed 2026-11-30)
 - [x] **Phase 8: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)** - 약관 재작성, 위치약관 신설, 법적 페이지 정식 게시 (completed 2026-12-02)
 - [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
-- [ ] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05)
+- [x] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05) (completed 2026-12-06)
 - [ ] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검
 
 ## Phase Details
@@ -492,7 +492,7 @@ Plans:
   3. 삭제 안내에 Google Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름이 있다 (support.google.com/googleplay/android-developer/answer/13327111)
   4. 영문 법인명은 `_data/company.yml` 한 곳에서 읽고, 값이 없으면 자리표시 없이 그리지 않는다 (render-if-present, U11)
   5. `/en/` 페이지를 만들지 않고, 다섯 고정 URL과 `lang="ko"`가 그대로이며 `scripts/check-site.sh`가 통과한다
-**Plans**: 4/4 plans executed
+**Plans**: 4/4 plans complete
 Plans:
 **Wave 1**
 - [x] 09-01-PLAN.md — 점검 스크립트 뼈대와 두 줄 워드마크 원고(tracer), 화면 승인 (a), `style:` 커밋 (D-01·D-04~D-07·D-13)
@@ -580,7 +580,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
-| 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | In Progress | - |
+| 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
 
 ## Backlog
