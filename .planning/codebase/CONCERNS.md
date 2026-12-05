@@ -34,7 +34,7 @@ last_mapped_at: 2026-11-14
 
 **법적 페이지 최종 업데이트 날짜 고정:**
 - Symptoms: "최종 업데이트" 날짜는 각 페이지 front matter `updated`에 손으로 적은 값이다. 법적 레이아웃을 쓰는 모든 페이지가 같다.
-- Files: 값은 각 페이지 front matter의 `updated` (`privacy-policy/index.html:6`, `terms/index.html:6`, `location-terms/index.html:6`, `data-deletion/index.html:7`, `support/index.html:7`, 보관본 `privacy-policy/2026-11-30/index.html:7`·`privacy-policy/2026-12-01/index.html:7`), 출력 줄은 `_layouts/legal.html:31`
+- Files: 값은 각 페이지 front matter의 `updated` (`privacy-policy/index.html:6`, `terms/index.html:6`, `location-terms/index.html:6`, `data-deletion/index.html:7`, `support/index.html:7`, 보관본 `privacy-policy/<시행일>/index.html:7`), 출력 줄은 `_layouts/legal.html:31`
 - Trigger: 처리방침·이용약관·위치약관을 개정하면서 `updated`와 변경 이력(`#history`) 첫 줄의 시행일을 함께 고치지 않거나, 삭제 안내·지원 페이지 본문을 고치고 날짜를 고치지 않을 때 (자동 갱신 장치 없음).
 - Workaround: 처리방침·이용약관·위치약관은 `CONVENTIONS.md` 「법적 문서 개정과 이전 버전 보관 (Phase 7)」대로 시행일을 `updated`와 변경 이력 첫 줄에 같은 날짜로 적는다. 삭제 안내·지원 페이지는 본문을 고칠 때 손으로 고친다. 보관본의 `updated`는 게시할 때의 값으로 두고 고치지 않는다.
 
@@ -91,7 +91,7 @@ last_mapped_at: 2026-11-14
 ## Scaling Limits
 
 **페이지 추가 비용:**
-- Current capacity: 아홉 페이지 (랜딩, 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내), 처리방침 보관본 셋, 고객 지원). 랜딩을 뺀 모든 페이지가 `layout: legal`을 쓴다.
+- Current capacity: 열 페이지 (랜딩, 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내), 처리방침 보관본 넷, 고객 지원). 랜딩을 뺀 모든 페이지가 `layout: legal`을 쓴다.
 - Limit: 공통 블록은 include 한 벌이라 페이지 수에 비례한 불일치 위험은 없어졌다. 새 페이지는 `scripts/check-site.sh` 맨 위 기대 제목 목록(`EXPECTED_TITLES`, 여섯 문서: 기존 URL 넷과 `/support/`, `/location-terms/`)에 자동으로 들어가지 않는다. 고정 앵커(13번)도 스크립트에 적은 문서별 목록만 보고, 보관본 검색 제외(14번)는 `privacy-policy/20*/`·`terms/20*/`·`location-terms/20*/` 경로만 본다.
 - Scaling path: Jekyll layout/include 도입은 해결: Phase 2. 새 법적·안내 페이지는 `layout: legal`과 front matter로 만든다.
 

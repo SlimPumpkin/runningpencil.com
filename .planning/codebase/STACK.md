@@ -9,7 +9,7 @@ last_mapped_at: 2026-11-14
 ## Languages
 
 **Primary:**
-- HTML5 - 모든 페이지 아홉 개 (`index.html`, `privacy-policy/index.html`, 처리방침 보관본 셋 `privacy-policy/<시행일>/index.html`, `terms/index.html`, `location-terms/index.html`, `data-deletion/index.html`, `support/index.html`), `<html lang="ko">`
+- HTML5 - 모든 페이지 열 개 (`index.html`, `privacy-policy/index.html`, 처리방침 보관본 넷 `privacy-policy/<시행일>/index.html`, `terms/index.html`, `location-terms/index.html`, `data-deletion/index.html`, `support/index.html`), `<html lang="ko">`
 - CSS - 각 페이지 `<head>` 내 `<style>` 한 블록(「공통」 + 「랜딩 전용」/「법적 페이지 전용」) 및 인라인 `style`. 「공통」 묶음은 include(`_includes/css/common.css`)로 `<style>` 안에 인라인되고, 「법적 페이지 전용」은 `_includes/css/legal.css`에 있고 `_layouts/legal.html`의 `<style>` 안에 include로 인라인된다
 
 **Secondary:**

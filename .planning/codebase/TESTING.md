@@ -40,7 +40,7 @@ bundle exec jekyll serve --livereload     # 미리보기 → http://localhost:40
 ├── index.html                             # 랜딩: 스크롤 연동, 달려 보기, 실제 앱 화면, 반응형
 ├── images/app/                            # 「실제 앱 화면」 캡처 WebP 6개 screen-{draw,run,badge}-{564,846}.webp
 ├── privacy-policy/index.html              # 법적 페이지 (정적 CSS)
-├── privacy-policy/<시행일>/index.html     # 처리방침 보관본 셋 (2026-11-30/, 2026-12-01/, 2026-12-01-2/), noindex
+├── privacy-policy/<시행일>/index.html     # 처리방침 보관본 넷 (2026-11-30/, 2026-12-01/, 2026-12-01-2/, 2026-12-04/), noindex
 ├── terms/index.html
 ├── location-terms/index.html
 ├── data-deletion/index.html
