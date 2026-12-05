@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 6: 데이터 삭제 안내 재작성 (Data Deletion Rewrite)** - 앱 없이 웹에서 삭제를 요청하는 경로와 삭제·보존 데이터 안내 (completed 2026-11-27)
 - [x] **Phase 7: 개인정보처리방침 재작성 (Privacy Policy Rewrite)** - 데이터 목록 기준의 처리방침(위탁·국외 이전·보호책임자·제공자별 수신 항목) (completed 2026-11-30)
 - [x] **Phase 8: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)** - 약관 재작성, 위치약관 신설, 법적 페이지 정식 게시 (completed 2026-12-02)
-- [ ] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리
+- [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
 - [ ] **Phase 9: 영문판 (English Versions)** - `/en/` 홈페이지와 영문 법적 문서·지원 페이지, 언어 전환
 - [ ] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검
 
@@ -454,7 +454,7 @@ Plans:
   5. 개정 규칙대로 직전 현행본이 `/privacy-policy/<시행일>/`에 보관되고 변경 전·후 비교가 공개된다 (직전 현행본은 2026-12-01 두 번째 개정판이고 `/privacy-policy/2026-12-01-2/`에 보관. 이 단계보다 먼저 다시 개정하면 그 개정판)
   6. 처리방침에서 위치약관(`/location-terms/`)으로 링크된다 (Phase 8 D-08)
   7. 처리방침의 처리 목적에 기록 중 안내(내 위치, 진행률, 코스 이탈)가 있고 위치약관과 맞는다 (Phase 8 D-65의 기록 중 안내 덧붙임)
-**Plans**: 8/8 plans executed
+**Plans**: 8/8 plans complete
 
 Plans:
 **Wave 1**

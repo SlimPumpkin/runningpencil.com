@@ -1,13 +1,13 @@
 ---
 gsd_state_version: "1.0"
-current_phase: "08.1"
-current_phase_name: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
-status: verifying
-stopped_at: Completed 08.1-08-PLAN.md
-last_updated: "2026-12-05T02:34:17.713Z"
+current_phase: 9
+current_phase_name: 영문판 (English Versions)
+status: planning
+stopped_at: Phase 08.1 complete, ready to plan Phase 9
+last_updated: "2026-12-05T06:34:57.596Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 08.1 execution started
-state_head: 5ed59dd69439a56056ababd6017a2224ef18e651
+last_activity_desc: Phase 08.1 complete, transitioned to Phase 9
+state_head: a1d840a989d92d787e1d02b38b77c063e1fa74e1
 progress:
   total_phases: 11
   completed_phases: 8
@@ -20,24 +20,24 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-02)
+See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 08.1 — 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)
+**Current focus:** Phase 9 — 영문판 (English Versions)
 
 ## Current Position
 
-Phase: 08.1 (처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)) — EXECUTING
-Plan: 8 of 8
-Status: Phase complete — ready for verification
-Last activity: 2026-12-05 — Phase 08.1 execution started
+Phase: 9 — 영문판 (English Versions)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-05 — Phase 08.1 complete, transitioned to Phase 9
 
 Progress: [███████░░░] 73%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 91
+- Total plans completed: 99
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -53,6 +53,7 @@ Progress: [███████░░░] 73%
 | 06 | 13 | - | - |
 | 7 | 14 | - | - |
 | 08 | 7 | - | - |
+| 08.1 | 8 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -395,6 +396,8 @@ Recent decisions affecting current work:
 - [Phase 08.1]: 08.1-07: 처리방침 네 번째 개정은 승인한 세 blob 그대로 10c1173(처리방침·새 보관본)과 9a6ed07(삭제 안내)로 커밋했고 rev4 commit이 통과했다. 푸시는 08.1-08
 - [Phase 08.1]: 08.1-08: 사용자가 커밋 32개와 공개될 글을 보고 승인한 3425f35를 2026-12-05 10:00 KST에 한 번 푸시했고 live4가 열 경로를 빌드와 바이트까지 같다고 확인함(날짜 커밋 없음)
 - [Phase 08.1]: 08.1-08: 리뷰 IN-01·IN-02는 고치지 않고 deferred(Phase 08.1 「미룸」), 처분 open 0·total 8. VERIFICATION frontmatter에 override 넷(08.1-02 truth 5, 08.1-03 truth 6, 08.1-05 truth 1·4)
+- [Phase 08.1]: UAT 5/5 통과(2026-12-05, `865dd66`). 목표의 「지인 배포 전에」는 게시 시각으로 판정함(비교를 공개한 개정판이 라이브에 있음). 재리뷰 IN-06은 fixed(데이터 목록 `339033c`, 두 삭제 모두에 걸림), IN-07은 deferred(ROADMAP Phase 9 Notes). 절차서 작업 13의 16·17번 첫 실행 결과는 데이터 목록 「확인할 것」 두 행에 맡김
+- [Phase 08.1]: 재검증 passed 65/65(`a1d840a`). 08.1-08 truth 3(`total` 8)은 기록 커밋 기준으로 VERIFIED로 받아들임(사용자). 단계 완료 2026-12-05
 
 ### Pending Todos
 
@@ -403,7 +406,7 @@ Recent decisions affecting current work:
 - **푸시:** `b5aaaaa` 뒤의 커밋 29개를 2026-12-02 12:11 KST에 푸시했습니다(`48b0781`, 사이트 출력 변화 없음). 이어서 `48b0781` 뒤의 커밋 9개(원본 맵 정리 quick 261202-im9, 점검 보강 quick 261202-jr6)를 같은 날 16:28 KST쯤 푸시했습니다(`96d39fd`, 사이트 출력 변화 없음). 두 번 모두 푸시하기 전에 공개될 글을 모두 읽었고 SHA를 승인받았습니다. 푸시 뒤 Pages 빌드는 built이고, 라이브 여섯 페이지(`/`와 경로 고정 URL 다섯 개)가 200과 기대 제목을 돌려줍니다. 이 줄을 고친 커밋부터는 다시 로컬에만 있고, 다음 푸시도 같은 절차로 합니다. Phase 8에서 넘긴 내용은 `08-07-SUMMARY.md`의 「Next Phase Readiness」에 있습니다.
 - **앱 세션의 답 (2026-12-01에 받음):** 위치약관은 2026-12-01에 게시했습니다. `https://runningpencil.com/location-terms/`가 열립니다(19:42 KST, HTTP 200). 푸시한 SHA는 `6d8a5a1`이고, 경로와 앵커는 바꾸지 않습니다. 사용자가 같은 날 앱 세션에 주소와 앱에 남은 일을 전했다고 답했습니다(약 19:57 KST. 글과 답은 `08-EVIDENCE.md`의 「앱 세션에 전할 내용」과 「08-04 앱 전달 확인」에 있습니다). 같은 날 저녁에 사용자가 앱의 답을 전했습니다. 앱도 19:56 KST에 이 주소가 리디렉션 없이 HTTP 200인 것을 확인했고, 그대로 쓰겠다고 했습니다. 앱 08-15의 시작 조건은 모두 맞지만 아직 시작하지 않았습니다. 앱 08-21의 시작 조건에는 새 이용약관 게시 알림과 라이브 `/terms/` 확인을 더했습니다(앱 `dd119224`). **카카오맵은 `route`를 유지합니다.** 사용자가 2026-12-01에 앱 세션에서 Android와 iPhone 모두 그대로 두기로 정했습니다(앱 `d468bd12`). 이 결과 때문에 위치약관 제7조와 처리방침을 고칠 필요는 없습니다. 위치약관 동의를 따로 저장할지, 확인자료의 열람·고지 사실을 어떻게 기록할지, 일시 중지 기능이 필요한지, 지운 코스의 문구를 고칠지는 아직 정하지 않았고, 정하면 앱이 알립니다. 앱이 동의 결과를 저장하기로 하면 데이터 목록을 다시 맞춥니다. 앱이 위치 관련 동작을 바꾼다고 하면 먼저 공지하고 위치약관을 개정해야 할 수 있습니다.
 - **확인자료의 취득경로 (2026-12-01 사용자 결정):** 달린 기록마다 Android인지 iOS인지 확인자료에 남깁니다. `purpose` 값은 그대로 두고 설명만 더합니다. 앱은 할 수 있고 부담이 작다고 답했습니다(2026-12-01). **아직 구현하지 않았고**, 사이트의 답장을 받은 뒤에 합니다. 앱의 계획은 이렇습니다. `runs/{runId}.osType`과 `location_use_records/{runId}.osType`에 `android` 또는 `ios`를 저장하고, 값이 없거나 다른 새 기록은 규칙이 거부합니다. `collectionMethod` 값은 `app_location_service_while_recording_run`으로 바꿉니다. 보유 기간과 삭제 방법은 바꾸지 않고, 이미 저장된 기록에는 소급하지 않습니다. 첫 스토어 빌드(앱 08-17) 전에 끝내는 것은 앱의 제안이고, 사이트도 이견이 없습니다. 늦어도 코드를 확정하기 전에는 끝냅니다(앱 08-20의 시작 조건). **`osType` 때문에 위치약관을 고치지는 않습니다(2026-12-01 사용자 결정).** 08.1에서 확정한 커밋을 확인해 데이터 목록과 처리방침에 넣고, 처리방침의 어느 행에 어떻게 적을지도 그때 정합니다. 앱이 구현한 커밋과 prod 배포를 알려 주기를 기다립니다(답장은 2026-12-01에 사용자에게 줌).
-- **지인 초대(앱 08-21) 전:** 앱이 08-20 전에 확정한 커밋을 알리면 그 커밋으로 08.1을 합니다. 08.1을 라이브에서 확인한 뒤, 확인한 앱 커밋을 적어 앱에 알립니다. 그 전에는 지인을 초대하지 않습니다(2026-12-01 사용자 결정). 08.1 전까지 처리방침에는 기록 중 안내가 없고, 라이브 위치약관에만 있습니다.
+- **지인 초대와 08.1 (끝남):** 08.1은 앱 확정 커밋 `1bfa4795`로 했고, 처리방침 세 번째 개정(2026-12-04)과 네 번째 개정(2026-12-05)을 라이브에서 확인한 뒤 그 앱 커밋을 적어 앱에 알렸습니다. 2026-12-05 사용자 결정으로 지인 초대는 이 개정과 따로 다룹니다. 처리방침에도 기록 중 안내가 있습니다.
 - **위치기반서비스사업 신고:** 2026-12-01에 수리되었습니다(ACPT-02).
 - **08.1 논의 (끝남, 2026-12-02, `14d3ae2`):** 이력의 첫 버전은 지금대로 두고 08.1은 세 번째 개정입니다(08.1-CONTEXT D-01, quick 261201-i2q 결정 15의 답). 앱에 보낼 요청 두 건(prod 익명 자동 정리 다시 켜기, 라우터 접속 기록 30일 상한)은 확정 커밋 전에 전합니다(D-13). 계획은 앱 확정 커밋, 요청 두 건의 답, 확정 커밋 뒤 질문을 기다립니다.
 - LINE 선행 개정은 끝났습니다(quick 261201-b0w, 2026-12-01 라이브). 08-01의 시작 조건 명령도 라이브에서 통과했습니다.
@@ -419,7 +422,6 @@ Recent decisions affecting current work:
 - U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리는 결정됨(Phase 6에서 U6-가·U6-나 반영, 이용약관도 그대로 씀. 막지 않음)
 - U7 14세 미만 정책(앱 반영됨 `e30e1727`)과 U8 네이버 지도 고지(D-53, 2026-12-01)는 결정됨(막지 않음) / U2는 결정 목록대로 초안으로 진행했고, 신고는 2026-12-01에 수리됨(ACPT-02, 막지 않음)
 - U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
-- Phase 08.1은 앱 Phase 8 코드 확정(지인 배포 빌드 커밋)을 기다림. 지인 배포 날짜는 받지 않음
 
 연구 필요(계획 단계에서 확인): Phase 10 콘솔별 필드명
 
@@ -442,17 +444,12 @@ Phase 5 후속:
 - [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
 
 Phase 7 후속:
-- [Phase 07] 코드 리뷰 처분 3건 open (`07-REVIEW-DISPOSITION.md`): WR-04, IN-02·03(처리방침 파일, 08.1). WR-01(9번 본문 추출 fail-open)과 WR-02(9번이 `#officer`·`#location`이 아니라 본문 아무 곳으로 통과)는 fixed(`410f2a86e092`), WR-05(「회사」 소개 문단 점검 없음)는 fixed(`aee69f06913a`), 모두 quick 261202-jr6. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8). WR-03(고정 앵커 17개)과 IN-01(Liquid 주석 빈 줄 설명)은 fixed (`2b98f6521303`·`28ff95215a9b`, quick 261202-eku)
+- [Phase 07] 코드 리뷰 처분 open 0건 (`07-REVIEW-DISPOSITION.md`): Phase 08.1에서 IN-02(`2f9d021`, D-08)·IN-03(`071eac7`, D-12)은 fixed, WR-04는 deferred(`representative`가 빌 때의 `#officer`, 다음에 처리방침을 고칠 때). WR-01(9번 본문 추출 fail-open)과 WR-02(9번이 `#officer`·`#location`이 아니라 본문 아무 곳으로 통과)는 fixed(`410f2a86e092`), WR-05(「회사」 소개 문단 점검 없음)는 fixed(`aee69f06913a`), 모두 quick 261202-jr6. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8). WR-03(고정 앵커 17개)과 IN-01(Liquid 주석 빈 줄 설명)은 fixed (`2b98f6521303`·`28ff95215a9b`, quick 261202-eku)
 - [Phase 07] 기록 커밋은 `b5aaaaa`까지 2026-12-01에 푸시함(quick 261201-i2q, 08-03, 08-06). 그 뒤 `48b0781`까지는 2026-12-02에 푸시함. 다음 푸시도 SHA를 새로 승인받아야 함
-- [Phase 07] 데이터 목록에 Analytics 「설정 미확인」이 남은 행과 「확인할 것」 표의 확인값(2026-11-30, dev 속성)이 어긋남 → Phase 08.1
 
 Phase 8 후속:
-- [Phase 08] 데이터 목록 구간 C의 「기록 중 안내」 ⑥은 「시작(S)·끝(E) 표시」라고만 적어 고리 코스에 끝 표시가 없다는 점이 없음(오케스트레이터가 앱 `6ee52396`에서 확인). 승인한 위치약관 원고는 시작 지점만 적어 이 목록과 어긋나지 않음. 재기준할 때 앱에서 확인해 맞춤 → Phase 08.1
 - [Phase 08] 08-03과 08-06의 사람 확인은 UAT 1·2에서 끝남(2026-12-02). 사용자가 본 브라우저와 기기는 기록하지 않음
 - [Phase 08] 푸시 뒤 `/privacy-policy/`가 한 번 503이었음(2026-12-01 22:40 KST, 세 번째 `live 2`). 원인은 모름. 이어서 여섯 페이지를 연 72번은 모두 200이고 `live 2`도 세 번 모두 통과함. 08-07의 `live 2`(23:18:57 KST, 한 번 실행)는 통과함. 단계 끝 확인과 UAT(2026-12-02)에서는 나오지 않음. 다시 나오면 멈추고 응답 헤더와 본문을 남김 (`08-EVIDENCE.md` 「08-06 둘째 푸시와 라이브 확인」)
-- [Phase 08] 뱃지를 쓰는 때: 앱은 공개 코스를 처음 완주했을 때, 또는 이미 완주한 비공개 코스를 나중에 공개하고 조건이 맞을 때 뱃지를 씀(앱 `6ee52396`). 데이터 목록 구간 C(「코스를 완주했을 때 앱이 기록」)와 처리방침(「완주한 코스의 뱃지」)의 글이 앱과 맞는지 확인 → Phase 08.1
-- [Phase 08] 삭제 안내는 코스를 지워도 다른 사람의 뱃지가 남는다고만 적음. 다른 사람의 기록도 남는다는 점과, 뱃지에 무엇이 남는지(코스의 제목과 모양)도 적을지 정함 → Phase 08.1
-- [Phase 08] 처리방침에 네이버㈜를 어떻게 적을지 정함(D-53). 새 이용약관에는 네이버㈜가 있고 처리방침에는 없음 → Phase 08.1
 - [Phase 08] 사이트에서 공지를 올릴 자리를 정하지 않음. 약관 변경의 공지를 올릴 곳은 첫 개정 때 정하고(D-10), 서비스의 변경과 중단을 알릴 곳은 정한 것이 없음
 - [Phase 08] 공개 코스에 만든 사람의 이름이나 사진을 보이게 하려면 먼저 이용약관을 개정해야 함
 - [Phase 08] Apple 「이메일 가리기」 주소로 보내는 메일은 Phase 10의 설정을 마칠 때까지 닿지 않을 수 있음 → Phase 10
@@ -460,6 +457,12 @@ Phase 8 후속:
 - [Phase 08] 코드 리뷰 처분 open 0건 (`08-REVIEW-DISPOSITION.md`, quick 261202-eku, 2026-12-02): fixed 9건(점검 12·13·14번 추가, 10·11번 확장, 7·10번의 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 두 곳), deferred 2건(WR-03은 `_data` 값을 처음 바꾸기 전, IN-02는 위치약관 다음 개정 때). 사이트 출력은 바뀌지 않음
 - [Phase 08] UI 감사 16/24, BLOCKER 없음 (`08-UI-REVIEW.md`). 제안 9건은 아직 고치지 않음. `h3` 위 간격과 앵커 위 여백처럼 여러 페이지의 출력이 바뀌는 제안은 시각 변경으로 따로 정하고, 약관 파일을 바꾸는 제안은 다음 개정 때 봄
 - [Phase 08] 원본 맵 `CONCERNS.md`에 남아 있던 약관의 예전 임시 표시와 `noindex`, 페이지 수는 고침(quick 261202-im9, `836f30f`. 08-VERIFICATION의 경고). 랜딩 위치는 줄 번호 대신 `index.html`에 한 번만 나오는 고정점으로 바꿈. 원본 맵을 다시 만든 것은 아니어서 `last_mapped_commit`은 그대로이고, GSD의 원본 맵 변화 점검은 계속 갱신(`/gsd-map-codebase`)을 권할 수 있음(진행을 막지 않음)
+
+Phase 08.1 후속:
+- [Phase 08.1] 코드 리뷰 처분 open 0건 (`08.1-REVIEW-DISPOSITION.md`): fixed 7건, deferred 3건(IN-01은 다음에 처리방침을 고칠 때, IN-02는 로그인 접속 IP·사용자 에이전트 사실을 확인한 뒤, IN-07은 Phase 9에서 삭제 안내를 번역하기 전. ROADMAP Phase 9 Notes)
+- [Phase 08.1] 절차서 작업 13의 16번 「매월 정리」와 17번 「요청한 항목만 지우기」의 첫 실행 결과는 데이터 목록 「확인할 것」 두 행에 적음(사이트 커밋을 막지 않음)
+- [Phase 08.1] UI 감사 15/24, BLOCKER 없음 (`08.1-UI-REVIEW.md`, 세 번째 개정 빌드 `bb357f4` 기준). 네 번째 개정은 원고 승인 때 1280·375px 미리보기로 봄. 제안은 아직 고치지 않음
+- [Phase 08.1] 원격 main은 `3425f35`(네 번째 개정)이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
 
 ### Quick Tasks Completed
 
@@ -492,6 +495,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-05T02:34:16.809Z
-Stopped at: Completed 08.1-08-PLAN.md
+Last session: 2026-12-05T06:37:18.000Z
+Stopped at: Phase 08.1 complete, ready to plan Phase 9
 Resume file: None

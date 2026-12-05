@@ -39,6 +39,7 @@
 - ✓ 모든 페이지 푸터에서 개인정보처리방침·이용약관·위치기반서비스 이용약관·데이터 삭제 안내·고객 지원으로 이동하고, 처리방침과 위치약관 링크를 강조함. 현행 법적 문서에는 검색 제외와 「임시 게시본」 표시가 없음(처리방침 보관본의 `noindex`는 계속 둠) — Phase 8 (SITE-02·SITE-05)
 - ✓ 출시 시점 앱에 없는 기능(포인트·굿즈·배송지·코스북)을 사이트와 법적 문서에서 모두 지움(랜딩 Phase 4, 삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8. 위치약관에는 처음부터 없음). `scripts/check-site.sh` 6번이 푸시마다 지킴 — Phase 8 (U10)
 - ✓ 법적 문서의 사업자 정보와 연락처를 `_data/company.yml` 한 곳에서 읽음(삭제 안내 Phase 6, 처리방침 Phase 7, 위치약관 Phase 8. 보관본 본문만 예외) — Phase 8 (BIZ-05~07)
+- ✓ 처리방침 세 번째·네 번째 개정(2026-12-04, 2026-12-05 시행)과 삭제 안내 수정: 데이터 목록을 앱 확정 커밋 `1bfa4795`로 재기준하고, 「의견 보내기」의 목적·항목·보유 기간·파기, 보유 기간 공백(둘러보기 계정, 사용자 에이전트, 경로 계산 서버 접속 기록), 위치약관 링크와 기록 중 안내, 기기 안 기록 파일이 남는 경우를 적음. 직전 판은 보관본 넷으로 남기고 변경 전·후 비교 표를 공개함. 점검은 `08.1-verify.sh`와 `scripts/check-site.sh` — Phase 08.1 (PRIV-01~06·08·09·11, DEL-03·05·06)
 
 ### Active
 
@@ -164,4 +165,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-02 after Phase 8 (이용약관과 위치기반서비스 이용약관, UAT 완료)*
+*Last updated: 2026-12-05 after Phase 08.1 (처리방침 세 번째·네 번째 개정, UAT 완료)*
