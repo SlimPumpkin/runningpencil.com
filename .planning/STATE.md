@@ -4,10 +4,10 @@ current_phase: 09
 current_phase_name: 영문 이름 표기 (English Names on Korean Pages)
 status: verifying
 stopped_at: Completed 09-04-PLAN.md
-last_updated: "2026-12-05T16:46:51.770Z"
-last_activity: 2026-12-05
+last_updated: "2026-12-05T17:26:05.076Z"
+last_activity: 2026-12-06
 last_activity_desc: Phase 09 execution started
-state_head: 31e9156149b4ff5bbae1e9a50668e5eddf358e2a
+state_head: d63f8cef19ad4f8e5e22d98ce2faf87f6f89759a
 progress:
   total_phases: 11
   completed_phases: 8
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-05)
 Phase: 09 (영문 이름 표기 (English Names on Korean Pages)) — EXECUTING
 Plan: 4 of 4
 Status: Phase complete — ready for verification
-Last activity: 2026-12-06 - Completed quick task 261206-1mq: Phase 9 리뷰 처분 실행 (점검 15번 강화, 문서 범위 문구)
+Last activity: 2026-12-06 - Completed quick task 261206-2u9: Phase 9 재리뷰 WR-02·IN-05 고침 (점검 15번)
 
 Progress: [███████░░░] 73%
 
@@ -493,6 +493,7 @@ Phase 08.1 후속:
 | 12 | 08.1 CONTEXT에 앱 확정 커밋 1bfa4795와 확정 커밋 뒤 결정 D-14~D-24 반영 | 2026-12-04 | fe94f57 | Done | — |
 | 261205-p11 | Phase 9 범위 축소 반영: 영문판 4종(I18N-01~04)을 v2·백로그 999.2로 미루고 Phase 9를 「국문 페이지에 영문 서비스명 RunningPencil·영문 법인명 표기」(NAME-01~03)로 바꿈. 두 CLAUDE.md, PROJECT, ROADMAP, REQUIREMENTS, URL 대장 등 11개 문서와 조사 요약(.planning/research/SITE-LANGUAGE-REQUIREMENTS.md) | 2026-12-05 | 5fda317 | verify.sh post 79건·check-site 통과 (verifier 미실행) | [261205-p11-phase9-english-names-scope](./quick/261205-p11-phase9-english-names-scope/) |
 | 261206-1mq | Phase 9 리뷰 처분 실행: check-site 점검 15번이 영문 span 꼴·0 크기·투명도 숨김을 막고 ②는 상호 괄호로 묶음(WR-01·IN-01·IN-03·IN-04 fixed, IN-02 미룸), 문서 15번 범위 문구 맞춤 (푸시 안 함) | 2026-12-06 | 31e9156 | check-site·check15·buildc 통과, 망가뜨린 사본 여섯 각 10건 | [261206-1mq-phase9-review-check15-hardening](./quick/261206-1mq-phase9-review-check15-hardening/) |
+| 261206-2u9 | Phase 9 재리뷰 WR-02·IN-05 고침: 점검 15번이 홈 링크 안 HTML 주석과 대문자·!important·단위 붙은 0 숨김까지 막음, 문서 15번 문구 맞춤, 처분 fixed (푸시 안 함) | 2026-12-06 | d63f8ce | check-site·check15·buildc 통과, 망가뜨린 사본 여섯 각 10건·거짓 실패 0 | [261206-2u9-phase9-rereview-wr02-in05-check15](./quick/261206-2u9-phase9-rereview-wr02-in05-check15/) |
 
 ### Roadmap Evolution
 
