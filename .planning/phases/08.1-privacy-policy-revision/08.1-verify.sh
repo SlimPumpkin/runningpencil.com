@@ -13,6 +13,9 @@
 #   ut4 [sha]: 08.1-06 D-30 절차서 커밋(sha가 없으면 EVIDENCE의 UT4_SHA). c4one(절차서 하나·docs:·trailer·INV4_SHA가 조상), 작업 13의 17번 낱말, 남은 옛 문장, 「끝났는지 확인」의 17번
 #   rev4 draft|commit [sha]: 08.1-07 네 번째 개정 원고. draft는 작업 트리, commit은 삭제 안내 커밋(sha가 없으면 EVIDENCE의 DD4_SHA). REV4_EFF·ARCHIVE4_SRC, c4one 두 번과 승인 blob(commit), check-site, 원격 main 빌드(O)와 비교하는 내용 점검은 함수 rev4_body이고 08.1-08 final4도 부른다. 끝에 BLOB 세 줄
 #   docs4 [sha]: 08.1-08 원본 맵·CLAUDE.md·URL 대장 문서 커밋(sha가 없으면 EVIDENCE의 DOCS4_SHA). 열 파일 안·docs:·trailer·DD4_SHA가 조상, 새 시행일 없음, 방침 구간 두 사본, 생성 밖 구간, 다시 만든 .claude/CLAUDE.md, 낡은 수 표기(STALE·STALE4), 네 번째 보관본 원본 커밋, URL 대장 새 행
+#   rec4 [sha]: 08.1-08 기록 커밋(sha가 없으면 EVIDENCE의 REC4_SHA). c4one(세 파일·docs·trailer·DOCS4_SHA가 조상), 리뷰 처분 8항목·open·total·Source, VERIFICATION frontmatter의 override 넷, VERIFICATION·VALIDATION에서 지운 줄 없음, VALIDATION 새 모드 행
+#   final4 [sha]: 08.1-08 푸시 후보(sha가 없으면 EVIDENCE의 PUSH4_SHA). KST 오늘이 시행일. 원격 main = PUSH4_BASE = ARCHIVE4_SRC = PUSH_SHA, 조상, 커밋 구성·순서, 앞 모드 재점검(inv4fn·ut4fn·docs4fn·rec4fn·c4one), rev4_body, 승인 blob과 시행일 자리만 다름(redate4), check-site. 끝에 공개될 커밋 수와 BLOB 세 줄
+#   live4 [sha]: 08.1-08 푸시 뒤(sha가 없으면 EVIDENCE의 PUSH4_SHA). 원격 main과 Pages 빌드가 sha, 열 경로(LIVEP4)가 200이고 sha 빌드와 바이트까지 같음. 푸시한 뒤에만 돌린다
 #   08.1-06~08의 새 모드는 첫 dispatcher 줄에서 새 보관본(privacy-policy/2026-12-04)만 유출 점검에서 뺀다
 #   모든 모드가 먼저 유출 점검(원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지)을 돌린다.
 #   뒤 계획(08.1-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
@@ -796,6 +799,120 @@ docs4fn() {
     eq "URL 대장의 2026-12-04 보관본 행이 ${C4N}줄이다 (기대 1)" "$C4N" 1
     [ "$C4N" = 1 ] && need "$W/d4-urow" 'URL 대장의 2026-12-04 보관본 행' '네 번째 개정'
     printf 'OK 문서 커밋 %s를 봤다\n' "${d4K:0:12}"; }
+# ── 08.1-08 ── 기록(rec4), 푸시 후보(final4), 라이브(live4). 새 함수와 임시 파일 이름은 c4·f4·l4로 시작하고, 변수도 c4r·f4·l4로 시작한다
+C4RD=.planning/phases/08.1-privacy-policy-revision
+C4RF=("${C4RD}/08.1-REVIEW-DISPOSITION.md" "${C4RD}/08.1-VERIFICATION.md" "${C4RD}/08.1-VALIDATION.md")
+# rec4fn <sha>: 리뷰 처분·VERIFICATION override·VALIDATION 행 기록 커밋 c4rK와 그 부모
+rec4fn() {
+    c4rK=$1; c4one "$c4rK" docs DOCS4_SHA "${C4RF[@]}"
+    full PP4_SHA DD4_SHA || return 0; c4rp=$(ev PP4_SHA); c4rp=${c4rp:0:12}; c4rd=$(ev DD4_SHA); c4rd=${c4rd:0:12}
+    # 리뷰 처분: 머리와 표
+    git show "${c4rK}:${C4RF[0]}" > "$W/c4r-dis" 2> /dev/null || { bad "커밋에 파일이 없다: ${C4RF[0]}"; return 0; }
+    for c4rx in WR-01:fixed WR-02:fixed WR-03:fixed IN-01:deferred IN-02:deferred IN-03:fixed IN-04:fixed IN-05:fixed; do opdisp "$W/c4r-dis" '리뷰 처분' "${c4rx%%:*}" "${c4rx#*:}"; done
+    opopen "$W/c4r-dis" '리뷰 처분'; c4rv=$(sed -n 's/^open: //p' "$W/c4r-dis"); eq "리뷰 처분 머리의 open이 ${c4rv:-없음}이다 (기대 0)" "$c4rv" 0
+    c4rv=$(sed -n 's/^total: //p' "$W/c4r-dis"); eq "리뷰 처분 머리의 total이 ${c4rv:-없음}이다 (기대 8)" "$c4rv" 8
+    for c4rx in "WR-01:warning:${c4rd}" "WR-02:warning:${c4rp}" "WR-03:warning:${c4rd}" "IN-03:info:${c4rd}" "IN-04:info:${c4rd}" "IN-05:info:${c4rp}"; do
+        IFS=: read -r c4ri c4rs c4rc <<< "$c4rx"
+        count -E "^\| ${c4ri} \| ${c4rs} \| fixed \| ${c4rc} " "$W/c4r-dis"; eq "리뷰 처분 표의 ${c4ri} 행이 fixed·Source ${c4rc}로 시작하지 않는다 (${N}줄)" "$N" 1; done
+    count -E "^\| WR-02 \| warning \| fixed \| ${c4rp} .* ${c4rd} " "$W/c4r-dis"; eq "리뷰 처분 표의 WR-02 Source에 DD4_SHA 앞 12자가 없다 (${N}줄)" "$N" 1
+    for c4ri in IN-01 IN-02; do count -E "^\| ${c4ri} \| info \| deferred \| .*미룸" "$W/c4r-dis"; eq "리뷰 처분 표의 ${c4ri} 행이 deferred·Source에 「미룸」이 아니다 (${N}줄)" "$N" 1; done
+    # VERIFICATION frontmatter(첫 두 --- 사이)의 override 넷. must_have 글은 커밋의 각 PLAN truth 줄에서 읽는다
+    git show "${c4rK}:${C4RF[1]}" > "$W/c4r-ver" 2> /dev/null || { bad "커밋에 파일이 없다: ${C4RF[1]}"; return 0; }
+    aw "$W/c4r-fm" 'VERIFICATION frontmatter가 없다' 'NR==1&&/^---$/{f=1;next} f&&/^---$/{e=1;exit} f{print} END{if(!e)exit 3}' "$W/c4r-ver" || return 0
+    count '^overrides:' "$W/c4r-fm"; eq "VERIFICATION frontmatter의 overrides: 줄이 ${N}줄이다 (기대 1)" "$N" 1
+    c4rows "$W/c4r-fm" "$W/c4r-mh" '  - must_have: '; eq "VERIFICATION frontmatter의 must_have 줄이 ${C4N}줄이다 (기대 4)" "$C4N" 4
+    for c4rx in 02:5 03:6 05:1 05:4; do
+        git show "${c4rK}:${C4RD}/08.1-${c4rx%%:*}-PLAN.md" > "$W/c4r-plan" 2> /dev/null || { bad "커밋에 08.1-${c4rx%%:*}-PLAN.md가 없다"; continue; }
+        aw "$W/c4r-t" "08.1-${c4rx%%:*} PLAN에 truth ${c4rx#*:}이 없다" -v n="${c4rx#*:}" 'NR==1&&/^---$/{f=1;next} f&&/^---$/{exit} f&&/^  truths:/{t=1;next} t&&/^  [a-z]/{t=0} t&&/^    - "/{k++; if(k==n){s=substr($0,8); sub(/"$/,"",s); print s; e=1; exit}} END{if(!e)exit 3}' "$W/c4r-plan" || continue
+        c4rt=$(cat "$W/c4r-t"); count -xF -- "  - must_have: \"${c4rt}\"" "$W/c4r-mh"; eq "override must_have에 08.1-${c4rx%%:*} truth ${c4rx#*:}의 글이 ${N}줄이다 (기대 1)" "$N" 1; done
+    count -E '^    accepted_by: ' "$W/c4r-fm"; c4rv=$N; count -E '^    accepted_by: "[^"]+"$' "$W/c4r-fm"
+    { [ "$c4rv" = 4 ] && [ "$N" = 4 ]; } || bad "VERIFICATION frontmatter의 빈 값이 아닌 accepted_by가 4줄이 아니다 (${N}/${c4rv})"
+    count -E '^    accepted_at: ' "$W/c4r-fm"; c4rv=$N; count -E '^    accepted_at: "?20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"?$' "$W/c4r-fm"
+    { [ "$c4rv" = 4 ] && [ "$N" = 4 ]; } || bad "VERIFICATION frontmatter의 accepted_at이 20YY-MM-DDTHH:MM:SSZ 꼴 4줄이 아니다 (${N}/${c4rv})"
+    # VERIFICATION·VALIDATION은 줄을 더하기만 하고, VALIDATION에 새 모드 행이 있다
+    for c4rx in 1 2; do
+        git diff "${DIFF[@]}" "${c4rK}^1" "$c4rK" -- "${C4RF[$c4rx]}" > "$W/c4r-diff" || die "git diff ${C4RF[$c4rx]}"
+        c4rv=$(awk '/^diff --git/{h=1;next} /^@@/{h=0;next} !h&&/^-/{n++} END{print n+0}' "$W/c4r-diff") || die 'awk 지운 줄'
+        eq "${C4RF[$c4rx]##*/}에서 지운 줄이 ${c4rv}줄이다 (기대 0)" "$c4rv" 0; done
+    awk '/^diff --git/{h=1;next} /^@@/{h=0;next} !h&&/^\+/' "$W/c4r-diff" > "$W/c4r-add" || die 'awk 더한 줄'
+    need "$W/c4r-add" 'VALIDATION에 더한 줄' inv4 ut4 rev4 docs4 rec4 final4 live4
+    printf 'OK 기록 커밋 %s의 처분 8항목, override 4항목, VALIDATION 새 행을 봤다\n' "${c4rK:0:12}"; }
+# redate4 <pp|dd> <원본 파일> <옛 시행일> <새 시행일> <출력>: 네 번째 개정의 시행일 자리 줄에서만 KR(옛)을 KR(새)로 바꾸고, 바꾼 자리 줄 수를 찍는다(redate와 같은 꼴)
+#   pp: front matter updated, #history 시행 문장, 이력 첫째 줄, 2026년 12월 4일 이력 줄, 비교 표 h3와 figure aria-label, 새 보관본 안내 줄 / dd: front matter updated
+redate4() { ruby -e '
+k, src, o, n, out = ARGV
+pats = [/\Aupdated: "/]
+pats += [/<p>이 개인정보처리방침은 [^<]*부터 시행합니다\.<\/p>/, /\A *<li>[^<(]* 개정·시행<\/li>\z/, /<li>2026년 12월 4일 개정·시행\(/,
+  /<h3>[^<]* 개정 전·후 비교<\/h3>/, /<figure tabindex="0" aria-label="[^"]* 개정 전·후 비교">/, /<p>이 문서는 2026년 12월 4일 개정부터 /] if k == "pp"
+c = 0
+r = File.read(src, encoding: "UTF-8").lines.map { |l| if l.include?(o) && pats.any? { |p| l.chomp.match?(p) } then c += 1; l.gsub(o, n) else l end }
+File.write(out, r.join); print c' "$1" "$2" "$(kr "$3")" "$(kr "$4")" "$5" 2> "$W/f4-rd-err" || die "시행일 바꾸기 ruby(redate4): $(head -n 1 "$W/f4-rd-err")"; }
+# final4fn <sha>: 네 번째 개정의 푸시 후보 f4S. 앞 모드의 조건은 그 함수를 다시 불러 보고 여기서 다시 적지 않는다
+final4fn() {
+    f4S=$1; f4T=$(TZ=Asia/Seoul date +%F) || die 'date'
+    full PUSH4_BASE PUSH_SHA ARCHIVE4_SRC INV4_SHA UT4_SHA PP4_SHA DD4_SHA DOCS4_SHA REC4_SHA || return 0
+    for f4x in PP4_APPROVED AR4_APPROVED DD4_APPROVED; do f4v=$(ev "$f4x"); { [ "${#f4v}" = 40 ] && git cat-file -e "${f4v}^{blob}" 2> /dev/null; } || { bad "EVIDENCE의 ${f4x}가 blob의 전체 해시가 아니다"; return 0; }; done
+    f4E=$(ev REV4_EFF); printf '%s\n' "$f4E" | grep -qE '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' || { bad 'EVIDENCE의 REV4_EFF가 날짜 꼴이 아니다'; return 0; }
+    printf 'OK 시행일로 볼 KST 오늘 %s\n' "$f4T"
+    # 원격 main = PUSH4_BASE = ARCHIVE4_SRC = PUSH_SHA, 조상 관계, 푸시 후보 뒤에는 .planning/만
+    eq '원격 main이 EVIDENCE의 PUSH4_BASE가 아니다' "$R" "$(ev PUSH4_BASE)"; eq '원격 main이 EVIDENCE의 ARCHIVE4_SRC가 아니다' "$R" "$(ev ARCHIVE4_SRC)"
+    eq '원격 main이 EVIDENCE의 PUSH_SHA가 아니다' "$R" "$(ev PUSH_SHA)"
+    { [ "$R" != "$f4S" ] && git merge-base --is-ancestor "$R" "$f4S"; } || bad '원격 main이 푸시 후보의 조상이 아니다'
+    git merge-base --is-ancestor "$f4S" HEAD || bad '푸시 후보가 HEAD의 조상이 아니다'
+    { git -c core.quotepath=off log --format= --name-only "${f4S}..HEAD" && git -c core.quotepath=off status --porcelain --untracked-files=all | cut -c4-; } > "$W/f4-after" || die '푸시 후보 뒤 변경 목록'
+    grep -v -e '^$' -e '^\.planning/' "$W/f4-after" > "$W/f4-out"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    count '' "$W/f4-out"; eq "푸시 후보 뒤 커밋이나 커밋하지 않은 변경이 .planning/ 밖에 있다 (${N}개)" "$N" 0
+    # 커밋 구성: 머지 없음, 모두 trailer, 사이트 파일과 다른 파일을 섞지 않음, 사이트·데이터 목록·절차서 커밋은 정해진 것뿐
+    eq '원격 main..푸시 후보에 머지 커밋이 있다' "$(git rev-list --merges "${R}..${f4S}")" ''
+    git rev-list --reverse "${R}..${f4S}" > "$W/f4-revs" || die rev-list; awk '{print $1, NR}' "$W/f4-revs" > "$W/fn-pos" || die awk   # fpos·forder가 읽는 꼴
+    f4dd=$(fpos "$(ev DD4_SHA)"); f4dates=0
+    while IFS= read -r f4c; do
+        trailer "$f4c"; f4ff=$(files "$f4c"); f4s=0; f4o=0; f4i=0; f4u=0
+        for f4p in $f4ff; do case "$f4p" in .planning/*|CLAUDE.md|.claude/CLAUDE.md) f4o=1; [ "$f4p" = "$INV" ] && f4i=1; [ "$f4p" = "$U4F" ] && f4u=1 ;; *) f4s=1 ;; esac; done
+        [ "$f4s" = 1 ] && [ "$f4o" = 1 ] && bad "커밋 ${f4c:0:12}가 사이트 파일과 다른 파일을 함께 바꿨다"
+        if [ "$f4s" = 1 ] && [ "$f4c" != "$(ev PP4_SHA)" ] && [ "$f4c" != "$(ev DD4_SHA)" ]; then
+            # 날짜 커밋: DD4_SHA 뒤, 제목 fix:, 세 사이트 파일 안
+            f4b=0; for f4p in $f4ff; do case "$f4p" in "$PP"|"$AR4"|"$DD") ;; *) f4b=1 ;; esac; done
+            case "$(git log -1 --format=%s "$f4c")" in fix:*) ;; *) f4b=1 ;; esac
+            f4q=$(fpos "$f4c"); { [ -n "$f4dd" ] && [ "$f4q" -gt "$f4dd" ]; } || f4b=1
+            if [ "$f4b" = 0 ]; then f4dates=$((f4dates + 1)); else bad "정하지 않은 사이트 커밋 ${f4c:0:12}: $(git log -1 --format=%s "$f4c")"; fi
+        fi
+        [ "$f4i" = 1 ] && [ "$f4c" != "$(ev INV4_SHA)" ] && bad "정하지 않은 데이터 목록 커밋 ${f4c:0:12}"
+        [ "$f4u" = 1 ] && [ "$f4c" != "$(ev UT4_SHA)" ] && bad "정하지 않은 절차서 커밋 ${f4c:0:12}"
+    done < "$W/f4-revs"
+    printf 'OK 커밋 %s개를 봤다 (날짜 커밋 %s개)\n' "$(awk 'END{print NR}' "$W/f4-revs")" "$f4dates"
+    # 순서: 데이터 목록 → 절차서 → 처리방침 → 삭제 안내 → 원본 맵 문서 → 기록
+    forder INV4_SHA UT4_SHA; forder UT4_SHA PP4_SHA; forder PP4_SHA DD4_SHA; forder DD4_SHA DOCS4_SHA; forder DOCS4_SHA REC4_SHA
+    # 앞 모드를 다시 돌린다(rev4 commit과 같은 인자의 c4one 두 번과 승인 blob 대조 포함)
+    inv4fn "$(ev INV4_SHA)"; ut4fn "$(ev UT4_SHA)"; docs4fn "$(ev DOCS4_SHA)"; rec4fn "$(ev REC4_SHA)"
+    f4d=$(ev DD4_SHA); c4one "$(ev PP4_SHA)" feat: UT4_SHA "$AR4" "$PP"; c4one "$f4d" fix: PP4_SHA "$DD"
+    for f4x in "PP4_APPROVED:$PP" "AR4_APPROVED:$AR4" "DD4_APPROVED:$DD"; do f4b=$(git rev-parse --verify --quiet "${f4d}:${f4x#*:}") || f4b=
+        eq "DD4_SHA의 ${f4x#*:} blob이 EVIDENCE의 ${f4x%%:*}와 다르다" "$f4b" "$(ev "${f4x%%:*}")"; done
+    # 푸시 후보 빌드를 원격 main 빌드와 비교한다(시행일은 KST 오늘)
+    unpack "$R" "$W/f4-osrc"; build "$W/f4-osrc" "$W/f4-o"; unpack "$f4S" "$W/f4-src"; build "$W/f4-src" "$W/f4-t"
+    rev4_body "$W/f4-src" "$W/f4-t" "$W/f4-o" "$f4T" > "$W/f4-body"
+    grep -v '^BLOB ' "$W/f4-body"; grep '^BLOB ' "$W/f4-body" > "$W/f4-blob"
+    # 승인 blob에서 시행일 자리의 날짜만 KST 오늘로 바꾼 것과 같다(같은 날이면 그대로 같다)
+    for f4x in "PP4_APPROVED:pp:${PP}:6" "AR4_APPROVED:pp:${AR4}:1" "DD4_APPROVED:dd:${DD}:1"; do
+        IFS=: read -r f4an f4k f4fp f4w <<< "$f4x"
+        git cat-file blob "$(ev "$f4an")" > "$W/f4-rd0" || die "blob 읽기: ${f4an}"
+        f4n=$(redate4 "$f4k" "$W/f4-rd0" "$f4E" "$f4T" "$W/f4-rd1"); eq "${f4an}에서 시행일 자리 ${f4n}줄 (기대 ${f4w})" "$f4n" "$f4w"
+        f4b=$(git rev-parse --verify --quiet "${f4S}:${f4fp}") || f4b=
+        eq "푸시 후보의 ${f4fp}가 ${f4an}에서 시행일 자리만 바꾼 것과 다르다" "$f4b" "$(git hash-object "$W/f4-rd1")"; done
+    scripts/check-site.sh "$f4S" || bad 'check-site 실패'
+    printf '공개될 커밋 %s개\n' "$(git rev-list --count "${R}..${f4S}")"; cat "$W/f4-blob"; }
+# live4fn <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다
+LIVEP4=('' privacy-policy/ privacy-policy/2026-12-04/ privacy-policy/2026-12-01-2/ privacy-policy/2026-12-01/ privacy-policy/2026-11-30/ data-deletion/ terms/ location-terms/ support/)
+live4fn() {
+    l4S=$1; eq "원격 main이 ${l4S:0:12}가 아니다" "$R" "$l4S"
+    l4B=$(gh api 'repos/{owner}/{repo}/pages/builds/latest' --jq '.status + " " + .commit') || die 'gh api pages/builds/latest'
+    eq "Pages 빌드가 이 커밋으로 끝나지 않았다: ${l4B}" "$l4B" "built ${l4S}"
+    unpack "$l4S" "$W/l4-src"; build "$W/l4-src" "$W/l4-site"
+    for l4P in "${LIVEP4[@]}"; do
+        l4C=$(curl -sS -o "$W/l4-l" -w '%{http_code}' "https://runningpencil.com/${l4P}?cb=${l4S}") || die "curl /${l4P}"
+        eq "/${l4P} 상태 코드 ${l4C}" "$l4C" 200
+        if [ -f "$W/l4-site/${l4P}index.html" ]; then same "/${l4P}가 sha 빌드와 다르다" "$W/l4-site/${l4P}index.html" "$W/l4-l"; else bad "sha 빌드에 /${l4P}index.html이 없다"; fi
+    done; printf 'OK 열 경로를 봤다\n'; }
 MODE=${1:-}; SHA=${2:-}
 case "$MODE" in
     refactor) [ -n "$SHA" ] || SHA=$(ev REFACTOR_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REFACTOR_SHA를 적는다' ;;
@@ -818,7 +935,9 @@ case "$MODE" in
     ut4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev UT4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 UT4_SHA를 적는다' ;;
     rev4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); R4M=$SHA; case "$R4M" in draft) SHA=draft ;; commit) SHA=${3:-}; [ -n "$SHA" ] || SHA=$(ev DD4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DD4_SHA를 적는다' ;; *) printf '사용법: 08.1-verify.sh rev4 draft|commit [sha]\n' >&2; exit 2 ;; esac ;;
     docs4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev DOCS4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 DOCS4_SHA를 적는다' ;;
-    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live|inv4|ut4|docs4 [sha] | rev4 draft|commit [sha]\n' >&2; exit 2 ;;
+    rec4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev REC4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 REC4_SHA를 적는다' ;;
+    final4|live4) LEAK+=(':(exclude)privacy-policy/2026-12-04'); [ -n "$SHA" ] || SHA=$(ev PUSH4_SHA); [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null || die '커밋의 전체 해시를 주거나 EVIDENCE에 PUSH4_SHA를 적는다' ;;
+    *) printf '사용법: 08.1-verify.sh refactor|inv-lines|inv-facts [sha] | pp draft|commit [sha] | dd draft|commit [sha] | ops|docs|final|live|inv4|ut4|docs4|rec4|final4|live4 [sha] | rev4 draft|commit [sha]\n' >&2; exit 2 ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
 git merge-base --is-ancestor "$R" HEAD || die '원격 main이 HEAD의 조상이 아니다'
@@ -837,6 +956,9 @@ case "$MODE" in
     ut4) ut4fn "$SHA" ;;
     rev4) r4mode "$R4M" "$SHA" ;;
     docs4) docs4fn "$SHA" ;;
+    rec4) rec4fn "$SHA" ;;
+    final4) final4fn "$SHA" ;;
+    live4) live4fn "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
