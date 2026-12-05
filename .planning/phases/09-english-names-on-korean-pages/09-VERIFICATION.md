@@ -38,7 +38,7 @@ covered_files:
   - "_includes/footer.html"
   - "_includes/header.html"
   - "scripts/check-site.sh"
-covered_digest: "v4:sha256:f361a8033367eb53593bef5c79591f7ffb9f8675d7cd59da462c9a31ad27774b"
+covered_digest: "v4:sha256:461a3416d0d0305a7fc463047f793e0bfc8503a2aa6e4d0b550942352b324012"
 behavior_unverified: 0
 overrides_applied: 0
 deferred:
@@ -139,6 +139,8 @@ human_verification:
 - **사실값 순증:** `PUSH_BASE` 뒤 바뀐 모든 파일(`.planning/` 포함, `_data/company.yml` 제외)에서 키마다 값이 든 줄 수가 늘지 않았다(키마다 순증 0). `PUSH_BASE..HEAD` 커밋 메시지에도 값이 없다.
 - **GitHub:** 활동 기록에서 `ac87a93` 뒤 main 푸시는 `ac87a93 → ead9cda` 한 번(2026-12-05T14:47:09Z)이고, Pages 최신 빌드는 `ead9cda` `built`다.
 - **부채 표식:** 이번 단계에서 더한 줄에 TBD·FIXME·XXX 표식은 없다(점검 12번이 찾는 낱말 목록을 적은 문서 줄만 걸린다).
+
+- **재확인 (2026-12-06):** 검증 뒤 `6de7c0c`가 09-SECURITY.md T-09-06의 근거 칸 글만 바꿨다(`&`·`'` 시험 값 사본 V1은 `feat draft`에서만 돈다는 것). 이 보고서는 그 근거를 쓰지 않았고(09-02 truth 6은 검증자의 사본 빌드와 `feat draft` V1 [기록]), 판정·상태는 바뀌지 않았다. 지문만 다시 계산했다.
 
 근거 표기는 **[실행]**(이번에 명령·빌드·요청으로 확인), **[읽음]**(파일이나 git 객체를 읽음), **[기록]**(기록에만 있음)이다.
 
