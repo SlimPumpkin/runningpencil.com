@@ -492,10 +492,10 @@ Plans:
   3. 삭제 안내에 Google Play 등록정보에 보이는 그대로의 앱 이름이나 개발자 이름이 있다 (support.google.com/googleplay/android-developer/answer/13327111)
   4. 영문 법인명은 `_data/company.yml` 한 곳에서 읽고, 값이 없으면 자리표시 없이 그리지 않는다 (render-if-present, U11)
   5. `/en/` 페이지를 만들지 않고, 다섯 고정 URL과 `lang="ko"`가 그대로이며 `scripts/check-site.sh`가 통과한다
-**Plans**: 4 plans
+**Plans**: 1/4 plans executed
 Plans:
 **Wave 1**
-- [ ] 09-01-PLAN.md — 점검 스크립트 뼈대와 두 줄 워드마크 원고(tracer), 화면 승인 (a), `style:` 커밋 (D-01·D-04~D-07·D-13)
+- [x] 09-01-PLAN.md — 점검 스크립트 뼈대와 두 줄 워드마크 원고(tracer), 화면 승인 (a), `style:` 커밋 (D-01·D-04~D-07·D-13)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 09-02-PLAN.md — check-site 15번과 망가뜨린 사본 시험(tracer), `build:` 커밋, `legal_name_en` 값 받기 (b), 푸터 사업자 줄 `feat:` 커밋 (D-03·D-10~D-12)
@@ -580,7 +580,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 6. 데이터 삭제 안내 재작성 (Data Deletion Rewrite) | 13/13 | Complete    | 2026-11-27 |
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
-| 9. 영문 이름 표기 (English Names on Korean Pages) | 0/TBD | Not started | - |
+| 9. 영문 이름 표기 (English Names on Korean Pages) | 1/4 | In Progress | - |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
 
 ## Backlog
