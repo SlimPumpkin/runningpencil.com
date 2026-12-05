@@ -5,6 +5,7 @@
 # - support_email 은 이메일 게이트(외부 4곳 수신 시험 통과)를 Claude가 확인한 뒤에만 채운다 (D-19, Phase 5 D-05).
 # - 사업자등록증 표기 그대로 쓴다. 이 값은 .planning/ 문서·커밋 메시지에 적지 않는다 (저장소 PUBLIC, D-02).
 # - store_developer_name 은 삭제 안내 소개 문단이 쓴다. 값은 사용자가 커밋 직전에 대화로 준다 (Phase 6 D-18).
+# - legal_name_en 은 영문 법인명이다(Apple Developer 법인명·Google Play 개발자 이름과 같은 글자). 푸터 사업자 줄의 상호 바로 뒤 괄호에 그리고, 상호가 없으면 그리지 않는다. 값은 사용자가 커밋 직전에 대화로 준다 (Phase 9 D-03·D-11).
 trade_name: "슬림펌킨"        # 상호
 representative: "문태식"    # 대표자
 biz_reg_no: "858-49-01009"        # 사업자등록번호
@@ -12,3 +13,4 @@ address: "서울특별시 용산구 이촌로 324-10, 2동 610호(이촌동, 반
 support_email: "support@runningpencil.com"     # 지원 이메일 (게이트 뒤)
 phone: ""             # 전화번호 (칸만, U1·BIZ-03)
 store_developer_name: "SlimPumpkin"   # 스토어 개발자 이름 (Google Play 표기 그대로, DEL-02)
+legal_name_en: "SlimPumpkin"   # 영문 법인명 (Apple Developer 법인명 그대로, NAME-03)

@@ -21,7 +21,7 @@
                 <p>러닝펜슬은 슬림펌킨이 운영하는 서비스입니다.</p>
                 {%- if site.data.company.trade_name.size > 0 or site.data.company.representative.size > 0 or site.data.company.biz_reg_no.size > 0 %}
                 <p>
-{%- if site.data.company.trade_name.size > 0 %}<span>상호 {{ site.data.company.trade_name | escape }}</span>{% endif %}
+{%- if site.data.company.trade_name.size > 0 %}<span>상호 {{ site.data.company.trade_name | escape }}{% if site.data.company.legal_name_en.size > 0 %}({{ site.data.company.legal_name_en | escape }}){% endif %}</span>{% endif %}
 {%- if site.data.company.representative.size > 0 %}{% if site.data.company.trade_name.size > 0 %}&nbsp;· {% endif %}<span>대표자 {{ site.data.company.representative | escape }}</span>{% endif %}
 {%- if site.data.company.biz_reg_no.size > 0 %}{% if site.data.company.trade_name.size > 0 or site.data.company.representative.size > 0 %}&nbsp;· {% endif %}<span>사업자등록번호 {{ site.data.company.biz_reg_no | escape }}</span>{% endif %}</p>
                 {%- endif %}
