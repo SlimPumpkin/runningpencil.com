@@ -17,7 +17,7 @@
 | 대표자 | (빈칸) | 아니요 | `_data/company.yml`의 `representative` | D-18, U11 |
 | 사업자등록번호 | (빈칸) | 아니요 | `_data/company.yml`의 `biz_reg_no` | D-18, U11 |
 | 주소 | (빈칸) | 아니요 | `_data/company.yml`의 `address` | D-18, U11 |
-| 영문 법인명 | (빈칸) | 아니요 | `_data/company.yml`에 Phase 9에서 키를 더함, Phase 9 국문 페이지 표기 | D-18, U11 |
+| 영문 법인명 | (빈칸) | 아니요 | `_data/company.yml`의 `legal_name_en` (Phase 9 푸터 사업자 줄의 상호 뒤 괄호. Phase 10 체크리스트도 같은 키) | D-18, U11, Phase 9 D-03·D-11 |
 | 스토어 개발자 이름 | (빈칸) | 아니요 | `_data/company.yml`의 `store_developer_name` (Phase 6 삭제 안내 소개 문단, DEL-02. Phase 9 이름 대조·Phase 10 체크리스트도 같은 키) | D-18 |
 | 전화번호 | (빈칸, 이번에는 공개하지 않음) | 아니요 | `_data/company.yml`의 `phone` (칸만, U1) | U1, BIZ-03 |
 

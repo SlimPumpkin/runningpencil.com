@@ -25,10 +25,10 @@ runningpencil.com/
 │   └── index.html             # 고객 지원 (front matter + 카드 본문, 앵커 #contact·#report·#faq, noindex 없음)
 ├── _includes/                 # 공통 블록 한 벌 (Jekyll include)
 │   ├── head-links.html        # Pretendard 글꼴·파비콘·매니페스트 링크
-│   ├── header.html            # 헤더 마크업 (home=true면 랜딩 링크, 끝에 「고객 지원」)
-│   ├── footer.html            # 푸터 마크업 (nav 「약관 및 지원」 링크 다섯 개, 사업자 줄·주소 줄·이메일 행)
+│   ├── header.html            # 헤더 마크업 (「러닝펜슬」 아래 RunningPencil 두 줄 워드마크, 홈 링크 접근 이름 「러닝펜슬 RunningPencil 홈」, home=true면 랜딩 링크, 끝에 「고객 지원」)
+│   ├── footer.html            # 푸터 마크업 (로고 묶음의 같은 두 줄 워드마크, nav 「약관 및 지원」 링크 다섯 개, 사업자 줄(상호 뒤 괄호에 영문 법인명 legal_name_en)·주소 줄·이메일 행)
 │   └── css/
-│       ├── common.css         # 「공통」 CSS 묶음
+│       ├── common.css         # 「공통」 CSS 묶음 (워드마크 .rp-brand-text·.rp-brand-en 포함)
 │       └── legal.css          # 「법적 페이지 전용」 CSS (토큰·Preflight 대체·.rp-legal-*·.rp-doc)
 ├── _layouts/
 │   └── legal.html             # 법적 페이지 4종과 보관본, 지원 페이지 레이아웃 (head·「공통」+legal.css include·카드 틀)
@@ -38,7 +38,7 @@ runningpencil.com/
 ├── images/
 │   └── app/                   # 「실제 앱 화면」 캡처 WebP (564w·846w)
 ├── scripts/
-│   └── check-site.sh          # 푸시 전 점검 열네 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·자리표시·고정 앵커·보관본 검색 제외)
+│   └── check-site.sh          # 푸시 전 점검 열다섯 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·자리표시·고정 앵커·보관본 검색 제외·헤더 RunningPencil·푸터 영문 법인명)
 ├── .githooks/
 │   └── pre-push               # main 푸시마다 check-site.sh 실행 (git config core.hooksPath .githooks)
 ├── Gemfile                    # 로컬 빌드용 gem (jekyll = 3.10.0 고정)

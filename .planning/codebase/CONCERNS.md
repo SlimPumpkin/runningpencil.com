@@ -85,7 +85,7 @@ last_mapped_at: 2026-11-14
 
 **커밋 = 배포:**
 - Files: 저장소 전체
-- Why fragile: CI, HTML 검증, 링크 검사가 없어 깨진 마크업이 즉시 라이브 반영. pre-push 훅의 `scripts/check-site.sh`는 빌드와 출력 내용 열네 가지를 본다(목록은 스크립트 머리 주석). HTML 유효성, 페이지 간 링크·앵커 링크가 가리키는 곳이 있는지, 화면 모양은 보지 않는다(고정 앵커 62개가 있는지는 13번 항목이 본다).
+- Why fragile: CI, HTML 검증, 링크 검사가 없어 깨진 마크업이 즉시 라이브 반영. pre-push 훅의 `scripts/check-site.sh`는 빌드와 출력 내용 열다섯 가지를 본다(목록은 스크립트 머리 주석). HTML 유효성, 페이지 간 링크·앵커 링크가 가리키는 곳이 있는지, 화면 모양은 보지 않는다(고정 앵커 62개가 있는지는 13번 항목이 본다).
 - Safe modification: 훅을 켜 두고(`git config core.hooksPath .githooks`) 푸시 전 로컬 미리보기로 화면 확인; 필요 시 GitHub Actions로 HTML validator/link checker 추가.
 
 ## Scaling Limits
@@ -119,7 +119,7 @@ last_mapped_at: 2026-11-14
 ## Test Coverage Gaps
 
 **전체:**
-- What's not tested: 랜딩 스크립트(스크롤 단계, 7초 달리기 데모 `index.html`의 `function startRun()`), 페이지 간 링크, HTML 유효성. 공통 블록은 include 한 벌이고(한 벌 확인은 `TESTING.md`의 `git grep` 명령), 빌드와 출력 내용 열네 가지는 `scripts/check-site.sh`가 본다(목록은 스크립트 머리 주석).
+- What's not tested: 랜딩 스크립트(스크롤 단계, 7초 달리기 데모 `index.html`의 `function startRun()`), 페이지 간 링크, HTML 유효성. 공통 블록은 include 한 벌이고(한 벌 확인은 `TESTING.md`의 `git grep` 명령), 빌드와 출력 내용 열다섯 가지는 `scripts/check-site.sh`가 본다(목록은 스크립트 머리 주석).
 - Files: `index.html`, 법적 레이아웃을 쓰는 모든 페이지
 - Risk: 회귀가 배포 후에야 발견됨.
 - Priority: Medium
