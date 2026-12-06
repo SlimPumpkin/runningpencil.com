@@ -12,6 +12,9 @@
 #   inventory: 10-02 데이터 목록(.planning/baseline/DATA-INVENTORY.md)의 세 함수 파일 인용을 앱 저장소 커밋 둘(699fb87c 인용 기준, 1bfa4795 옛 인용)의 git show 결과와 대조한다.
 #     이동표 MOVES(같은 글은 바이트 비교, 글이 바뀐 범위는 확인 낱말), 새 인용 셋의 확인 낱말, 모든 인용 범위가 파일 안, 옛 인용 0, 구간 A·C·G의 고친 자리,
 #     머리 기준 앱 커밋 그대로, 변경 기록 문단 하나, 음성 대조(새 줄 인용 하나를 옛 범위로 되돌린 사본은 실패), INVENTORY_SHA가 있으면 그 커밋의 꼴
+#   baseline: 10-02 기준 문서 다섯(절차서·이름 표·09-CONTEXT·결정 목록·ROADMAP). 작업 6 _dmarc 줄(D-12), 작업 13의 D-18 한 줄·단계 17개·4번 줄(PHASE_BASE와 같음),
+#     이름 표 표시명 규칙과 영문 서비스명 행, 09 D-01 줄 보존과 바로잡음 줄, 결정 목록 U13 상태·결정 줄, ROADMAP External Gates U13 행(D-06).
+#     음성 대조 둘(작업 13의 번호 하나를 바꾼 사본, U13 상태 칸을 되돌린 사본), BASELINE_SHA가 있으면 그 커밋의 꼴
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -398,10 +401,78 @@ inventory() {
         git diff --quiet "$ivsha" -- "$IVD"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 데이터 목록이 INVENTORY_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
         IVR=${ivsha:0:12}
     else IVR=draft; fi; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory\n' >&2; exit 2; }
+# ── 10-02 ── 기준 문서 점검(baseline). 임시 파일 이름은 bl-로, 변수는 bl로 시작한다
+BLU=.planning/baseline/USER-TASKS.md; BLN=.planning/baseline/NAMES.md; BLD=.planning/baseline/DECISIONS.md
+BL9=.planning/phases/09-english-names-on-korean-pages/09-CONTEXT.md; BLR=.planning/ROADMAP.md
+BLF=$(printf '%s\n' "$BLU" "$BLN" "$BLD" "$BL9" "$BLR" | LC_ALL=C sort | paste -s -d ' ' -)   # 기준 문서 커밋의 다섯 파일 (정렬한 순서)
+BL18='   - Auth 계정은 콘솔에서 지우지 않고 앱 탈퇴나 운영자 삭제 도구로 지웁니다.'   # D-18 한 줄 (작업 13의 4번 바로 아래)
+BLD01='- **D-01 (Google 동의 화면 앱 이름):**'; BLFIX='  - **바로잡음 (2026-12-06, Phase 10 D-06):**'
+# blbad: bljudge의 실패. 음성 대조(BLQ=1)에서는 bad를 부르지 않고 BLE만 센다
+blbad() { BLE=$((BLE + 1)); if [ "$BLQ" = 1 ]; then printf '  (음성 사본에서 잡음) %s\n' "$*"; else bad "$*"; fi; }
+# blstep <파일> <출력>: 작업 13(머리부터 작업 14 머리 앞까지)의 번호 붙은 단계 줄을 차례로 쓴다
+blstep() { LC_ALL=C awk '/^## 작업 13/{f=1;next} /^## 작업 14/{f=0} f && /^[0-9]+\. /' "$1" > "$2" || die 'awk: 작업 13'; }
+# bljudge <절차서> <이름 표> <09-CONTEXT> <결정 목록> <ROADMAP>: 다섯 파일의 D-06·D-12·D-18 반영과 단계 번호 보존을 본다
+bljudge() { BLE=0
+    # ROADMAP External Gates의 U13 행: 하나이고 Phase 10 D-06이 있고 막는 단계는 「없음 (결정됨)」 (U9 행은 10-03이 닫으므로 보지 않는다)
+    blr=$(LC_ALL=C awk -F'|' '/^## External Gates/{f=1;next} f&&/^## /{f=0} f && index($0,"| U13 ")==1 {n++; c=$(NF-1); gsub(/^ +| +$/,"",c); if (index($0,"Phase 10 D-06") && c=="없음 (결정됨)") m++} END{printf "%d %d", n, m}' "$5") || die 'awk: ROADMAP'
+    [ "$blr" = '1 1' ] || blbad "ROADMAP External Gates의 U13 행이 Phase 10 D-06과 「없음 (결정됨)」으로 닫힌 행 하나가 아니다 (${blr})"
+    # 절차서 작업 6: _dmarc 줄 하나, 칸 넷, Phase 10 D-12와 p=none
+    blu=$(LC_ALL=C awk -F'|' '/^## 작업 6/{f=1;next} /^## 작업 7/{f=0} f && index($0,"| `_dmarc`")==1 {n++; if (NF==6 && index($0,"Phase 10 D-12") && index($0,"`p=none`")) m++} END{printf "%d %d", n, m}' "$1") || die 'awk: 작업 6'
+    [ "$blu" = '1 1' ] || blbad "작업 6의 _dmarc 줄이 칸 넷·Phase 10 D-12·p=none을 갖춘 줄 하나가 아니다 (${blu})"
+    # 작업 13: D-18 한 줄이 정확히 하나이고 4번 줄 바로 아래, 번호 붙은 단계 17개가 1부터 차례로, 4번 줄은 PHASE_BASE와 같다
+    bl13=$(LC_ALL=C awk -v s="$BL18" '/^## 작업 13/{f=1;next} /^## 작업 14/{f=0}
+        f && index($0,"Auth 계정은 콘솔에서 지우지 않고") {n++; if ($0==s && index(prev,"4. ")==1) m++} f {prev=$0} END{printf "%d %d", n, m}' "$1") || die 'awk: 작업 13'
+    [ "$bl13" = '1 1' ] || blbad "작업 13의 D-18 한 줄이 4번 바로 아래 하나가 아니다 (${bl13})"
+    blstep "$1" "$W/bl-s1"; bln=$(awk 'END{print NR}' "$W/bl-s1")
+    [ "$bln" -eq 17 ] || blbad "작업 13의 번호 붙은 단계가 ${bln}개다 (기대 17)"
+    blq=$(LC_ALL=C awk '{split($0,a,"."); if (a[1]+0 != NR) {print NR; exit}}' "$W/bl-s1") || die 'awk: 단계 번호'
+    [ -z "$blq" ] || blbad "작업 13의 ${blq}번째 단계 번호가 차례가 아니다"
+    git show "${blB}:${BLU}" > "$W/bl-u0" || die "git show PHASE_BASE:${BLU}"; blstep "$W/bl-u0" "$W/bl-s0"
+    sed -n 4p "$W/bl-s0" > "$W/bl-40"; sed -n 4p "$W/bl-s1" > "$W/bl-41"
+    cmp -s "$W/bl-40" "$W/bl-41"; rc=$?; [ "$rc" -le 1 ] || die "cmp 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || blbad '작업 13의 4번 줄이 PHASE_BASE와 다르다'
+    # 이름 표: 표시명 규칙의 Google 동의 화면 문장(U13을 가리킴), 영문 서비스명 행
+    bln=$(LC_ALL=C awk '/^## 표시명 규칙/{f=1;next} f&&/^## /{f=0} f && index($0,"Google 동의 화면") && index($0,"러닝펜슬") && index($0,"Phase 10 D-06") && index($0,"U13") {n++} END{print n+0}' "$2") || die 'awk: 이름 표'
+    [ "$bln" -eq 1 ] || blbad "이름 표 「표시명 규칙」에 Google 동의 화면·러닝펜슬·Phase 10 D-06·U13이 함께 든 줄이 ${bln}개다"
+    bln=$(LC_ALL=C awk 'index($0,"| 영문 서비스명 |")==1 && index($0,"Phase 10 D-06") {n++} END{print n+0}' "$2") || die 'awk: 이름 표'
+    [ "$bln" -eq 1 ] || blbad '이름 표의 영문 서비스명 행에 Phase 10 D-06이 없다'
+    # 09-CONTEXT: D-01 줄은 PHASE_BASE와 같고, 바로 다음 줄이 바로잡음 줄
+    git show "${blB}:${BL9}" > "$W/bl-90" || die "git show PHASE_BASE:${BL9}"
+    LC_ALL=C awk -v s="$BLD01" 'index($0,s)==1' "$W/bl-90" > "$W/bl-d0" || die awk; LC_ALL=C awk -v s="$BLD01" 'index($0,s)==1' "$3" > "$W/bl-d1" || die awk
+    [ "$(awk 'END{print NR}' "$W/bl-d0")" -eq 1 ] || die 'PHASE_BASE 09-CONTEXT에 D-01 줄이 하나가 아니다'
+    cmp -s "$W/bl-d0" "$W/bl-d1"; rc=$?; [ "$rc" -le 1 ] || die "cmp 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || blbad '09-CONTEXT의 D-01 줄이 PHASE_BASE와 다르거나 하나가 아니다'
+    bl9=$(LC_ALL=C awk -v s="$BLD01" -v r="$BLFIX" 'g {if (index($0,r)==1 && index($0,"러닝펜슬")) m=1; g=0} index($0,s)==1 {g=1} END{print m+0}' "$3") || die 'awk: 09-CONTEXT'
+    [ "$bl9" -eq 1 ] || blbad '09-CONTEXT D-01 바로 다음 줄이 러닝펜슬을 적은 바로잡음 줄이 아니다'
+    # 결정 목록: U13 표 행의 상태 칸, U13 풀이의 결정 줄 하나
+    bld=$(LC_ALL=C awk -F'|' 'index($0,"| U13 |")==1 {n++; c=$(NF-1); sub(/^ +/,"",c); if (index(c,"결정됨 (2026-12-06")==1 && index(c,"Phase 10 D-06")) m++} END{printf "%d %d", n, m}' "$4") || die 'awk: 결정 목록'
+    [ "$bld" = '1 1' ] || blbad "결정 목록 U13 행의 상태 칸이 「결정됨 (2026-12-06」·Phase 10 D-06이 아니다 (${bld})"
+    bld=$(LC_ALL=C awk '/^### U13 /{f=1;next} f&&/^#/{f=0} f && index($0,"- **결정 (2026-12-06, Phase 10 D-06):**")==1 {n++} END{print n+0}' "$4") || die 'awk: U13 풀이'
+    [ "$bld" -eq 1 ] || blbad "결정 목록 ### U13 절의 결정 줄이 ${bld}개다"; }
+baseline() {
+    blB=$(ev PHASE_BASE); [ "${#blB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
+    for blx in "$BLU" "$BLN" "$BLD" "$BL9" "$BLR"; do [ -f "$blx" ] || die "없다: ${blx}"; done
+    BLQ=0; bljudge "$BLU" "$BLN" "$BL9" "$BLD" "$BLR"
+    [ "$BLE" -eq 0 ] && printf 'OK 기준 문서: _dmarc 줄(D-12), 작업 13 한 줄(D-18)·단계 17개·4번 줄 그대로, 이름 표 두 곳·09 D-01 바로잡음·U13 결정(D-06), ROADMAP U13 행\n'
+    # 음성 대조 둘: 작업 13의 5번 번호를 6으로 바꾼 절차서 사본, U13 상태 칸을 「열림」으로 되돌린 결정 목록 사본은 각각 실패한다
+    LC_ALL=C awk '/^## 작업 13/{f=1} /^## 작업 14/{f=0} f && !d && /^5\. /{sub(/^5\. /,"6. "); d=1} {print}' "$BLU" > "$W/bl-nu" || die 'awk: 음성 사본'
+    lcone "$BLU" "$W/bl-nu" 1 1
+    BLQ=1; bljudge "$W/bl-nu" "$BLN" "$BL9" "$BLD" "$BLR"; BLQ=0
+    [ "$BLE" -ge 1 ] && printf 'OK 음성 대조: 작업 13의 번호 하나를 바꾼 절차서 사본이 %s건으로 실패한다\n' "$BLE" || bad '음성 대조: 번호를 바꾼 절차서 사본이 통과했다'
+    LC_ALL=C awk -F'|' -v OFS='|' 'index($0,"| U13 |")==1 && !d {$(NF-1)=" 열림 "; d=1} {print}' "$BLD" > "$W/bl-nd" || die 'awk: 음성 사본'
+    lcone "$BLD" "$W/bl-nd" 1 1
+    BLQ=1; bljudge "$BLU" "$BLN" "$BL9" "$W/bl-nd" "$BLR"; BLQ=0
+    [ "$BLE" -ge 1 ] && printf 'OK 음성 대조: U13 상태 칸을 되돌린 결정 목록 사본이 %s건으로 실패한다\n' "$BLE" || bad '음성 대조: U13 상태 칸을 되돌린 사본이 통과했다'
+    # 기준 문서 커밋의 꼴 (BASELINE_SHA가 있을 때)
+    blsha=$(ev BASELINE_SHA)
+    if [ -n "$blsha" ]; then
+        { [ "${#blsha}" = 40 ] && git cat-file -e "${blsha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 BASELINE_SHA가 커밋의 전체 해시가 아니다'
+        eq "기준 문서 커밋이 바꾼 파일: $(files "$blsha")" "$(files "$blsha")" "$BLF"
+        case "$(git log -1 --format=%s "$blsha")" in docs:*) ;; *) bad '기준 문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$blsha"
+        BLS=${blsha:0:12}
+    else BLS=draft; fi; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
-    leaks|livecheck|paths|inventory) SHA=HEAD ;;
+    leaks|livecheck|paths|inventory|baseline) SHA=HEAD ;;
     docs)
         if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
         case "$SUB" in
@@ -419,6 +490,7 @@ case "$MODE" in
     paths) paths; SHA=$(ev MILESTONE_BASE); SHA=${SHA:0:12} ;;
     docs) docsrun "$SUB" "$SHA" ;;
     inventory) inventory; SHA=$IVR ;;
+    baseline) baseline; SHA=$BLS ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
