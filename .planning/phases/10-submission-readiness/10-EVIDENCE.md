@@ -22,3 +22,7 @@ LIVE_ORIGIN=ead9cdaa98f5e9026fdea069476b41cfafe8c2fc
 - 라이브 확인 스크립트의 마지막 build 커밋:
 
 TOOL_SHA=d742c3ec3a4c6a2af20d68aac2ed7502cef6d18e
+
+- 2026-12-06(Task 3·4): 배포 뒤 라이브 확인(D-15)과 심사 중 푸시(D-14) 규칙을 열 문서에 넣었다. 두 `CLAUDE.md` 방침 구간 「작업 규칙」은 불릿 11개에서 13개가 됐고(다섯 URL 불릿 바로 뒤 3번째에 D-15, 4번째에 D-14), 같은 두 불릿이 ROADMAP Ground Rules(7개에서 9개)에 글자까지 같게 있다. `.claude/CLAUDE.md` 생성 구간은 원본 맵을 고친 뒤 `generate-claude-md`로 다시 만들었다. `docs draft`가 통과한 뒤 열 문서를 한 커밋으로 올렸다.
+
+DOCS_SHA=9b10d7cbff87da14e169b749fe7ded6d28e849e1

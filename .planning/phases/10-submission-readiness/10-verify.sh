@@ -6,6 +6,9 @@
 #     (N1 끝 슬래시 없는 URL, N2 틀린 기대 제목, N3 대장에만 있는 경로, N4 200을 돌려주는 금지 경로, N5 대장에서 뺀 페이지)
 #   paths: 10-01 마일스톤 시작 커밋(EVIDENCE의 MILESTONE_BASE) 대비 기존 세 경로(처리방침·이용약관·삭제 안내). 세 커밋(MILESTONE_BASE·HEAD·원격 main)에 있고, 그때 원본 제목이 지금 기대 제목과 같고,
 #     MILESTONE_BASE..HEAD에 지우거나 옮긴 커밋이 없고, permalink가 없고, CNAME이 같은지 본다. 음성 대조 둘(지워진 파일, 옮겨진 파일)
+#   docs [draft|commit] [sha]: 10-01 규칙 문서. draft는 HEAD(기준)와 HEAD 사본 위에 작업 트리의 열 문서를 덮어쓴 매달린 커밋(대상), commit은 sha(없으면 EVIDENCE의 DOCS_SHA)의 부모(기준)와 sha(대상)를 비교한다.
+#     하위 모드를 주지 않으면 EVIDENCE에 DOCS_SHA가 있을 때 commit, 없을 때 draft로 돈다. 바뀐 파일(열 문서), 두 방침 구간 같음, 「작업 규칙」의 D-15·D-14 불릿 자리와 수·끝 세 불릿,
+#     Ground Rules의 같은 두 불릿과 999.1 Notes, 루트 「Deploy」의 이름, README·원본 맵의 이름, STALE10 없음, skills 구간 이후 그대로, 사본에서 다시 만든 .claude/CLAUDE.md 같음, pre-push·check-site 그대로
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -191,10 +194,105 @@ paths() {
         ptdr "$ptf"; [ "$N" -ge 1 ] && printf 'OK 음성 대조: %s 지우거나 옮긴 커밋 %s개\n' "${ptf##*/}" "$N" || bad "음성 대조: ${ptf##*/}에서 지우거나 옮긴 커밋을 찾지 못했다"
     done
     [ "$ERR" -eq 0 ] && printf 'OK 세 경로가 마일스톤 시작 커밋과 같다 (%s, 세 파일, 지우거나 옮긴 커밋 0)\n' "${ptB:0:12}"; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths\n' >&2; exit 2; }
+# ── 10-01 ── 문서 점검(docs). 임시 파일 이름은 dc-로, 변수는 dc로 시작한다
+DOCSA=(.claude/CLAUDE.md .planning/ROADMAP.md .planning/baseline/URLS.md .planning/codebase/ARCHITECTURE.md .planning/codebase/CONVENTIONS.md .planning/codebase/STACK.md
+    .planning/codebase/STRUCTURE.md .planning/codebase/TESTING.md CLAUDE.md README.md)   # 문서 커밋의 열 파일
+DOCSF=$(printf '%s\n' "${DOCSA[@]}" | LC_ALL=C sort | paste -s -d ' ' -)   # 같은 열 파일 (정렬한 순서)
+STALE10='자동 점검 하나|자동 점검은 .scripts/check-site.sh. 하나|마일스톤 전체 URL 확인은 Phase 10에서'   # 낡은 표기 (공통 규칙 8)
+D15K='`scripts/check-live.sh <푸시한 커밋>`'; D14K='「지금 열린 심사」'
+URL5K='- 법적 문서와 지원 페이지의 URL 다섯 개 '
+# mkobj <기준 커밋> <경로>=<파일>…: 임시 index에 기준 트리를 읽고 주어진 경로만 그 파일의 blob으로 바꾼 매달린 커밋을 만들어 해시를 찍는다. ref와 저장소 index는 건드리지 않는다
+mkobj() {
+    mb=$(git rev-parse --verify --quiet "${1}^{commit}") || die "mkobj 기준 커밋: ${1}"; shift; mi="$W/mkobj-index"; rm -f "$mi"
+    GIT_INDEX_FILE="$mi" git read-tree "$mb" || die 'mkobj read-tree'
+    for a in "$@"; do
+        mp=${a%%=*}; mf=${a#*=}; [ -f "$mf" ] || die "mkobj 파일이 없다: ${mp}"
+        mh=$(git hash-object -w -- "$mf") || die 'mkobj hash-object'
+        mm=$(git ls-tree "$mb" -- "$mp" | awk '{print $1}'); [ -n "$mm" ] || mm=100644
+        GIT_INDEX_FILE="$mi" git update-index --add --cacheinfo "${mm},${mh},${mp}" || die "mkobj update-index: ${mp}"
+    done
+    mt=$(GIT_INDEX_FILE="$mi" git write-tree) || die 'mkobj write-tree'
+    git commit-tree "$mt" -p "$mb" -m 'mkobj' < /dev/null || die 'mkobj commit-tree'; }
+# dcrules <CLAUDE.md> <출력>: 방침 구간 「작업 규칙」의 불릿 줄(「### 작업 규칙」부터 「마지막 규칙」 문단 전까지 「- 」로 시작하는 줄)을 차례로 쓴다. 못 찾으면 3
+dcrules() { awk '/^### 작업 규칙/{f=1;next} f&&/^마지막 규칙/{exit} f&&/^## /{exit} f&&/^- /{print;n++} END{if(!n)exit 3}' "$1" > "$2"; rc=$?; [ "$rc" -le 3 ] || die "awk 종료 코드 ${rc}: dcrules"; return "$rc"; }
+# dcgr <ROADMAP> <출력>: Ground Rules 절의 불릿 줄. 못 찾으면 3
+dcgr() { awk '/^## Ground Rules/{f=1;next} f&&/^## /{exit} f&&/^- /{print;n++} END{if(!n)exit 3}' "$1" > "$2"; rc=$?; [ "$rc" -le 3 ] || die "awk 종료 코드 ${rc}: dcgr"; return "$rc"; }
+# dcidx <글자> <파일>: 그 글자가 든 줄의 번호(하나뿐일 때)를 N에, 든 줄 수를 dcn에 넣는다
+dcidx() { dcn=$(LC_ALL=C awk -v s="$1" 'index($0,s){n++} END{print n+0}' "$2") || die 'awk: dcidx'; N=$(LC_ALL=C awk -v s="$1" 'index($0,s){print NR; exit}' "$2") || die 'awk: dcidx'; }
+docsrun() { # docsrun <draft|commit> <draft|sha>: 대상 dcK와 기준 dcP를 정하고 바뀐 파일·방침 구간·불릿 자리·Ground Rules·Deploy·이름·낡은 표기·생성 구간·점검 파일을 본다
+    if [ "$1" = draft ]; then
+        git -c core.quotepath=off diff --name-only HEAD -- . ':(exclude).planning/phases' > "$W/dc-ch" || die 'git diff'
+        dcch=$(LC_ALL=C sort "$W/dc-ch" | paste -s -d ' ' -)
+        eq "작업 트리의 .planning/phases 밖 추적 변경이 열 문서가 아니다: ${dcch}" "$dcch" "$DOCSF"
+        dcP=$(git rev-parse --verify HEAD) || die 'HEAD'
+        dca=(); for dcx in "${DOCSA[@]}"; do dca+=("${dcx}=${dcx}"); done
+        dcK=$(mkobj HEAD "${dca[@]}") || exit 2   # HEAD 사본 위에 열 문서만 작업 트리 것으로 덮어쓴 매달린 커밋. ref는 만들지 않는다
+    else
+        dcK=$2; dcP=$(git rev-parse --verify --quiet "${dcK}^1") || die "부모 커밋이 없다: ${dcK:0:12}"
+        case "$(git log -1 --format=%s "$dcK")" in docs:*) ;; *) bad '문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$dcK"
+    fi
+    git -c core.quotepath=off diff --name-only "$dcP" "$dcK" -- . ':(exclude).planning/phases' > "$W/dc-f" || die 'git diff 문서'
+    dcf=$(LC_ALL=C sort "$W/dc-f" | paste -s -d ' ' -)
+    eq "기준과 대상 사이에 .planning/phases 밖에서 바뀐 파일이 열 문서가 아니다: ${dcf}" "$dcf" "$DOCSF"
+    # 점검 두 파일은 그대로이고, 단계 시작부터 바꾼 커밋도 없다
+    git diff --quiet "$dcP" "$dcK" -- .githooks/pre-push scripts/check-site.sh; rc=$?
+    case "$rc" in 0) ;; 1) bad '.githooks/pre-push나 scripts/check-site.sh가 기준과 대상에서 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+    dcB=$(ev PHASE_BASE); [ "${#dcB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
+    git log --format=%H "${dcB}..${dcK}" -- .githooks/pre-push scripts/check-site.sh > "$W/dc-hk" || die 'git log 점검 파일'
+    N=$(awk 'END{print NR}' "$W/dc-hk"); eq "PHASE_BASE 뒤에 pre-push·check-site.sh를 바꾼 커밋 ${N}개" "$N" 0
+    unpack "$dcK" "$W/dc-src"; mkdir -p "$W/dc-base"
+    for dcx in CLAUDE.md .claude/CLAUDE.md .planning/ROADMAP.md; do mkdir -p "$(dirname "$W/dc-base/${dcx}")" || die mkdir; git show "${dcP}:${dcx}" > "$W/dc-base/${dcx}" || die "git show 기준의 ${dcx}"; done
+    # 두 방침 구간이 바이트까지 같다
+    dcA1='/^## 이번 마일스톤 방침/{f=1;print;next} f&&(/^## /||/^<!-- GSD/){exit} f{print;n++} END{if(!n)exit 3}'; dcS='/^<!-- GSD:skills-start/{f=1} f{print;n++} END{if(!n)exit 3}'
+    aw "$W/dc-a1" '루트 CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/CLAUDE.md" && aw "$W/dc-a2" '.claude/CLAUDE.md 방침 구간이 없다' "$dcA1" "$W/dc-src/.claude/CLAUDE.md" \
+        && same '두 CLAUDE.md의 방침 구간이 다르다' "$W/dc-a1" "$W/dc-a2"
+    # 「작업 규칙」 불릿: 다섯 URL 불릿 바로 뒤에 D-15·D-14 불릿이 이 순서로 하나씩, 끝 세 불릿은 기준과 같고, 수는 기준보다 둘 많다
+    dcrules "$W/dc-src/CLAUDE.md" "$W/dc-r1" || bad '대상 「작업 규칙」 불릿이 없다'; dcrules "$W/dc-base/CLAUDE.md" "$W/dc-r0" || bad '기준 「작업 규칙」 불릿이 없다'
+    dcr1=$(awk 'END{print NR}' "$W/dc-r1"); dcr0=$(awk 'END{print NR}' "$W/dc-r0")
+    eq "「작업 규칙」 불릿 수 ${dcr1} (기준 ${dcr0} + 2가 아님)" "$dcr1" "$((dcr0 + 2))"
+    dcidx "$URL5K" "$W/dc-r1"; dcu=$N; eq "「작업 규칙」의 다섯 URL 불릿 ${dcn}개" "$dcn" 1
+    dcidx "$D15K" "$W/dc-r1"; dc15=$N; eq "「작업 규칙」에 D-15 불릿(${D15K}) ${dcn}개" "$dcn" 1
+    dcidx "$D14K" "$W/dc-r1"; dc14=$N; eq "「작업 규칙」에 D-14 불릿(${D14K}) ${dcn}개" "$dcn" 1
+    eq 'D-15·D-14 불릿이 다섯 URL 불릿 바로 뒤에 이 순서로 있지 않다' "${dc15:-x} ${dc14:-x}" "$((${dcu:-0} + 1)) $((${dcu:-0} + 2))"
+    tail -n 3 "$W/dc-r1" > "$W/dc-t1"; tail -n 3 "$W/dc-r0" > "$W/dc-t0"; same '「작업 규칙」 끝 세 불릿이 기준과 다르다' "$W/dc-t0" "$W/dc-t1"
+    LC_ALL=C awk '/^### 작업 규칙/{f=1} f&&/^마지막 규칙/{print; exit}' "$W/dc-src/CLAUDE.md" > "$W/dc-end" || die 'awk: 구간 끝 문단'
+    count -F CONSOLE-CHECKLIST.md "$W/dc-end"; eq '방침 구간 끝 문단에 CONSOLE-CHECKLIST.md가 없다' "$N" 1
+    # ROADMAP Ground Rules: 같은 두 불릿이 글자까지 같은 줄로, 불릿 수는 기준보다 둘 많다. 999.1 Notes에 wait_pages_build 불릿
+    dcgr "$W/dc-src/.planning/ROADMAP.md" "$W/dc-g1" || bad '대상 Ground Rules 불릿이 없다'; dcgr "$W/dc-base/.planning/ROADMAP.md" "$W/dc-g0" || bad '기준 Ground Rules 불릿이 없다'
+    eq "Ground Rules 불릿 수 $(awk 'END{print NR}' "$W/dc-g1") (기준 $(awk 'END{print NR}' "$W/dc-g0") + 2가 아님)" "$(awk 'END{print NR}' "$W/dc-g1")" "$(( $(awk 'END{print NR}' "$W/dc-g0") + 2 ))"
+    for dcl in "${dc15:-0}" "${dc14:-0}"; do
+        sed -n "${dcl}p" "$W/dc-r1" > "$W/dc-b"; [ -s "$W/dc-b" ] || { bad 'D-14·D-15 불릿을 읽지 못했다'; continue; }
+        N=$(LC_ALL=C awk 'NR==FNR{s=$0;next} $0==s{n++} END{print n+0}' "$W/dc-b" "$W/dc-g1") || die 'awk: Ground Rules 비교'
+        eq "Ground Rules에 루트 CLAUDE.md의 「작업 규칙」 ${dcl}번째 불릿과 같은 줄 ${N}개" "$N" 1
+    done
+    count -E '^- .*wait_pages_build' "$W/dc-src/.planning/ROADMAP.md"; dcw=$N
+    LC_ALL=C awk '/^### Phase 999[.]1:/{f=1;next} f&&/^#/{exit} f&&/^- /&&/wait_pages_build/{n++} END{exit !n}' "$W/dc-src/.planning/ROADMAP.md" || bad "999.1 Notes에 wait_pages_build 불릿이 없다 (ROADMAP 전체 ${dcw}줄)"
+    # 루트 「Deploy」, README·원본 맵의 이름, 낡은 표기
+    LC_ALL=C awk '/^## Deploy/{f=1;next} f&&/^## /{exit} f' "$W/dc-src/CLAUDE.md" > "$W/dc-dep" || die 'awk: Deploy'
+    for dcx in scripts/check-live.sh wait_pages_build 'diff -r'; do count -F -- "$dcx" "$W/dc-dep"; [ "$N" -ge 1 ] || bad "루트 「Deploy」에 ${dcx}가 없다"; done
+    for dcx in README.md .planning/codebase/ARCHITECTURE.md .planning/codebase/CONVENTIONS.md .planning/codebase/STACK.md .planning/codebase/STRUCTURE.md .planning/codebase/TESTING.md; do
+        count -F check-live.sh "$W/dc-src/$dcx"; [ "$N" -ge 1 ] || bad "${dcx}에 check-live.sh가 없다"; done
+    for dcx in "${DOCSA[@]}"; do count -E -- "$STALE10" "$W/dc-src/$dcx"; eq "${dcx}에 STALE10이 ${N}줄 있다" "$N" 0; done
+    # skills 구간 이후는 기준과 같고, 대상 사본에서 다시 만든 .claude/CLAUDE.md가 대상의 것과 같다
+    aw "$W/dc-s0" 'skills 구간(기준)이 없다' "$dcS" "$W/dc-base/.claude/CLAUDE.md" && aw "$W/dc-s1" 'skills 구간(대상)이 없다' "$dcS" "$W/dc-src/.claude/CLAUDE.md" \
+        && same 'skills·workflow·profile 구간이 기준과 다르다' "$W/dc-s0" "$W/dc-s1"
+    cp -R "$W/dc-src" "$W/dc-gen" || die '복사: dc-gen'
+    node "${HOME}/.claude/gsd-core/bin/gsd-tools.cjs" generate-claude-md --project-dir "$W/dc-gen" > /dev/null 2>&1 || die 'generate-claude-md'
+    dce=$ERR; same '대상 사본에서 .claude/CLAUDE.md를 다시 만들면 달라진다' "$W/dc-src/.claude/CLAUDE.md" "$W/dc-gen/.claude/CLAUDE.md"
+    [ "$ERR" -eq "$dce" ] && printf 'OK 대상 사본에서 다시 만든 .claude/CLAUDE.md가 같다\n'
+    if [ "$1" = draft ]; then printf 'OK 문서 원고: 「작업 규칙」 불릿 %s개(기준 %s개), D-15 %s번째·D-14 %s번째\n' "$dcr1" "$dcr0" "${dc15:-?}" "${dc14:-?}"
+    else printf 'OK 문서 커밋 %s: 「작업 규칙」 불릿 %s개(기준 %s개), D-15 %s번째·D-14 %s번째\n' "${dcK:0:12}" "$dcr1" "$dcr0" "${dc15:-?}" "${dc14:-?}"; fi; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     leaks|livecheck|paths) SHA=HEAD ;;
+    docs)
+        if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
+        case "$SUB" in
+            draft) SHA=draft ;;
+            commit) [ -n "$SHA" ] || SHA=$(ev DOCS_SHA); { [ "${#SHA}" = 40 ] && git cat-file -e "${SHA}^{commit}" 2> /dev/null; } || die '문서 커밋의 전체 해시를 주거나 EVIDENCE에 DOCS_SHA를 적는다' ;;
+            *) usage ;;
+        esac ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
@@ -203,6 +301,7 @@ case "$MODE" in
     leaks) ;;
     livecheck) livecheck; SHA=${R:0:12} ;;
     paths) paths; SHA=$(ev MILESTONE_BASE); SHA=${SHA:0:12} ;;
+    docs) docsrun "$SUB" "$SHA" ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
