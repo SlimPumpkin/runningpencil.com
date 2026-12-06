@@ -109,12 +109,12 @@
 
 ### Apple
 
-상태: Services 목록에 「Sign in with Apple for Email Communication」이 있고, Configure 화면의 Email Sources는 「No result found.」(등록한 곳 없음). prod Services ID에 Sign In with Apple이 켜져 있고 웹 인증 구성에 Firebase 기본 도메인 1개와 Return URL 1개가 있음. 앱 기록(2026-12-04)은 Sign in with Apple prod 구성, 두 폰 로그인 통과. 콘솔: 2026-12-06 읽음
+상태: Services 목록에 「Sign in with Apple for Email Communication」이 있고, Configure 화면의 Email Sources에 2026-12-06 두 곳(TYPE `Domain` 하나, `Email address` 하나)을 등록했고 STATUS 칸이 둘 다 초록 체크 표시와 「SPF」(10-04). prod Services ID에 Sign In with Apple이 켜져 있고 웹 인증 구성에 Firebase 기본 도메인 1개와 Return URL 1개가 있음. 앱 기록(2026-12-04)은 Sign in with Apple prod 구성, 두 폰 로그인 통과. 콘솔: 2026-12-06 읽음
 
 | 필드 | 지금 등록된 값 | 사이트 정본 | 같음/다름 |
 |---|---|---|---|
-| Sign in with Apple for Email Communication — Email Sources (도메인) | 없음(「No result found.」) | `runningpencil.com` (Phase 10 D-24). 지금 비어 있으면 「다름 — 고칠 쪽: 콘솔」, 10-04에서 등록 | 다름 — 고칠 쪽: 콘솔 (10-04에서 등록) |
-| Sign in with Apple for Email Communication — Email Sources (주소) | 없음(「No result found.」) | `support_email` (Phase 10 D-24). 지금 비어 있으면 「다름 — 고칠 쪽: 콘솔」, 10-04에서 등록 | 다름 — 고칠 쪽: 콘솔 (10-04에서 등록) |
+| Sign in with Apple for Email Communication — Email Sources (도메인) | `runningpencil.com` | `runningpencil.com` (Phase 10 D-24). 10-04에서 등록 | 같음 |
+| Sign in with Apple for Email Communication — Email Sources (주소) | 지원 주소(`support_email`) | `support_email` (Phase 10 D-24). 10-04에서 등록 | 같음 |
 | Sign In with Apple 웹 인증 구성 — Domains and Subdomains | Firebase 기본 도메인 1개. `runningpencil.com`은 없음(Return URLs는 Firebase 인증 처리 주소 1개) | `runningpencil.com`이 있는지만 봄 | 해당 없음 — 사이트에 Apple 웹 로그인이 없어 사이트 도메인이 이 칸에 필요 없음. 지원 메일 발신은 위 Email Sources가 맡음 |
 | 로고·아이콘 | 칸 없음 | 앱 아이콘과 같은 그림(파비콘·헤더 로고와 같은 원본). 이 화면에 로고 칸이 없으면 「해당 없음 — 이 화면에 로고 칸 없음」 | 해당 없음 — 이 화면에 로고 칸 없음 (Services ID 편집 화면과 Email Communication 화면 모두) |
 | 담당 이메일 | 운영자 계정 이메일(값 적지 않음) — 로그인한 개발자 계정. 이 화면들에는 따로 담당 이메일 칸 없음 | 운영자 계정 쪽(비공개, 개발자 계정) | 같음 |
@@ -123,8 +123,9 @@
 |---|---|---|
 | 지원 주소의 SPF·DKIM 레코드 | 충족 | 2026-12-06 `dig`로 SPF 한 줄과 `google._domainkey` DKIM 레코드를 확인(10-CONTEXT). 10-04가 `dig`로 다시 기록. Email Sources 화면도 「Sender Policy Framework or DKIM standards」를 요구함 |
 | 지원 이메일 게이트 | 충족 | 2026-11-19 통과(이름 표). 주소는 `support_email` 키 |
+| 지원 주소 발신 인증(SPF·DKIM 레코드, Email Sources 등록, 릴레이 답장 시험) | 미충족 — 릴레이 답장 spam, 원인 확인 전 | 10-EVIDENCE `## 10-04` |
 
-읽은 날: 2026-12-06, 읽은 방법: 브라우저 읽기
+읽은 날: 2026-12-06, 읽은 방법: 브라우저 읽기. Email Sources 등록 확인: 2026-12-06(10-04, 브라우저 읽기)
 
 ### Facebook
 
