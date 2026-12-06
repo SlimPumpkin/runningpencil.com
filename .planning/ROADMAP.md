@@ -522,7 +522,7 @@ Plans:
   3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관. 이번 마일스톤에서 만들지 않는 `/en/` 예약 행은 뺌)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
   4. 운영자는 배포 후 URL 전체를 확인하는 절차와 「심사 중 푸시 자제」 같은 운영 규칙을 `CLAUDE.md`에서 찾아 따를 수 있다
   5. Apple로 로그인한 사용자의 릴레이(Private Email Relay) 주소로 보낸 지원 답장이 반송되지 않았다는 시험 기록이 있다. 답장을 보내는 도메인의 SPF·DKIM이 `dig`로 확인되고, 그 도메인과 주소가 Apple Developer에 발신처로 등록돼 있다
-**Plans**: 5/5 plans executed
+**Plans**: 5/7 plans executed
 Plans:
 **Wave 1**
 - [x] 10-01-PLAN.md — 배포 뒤 라이브 확인 스크립트(tracer)와 대장·404 대조, 마일스톤 시작 대비 세 경로 대조, 두 CLAUDE.md·Ground Rules·Deploy·원본 맵에 D-14·D-15 규칙 (D-14~D-16·D-22·D-25)
@@ -538,6 +538,12 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [x] 10-05-PLAN.md — 출력 동일·최종 점검(tracer), 푸시 SHA 승인 (c)·푸시 한 번·라이브 확인, VoiceOver 안내 (D-13·D-14·D-20·D-26)
+
+**Wave 6** *(갭, blocked on Wave 5 completion)*
+- [ ] 10-06-PLAN.md — SUP-05 갭: 재시험 판정과 초안 증명·`_dmarc` 검토 결과(tracer), 전달 대상 셋으로 릴레이 답장 재시험 (b), 결과에 따른 9번·게이트 행·SUP-05·기록 (D-27~D-31)
+
+**Wave 7** *(갭, blocked on Wave 6 completion)*
+- [ ] 10-07-PLAN.md — 문서 어긋남 셋 고침과 두 번째 푸시 라운드(tracer), Play 등록정보 상태 맞춤, 푸시 SHA 승인 (c)·푸시 한 번·라이브 확인 (D-26·D-31~D-33)
 **UI hint**: no
 **External gates**: U9(Meta Advanced Access에 비즈니스 인증이 필요한지)와 U13(Google 브랜드 검증 신청 여부) 결정이 체크리스트 내용을 정합니다. 릴레이 답장 시험에는 사용자 작업이 필요합니다. Apple Developer에 발신 도메인과 지원 주소를 등록하고, Apple 계정으로 「이메일 가리기」 로그인을 해서 릴레이 주소를 만듭니다. 답장 발신 도메인 `runningpencil.com`의 DKIM(`.planning/baseline/USER-TASKS.md` 작업 6, 가비아 DNS 2차 방문)도 이 단계의 게이트입니다. 작업 시점은 Phase 5 무렵이지만, 릴레이 답장 시험 전에는 끝나 있어야 합니다(D-11). 실제 제출과 심사 통과는 이 단계의 성공 기준이 아닙니다(아래 Milestone Acceptance).
 **Research flag**: 예. 언어 요건은 조사를 마쳤습니다(`.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`, 2026-12-05). 남은 것은 콘솔별 실제 필드명, Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지이고, 이 단계에서 확인합니다.
