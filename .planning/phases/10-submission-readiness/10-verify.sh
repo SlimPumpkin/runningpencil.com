@@ -12,17 +12,20 @@
 #   inventory: 10-02 데이터 목록(.planning/baseline/DATA-INVENTORY.md)의 세 함수 파일 인용을 앱 저장소 커밋 둘(699fb87c 인용 기준, 1bfa4795 옛 인용)의 git show 결과와 대조한다.
 #     이동표 MOVES(같은 글은 바이트 비교, 글이 바뀐 범위는 확인 낱말), 새 인용 셋의 확인 낱말, 모든 인용 범위가 파일 안, 옛 인용 0, 구간 A·C·G의 고친 자리,
 #     머리 기준 앱 커밋 그대로, 변경 기록 문단 하나, 음성 대조(새 줄 인용 하나를 옛 범위로 되돌린 사본은 실패), INVENTORY_SHA가 있으면 그 커밋의 꼴
-#   baseline: 10-02 기준 문서 다섯(절차서·이름 표·09-CONTEXT·결정 목록·ROADMAP). 작업 6 _dmarc 줄(D-12), 작업 13의 D-18 한 줄·단계 17개·4번 줄(PHASE_BASE와 같음),
+#   baseline: 10-02 기준 문서 다섯(절차서·이름 표·09-CONTEXT·결정 목록·ROADMAP). 작업 6 _dmarc 줄(D-12, 10-06부터 D-27도), 작업 13의 D-18 한 줄·단계 17개·4번 줄(PHASE_BASE와 같음),
 #     이름 표 표시명 규칙과 영문 서비스명 행, 09 D-01 줄 보존과 바로잡음 줄, 결정 목록 U13 상태·결정 줄, ROADMAP External Gates U13 행(D-06).
-#     음성 대조 둘(작업 13의 번호 하나를 바꾼 사본, U13 상태 칸을 되돌린 사본), BASELINE_SHA가 있으면 그 커밋의 꼴
+#     음성 대조 셋(작업 13의 번호 하나를 바꾼 사본, U13 상태 칸을 되돌린 사본, _dmarc 줄의 D-27을 D-2X로 바꾼 사본), BASELINE_SHA·DMARC_SHA가 있으면 그 커밋의 꼴
 #   checklist [draft]: 10-03 콘솔 제출 체크리스트(.planning/baseline/CONSOLE-CHECKLIST.md). 절 열 개와 콘솔 절 여덟의 순서·이름, 콘솔마다 대조표 머리 하나·행 셋 이상·담당 이메일 행·로고·아이콘 행·게이트 표·상태·읽은 날 줄,
 #     같음/다름 칸의 다섯 말, 모든 주소가 대장 라이브 행이나 그 문서의 고정 앵커(check-site.sh의 check_anchors)인지(「지금 등록된 값」 칸은 다르면 「다름」으로 시작), 답안 대조의 처리방침 앵커·데이터 목록 구간,
 #     남은 제출 셋과 그래픽 목록, 켤 때 할 일·D-21·카카오 네이버 절, 설명 초안 길이, check-site 6번 낱말·SHAPE 없음. 양성 대조 하나와 음성 대조 일곱((가)(가2)(나)(다)(라)(마)(사)), draft가 아니면 (바)와
 #     「읽기 전」 없음·읽은 날 꼴·U9(결정 목록 행·결정 줄·ROADMAP External Gates 행). draft는 「읽기 전」을 받아 준다. CHECKLIST_SHA가 있으면 그 커밋의 꼴과,
 #     작업 트리의 체크리스트가 그 커밋의 것과 ### Apple 절 밖에서 바이트까지 같은지(10-04가 Apple 절을 고치므로. 음성 대조 하나), RELAY_SHA가 있으면 그 커밋의 것과 같은지
-#   relay [dns]: 10-04 Apple 릴레이. dns는 dig 넷(SPF 줄 하나와 Google 포함, google._domainkey DKIM 레코드, MX smtp.google.com 한 줄, _dmarc 줄 수는 찍기만)을 보고 끝난다.
+#   relay [dns|drafts]: 10-04 Apple 릴레이. dns는 dig 넷(SPF 줄 하나와 Google 포함, google._domainkey DKIM 레코드, MX smtp.google.com 한 줄, _dmarc 줄 수는 찍기만)을 보고 끝난다.
 #     하위 모드가 없으면 이어서 EVIDENCE의 RELAY_* 값 꼴, ## 10-04 절의 SHAPE·메일 머리 원문 없음, 절차서 작업 13 9번의 두 갈래(RELAY_RESULT=pass이면 바뀜, 아니면 PHASE_BASE와 같음)·단계 17개,
-#     삭제 안내 그대로(PHASE_BASE), 체크리스트 Apple 절 Email Sources 두 행 「같음」, RELAY_SHA가 있으면 그 커밋의 꼴, 통과일 때 음성 대조 둘(RELAY_RESULT=bounce, RELAY_SOURCES=domain)
+#     삭제 안내 그대로(PHASE_BASE), 체크리스트 Apple 절 Email Sources 두 행 「같음」, RELAY_SHA가 있으면 그 커밋의 꼴, 통과일 때 음성 대조 둘(RELAY_RESULT=bounce, RELAY_SOURCES=domain).
+#     10-06 재시험 라운드(EVIDENCE에 RELAY_MAIL1 값이 있음)에서는 _dmarc 0줄(D-27), ## 10-06 절의 메일별 값(RELAY_MAIL1~3·RELAY_AUTH1~3의 줄 수·꼴·짝, D-34 다시 보내기),
+#     메일마다 마지막 값으로 한 D-29 계산과 RELAY_RESULT, 9번 세 갈래(통과·통과 아님의 기대 블록), 게이트 행, SUP-05 두 곳, ## 10-06 절의 SHAPE·머리 원문·도메인(D-31), 음성 대조 둘을 본다.
+#     drafts는 dig 없이 두 결과의 초안 사본 여섯(양성)과 음성 사본 열다섯을 rljudge에 넣어 판정 꼴을 증명한다(10-06 Task 1)
 #   same [대상] [기준]: 10-05 출력 동일(D-14). 대상(기본 EVIDENCE의 PUSH_SHA, 없으면 HEAD)과 기준(기본 지금 원격 main)을 git archive로 꺼내 production 빌드하고 두 출력 폴더의 diff -r가 빈지 본다.
 #     다르면 다른 파일 이름만 찍는다. 음성 대조: 대상 출력 사본의 index.html 끝에 한 줄을 더하면 index.html 하나만 다르다고 나온다
 #   final [sha]: 10-05 푸시 후보(기본 EVIDENCE의 PUSH_SHA). PUSH_BASE가 sha의 조상, 원격 main은 PUSH_BASE(푸시 전)나 sha(푸시 뒤), sha는 HEAD이거나 HEAD의 조상이고 sha 뒤 커밋·커밋하지 않은 변경은 .planning/ 안,
@@ -36,6 +39,8 @@
 #     이어서 작업 트리의 단계 문서 열 개에 SHAPE에 맞는 줄이 없는지 본다(오탐 시험)
 #   뒤 계획(10-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
 #   예외 하나: 10-04가 checklist의 CHECKLIST_SHA 고정을 「### Apple 절 밖에서 같음」으로 바꿨다(오케스트레이터 결정, 10-04 Task 3이 Apple 절을 고치므로).
+#   10-06 예외: 네 곳을 고쳤다(10-06-PLAN 「공통 규칙 5의 예외」). ① rljudge·relay(재시험 라운드, rljudge 인자 둘에서 넷, 하위 모드 drafts) ② bljudge·baseline(_dmarc 줄의 Phase 10 D-27, 음성 대조 하나, DMARC_SHA)
+#     ③ checklist의 RELAY_SHA 고정 조건(재시험 라운드에서 RELAY_SHA가 아직 ## 10-06 절 밖이면 건너뜀) ④ 사용법 줄과 분기(relay에 drafts). 재시험 기록이 없으면 앞 세 곳은 10-04 때와 같게 판정한다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
 # 값은 실행할 때 _data/company.yml·prepare/publish-deny.txt에서 읽고, 키 이름·파일·줄 수만 출력한다.
 set -u; export LC_ALL=en_US.UTF-8
@@ -432,9 +437,9 @@ bljudge() { BLE=0
     # ROADMAP External Gates의 U13 행: 하나이고 Phase 10 D-06이 있고 막는 단계는 「없음 (결정됨)」 (U9 행은 10-03이 닫으므로 보지 않는다)
     blr=$(LC_ALL=C awk -F'|' '/^## External Gates/{f=1;next} f&&/^## /{f=0} f && index($0,"| U13 ")==1 {n++; c=$(NF-1); gsub(/^ +| +$/,"",c); if (index($0,"Phase 10 D-06") && c=="없음 (결정됨)") m++} END{printf "%d %d", n, m}' "$5") || die 'awk: ROADMAP'
     [ "$blr" = '1 1' ] || blbad "ROADMAP External Gates의 U13 행이 Phase 10 D-06과 「없음 (결정됨)」으로 닫힌 행 하나가 아니다 (${blr})"
-    # 절차서 작업 6: _dmarc 줄 하나, 칸 넷, Phase 10 D-12와 p=none
-    blu=$(LC_ALL=C awk -F'|' '/^## 작업 6/{f=1;next} /^## 작업 7/{f=0} f && index($0,"| `_dmarc`")==1 {n++; if (NF==6 && index($0,"Phase 10 D-12") && index($0,"`p=none`")) m++} END{printf "%d %d", n, m}' "$1") || die 'awk: 작업 6'
-    [ "$blu" = '1 1' ] || blbad "작업 6의 _dmarc 줄이 칸 넷·Phase 10 D-12·p=none을 갖춘 줄 하나가 아니다 (${blu})"
+    # 절차서 작업 6: _dmarc 줄 하나, 칸 넷, Phase 10 D-12·Phase 10 D-27(10-06 DMARC 재검토)과 p=none
+    blu=$(LC_ALL=C awk -F'|' '/^## 작업 6/{f=1;next} /^## 작업 7/{f=0} f && index($0,"| `_dmarc`")==1 {n++; if (NF==6 && index($0,"Phase 10 D-12") && index($0,"Phase 10 D-27") && index($0,"`p=none`")) m++} END{printf "%d %d", n, m}' "$1") || die 'awk: 작업 6'
+    [ "$blu" = '1 1' ] || blbad "작업 6의 _dmarc 줄이 칸 넷·Phase 10 D-12·Phase 10 D-27·p=none을 갖춘 줄 하나가 아니다 (${blu})"
     # 작업 13: D-18 한 줄이 정확히 하나이고 4번 줄 바로 아래, 번호 붙은 단계 17개가 1부터 차례로, 4번 줄은 PHASE_BASE와 같다
     bl13=$(LC_ALL=C awk -v s="$BL18" '/^## 작업 13/{f=1;next} /^## 작업 14/{f=0}
         f && index($0,"Auth 계정은 콘솔에서 지우지 않고") {n++; if ($0==s && index(prev,"4. ")==1) m++} f {prev=$0} END{printf "%d %d", n, m}' "$1") || die 'awk: 작업 13'
@@ -467,7 +472,7 @@ baseline() {
     blB=$(ev PHASE_BASE); [ "${#blB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
     for blx in "$BLU" "$BLN" "$BLD" "$BL9" "$BLR"; do [ -f "$blx" ] || die "없다: ${blx}"; done
     BLQ=0; bljudge "$BLU" "$BLN" "$BL9" "$BLD" "$BLR"
-    [ "$BLE" -eq 0 ] && printf 'OK 기준 문서: _dmarc 줄(D-12), 작업 13 한 줄(D-18)·단계 17개·4번 줄 그대로, 이름 표 두 곳·09 D-01 바로잡음·U13 결정(D-06), ROADMAP U13 행\n'
+    [ "$BLE" -eq 0 ] && printf 'OK 기준 문서: _dmarc 줄(D-12·D-27), 작업 13 한 줄(D-18)·단계 17개·4번 줄 그대로, 이름 표 두 곳·09 D-01 바로잡음·U13 결정(D-06), ROADMAP U13 행\n'
     # 음성 대조 둘: 작업 13의 5번 번호를 6으로 바꾼 절차서 사본, U13 상태 칸을 「열림」으로 되돌린 결정 목록 사본은 각각 실패한다
     LC_ALL=C awk '/^## 작업 13/{f=1} /^## 작업 14/{f=0} f && !d && /^5\. /{sub(/^5\. /,"6. "); d=1} {print}' "$BLU" > "$W/bl-nu" || die 'awk: 음성 사본'
     lcone "$BLU" "$W/bl-nu" 1 1
@@ -477,6 +482,20 @@ baseline() {
     lcone "$BLD" "$W/bl-nd" 1 1
     BLQ=1; bljudge "$BLU" "$BLN" "$BL9" "$W/bl-nd" "$BLR"; BLQ=0
     [ "$BLE" -ge 1 ] && printf 'OK 음성 대조: U13 상태 칸을 되돌린 결정 목록 사본이 %s건으로 실패한다\n' "$BLE" || bad '음성 대조: U13 상태 칸을 되돌린 사본이 통과했다'
+    # 음성 대조 (10-06, D-27): _dmarc 줄의 Phase 10 D-27을 Phase 10 D-2X로 바꾼 절차서 사본은 실패한다
+    LC_ALL=C awk '/^## 작업 6/{f=1} /^## 작업 7/{f=0} f && !d && index($0,"| `_dmarc`")==1 {i=index($0,"Phase 10 D-27"); if (i) {$0=substr($0,1,i-1) "Phase 10 D-2X" substr($0,i+13); d=1}} {print}' "$BLU" > "$W/bl-nm" || die 'awk: 음성 사본'
+    lcone "$BLU" "$W/bl-nm" 1 1
+    BLQ=1; bljudge "$W/bl-nm" "$BLN" "$BL9" "$BLD" "$BLR"; BLQ=0
+    [ "$BLE" -ge 1 ] && printf 'OK 음성 대조: _dmarc 줄의 D-27을 D-2X로 바꾼 절차서 사본이 %s건으로 실패한다\n' "$BLE" || bad '음성 대조: _dmarc 줄의 D-27을 바꾼 사본이 통과했다'
+    # DMARC 재검토 커밋의 꼴 (DMARC_SHA가 있을 때, 10-06): 절차서 하나만, 제목 docs:, trailer 한 줄
+    blm=$(ev DMARC_SHA)
+    if [ -n "$blm" ]; then
+        { [ "${#blm}" = 40 ] && git cat-file -e "${blm}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 DMARC_SHA가 커밋의 전체 해시가 아니다'
+        ble=$ERR
+        eq "DMARC 재검토 커밋이 바꾼 파일: $(files "$blm")" "$(files "$blm")" "$BLU"
+        case "$(git log -1 --format=%s "$blm")" in docs:*) ;; *) bad 'DMARC 재검토 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$blm"
+        [ "$ERR" -eq "$ble" ] && printf 'OK DMARC_SHA %s: 절차서 하나만 바꿨고 제목 docs:, trailer 한 줄\n' "${blm:0:12}"
+    fi
     # 기준 문서 커밋의 꼴 (BASELINE_SHA가 있을 때)
     blsha=$(ev BASELINE_SHA)
     if [ -n "$blsha" ]; then
@@ -689,7 +708,10 @@ checklist() {
         cmp -s "$W/ck-c0x" "$W/ck-n9x"; rc=$?
         case "$rc" in 1) printf 'OK 음성 대조: Apple 절 밖의 한 줄을 바꾼 사본은 CHECKLIST_SHA 고정에서 다르다\n' ;; 0) bad '음성 대조: Apple 절 밖의 한 줄을 바꾼 사본이 CHECKLIST_SHA 고정을 통과했다' ;; *) die "cmp 종료 코드 ${rc}" ;; esac
         ckrl=$(ev RELAY_SHA)
-        if [ -n "$ckrl" ]; then
+        # 10-06 재시험 라운드에서 RELAY_SHA가 아직 ## 10-06 절 밖(10-04 값)이면 10-06 결과 커밋 전이므로 고정을 건너뛴다
+        if [ -n "$ckrl" ] && rlround "$EVI" && ! rlinsec "$EVI" RELAY_SHA; then
+            printf 'NOTE RELAY_SHA 고정 건너뜀 (10-06 결과 커밋 전)\n'
+        elif [ -n "$ckrl" ]; then
             { [ "${#ckrl}" = 40 ] && git cat-file -e "${ckrl}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 RELAY_SHA가 커밋의 전체 해시가 아니다'
             git diff --quiet "$ckrl" -- "$CKF"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 체크리스트가 RELAY_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
         fi
@@ -699,6 +721,88 @@ checklist() {
 RLDOM=runningpencil.com; RLDD=data-deletion/index.html; RLHEAD='## 10-04 Apple 릴레이'
 RLHDR='^[[:space:]>*`-]*(received|authentication-results|dkim-signature|return-path):'   # 메일 머리 원문의 줄 머리 (줄을 소문자로 맞춰 본다)
 RLEMS='| Sign in with Apple for Email Communication — Email Sources'   # 체크리스트 Apple 절 Email Sources 행(도메인·주소 둘)의 머리
+# 10-06 재시험(D-27~D-31·D-34). 임시 파일 이름은 rd-로, 변수는 rd로도 시작한다. 9번 문장 넷은 10-06-PLAN 「9번 문장」의 글자 그대로다
+RLHEAD6='## 10-06 Apple 릴레이 재시험'; RLRQ=.planning/REQUIREMENTS.md
+RL9OLD='등록 뒤 확인 메일로 돌릴지는 Phase 10에서 정합니다.'   # 미룸 문장 (9번 가리기 주소 하위 불릿 줄 끝)
+RL9NEW='가리기 주소 계정은 이 대체 확인을 씁니다.'   # 통과가 아닐 때 미룸 문장 자리에 넣는 문장 (D-30)
+RL9L1='9. 대체 본인 확인 (D-30): 계정에 이메일이 없거나(「내 계정」 화면의 이메일 칸이 「-」) 3번의 확인 메일이 닿지 않는 계정은 3번 대신 아래 두 단계로 확인합니다.'   # 통과일 때 첫 줄 (D-11)
+RL9L5='   - Apple 「이메일 가리기」 주소(`@privaterelay.appleid.com` 또는 `@private.icloud.com`으로 끝남) 계정에도 3번처럼 확인 메일을 먼저 보냅니다. 지원 주소에서 보낸 메일이 릴레이를 거쳐 받은편지함에 닿는 것을 __DATE__에 확인했습니다 (Phase 10 D-11·D-29, SUP-05). 확인 메일이 닿지 않으면 이 9번의 두 단계로 확인합니다.'   # 통과일 때 가리기 주소 하위 불릿 (__DATE__ 자리에 RELAY_DATE)
+RLGATE='| 지원 주소 발신 인증('   # 체크리스트 Apple 절 게이트 행의 머리
+RLLIM='충족 — 알려진 한계: 재시험에서 메일함 ③은 스팸함'   # 통과이고 ③에 스팸함 도착(마지막 값)이 있을 때의 충족 칸
+RLGB='10-EVIDENCE `## 10-04`·`## 10-06`'   # 재시험 뒤 게이트 행의 근거 칸
+RLTLD='^(com|net|org|kr|io|me|co|jp|email|mail|cloud|app|dev)$'   # ## 10-06 절 도메인 검사의 끝 이름 (D-31)
+# rlround <EVIDENCE>: 재시험 라운드(그 EVIDENCE에 RELAY_MAIL1 값이 있음)이면 0
+rlround() { rlev1=$EVI; EVI=$1; rlm1=$(ev RELAY_MAIL1); EVI=$rlev1; [ -n "$rlm1" ]; }
+# rlinsec <EVIDENCE> <이름>: 그 이름의 마지막 줄이 RLHEAD6 줄보다 뒤이면 0, 아니면(절이나 이름이 없을 때 포함) 1
+rlinsec() { LC_ALL=C awk -v h="$RLHEAD6" -v k="$2=" '$0==h && !H {H=NR} index($0,k)==1 {L=NR} END{exit !(H && L > H)}' "$1"; rc=$?
+    [ "$rc" -le 1 ] || die "awk 종료 코드 ${rc}: rlinsec"; return "$rc"; }
+# rlsec6 <EVIDENCE> <출력>: RLHEAD6 절(머리 줄부터 다음 「## 」 줄 앞까지)을 쓴다. 절이 없으면 빈 파일
+rlsec6() { LC_ALL=C awk -v h="$RLHEAD6" '$0==h{f=1;print;next} f&&/^## /{exit} f' "$1" > "$2" || die 'awk: ## 10-06 절'; }
+# rldom <EVIDENCE>: ## 10-06 절의 도메인 꼴 글자 가운데 우리 도메인과 그 하위 도메인이 아닌 것의 수를 N에 넣는다 (D-31, 값은 찍지 않음).
+#   점으로 이은 영숫자·하이픈 이름(소문자로 맞춤)마다 둘째 이후 이름이 RLTLD이면 거기까지를 도메인으로 보고, runningpencil.com이거나 .runningpencil.com으로 끝나지 않으면 센다
+rldom() { rlsec6 "$1" "$W/rd-sec"
+    N=$(LC_ALL=C awk -v d="$RLDOM" -v tl="$RLTLD" '{s=tolower($0)
+        while (match(s, /[a-z0-9-]+([.][a-z0-9-]+)+/)) { t=substr(s, RSTART, RLENGTH); s=substr(s, RSTART + RLENGTH); k=split(t, p, "."); c=p[1]
+            for (i = 2; i <= k; i++) { c=c "." p[i]; if (p[i] ~ tl && c != d && !(length(c) > length(d) + 1 && substr(c, length(c) - length(d)) == "." d)) { n++; break } } } }
+        END{print n+0}' "$W/rd-sec") || die 'awk: 도메인 검사'; }
+# rlbase: PHASE_BASE의 절차서(rl-u0)와 그 9번 블록(rl-90)
+rlbase() { rlB=$(ev PHASE_BASE); [ "${#rlB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
+    git show "${rlB}:${BLU}" > "$W/rl-u0" || die "git show PHASE_BASE:${BLU}"
+    rl9 "$W/rl-u0" "$W/rl-90"; [ -s "$W/rl-90" ] || die 'PHASE_BASE 절차서에 작업 13의 9번 블록이 없다'; }
+# rl9fix <절차서> <결과> <날짜> <출력>: 작업 13 9번 블록을 결과의 꼴로 바꾼 절차서를 쓴다. pass이면 첫 줄을 RL9L1로, 미룸 문장이 든 줄 전체를 RL9L5(날짜 자리에 날짜)로,
+#   아니면 그 줄의 미룸 문장만 RL9NEW로 바꾼다 (D-29·D-30). 9번 블록에 미룸 문장이 든 줄이 하나가 아니면 도구 오류
+rl9fix() { LC_ALL=C awk -v o="$RL9OLD" -v nw="$RL9NEW" -v l1="$RL9L1" -v l5="$RL9L5" -v r="$2" -v d="$3" '
+    BEGIN{i=index(l5, "__DATE__"); l5=substr(l5, 1, i - 1) d substr(l5, i + 8)}
+    /^## 작업 13/{f=1} /^## 작업 14/{f=0; b=0}
+    f && /^9[.] /{b=1; if (r == "pass") {print l1; next}}
+    f && /^10[.] /{b=0}
+    b && (j = index($0, o)) {n++; if (r == "pass") print l5; else print substr($0, 1, j - 1) nw substr($0, j + length(o)); next}
+    {print} END{if (n != 1) exit 3}' "$1" > "$4"; rc=$?
+    [ "$rc" -eq 0 ] || die "9번 블록에서 미룸 문장이 든 줄이 하나가 아니거나 awk 오류다 (종료 코드 ${rc}): ${1##*/}"; }
+# rlmail <EVIDENCE> <RELAY_RESULT>: 재시험 라운드의 (가) 키 줄이 ## 10-06 머리 뒤에 있는지, (나) 메일별 줄 수·꼴·짝과 D-34 다시 보내기, (다) 메일마다 마지막 값으로 한 D-29 계산.
+#   실패마다 「E 설명」 줄을, 끝에 「C <계산 값|bad> <③ 스팸함 도착 0|1>」 줄을 rd-mail에 쓴다 (D-10·D-29·D-30·D-34)
+rlmail() { LC_ALL=C awk -v h="$RLHEAD6" -v R="$2" '
+    BEGIN{S="^(pass|fail|softfail|neutral|none|temperror|permerror)$"; D="^(pass|fail|neutral|none|policy|temperror|permerror)$"}
+    $0==h && !H {H=NR}
+    /^RELAY_MAIL[123]=/ {k=substr($0, 11, 1); m[k]++; mv[k, m[k]]=substr($0, 13); ml[k, m[k]]=NR}
+    /^RELAY_AUTH[123]=/ {k=substr($0, 11, 1); a[k]++; av[k, a[k]]=substr($0, 13); al[k, a[k]]=NR}
+    /^RELAY_(DATE|RESULT|CLEANUP)=/ {split($0, t, "="); z[t[1]]=NR}
+    END{
+        if (!H) print "E EVIDENCE에 「## 10-06 Apple 릴레이 재시험」 절이 없다"
+        split("RELAY_DATE RELAY_RESULT RELAY_CLEANUP", nm, " ")
+        for (q = 1; q <= 3; q++) if (!(nm[q] in z) || z[nm[q]] <= H) print "E " nm[q] "의 마지막 줄이 ## 10-06 절 머리 뒤에 없다"
+        fb=0
+        for (k = 1; k <= 3; k++) {
+            kb=0; mx=(k == 3) ? 1 : 2; mk=m[k] + 0; ak=a[k] + 0
+            if (mk < 1 || mk > mx) {print "E RELAY_MAIL" k " 줄이 " mk "개다 (메일 " k "은 " (k == 3 ? "한 줄" : "한두 줄") ")"; kb=1}
+            if (mk != ak) {print "E RELAY_MAIL" k "(" mk "줄)와 RELAY_AUTH" k "(" ak "줄)의 줄 수가 다르다"; kb=1}
+            for (i = 1; i <= mk; i++) {
+                if (ml[k, i] <= H) print "E RELAY_MAIL" k "의 " i "번째 줄이 ## 10-06 절 머리 뒤에 없다"
+                n=split(mv[k, i], f, ":"); arr=(f[3] == "inbox" || f[3] == "spam")
+                if (!(n == 3 && f[1] == k && ((f[2] ~ /^[123]$/ && arr) || (f[2] == "none" && (f[3] == "bounce" || f[3] == "none"))))) {
+                    print "E RELAY_MAIL" k "의 " i "번째 값이 <k>:<1|2|3|none>:<inbox|spam|bounce|none> 꼴이 아니다"; kb=1; continue }
+                cond[k, i]=((f[2] != "none" && f[2] != k) || (f[2] == "none" && f[3] == "none"))
+                if (i > ak) continue
+                if (al[k, i] <= H) print "E RELAY_AUTH" k "의 " i "번째 줄이 ## 10-06 절 머리 뒤에 없다"
+                g=split(av[k, i], e, ":")
+                if (arr) pr=(g == 3 && e[1] == k && e[2] ~ S && e[3] ~ D); else pr=(av[k, i] == k ":nomail")
+                if (!pr) print "E RELAY_AUTH" k "의 " i "번째 값이 RELAY_MAIL" k "의 짝 꼴이 아니다 (" (arr ? "도착: <k>:<SPF>:<DKIM>" : "받은 메일 없음: <k>:nomail") ")"
+            }
+            if (kb) {fb=1; continue}
+            if (mk == 2 && !cond[k, 1]) print "E RELAY_MAIL" k "의 첫 줄이 다시 보낼 조건(다른 메일함 도착이나 안 옴)이 아닌데 다시 보낸 줄이 있다 (D-34)"
+            if (k < 3 && mk == 1 && R != "pass" && cond[k, 1]) print "E RELAY_MAIL" k "가 다시 보낼 조건인데 다시 보낸 줄이 없다 (RELAY_RESULT가 pass가 아님, D-34)"
+        }
+        if (fb) {print "C bad 0"; exit}
+        bo=0; sp=0; al1=1; ro=1; lim=0
+        for (k = 1; k <= 3; k++) {
+            split(mv[k, m[k]], f, ":")
+            if (f[3] == "bounce") bo=1
+            if (f[2] == "1" || f[2] == "2") {o[f[2]]++; if (f[3] != "inbox") al1=0; if (f[3] == "spam") sp=1}
+            if (f[2] == "3" && f[3] == "spam") lim=1
+            if (m[k] == 2 && mv[k, 2] != k ":" k ":inbox") ro=0
+        }
+        if (!bo && o["1"] >= 1 && o["2"] >= 1 && al1 && ro) c="pass"; else if (bo) c="bounce"; else if (sp) c="spam"; else c="none"
+        print "C " c " " lim }' "$1" > "$W/rd-mail" || die 'awk: 메일별 값'; }
 # rldig <이름> <유형> <출력>: dig 출력은 임시 파일에만 쓰고 찍지 않는다(DKIM 공개키 값이 든다). 종료 코드가 0이 아니면 도구 오류
 rldig() { dig +short +time=5 +tries=2 "$1" "$2" > "$3"; rc=$?; [ "$rc" -eq 0 ] || die "dig 종료 코드 ${rc}: ${1} ${2}"; }
 # relaydns: dig 넷. 값은 찍지 않고 줄 수와 있음 여부만 찍는다
@@ -724,10 +828,11 @@ rlbad() { RLE=$((RLE + 1)); if [ "$RLQ" = 1 ]; then printf '  (음성 사본에�
 rl9() { LC_ALL=C awk '/^## 작업 13/{f=1;next} /^## 작업 14/{f=0} f && /^9[.] /{b=1} f && /^10[.] /{b=0} f && b' "$1" > "$2" || die 'awk: 9번'; }
 # rlin <값> <허용 값…>: 값이 허용 값 가운데 하나이면 0
 rlin() { rlv=$1; shift; for rlx in "$@"; do [ "$rlv" = "$rlx" ] && return 0; done; return 1; }
-# rljudge <EVIDENCE> <절차서>: RELAY_* 값의 꼴(값은 찍지 않음), 9번 두 갈래(기준은 rl-90), 작업 13 단계 17개. 실패는 rlbad로, 실패 수는 RLE에 남는다
+# rljudge <EVIDENCE> <절차서> <체크리스트> <REQUIREMENTS>: RELAY_* 값의 꼴(값은 찍지 않음), ## 10-06 절의 도메인 꼴 글자(절이 있을 때, D-31), 작업 13 단계 17개.
+#   10-04 라운드(RELAY_MAIL1 없음)는 9번 두 갈래(기준은 rl-90)이고 체크리스트·REQUIREMENTS 인자는 쓰지 않는다. 재시험 라운드는 rlretest. 실패는 rlbad로, 실패 수는 RLE에 남는다
 rljudge() { RLE=0; rlev0=$EVI; EVI=$1
     rlR=$(ev RELAY_RESULT); rlDt=$(ev RELAY_DATE); rlSo=$(ev RELAY_SOURCES); rlSm=$(ev RELAY_SPF_MARK); rlCl=$(ev RELAY_CLEANUP)
-    rlRp=$(ev RELAY_RETURN_PATH); rlSp=$(ev RELAY_SPF); rlDk=$(ev RELAY_DKIM); rlDd=$(ev RELAY_DKIM_D)
+    rlRp=$(ev RELAY_RETURN_PATH); rlSp=$(ev RELAY_SPF); rlDk=$(ev RELAY_DKIM); rlDd=$(ev RELAY_DKIM_D); rlM1=$(ev RELAY_MAIL1)
     EVI=$rlev0
     case "$rlDt" in 20[0-9][0-9]-[01][0-9]-[0-3][0-9]) ;; *) rlbad 'RELAY_DATE가 YYYY-MM-DD 꼴이 아니다' ;; esac
     [ "$rlSo" = domain+address ] || rlbad 'RELAY_SOURCES가 domain+address가 아니다'
@@ -739,8 +844,12 @@ rljudge() { RLE=0; rlev0=$EVI; EVI=$1
     rlin "$rlDd" "$RLDOM" other none || rlbad 'RELAY_DKIM_D가 runningpencil.com·other·none 가운데 하나가 아니다'
     if [ "$rlDk" = none ] || [ "$rlDd" = none ]; then [ "$rlDk" = "$rlDd" ] || rlbad 'RELAY_DKIM과 RELAY_DKIM_D 가운데 하나만 none이다'; fi
     [ "$rlCl" = app-withdrawal ] || rlbad 'RELAY_CLEANUP이 app-withdrawal이 아니다'
-    # 9번 두 갈래 (D-11): pass이면 바뀌었고 다섯 글자가 있다, 아니면 PHASE_BASE와 바이트까지 같다
+    # ## 10-06 절의 도메인 꼴 글자 (라운드와 상관없이, 절이 있을 때. 우리 도메인과 그 하위 도메인만 받는다, D-31)
+    rldom "$1"; [ "$N" -eq 0 ] || rlbad "EVIDENCE ## 10-06 절에 우리 도메인 밖의 도메인 꼴 글자 ${N}개 (D-31)"
     rl9 "$2" "$W/rl-91"; [ -s "$W/rl-91" ] || rlbad '작업 13의 9번 블록이 없다'
+    if [ -n "$rlM1" ]; then rlretest "$1" "$2" "$3" "$4"
+    else
+    # 9번 두 갈래 (D-11): pass이면 바뀌었고 다섯 글자가 있다, 아니면 PHASE_BASE와 바이트까지 같다
     cmp -s "$W/rl-90" "$W/rl-91"; rc=$?; [ "$rc" -le 1 ] || die "cmp 종료 코드 ${rc}"
     if [ "$rlR" = pass ]; then
         [ "$rc" -eq 1 ] || rlbad '9번이 PHASE_BASE와 같다 (RELAY_RESULT=pass이면 바뀌어야 한다)'
@@ -749,17 +858,58 @@ rljudge() { RLE=0; rlev0=$EVI; EVI=$1
             [ "$rc" -eq 0 ] || rlbad "9번에 「${rlw}」가 없다"
         done
     else [ "$rc" -eq 0 ] || rlbad '9번이 PHASE_BASE와 다르다 (RELAY_RESULT가 pass가 아니면 그대로여야 한다)'; fi
+    fi
     blstep "$2" "$W/rl-st"; rln=$(awk 'END{print NR}' "$W/rl-st"); [ "$rln" -eq 17 ] || rlbad "작업 13의 번호 붙은 단계가 ${rln}개다 (기대 17)"; }
+# rlretest <EVIDENCE> <절차서> <체크리스트> <REQUIREMENTS>: 재시험 라운드(10-06). rljudge가 읽은 rlR·rlDt와 rl-91(작업 트리의 9번)을 쓴다.
+#   (가)(나)(다) rlmail, (라) 9번 = PHASE_BASE 9번을 결과의 꼴로 바꾼 기대 블록·미룸 문장 0줄, (마) 체크리스트 게이트 행, (바) REQUIREMENTS의 SUP-05 두 곳 (D-29·D-30)
+rlretest() {
+    rlmail "$1" "$rlR"
+    while IFS= read -r rll; do case "$rll" in 'E '*) rlbad "${rll#E }" ;; esac; done < "$W/rd-mail"
+    rlC=$(LC_ALL=C awk '/^C /{print $2}' "$W/rd-mail") && rlLim=$(LC_ALL=C awk '/^C /{print $3}' "$W/rd-mail") || die 'awk: rd-mail'
+    if [ "$rlC" != bad ] && [ "$rlC" != "$rlR" ]; then rlbad "RELAY_RESULT(${rlR})가 메일마다 마지막 값으로 계산한 값(${rlC})과 다르다 (D-29·D-34)"; fi
+    # (라) 9번: PHASE_BASE의 9번 블록에서 결과별 기대 블록을 만들어 바이트로 비교하고, 절차서 전체에 미룸 문장이 없다
+    rl9fix "$W/rl-u0" "$rlR" "$rlDt" "$W/rd-ux"; rl9 "$W/rd-ux" "$W/rd-9x"
+    cmp -s "$W/rd-9x" "$W/rl-91"; rc=$?; [ "$rc" -le 1 ] || die "cmp 종료 코드 ${rc}"
+    [ "$rc" -eq 0 ] || rlbad "9번이 RELAY_RESULT ${rlR}의 기대 블록과 다르다 (D-29·D-30)"
+    count -F -- "$RL9OLD" "$2"; [ "$N" -eq 0 ] || rlbad "절차서에 Phase 10으로 미룬 문장이 든 줄 ${N}개 (기대 0)"
+    # (마) 체크리스트 ### Apple 절 게이트 행 「지원 주소 발신 인증」: 하나, 충족 칸, 근거 칸, 「원인 확인 전」 없음
+    LC_ALL=C awk -F'|' -v p="$RLGATE" '$0=="### Apple"{s=1; next} s && /^##/{s=0} s && index($0, p)==1 {n++; c=$3; g=$4; gsub(/^ +| +$/, "", c); gsub(/^ +| +$/, "", g); w+=(index($0, "원인 확인 전") > 0)}
+        END{printf "%d\n%s\n%s\n%d\n", n, c, g, w}' "$3" > "$W/rd-gate" || die 'awk: 게이트 행'
+    { read -r rgn; IFS= read -r rgc; IFS= read -r rgg; read -r rgw; } < "$W/rd-gate"
+    if [ "$rgn" != 1 ]; then rlbad "체크리스트 Apple 절의 「지원 주소 발신 인증」 게이트 행이 ${rgn}개다 (기대 1)"
+    else
+        if [ "$rlR" = pass ]; then
+            case "$rgc" in 충족*) ;; *) rlbad '게이트 행의 충족 칸이 「충족」으로 시작하지 않는다 (RELAY_RESULT=pass)' ;; esac
+            case "$rgc" in *'알려진 한계'*) rgl=1 ;; *) rgl=0 ;; esac
+            if [ "$rgl" != "${rlLim:-0}" ]; then
+                if [ "$rgl" = 1 ]; then rlbad '게이트 행에 「알려진 한계」가 있는데 ③에 스팸함 도착(마지막 값)이 없다'; else rlbad '③에 스팸함 도착(마지막 값)이 있는데 게이트 행에 「알려진 한계」가 없다'; fi
+            fi
+        else case "$rgc" in "미충족 — 재시험 ${rlR} "*) ;; *) rlbad "게이트 행의 충족 칸이 「미충족 — 재시험 ${rlR} 」으로 시작하지 않는다 (D-30)" ;; esac; fi
+        case "$rgg" in *'`## 10-06`'*) ;; *) rlbad '게이트 행의 근거 칸에 `## 10-06`이 없다' ;; esac
+        [ "$rgw" = 0 ] || rlbad '게이트 행에 「원인 확인 전」이 남았다'
+    fi
+    # (바) SUP-05: 통과이면 체크 표시와 Complete, 아니면 체크 없음과 Pending이 하나씩 (D-29·D-30)
+    rlq=$(LC_ALL=C awk 'index($0, "- [x] **SUP-05**:")==1 {a++} index($0, "- [ ] **SUP-05**:")==1 {b++} $0=="| SUP-05 | Phase 10 | Complete |" {c++} $0=="| SUP-05 | Phase 10 | Pending |" {d++}
+        END{printf "%d %d %d %d", a, b, c, d}' "$4") || die 'awk: REQUIREMENTS'
+    if [ "$rlR" = pass ]; then rlqx='1 0 1 0'; else rlqx='0 1 0 1'; fi
+    [ "$rlq" = "$rlqx" ] || rlbad "REQUIREMENTS의 SUP-05 체크 줄·추적 표 행이 RELAY_RESULT ${rlR}과 맞지 않다 ([x]·[ ]·Complete·Pending ${rlq}, 기대 ${rlqx})"; }
 relay() {
+    if [ "$1" = drafts ]; then rldrafts; RLR=drafts; return 0; fi
     relaydns
     if [ "$1" = dns ]; then RLR=dns; return 0; fi
-    rlB=$(ev PHASE_BASE); [ "${#rlB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
-    for rlx in "$BLU" "$CKF" "$RLDD"; do [ -f "$rlx" ] || die "없다: ${rlx}"; done
-    git show "${rlB}:${BLU}" > "$W/rl-u0" || die "git show PHASE_BASE:${BLU}"
-    rl9 "$W/rl-u0" "$W/rl-90"; [ -s "$W/rl-90" ] || die 'PHASE_BASE 절차서에 작업 13의 9번 블록이 없다'
-    RLQ=0; rljudge "$EVI" "$BLU"
+    for rlx in "$BLU" "$CKF" "$RLDD" "$RLRQ"; do [ -f "$rlx" ] || die "없다: ${rlx}"; done
+    rlbase
+    rl6=0; rlround "$EVI" && rl6=1
+    # 재시험 라운드에서는 _dmarc가 0줄이다 (D-27: DNS는 그대로)
+    if [ "$rl6" = 1 ]; then
+        if [ "$rld" -eq 0 ]; then printf 'OK 재시험 라운드: _dmarc.%s TXT 0줄 (D-27)\n' "$RLDOM"; else bad "_dmarc.${RLDOM} TXT가 ${rld}줄이다 (재시험 라운드에서는 0줄, D-27)"; fi
+    fi
+    RLQ=0; rljudge "$EVI" "$BLU" "$CKF" "$RLRQ"
     rlres=$(ev RELAY_RESULT)
-    [ "$RLE" -eq 0 ] && printf 'OK RELAY_* 값 꼴, 9번 두 갈래(RELAY_RESULT %s), 작업 13 단계 17개\n' "$rlres"
+    if [ "$RLE" -eq 0 ]; then
+        if [ "$rl6" = 1 ]; then printf 'OK 재시험 라운드: RELAY_* 값 꼴, 메일별 값(줄 수·꼴·짝·D-34 다시 보내기), D-29 계산과 RELAY_RESULT %s, 9번 기대 블록·미룸 문장 0줄, 게이트 행, SUP-05 두 곳, ## 10-06 절 도메인 없음, 작업 13 단계 17개\n' "$rlres"
+        else printf 'OK RELAY_* 값 꼴, 9번 두 갈래(RELAY_RESULT %s), 작업 13 단계 17개\n' "$rlres"; fi
+    fi
     # ## 10-04 절: SHAPE와 메일 머리 원문 꼴의 줄이 없다
     rle=$ERR
     LC_ALL=C awk -v h="$RLHEAD" '$0==h{f=1;print;next} f&&/^## /{exit} f' "$EVI" > "$W/rl-sec" || die 'awk: EVIDENCE 절'
@@ -768,31 +918,131 @@ relay() {
     [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-04 절에 SHAPE에 맞는 줄 ${N}개"
     N=$(LC_ALL=C awk -v re="$RLHDR" 'tolower($0) ~ re {n++} END{print n+0}' "$W/rl-sec") || die 'awk: 머리 원문'
     [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-04 절에 메일 머리 원문 꼴의 줄 ${N}개"
+    # ## 10-06 절 (10-06): 있으면 SHAPE와 메일 머리 원문 꼴의 줄이 없다. 재시험 라운드에서는 꼭 있다
+    rlsec6 "$EVI" "$W/rl-sec6"
+    if [ -s "$W/rl-sec6" ]; then
+        rl6s=있음
+        N=$(LC_ALL=C awk -v re="$SHAPE" '$0 ~ re {n++} END{print n+0}' "$W/rl-sec6") || die 'awk: SHAPE'
+        [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-06 절에 SHAPE에 맞는 줄 ${N}개"
+        N=$(LC_ALL=C awk -v re="$RLHDR" 'tolower($0) ~ re {n++} END{print n+0}' "$W/rl-sec6") || die 'awk: 머리 원문'
+        [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-06 절에 메일 머리 원문 꼴의 줄 ${N}개"
+    else
+        rl6s=없음; [ "$rl6" = 0 ] || bad "EVIDENCE에 「${RLHEAD6}」 절이 없다 (재시험 라운드)"
+    fi
     # 삭제 안내는 PHASE_BASE와 작업 트리에서 같다 (D-11)
     git diff --quiet "$rlB" -- "$RLDD"; rc=$?
     case "$rc" in 0) ;; 1) bad "${RLDD}가 PHASE_BASE와 다르다 (D-11)" ;; *) die "git diff 종료 코드 ${rc}" ;; esac
     # 체크리스트 Apple 절의 Email Sources 행 둘(도메인·주소), 마지막 칸이 모두 「같음」
     rlc=$(LC_ALL=C awk -F'|' -v p="$RLEMS" '$0=="### Apple"{s=1;next} s&&/^##/{s=0} s && index($0,p)==1 {n++; c=$(NF-1); gsub(/^ +| +$/,"",c); if (c=="같음") m++} END{printf "%d %d", n, m}' "$CKF") || die 'awk: 체크리스트 Apple 절'
     [ "$rlc" = '2 2' ] || bad "체크리스트 Apple 절의 Email Sources 행이 둘이고 마지막 칸이 모두 「같음」이 아니다 (행·같음 ${rlc})"
-    [ "$ERR" -eq "$rle" ] && printf 'OK ## 10-04 절에 SHAPE·메일 머리 원문 없음, 삭제 안내 그대로, 체크리스트 Email Sources 두 행 「같음」\n'
-    # 릴레이 결과 커밋의 꼴 (RELAY_SHA가 있을 때)
+    [ "$ERR" -eq "$rle" ] && printf 'OK ## 10-04 절에 SHAPE·메일 머리 원문 없음, ## 10-06 절 %s(있으면 SHAPE·메일 머리 원문 없음), 삭제 안내 그대로, 체크리스트 Email Sources 두 행 「같음」\n' "$rl6s"
+    # 릴레이 결과 커밋의 꼴 (RELAY_SHA가 있을 때). 재시험 라운드에서는 RELAY_SHA의 마지막 줄이 ## 10-06 절 머리 뒤에 있을 때만 본다
     rlsha=$(ev RELAY_SHA)
-    if [ -n "$rlsha" ]; then
+    if [ -n "$rlsha" ] && [ "$rl6" = 1 ] && ! rlinsec "$EVI" RELAY_SHA; then
+        printf 'NOTE RELAY_SHA 판정 건너뜀 (10-06 결과 커밋 전)\n'; RLR=uncommitted
+    elif [ -n "$rlsha" ]; then
         { [ "${#rlsha}" = 40 ] && git cat-file -e "${rlsha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 RELAY_SHA가 커밋의 전체 해시가 아니다'
-        if [ "$rlres" = pass ]; then rlf=$(printf '%s\n' "$CKF" "$BLU" | LC_ALL=C sort | paste -s -d ' ' -); else rlf=$CKF; fi
+        if [ "$rl6" = 1 ]; then
+            if [ "$rlres" = pass ]; then rlf=$(printf '%s\n' "$CKF" "$BLU" "$RLRQ" | LC_ALL=C sort | paste -s -d ' ' -); else rlf=$(printf '%s\n' "$CKF" "$BLU" | LC_ALL=C sort | paste -s -d ' ' -); fi
+        elif [ "$rlres" = pass ]; then rlf=$(printf '%s\n' "$CKF" "$BLU" | LC_ALL=C sort | paste -s -d ' ' -); else rlf=$CKF; fi
         eq "릴레이 결과 커밋이 바꾼 파일: $(files "$rlsha")" "$(files "$rlsha")" "$rlf"
         case "$(git log -1 --format=%s "$rlsha")" in docs:*) ;; *) bad '릴레이 결과 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$rlsha"
         RLR=${rlsha:0:12}
     else RLR=uncommitted; fi
-    # 음성 대조 둘 (통과일 때만): EVIDENCE 사본 끝에 한 줄을 더하면 9번이 바뀐 상태에서 실패한다
-    if [ "$rlres" = pass ]; then
-        for rlneg in RELAY_RESULT=bounce RELAY_SOURCES=domain; do
+    # 음성 대조 둘: EVIDENCE 사본 끝에 한 줄을 더하면 실패한다. 10-04 라운드는 통과일 때만(RELAY_RESULT=bounce, RELAY_SOURCES=domain),
+    #   재시험 라운드는 언제나(반대 결과 RELAY_RESULT=spam 또는 pass, RELAY_SOURCES=domain)
+    rlop=
+    if [ "$rl6" = 1 ]; then if [ "$rlres" = pass ]; then rlop=RELAY_RESULT=spam; else rlop=RELAY_RESULT=pass; fi
+    elif [ "$rlres" = pass ]; then rlop=RELAY_RESULT=bounce; fi
+    if [ -n "$rlop" ]; then
+        for rlneg in "$rlop" RELAY_SOURCES=domain; do
             cp "$EVI" "$W/rl-ev" || die 'cp: EVIDENCE 사본'; printf '%s\n' "$rlneg" >> "$W/rl-ev" || die 'EVIDENCE 사본 쓰기'
             lcone "$EVI" "$W/rl-ev" 0 1
-            RLQ=1; rljudge "$W/rl-ev" "$BLU"; RLQ=0
+            RLQ=1; rljudge "$W/rl-ev" "$BLU" "$CKF" "$RLRQ"; RLQ=0
             if [ "$RLE" -ge 1 ]; then printf 'OK 음성 대조: EVIDENCE 사본에 %s를 더하면 %s건으로 실패한다\n' "$rlneg" "$RLE"; else bad "음성 대조: ${rlneg}를 더한 EVIDENCE 사본이 통과했다"; fi
         done
     fi; }
+# rdgate <체크리스트> <사본> <충족 칸>: ### Apple 절 게이트 행 「지원 주소 발신 인증」 하나의 충족 칸을 주어진 글로, 근거 칸을 RLGB로 바꾼 사본을 쓴다
+rdgate() { LC_ALL=C awk -F'|' -v OFS='|' -v p="$RLGATE" -v g=" ${3} " -v e=" ${RLGB} " '$0=="### Apple"{s=1; print; next} s && /^##/{s=0} s && index($0, p)==1 {$3=g; $4=e; n++} {print} END{if (n != 1) exit 3}' "$1" > "$2"; rc=$?
+    [ "$rc" -eq 0 ] || die "초안 사본: 게이트 행이 하나가 아니거나 awk 오류다 (종료 코드 ${rc}): ${2##*/}"; }
+# rdrep <원본> <사본> <줄> <새 줄> <몇째>: 원본에서 그 줄과 똑같은 줄 가운데 몇째 것만 새 줄로 바꾼다. 없으면 도구 오류
+rdrep() { LC_ALL=C awk -v a="$3" -v b="$4" -v t="$5" '$0==a {n++; if (n == t) {$0=b; d=1}} {print} END{if (!d) exit 3}' "$1" > "$2"; rc=$?
+    [ "$rc" -eq 0 ] || die "초안 사본: 바꿀 줄이 없거나 awk 오류다 (종료 코드 ${rc}): ${2##*/}"; }
+# rdmk <이름> <결과> <③ 스팸함 0|1> <메일 값…>: 초안 사본 넷(rd-<이름>-e·-u·-c·-r)을 만든다. EVIDENCE는 rd-e0 끝에 ## 10-06 절과, 메일 값마다 RELAY_MAIL<k> 줄과
+#   바로 뒤 짝 RELAY_AUTH<k> 줄(도착이면 <k>:pass:pass, 아니면 <k>:nomail), RELAY_DATE·RELAY_RESULT·RELAY_CLEANUP을 붙인다. 절차서는 PHASE_BASE의 것에 rl9fix를 하고
+#   PHASE_BASE와 통과 2·2줄, 통과 아님 1·1줄만 다른지와 날짜 자리가 남지 않았는지 본다. 체크리스트·REQUIREMENTS는 작업 트리의 것에서 게이트 행 두 칸과 SUP-05 두 줄을
+#   지금 상태와 상관없이 결과의 꼴로 맞춘다
+rdmk() { rdi=$1; rdr=$2; rdl=$3; shift 3
+    { cat "$W/rd-e0"; printf '\n%s\n\n- 초안 사본 %s (relay drafts)\n\n' "$RLHEAD6" "$rdi"
+      for rdx in "$@"; do
+          rdk=${rdx%%:*}
+          case "$rdx" in *:inbox|*:spam) rda="${rdk}:pass:pass" ;; *) rda="${rdk}:nomail" ;; esac
+          printf 'RELAY_MAIL%s=%s\nRELAY_AUTH%s=%s\n' "$rdk" "$rdx" "$rdk" "$rda"
+      done
+      printf 'RELAY_DATE=%s\nRELAY_RESULT=%s\nRELAY_CLEANUP=app-withdrawal\n' "$rdD" "$rdr"; } > "$W/rd-${rdi}-e" || die "초안 쓰기: ${rdi}"
+    rl9fix "$W/rl-u0" "$rdr" "$rdD" "$W/rd-${rdi}-u"
+    if [ "$rdr" = pass ]; then lcone "$W/rl-u0" "$W/rd-${rdi}-u" 2 2; else lcone "$W/rl-u0" "$W/rd-${rdi}-u" 1 1; fi
+    count -F '__DATE__' "$W/rd-${rdi}-u"; [ "$N" -eq 0 ] || die "초안 ${rdi}의 절차서에 날짜 자리가 남았다"
+    if [ "$rdr" = pass ]; then if [ "$rdl" = 1 ]; then rdg=$RLLIM; else rdg=충족; fi; else rdg="미충족 — 재시험 ${rdr} (${rdD}), 마일스톤 감사로 넘김"; fi
+    rdgate "$CKF" "$W/rd-${rdi}-c" "$rdg"
+    if [ "$rdr" = pass ]; then rdq='[x]'; rdt=Complete; else rdq='[ ]'; rdt=Pending; fi
+    LC_ALL=C awk -v q="- ${rdq} **SUP-05**:" -v t="| SUP-05 | Phase 10 | ${rdt} |" 'index($0, "- [ ] **SUP-05**:")==1 || index($0, "- [x] **SUP-05**:")==1 {$0=q substr($0, 18); n++}
+        $0=="| SUP-05 | Phase 10 | Pending |" || $0=="| SUP-05 | Phase 10 | Complete |" {$0=t; m++} {print} END{if (n != 1 || m != 1) exit 3}' "$RLRQ" > "$W/rd-${rdi}-r"; rc=$?
+    [ "$rc" -eq 0 ] || die "초안 ${rdi}: REQUIREMENTS의 SUP-05 두 줄이 하나씩이 아니거나 awk 오류다 (종료 코드 ${rc})"; }
+# rdrun <이름> <pos|neg|neg1> <EVIDENCE> <절차서> <체크리스트> <REQUIREMENTS>: rljudge를 RLQ=1로 돌려 양성(pos)은 0건, 음성(neg)은 1건 이상, 그 규칙 하나만 걸리게 만든 음성(neg1)은 정확히 1건인지 본다
+rdrun() { RLQ=1; rljudge "$3" "$4" "$5" "$6"; RLQ=0
+    case "$2" in
+        pos) if [ "$RLE" -eq 0 ]; then rdp=$((rdp + 1)); printf 'OK 초안 양성 %s: 0건으로 통과한다\n' "$1"; else bad "초안 양성 ${1}이(가) ${RLE}건으로 실패한다"; fi ;;
+        neg) if [ "$RLE" -ge 1 ]; then rdn=$((rdn + 1)); printf 'OK 음성 %s: %s건으로 실패한다\n' "$1" "$RLE"; else bad "음성 ${1}이(가) 통과했다"; fi ;;
+        neg1) if [ "$RLE" -eq 1 ]; then rdn=$((rdn + 1)); printf 'OK 음성 %s: 1건으로 실패한다 (그 규칙 하나)\n' "$1"; else bad "음성 ${1}이(가) 정확히 1건으로 실패하지 않는다 (${RLE}건)"; fi ;;
+    esac; }
+# rldrafts: relay drafts (10-06 Task 1, D-29·D-30·D-31·D-34). dig를 부르지 않고 작업 트리·index·ref를 바꾸지 않는다. 바탕은 PHASE_BASE의 절차서(9번이 재시험 전 꼴),
+#   작업 트리 EVIDENCE의 ## 10-06 절 앞까지, 작업 트리의 체크리스트·REQUIREMENTS다. 두 결과의 초안 양성 여섯은 0건, 음성 열다섯은 1건 이상(X12~X15는 정확히 1건)이어야 한다
+rldrafts() {
+    for rlx in "$BLU" "$CKF" "$RLRQ"; do [ -f "$rlx" ] || die "없다: ${rlx}"; done
+    rlbase
+    rdD=$(TZ=Asia/Seoul date +%F) || die 'date'
+    LC_ALL=C awk -v h="$RLHEAD6" '$0==h{exit} {print}' "$EVI" > "$W/rd-e0" || die 'awk: EVIDENCE 바탕'
+    rdp=0; rdn=0
+    # 양성 여섯 (P1~P3 통과, N1~N3 통과 아님)
+    rdmk P1 pass 1 1:1:inbox 2:2:inbox 3:3:spam
+    rdmk P2 pass 1 1:3:spam 2:1:inbox 3:2:inbox
+    rdmk P3 pass 0 1:3:spam 1:1:inbox 2:none:none 2:2:inbox 3:3:inbox
+    rdmk N1 spam 0 1:1:spam 2:2:inbox 3:3:inbox
+    rdmk N2 bounce 0 1:1:inbox 2:none:bounce 3:3:inbox
+    rdmk N3 none 0 1:1:inbox 2:1:inbox 2:none:none 3:3:inbox
+    for rdi in P1 P2 P3 N1 N2 N3; do rdrun "$rdi" pos "$W/rd-${rdi}-e" "$W/rd-${rdi}-u" "$W/rd-${rdi}-c" "$W/rd-${rdi}-r"; done
+    # 음성 열다섯
+    rdrun X1 neg "$W/rd-P1-e" "$W/rd-N1-u" "$W/rd-P1-c" "$W/rd-P1-r"   # P1 기록과 N1 절차서
+    rdrun X2 neg "$W/rd-N1-e" "$W/rd-P1-u" "$W/rd-N1-c" "$W/rd-N1-r"   # N1 기록과 P1 절차서
+    rdrun X3 neg "$W/rd-P1-e" "$W/rl-u0" "$W/rd-P1-c" "$W/rd-P1-r"   # P1 기록과 고치지 않은 절차서(미룸 문장이 남음)
+    cp "$W/rd-N1-e" "$W/rd-X4-e" || die 'cp: X4'; printf 'RELAY_RESULT=pass\n' >> "$W/rd-X4-e" || die '쓰기: X4'; lcone "$W/rd-N1-e" "$W/rd-X4-e" 0 1
+    rdrun X4 neg "$W/rd-X4-e" "$W/rd-P1-u" "$W/rd-P1-c" "$W/rd-P1-r"   # N1 기록 끝에 RELAY_RESULT=pass, P1의 절차서·게이트·요구사항(계산 값과 다름)
+    lcone "$W/rd-P1-r" "$W/rd-N1-r" 2 2
+    rdrun X5 neg "$W/rd-P1-e" "$W/rd-P1-u" "$W/rd-P1-c" "$W/rd-N1-r"   # P1에서 요구사항만 Pending
+    rdrun X11 neg "$W/rd-N1-e" "$W/rd-N1-u" "$W/rd-N1-c" "$W/rd-P1-r"   # N1에서 요구사항만 Complete(체크 표시와 추적 표 행)
+    rdgate "$W/rd-P1-c" "$W/rd-X6-c" '미충족 — 재시험 pass'; lcone "$W/rd-P1-c" "$W/rd-X6-c" 1 1
+    rdrun X6 neg "$W/rd-P1-e" "$W/rd-P1-u" "$W/rd-X6-c" "$W/rd-P1-r"   # P1에서 게이트 충족 칸만 「미충족 — 재시험 pass」
+    cp "$W/rd-P1-e" "$W/rd-X7-e" || die 'cp: X7'; printf -- '- 본문 줄 %s.%s\n' zq-mx7 net >> "$W/rd-X7-e" || die '쓰기: X7'; lcone "$W/rd-P1-e" "$W/rd-X7-e" 0 1
+    rdrun X7 neg "$W/rd-X7-e" "$W/rd-P1-u" "$W/rd-P1-c" "$W/rd-P1-r"   # P1의 ## 10-06 절에 실행할 때 조각을 이어 만든 다른 도메인 하나가 든 줄
+    LC_ALL=C awk '/^## 작업 13/{f=1} /^## 작업 14/{f=0} f && /^9[.] /{b=1} f && /^10[.] /{b=0} b && !d && index($0, "   - 첫째,")==1 {$0=$0 "."; d=1} {print} END{if (!d) exit 3}' "$W/rd-N1-u" > "$W/rd-X8-u" || die 'awk: X8'
+    lcone "$W/rd-N1-u" "$W/rd-X8-u" 1 1
+    rdrun X8 neg "$W/rd-N1-e" "$W/rd-X8-u" "$W/rd-N1-c" "$W/rd-N1-r"   # N1에서 9번의 첫째 단계 줄 끝에 한 글자를 더함
+    rdgate "$W/rd-P1-c" "$W/rd-X9-c" '충족'; lcone "$W/rd-P1-c" "$W/rd-X9-c" 1 1
+    rdrun X9 neg "$W/rd-P1-e" "$W/rd-P1-u" "$W/rd-X9-c" "$W/rd-P1-r"   # P1에서 게이트 충족 칸을 「충족」만으로(알려진 한계 없음)
+    rdrep "$W/rd-P1-e" "$W/rd-X10-e" RELAY_MAIL2=2:2:inbox RELAY_MAIL2=2:3:inbox 1; lcone "$W/rd-P1-e" "$W/rd-X10-e" 1 1
+    rdrun X10 neg "$W/rd-X10-e" "$W/rd-P1-u" "$W/rd-P1-c" "$W/rd-P1-r"   # ② 관찰 없음(계산 값 none)인데 RELAY_RESULT=pass
+    rdrep "$W/rd-P3-e" "$W/rd-X12a" RELAY_MAIL1=1:1:inbox RELAY_MAIL1=1:2:inbox 1; rdrep "$W/rd-X12a" "$W/rd-X12-e" RELAY_MAIL3=3:3:inbox RELAY_MAIL3=3:1:inbox 1
+    lcone "$W/rd-P3-e" "$W/rd-X12-e" 2 2
+    rdrun X12 neg1 "$W/rd-X12-e" "$W/rd-P3-u" "$W/rd-P3-c" "$W/rd-P3-r"   # 다시 보낸 메일 1이 ① 받은편지함이 아님(계산 값 none)인데 RELAY_RESULT=pass
+    rdrep "$W/rd-P1-e" "$W/rd-X13-e" RELAY_AUTH2=2:pass:pass RELAY_AUTH2=2:nomail 1; lcone "$W/rd-P1-e" "$W/rd-X13-e" 1 1
+    rdrun X13 neg1 "$W/rd-X13-e" "$W/rd-P1-u" "$W/rd-P1-c" "$W/rd-P1-r"   # 도착한 메일인데 판정 낱말 없음
+    rdrep "$W/rd-P3-e" "$W/rd-X14-e" RELAY_MAIL1=1:3:spam RELAY_MAIL1=1:1:spam 1; lcone "$W/rd-P3-e" "$W/rd-X14-e" 1 1
+    rdrun X14 neg1 "$W/rd-X14-e" "$W/rd-P3-u" "$W/rd-P3-c" "$W/rd-P3-r"   # 그 메일함 스팸함 도착은 다시 보낼 조건이 아닌데 다시 보낸 메일이 결과를 덮음
+    LC_ALL=C awk 'k {k=0; next} !d && $0=="RELAY_MAIL2=2:none:none" {d=1; k=1; next} {print} END{if (!d) exit 3}' "$W/rd-N3-e" > "$W/rd-X15-e" || die 'awk: X15'
+    lcone "$W/rd-N3-e" "$W/rd-X15-e" 2 0
+    rdrun X15 neg1 "$W/rd-X15-e" "$W/rd-N3-u" "$W/rd-N3-c" "$W/rd-N3-r"   # 통과가 아닌데 한 줄뿐인 메일 2가 다시 보낼 조건(D-34를 건너뜀)
+    if [ "$rdp" -eq 6 ] && [ "$rdn" -eq 15 ]; then printf 'OK 초안 양성 6개 통과, 음성 15개 실패\n'; else bad "초안 양성 ${rdp}/6 통과, 음성 ${rdn}/15 실패"; fi; }
 # ── 10-05 ── 푸시 전 점검(same·final)과 라이브(live). 임시 파일 이름은 sm-·fn-·lv5-로, 변수는 sm·fn·lv5로 시작한다
 FNALLOW=(.claude/CLAUDE.md CLAUDE.md README.md scripts/check-live.sh scripts/check-site.sh)   # PUSH_BASE..sha에서 .planning/ 밖에 바뀌어도 되는 다섯 파일
 FNMUST=(scripts/check-live.sh CLAUDE.md .claude/CLAUDE.md)   # 그 가운데 반드시 바뀐 셋
@@ -920,12 +1170,12 @@ livemode() { # livemode <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다. 
     esac
     paths
     LC_ALL=C grep '^check-live: 통과 ' "$W/lv5-o"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || bad 'check-live 통과 줄이 없다'; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft] | relay [dns] | same [대상] [기준] | final [sha] | live [sha]\n' >&2; exit 2; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft] | relay [dns|drafts] | same [대상] [기준] | final [sha] | live [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     leaks|livecheck|paths|inventory|baseline) SHA=HEAD ;;
     checklist) case "$SUB" in ''|draft) ;; *) usage ;; esac ;;
-    relay) case "$SUB" in ''|dns) ;; *) usage ;; esac ;;
+    relay) case "$SUB" in ''|dns|drafts) ;; *) usage ;; esac ;;
     same) ;;
     final|live) [ -z "$SHA" ] || usage ;;
     docs)

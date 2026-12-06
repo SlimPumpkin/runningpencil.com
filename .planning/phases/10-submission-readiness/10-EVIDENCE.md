@@ -1,6 +1,6 @@
 # Phase 10 확인 기록 (Evidence)
 
-이 파일은 Phase 10 점검 스크립트(`10-verify.sh`)가 읽는 값과 확인 기록을 담는다. 스크립트가 읽는 값은 줄 머리에 이름과 값을 등호로 이어(`이름=값`) 적고, 같은 이름이 여러 번 나오면 마지막 값을 쓴다. 이름은 `PHASE_BASE`, `MILESTONE_BASE`, `LIVE_ORIGIN`, `TOOL_SHA`, `DOCS_SHA`, `INVENTORY_SHA`, `BASELINE_SHA`, `CONSOLE_READ`, `CHECKLIST_SHA`, `RELAY_DATE`, `RELAY_SOURCES`, `RELAY_SPF_MARK`, `RELAY_RETURN_PATH`, `RELAY_SPF`, `RELAY_DKIM`, `RELAY_DKIM_D`, `RELAY_RESULT`, `RELAY_CLEANUP`, `RELAY_SHA`, `PUSH_BASE`, `PUSH_SHA`, `PUSH_APPROVED`, `LIVE`이다. 해시는 40자, 날짜는 `YYYY-MM-DD`(KST)로 적는다. `_data/company.yml`의 값, 콘솔 식별자, 계정 이메일, 로컬 경로는 이 파일에 적지 않고, 값은 키 이름으로만 가리킨다. 설명 글에서는 이름을 줄 머리에 두지 않는다.
+이 파일은 Phase 10 점검 스크립트(`10-verify.sh`)가 읽는 값과 확인 기록을 담는다. 스크립트가 읽는 값은 줄 머리에 이름과 값을 등호로 이어(`이름=값`) 적고, 같은 이름이 여러 번 나오면 마지막 값을 쓴다. 이름은 `PHASE_BASE`, `MILESTONE_BASE`, `LIVE_ORIGIN`, `TOOL_SHA`, `DOCS_SHA`, `INVENTORY_SHA`, `BASELINE_SHA`, `CONSOLE_READ`, `CHECKLIST_SHA`, `RELAY_DATE`, `RELAY_SOURCES`, `RELAY_SPF_MARK`, `RELAY_RETURN_PATH`, `RELAY_SPF`, `RELAY_DKIM`, `RELAY_DKIM_D`, `RELAY_RESULT`, `RELAY_CLEANUP`, `RELAY_SHA`, `DMARC_SHA`, `RELAY_MAIL1`, `RELAY_MAIL2`, `RELAY_MAIL3`, `RELAY_AUTH1`, `RELAY_AUTH2`, `RELAY_AUTH3`, `PUSH_BASE`, `PUSH_SHA`, `PUSH_APPROVED`, `LIVE`이다. 10-06·10-07 절은 앞 절과 같은 이름을 다시 적어 덮는다. 해시는 40자, 날짜는 `YYYY-MM-DD`(KST)로 적는다. `_data/company.yml`의 값, 콘솔 식별자, 계정 이메일, 로컬 경로는 이 파일에 적지 않고, 값은 키 이름으로만 가리킨다. 설명 글에서는 이름을 줄 머리에 두지 않는다.
 
 ## 10-01 라이브 확인
 
@@ -120,3 +120,13 @@ LIVE=2026-12-06 17:31 KST pass
 | `/privacy-policy/` | 개인정보의 국외 이전 |  |  |  |
 | `/privacy-policy/` | 2026년 12월 5일 개정 전·후 비교 |  |  |  |
 | `/data-deletion/` | 탈퇴 뒤 남는 데이터 |  |  |  |
+
+## 10-06 Apple 릴레이 재시험
+
+- 2026-12-06(Task 1, D-27): DNS는 바꾸지 않고 다시 시험한다. 같은 날 `relay dns`로 레코드를 다시 보았고, 값과 도메인 이름은 적지 않고 낱말로만 적는다: SPF 한 줄, DKIM 레코드 있음, MX 한 줄, `_dmarc` 0줄.
+- 10-04의 첫 릴레이 답장이 스팸함으로 가서 D-12의 검토 조건대로 `p=none`을 검토했고, `_dmarc`는 지금도 넣지 않는다. 이유는 두 가지다. 마지막 메일함은 Apple이 발신 도메인을 다시 쓴 뒤 그 도메인으로 판정했으므로 우리 도메인의 DMARC가 그 판정을 바꾸는지 확인되지 않았고, Apple 문서는 릴레이에 SPF나 DKIM만 요구한다. 절차서 작업 6 `_dmarc` 줄의 「용도」 칸에 이 검토 결과를 적어 따로 커밋했고, 그 커밋을 이 절 끝에 적는다. 재시험 결과가 나쁘면 그때 다시 본다.
+- 재시험 라운드: 이 파일에 `RELAY_MAIL1` 값이 있으면 `relay`·`checklist`가 재시험 라운드로 판정하고, 없으면 10-04 때와 같다. 재시험의 메일별 기록(메일함은 이름표 ①②③), 결과, 정리는 Task 2(사람 확인)의 답을 받아 이 절에 적는다. 메일 서비스 이름과 봉투 발신 도메인은 적지 않는다(D-31).
+- 2026-12-06(Task 1): 재시험 판정을 더했다. `relay drafts`(dig 없음)가 두 결과의 초안 사본 여섯(통과 셋, 통과 아님 셋)을 모두 통과시키고 음성 사본 열다섯을 모두 실패시켰다: `OK 초안 양성 6개 통과, 음성 15개 실패`, `RESULT pass relay drafts`. 재시험 기록이 없는 지금 `relay`·`checklist`·`baseline`은 10-04 때와 같은 판정으로 통과한다.
+- 아래는 절차서 작업 6 `_dmarc` 줄(D-27)만 바꾼 커밋이다. `baseline`이 그 커밋의 파일·제목·trailer를 본다.
+
+DMARC_SHA=55d3fe10e487604748c09b8117b0e568d1046213
