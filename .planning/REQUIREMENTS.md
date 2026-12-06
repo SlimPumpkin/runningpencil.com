@@ -95,8 +95,8 @@
 
 ### 제출 준비 (SUBMIT)
 
-- [ ] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
-- [ ] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
+- [x] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
+- [x] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
 - [ ] **SUBMIT-03**: 운영자는 배포 후 URL 대장의 모든 URL이 200으로 열리는지 확인하는 절차와, 심사 중 푸시 자제 같은 운영 규칙을 따른다
 
 ## 마일스톤 인수 항목 (사용자 확인)
@@ -220,8 +220,8 @@
 | NAME-01 | Phase 9 | Complete |
 | NAME-02 | Phase 9 | Complete |
 | NAME-03 | Phase 9 | Complete |
-| SUBMIT-01 | Phase 10 | Pending |
-| SUBMIT-02 | Phase 10 | Pending |
+| SUBMIT-01 | Phase 10 | Complete |
+| SUBMIT-02 | Phase 10 | Complete |
 | SUBMIT-03 | Phase 10 | Pending |
 
 **Coverage:**
