@@ -522,7 +522,7 @@ Plans:
   3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관. 이번 마일스톤에서 만들지 않는 `/en/` 예약 행은 뺌)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
   4. 운영자는 배포 후 URL 전체를 확인하는 절차와 「심사 중 푸시 자제」 같은 운영 규칙을 `CLAUDE.md`에서 찾아 따를 수 있다
   5. Apple로 로그인한 사용자의 릴레이(Private Email Relay) 주소로 보낸 지원 답장이 반송되지 않았다는 시험 기록이 있다. 답장을 보내는 도메인의 SPF·DKIM이 `dig`로 확인되고, 그 도메인과 주소가 Apple Developer에 발신처로 등록돼 있다
-**Plans**: 5/7 plans executed
+**Plans**: 6/7 plans executed
 Plans:
 **Wave 1**
 - [x] 10-01-PLAN.md — 배포 뒤 라이브 확인 스크립트(tracer)와 대장·404 대조, 마일스톤 시작 대비 세 경로 대조, 두 CLAUDE.md·Ground Rules·Deploy·원본 맵에 D-14·D-15 규칙 (D-14~D-16·D-22·D-25)
@@ -540,7 +540,7 @@ Plans:
 - [x] 10-05-PLAN.md — 출력 동일·최종 점검(tracer), 푸시 SHA 승인 (c)·푸시 한 번·라이브 확인, VoiceOver 안내 (D-13·D-14·D-20·D-26)
 
 **Wave 6** *(갭, blocked on Wave 5 completion)*
-- [ ] 10-06-PLAN.md — SUP-05 갭: 재시험 판정과 초안 증명·`_dmarc` 검토 결과(tracer), 전달 대상 셋으로 릴레이 답장 재시험 (b), 결과에 따른 9번·게이트 행·SUP-05·기록 (D-27~D-31)
+- [x] 10-06-PLAN.md — SUP-05 갭: 재시험 판정과 초안 증명·`_dmarc` 검토 결과(tracer), 전달 대상 셋으로 릴레이 답장 재시험 (b), 결과에 따른 9번·게이트 행·SUP-05·기록 (D-27~D-31)
 
 **Wave 7** *(갭, blocked on Wave 6 completion)*
 - [ ] 10-07-PLAN.md — 문서 어긋남 셋 고침과 두 번째 푸시 라운드(tracer), Play 등록정보 상태 맞춤, 푸시 SHA 승인 (c)·푸시 한 번·라이브 확인 (D-26·D-31~D-33)
@@ -604,7 +604,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
-| 10. 제출 준비와 최종 점검 (Submission Readiness) | 5/5 | In Progress | - |
+| 10. 제출 준비와 최종 점검 (Submission Readiness) | 6/7 | In Progress | - |
 
 ## Backlog
 

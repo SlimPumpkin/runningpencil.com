@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 10
 current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
 status: executing
-stopped_at: Completed 10-05-PLAN.md (Phase 10 계획 5/5, 9707dea 푸시·라이브 통과, SUP-05 미충족). 다음 단계 검증
-last_updated: "2026-12-06T13:30:56.980Z"
+stopped_at: Completed 10-06-PLAN.md (SUP-05 재시험 pass, D-29). 다음 10-07(문서 고침과 푸시)
+last_updated: "2026-12-06T14:31:16.716Z"
 last_activity: 2026-12-06
 last_activity_desc: Phase 10 execution started
-state_head: e1b25b36e35eded71aee7b3cdc174de746a348a4
+state_head: 50cc886cb5ec15bf6a50a7fed80b3ee0f339fa88
 progress:
   total_phases: 11
   completed_phases: 9
   total_plans: 110
-  completed_plans: 108
+  completed_plans: 109
   percent: 82
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 10 (제출 준비와 최종 점검 (Submission Readiness)) — EXECUTING
-Plan: 6 of 7
-Status: Executing Phase 10
+Plan: 7 of 7
+Status: Ready to execute
 Last activity: 2026-12-06 — Phase 10 execution started
 
 Progress: [████████░░] 82%
@@ -173,6 +173,7 @@ Progress: [████████░░] 82%
 | Phase 10 P03 | 15min | 3 tasks | 5 files |
 | Phase 10 P04 | 85 min | 3 tasks | 3 files |
 | Phase 10 P05 | 29 min | 3 tasks | 2 files |
+| Phase 10 P06 | 약 1시간 | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -425,6 +426,8 @@ Recent decisions affecting current work:
 - [Phase 10]: U9(Meta 비즈니스 인증)는 지금은 필요 없음으로 닫음. 개발 모드로 게시하지 않았고 켤 때 콘솔 권한 라벨과 인증 화면으로 다시 확인 (Phase 10 D-07)
 - [Phase 10]: 10-04: 릴레이 답장이 스팸함에 와서(RELAY_RESULT=spam) SUP-05는 미충족. 사용자 결정 (가)로 10-04를 닫고 갭은 단계 검증 뒤 /gsd-plan-phase 10 --gaps로 계획 (9번 「Phase 10에서 정한다」 정리 포함)
 - [Phase 10]: 10-05: 사용자가 푸시 승인 (c)에서 권고를 듣고 「push (권고)」를 골라 9707dea 하나만 한 번 푸시(17:30 KST, 아직 어느 콘솔·스토어에도 심사를 내지 않음, D-26). live 통과(URL 10개 200, 404 11개, 세 경로 같음). 실기기 VoiceOver 확인은 단계 끝 UAT로
+- [Phase 10]: 10-06: Apple 릴레이 재시험 결과 pass(D-29). ①·② 받은편지함, ③ 스팸함(알려진 한계), 반송 없음. 절차서 9번은 가리기 주소 계정에도 확인 메일 먼저, 체크리스트 게이트 행 충족 — 알려진 한계, SUP-05 Complete
+- [Phase 10]: 10-06: 전달 대상을 바꾸려고 사용자가 iCloud+를 구독했고, 메일함 ①의 판정 낱말은 「묶음으로 읽음」으로 읽었으며, 시험 뒤 전달 대상은 ②로 두었다(사용자 결정)
 
 ### Pending Todos
 
@@ -532,6 +535,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T08:37:40.116Z
-Stopped at: Completed 10-05-PLAN.md (Phase 10 계획 5/5, 9707dea 푸시·라이브 통과, SUP-05 미충족). 다음 단계 검증
+Last session: 2026-12-06T14:31:16.282Z
+Stopped at: Completed 10-06-PLAN.md (SUP-05 재시험 pass, D-29). 다음 10-07(문서 고침과 푸시)
 Resume file: None
