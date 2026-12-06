@@ -65,3 +65,24 @@ CHECKLIST_SHA=760688ab0670f2b66218709d8e45030ee10f9bb7
 - 절차서 작업 6(DKIM)은 끝났다: 2026-12-06 사용자 답으로, 관리 콘솔에서 인증을 시작했고 지원 주소(`support_email`)에서 보낸 메일을 받은 쪽 머리에 `DKIM=pass`가 있었다.
 - 릴레이 주소의 범위: 릴레이 주소는 같은 개발자 팀의 앱 사이에서 같고, Email Sources는 앱이 아니라 팀(계정) 단위다(10-RESEARCH 「릴레이 주소의 범위」). 그래서 prod 앱 시험(D-09)이 증명하는 범위는 그 팀 전체다.
 - `relay dns`가 통과했다. Email Sources 등록, 사전 발신 확인, 가리기 주소 가입과 릴레이 답장 시험, 시험 계정 정리는 Task 2(사람 확인)의 결과를 받아 이 절에 적는다.
+- 2026-12-06(Task 2, Email Sources 등록, D-08 2번·D-24): 오케스트레이터가 Claude in Chrome(연결된 브라우저 하나, 화면 오른쪽 위가 운영 팀 계정)으로 Services → 「Sign in with Apple for Email Communication」 Configure 화면을 열어 Email Sources가 「No result found.」인 것을 읽었다. 사용자가 「Claude가 입력, Register는 내가」를 골라, 오케스트레이터가 (+) 창의 Domains and Subdomains에 `runningpencil.com`, Email Addresses에 지원 주소(`support_email`)를 넣고 Next로 확인 화면까지 갔고, 사용자가 확인 화면의 두 값을 보고 Register를 직접 눌렀다. 등록 뒤 목록을 다시 읽었다: 두 행(TYPE `Domain`, `Email address`)이고 STATUS 칸이 둘 다 초록 체크 표시와 「SPF」다.
+
+RELAY_SOURCES=domain+address
+RELAY_SPF_MARK=STATUS 칸 초록 체크 표시와 「SPF」 (Domain 행, Email address 행 모두)
+- 2026-12-06(Task 2, 사전 발신 확인, Pitfall 1): 사용자가 지원 주소(`support_email`)를 보낸사람으로 골라 다른 Gmail 주소로 한 통 보냈고, 받은 쪽 「원본 보기」 머리를 대화에 붙여 넣었다. 오케스트레이터는 도메인 판정과 판정 낱말만 옮겼다(주소·머리 원문은 적지 않음). 봉투 발신(Return-Path) 도메인은 우리 도메인이 아니다(`other`, 이름은 적지 않음). SPF는 그 봉투 도메인 기준으로 `pass`, DKIM은 `pass`이고 서명 도메인은 `runningpencil.com`이다. 그래서 등록 도메인과 맞는 인증은 DKIM이고, 릴레이 답장이 DKIM만으로 통과하는지를 본다(10-RESEARCH 400행).
+
+RELAY_RETURN_PATH=other
+RELAY_SPF=pass
+RELAY_DKIM=pass
+RELAY_DKIM_D=runningpencil.com
+- 2026-12-06(Task 2, 가리기 주소 가입, D-08 3번·D-09): 사용자의 Apple ID는 prod 앱에 이미 실제 이메일로 가입돼 있어 다시 로그인해도 이메일 선택 창이 나오지 않는다(Apple은 한 Apple ID가 한 개발자 팀에 처음 가입할 때만 묻는다). 사용자가 세 방법(다른 Apple ID로 새 계정, 기존 계정을 먼저 탈퇴, 연결만 끊고 다시 로그인) 가운데 「기존 계정을 먼저 탈퇴」를 골랐다(오케스트레이터 권고는 다른 Apple ID였고, 기존 계정이 지워도 되는 계정일 때 이 방법도 된다고 밝혔다). 사용자가 안내한 순서(탈퇴의 Apple 연결 끊기 단계를 건너뛰지 않기, 기기 설정의 「Apple로 로그인」 목록 확인)대로 prod 앱에서 기존 계정을 회원탈퇴한 뒤, 다시 「Apple로 로그인」에서 「이메일 가리기」를 골라 새 계정을 만들었다. 「내 계정」 이메일 칸이 가리기 주소 꼴인 것을 사용자가 확인했다(주소는 대화에 붙여 넣지 않았고 적지 않음).
+- 2026-12-06(Task 2, 답장과 도착 확인, D-08 4·5번): 사용자가 지원 주소(`support_email`)에서 새 계정의 가리기 주소로 짧은 시험 답장을 보냈다(16시 35분쯤 KST). 30분 안에 Apple ID가 메일을 받는 실제 메일함의 **스팸함**에 왔고, 지원 메일함에 반송은 없었다. 사용자가 받은 메일의 머리를 대화에 붙여 넣었고, 오케스트레이터는 판정 낱말만 옮겼다(주소·머리 원문은 적지 않음). Apple 릴레이가 받을 때의 기록에 `dkim=pass header.d=runningpencil.com`이 **있다**. 같은 기록에서 SPF는 봉투 도메인(우리 도메인이 아님) 기준 `pass`, DMARC는 `none`(우리 도메인에 DMARC 레코드가 없음, D-12)이다. Apple이 넘겨준 뒤 받는 메일함의 판정은 SPF·DKIM·DMARC가 모두 Apple 릴레이 도메인 기준 `pass`이고 ARC는 `fail`이며, 그래도 스팸함으로 분류됐다. 반송이 없으므로 Apple 릴레이는 메일을 받아 넘겼고, 스팸 판정은 마지막 메일함이 내렸다(오케스트레이터 해석). D-11의 「통과」(`pass`)가 아니므로 9번은 고치지 않고, 원인 조사와 고침(DMARC `p=none` 검토 등, D-12 Deferred)은 이 계획 밖의 결정으로 넘긴다.
+
+RELAY_DATE=2026-12-06
+RELAY_RESULT=spam
+- 2026-12-06(Task 2, 정리, D-08 6번·D-19): 결과와 상관없이 사용자가 prod 앱에서 시험 계정(가리기 주소 계정)을 회원탈퇴했고, 앱의 탈퇴 완료 화면으로 확인했다. Firebase·Apple 콘솔에서는 지우지 않았다. 앞서 3번에서 탈퇴한 기존 계정도 앱 탈퇴로만 지웠다.
+
+RELAY_CLEANUP=app-withdrawal
+- 2026-12-06(Task 3): `RELAY_RESULT=spam`이라 통과(`pass`)가 아니므로 절차서 작업 13의 9번은 한 글자도 고치지 않았다(D-11). 체크리스트 `### Apple` 절만 고쳐 커밋했다: Email Sources 두 행(도메인·주소)을 등록 값과 「같음」으로, 상태 줄과 「읽은 날」 줄에 등록 확인을, 게이트 표에 「지원 주소 발신 인증」 행을 「미충족 — 릴레이 답장 spam, 원인 확인 전」으로 더했다. 삭제 안내는 그대로다. 성공 기준 5는 아직 채워지지 않았고, 원인 조사와 고침(봉투 발신 도메인, DMARC `p=none` 검토, D-12 Deferred)은 이 계획 밖의 결정으로 넘긴다.
+
+RELAY_SHA=85d53a574bf476399e429dca2b1c995109ea04a7
