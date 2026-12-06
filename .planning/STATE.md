@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 10
 current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
 status: executing
-stopped_at: Completed 10-03-PLAN.md
-last_updated: "2026-12-06T06:29:43.758Z"
+stopped_at: Completed 10-04-PLAN.md (SUP-05 미충족, 갭은 단계 검증 뒤). 다음 10-05
+last_updated: "2026-12-06T07:58:15.246Z"
 last_activity: 2026-12-06
 last_activity_desc: Phase 10 execution started
-state_head: cff1eb5ccd0d08dd20088641c7a6750b7528ebff
+state_head: 89377e49fc73319c587d58c4ce1f3d9a4e4ae17f
 progress:
   total_phases: 11
   completed_phases: 9
   total_plans: 108
-  completed_plans: 106
+  completed_plans: 107
   percent: 82
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 10 (제출 준비와 최종 점검 (Submission Readiness)) — EXECUTING
-Plan: 4 of 5
-Status: Executing Phase 10
+Plan: 5 of 5
+Status: Ready to execute
 Last activity: 2026-12-06 — Phase 10 execution started
 
 Progress: [████████░░] 82%
@@ -171,6 +171,7 @@ Progress: [████████░░] 82%
 | Phase 10 P01 | 18min | 4 tasks | 13 files |
 | Phase 10 P02 | 10 min | 2 tasks | 8 files |
 | Phase 10 P03 | 15min | 3 tasks | 5 files |
+| Phase 10 P04 | 85 min | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -421,6 +422,7 @@ Recent decisions affecting current work:
 - [Phase 10]: 데이터 목록 구간 A에서 탈퇴 정리 트리거를 더한 행은 users/{uid} 문서를 지운다고 적은 여섯 행과 identity_index 행뿐이고(Auth 레코드·Storage·Email/Password 행은 트리거가 지우지 않음), 머리의 기준 앱 커밋은 1bfa4795 그대로 두고 세 함수 파일 인용만 699fb87c 기준으로 옮겼다 (D-17·D-23)
 - [Phase 10]: D-06 A를 이름 표·09 D-01 바로잡음·결정 목록 U13·ROADMAP External Gates U13 행에 적었다 (Google 동의 화면 이름 러닝펜슬, 브랜드 확인은 지금 신청하지 않음). U9는 10-03이 닫는다
 - [Phase 10]: U9(Meta 비즈니스 인증)는 지금은 필요 없음으로 닫음. 개발 모드로 게시하지 않았고 켤 때 콘솔 권한 라벨과 인증 화면으로 다시 확인 (Phase 10 D-07)
+- [Phase 10]: 10-04: 릴레이 답장이 스팸함에 와서(RELAY_RESULT=spam) SUP-05는 미충족. 사용자 결정 (가)로 10-04를 닫고 갭은 단계 검증 뒤 /gsd-plan-phase 10 --gaps로 계획 (9번 「Phase 10에서 정한다」 정리 포함)
 
 ### Pending Todos
 
@@ -528,6 +530,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T06:15:57.408Z
-Stopped at: Completed 10-03-PLAN.md
+Last session: 2026-12-06T07:58:14.787Z
+Stopped at: Completed 10-04-PLAN.md (SUP-05 미충족, 갭은 단계 검증 뒤). 다음 10-05
 Resume file: None
