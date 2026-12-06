@@ -1,6 +1,6 @@
 # Phase 10 확인 기록 (Evidence)
 
-이 파일은 Phase 10 점검 스크립트(`10-verify.sh`)가 읽는 값과 확인 기록을 담는다. 스크립트가 읽는 값은 줄 머리에 이름과 값을 등호로 이어(`이름=값`) 적고, 같은 이름이 여러 번 나오면 마지막 값을 쓴다. 이름은 `PHASE_BASE`, `MILESTONE_BASE`, `LIVE_ORIGIN`, `TOOL_SHA`, `DOCS_SHA`, `INVENTORY_SHA`, `BASELINE_SHA`, `CONSOLE_READ`, `CHECKLIST_SHA`, `RELAY_DATE`, `RELAY_SOURCES`, `RELAY_SPF_MARK`, `RELAY_RETURN_PATH`, `RELAY_SPF`, `RELAY_DKIM`, `RELAY_DKIM_D`, `RELAY_RESULT`, `RELAY_CLEANUP`, `RELAY_SHA`, `DMARC_SHA`, `RELAY_MAIL1`, `RELAY_MAIL2`, `RELAY_MAIL3`, `RELAY_AUTH1`, `RELAY_AUTH2`, `RELAY_AUTH3`, `PUSH_BASE`, `PUSH_SHA`, `PUSH_APPROVED`, `LIVE`이다. 10-06·10-07 절은 앞 절과 같은 이름을 다시 적어 덮는다. 해시는 40자, 날짜는 `YYYY-MM-DD`(KST)로 적는다. `_data/company.yml`의 값, 콘솔 식별자, 계정 이메일, 로컬 경로는 이 파일에 적지 않고, 값은 키 이름으로만 가리킨다. 설명 글에서는 이름을 줄 머리에 두지 않는다.
+이 파일은 Phase 10 점검 스크립트(`10-verify.sh`)가 읽는 값과 확인 기록을 담는다. 스크립트가 읽는 값은 줄 머리에 이름과 값을 등호로 이어(`이름=값`) 적고, 같은 이름이 여러 번 나오면 마지막 값을 쓴다. 이름은 `PHASE_BASE`, `MILESTONE_BASE`, `LIVE_ORIGIN`, `TOOL_SHA`, `DOCS_SHA`, `INVENTORY_SHA`, `BASELINE_SHA`, `CONSOLE_READ`, `CHECKLIST_SHA`, `RELAY_DATE`, `RELAY_SOURCES`, `RELAY_SPF_MARK`, `RELAY_RETURN_PATH`, `RELAY_SPF`, `RELAY_DKIM`, `RELAY_DKIM_D`, `RELAY_RESULT`, `RELAY_CLEANUP`, `RELAY_SHA`, `DMARC_SHA`, `RELAY_MAIL1`, `RELAY_MAIL2`, `RELAY_MAIL3`, `RELAY_AUTH1`, `RELAY_AUTH2`, `RELAY_AUTH3`, `PUSH_ROUND`, `PUSH_BASE`, `PUSH_SHA`, `PUSH_APPROVED`, `LIVE`이다. 10-06·10-07 절은 앞 절과 같은 이름을 다시 적어 덮는다. 해시는 40자, 날짜는 `YYYY-MM-DD`(KST)로 적는다. `_data/company.yml`의 값, 콘솔 식별자, 계정 이메일, 로컬 경로는 이 파일에 적지 않고, 값은 키 이름으로만 가리킨다. 설명 글에서는 이름을 줄 머리에 두지 않는다.
 
 ## 10-01 라이브 확인
 
@@ -157,3 +157,10 @@ RELAY_RESULT=pass
 - 2026-12-06(Task 3, D-29): `RELAY_RESULT=pass`라 D-29 갈래로 네 곳을 맞췄다. 절차서 작업 13의 9번은 첫 줄을 「확인 메일이 닿지 않는 계정만 대체 확인」으로, 가리기 주소 하위 불릿을 「확인 메일을 먼저 보내고 닿지 않으면 대체 확인」(재시험 날짜 2026-12-06, `Phase 10 D-11·D-29`)으로 바꿨고 9번의 다른 줄은 그대로다. 체크리스트 `### Apple` 절의 게이트 행 「지원 주소 발신 인증」은 「충족 — 알려진 한계: 재시험에서 메일함 ③은 스팸함」, 근거 칸은 이 절과 `## 10-04`다. 요구사항 SUP-05는 체크 표시와 추적 표 `Complete`다. 이 셋을 한 커밋으로 묶었고(아래), 이 절이 넷째다. 삭제 안내는 그대로다.
 
 RELAY_SHA=bff633275d4370cb72d30f62e28292af163a9b61
+
+## 10-07 두 번째 푸시와 라이브
+
+- 2026-12-06(Task 1, D-32·D-33): 두 번째 푸시의 범위는 10-06·10-07의 커밋과 그 앞의 푸시하지 않은 `.planning` 문서 커밋(10-05 푸시 뒤의 단계 검증·갭 계획 기록)이다. D-32 1·3(10-04 요약의 Apple ID 문장, URL 대장의 카카오 칸 이름)은 `c517797`로 커밋했고, 고친 대장으로 돌린 `scripts/check-live.sh`가 원격 main 기준으로 통과했다. 이 푸시는 gap 라운드로 판정한다: `final`이 `.planning/` 밖에서 바뀐 파일 0개(음성 대조: 그 목록 사본에 `index.html` 한 줄을 더하면 1개), 기록 커밋 `DMARC_SHA`·`RELAY_SHA`(10-06)와 푸시 후보의 trailer 한 줄, 출력 동일, 앞 모드 일곱, 「지금 열린 심사」, `scripts/check-site.sh`를 본다. 아래 라운드 값 다음 줄은 이 기록 커밋을 만들기 전에 `git ls-remote origin refs/heads/main`으로 읽은 원격 main이다(푸시 범위의 기준, 10-05의 값을 덮음). 푸시 후보는 Task 2의 `docs:` 커밋(D-32 2)이고, 그 줄은 Task 3에서 적는다. 아무것도 푸시하지 않았다.
+
+PUSH_ROUND=gap
+PUSH_BASE=9707deab3748a39c71208ab1a8924eb50b5eac68

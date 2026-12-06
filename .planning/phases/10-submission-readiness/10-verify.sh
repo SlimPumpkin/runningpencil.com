@@ -31,7 +31,9 @@
 #   final [sha]: 10-05 푸시 후보(기본 EVIDENCE의 PUSH_SHA). PUSH_BASE가 sha의 조상, 원격 main은 PUSH_BASE(푸시 전)나 sha(푸시 뒤), sha는 HEAD이거나 HEAD의 조상이고 sha 뒤 커밋·커밋하지 않은 변경은 .planning/ 안,
 #     PUSH_BASE..sha의 .planning/ 밖 변경이 허용 다섯 파일 안이고 check-live·두 CLAUDE.md를 포함, pre-push 그대로, check-live가 TOOL_SHA의 것과 같음, 기록 커밋 여섯이 범위 안이고 trailer 한 줄,
 #     same(sha, PUSH_BASE), 앞 모드 일곱(livecheck·paths·docs commit·inventory·baseline·checklist·relay), 체크리스트가 sha에 있고 「지금 열린 심사」 표에 데이터 행 없음, check-site sha.
-#     끝에 공개될 커밋 수·목록과 고정 예외 줄을 찍는다
+#     끝에 공개될 커밋 수·목록과 고정 예외 줄을 찍는다. 출력 첫 줄은 「OK 푸시 라운드: <10-05|gap>」이고, 라운드는 EVIDENCE의 PUSH_ROUND다(비었거나 10-05이면 위 판정).
+#     PUSH_ROUND가 gap(10-07 두 번째 푸시)이면 허용 다섯·필수 셋 대신 PUSH_BASE..sha의 .planning/ 밖 변경 0(음성 대조: 그 목록 사본에 index.html 한 줄을 더하면 1개),
+#     기록 커밋 여섯 대신 DMARC_SHA·RELAY_SHA를 본다. 그 밖의 판정은 같다
 #   live [sha]: 10-05 푸시 뒤(기본 EVIDENCE의 PUSH_SHA). 원격 main이 sha가 아니면 실패. scripts/check-live.sh sha의 종료 코드를 그대로 쓰고(3이면 RESULT fail live 시간 초과로 3), 통과하면 paths를 다시 돈다
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
@@ -41,6 +43,7 @@
 #   예외 하나: 10-04가 checklist의 CHECKLIST_SHA 고정을 「### Apple 절 밖에서 같음」으로 바꿨다(오케스트레이터 결정, 10-04 Task 3이 Apple 절을 고치므로).
 #   10-06 예외: 네 곳을 고쳤다(10-06-PLAN 「공통 규칙 5의 예외」). ① rljudge·relay(재시험 라운드, rljudge 인자 둘에서 넷, 하위 모드 drafts) ② bljudge·baseline(_dmarc 줄의 Phase 10 D-27, 음성 대조 하나, DMARC_SHA)
 #     ③ checklist의 RELAY_SHA 고정 조건(재시험 라운드에서 RELAY_SHA가 아직 ## 10-06 절 밖이면 건너뜀) ④ 사용법 줄과 분기(relay에 drafts). 재시험 기록이 없으면 앞 세 곳은 10-04 때와 같게 판정한다.
+#   10-07 예외: finalmode에 푸시 라운드(EVIDENCE의 PUSH_ROUND)를 더했다(10-07-PLAN 「공통 규칙 5의 예외」). 비었거나 10-05이면 10-05 때와 똑같이 판정하고, gap이면 위 final의 gap 라운드로, 그 밖의 값은 도구 오류다.
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
 # 값은 실행할 때 _data/company.yml·prepare/publish-deny.txt에서 읽고, 키 이름·파일·줄 수만 출력한다.
 set -u; export LC_ALL=en_US.UTF-8
@@ -1047,11 +1050,14 @@ rldrafts() {
 FNALLOW=(.claude/CLAUDE.md CLAUDE.md README.md scripts/check-live.sh scripts/check-site.sh)   # PUSH_BASE..sha에서 .planning/ 밖에 바뀌어도 되는 다섯 파일
 FNMUST=(scripts/check-live.sh CLAUDE.md .claude/CLAUDE.md)   # 그 가운데 반드시 바뀐 셋
 FNREC=(TOOL_SHA DOCS_SHA INVENTORY_SHA BASELINE_SHA CHECKLIST_SHA RELAY_SHA)   # PUSH_BASE..sha 안에 있고 trailer가 한 줄이어야 하는 기록 커밋
+FNRECGAP=(DMARC_SHA RELAY_SHA)   # gap 라운드(10-07)에서 같은 조건을 보는 기록 커밋(10-06)
 FNTRL='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 FNOPEN='## 지금 열린 심사'   # 체크리스트의 열린 심사 절 (D-14·D-26)
 FNPOL='/^## 이번 마일스톤 방침/{f=1;next} f&&(/^## /||/^<!-- GSD/){exit} f'   # 두 CLAUDE.md의 방침 구간
 # fnhas <줄> <파일>: 파일에 그 줄과 똑같은 줄이 있으면 0, 없으면 1. grep 오류는 도구 오류
 fnhas() { LC_ALL=C grep -q -x -F -- "$1" "$2"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; return "$rc"; }
+# fngapn <목록>: 바뀐 파일 목록에서 .planning/ 밖 파일 수를 N에 넣는다 (gap 라운드의 판정과 그 음성 대조가 같이 쓴다)
+fngapn() { N=$(LC_ALL=C awk 'NF && index($0, ".planning/") != 1 {n++} END{print n+0}' "$1") || die 'awk: fngapn'; }
 # smcmp <기준 폴더> <대상 폴더> <출력>: 임시 폴더 안에서 상대 이름으로 diff -rq를 돌려 다른 파일 이름만 출력에 쓴다(본문과 임시 폴더 경로는 쓰지 않는다). 다른 파일 수를 N에 넣는다
 smcmp() { (cd "$W" && diff -rq "$1" "$2") > "$W/sm-raw"; rc=$?; [ "$rc" -le 1 ] || die "diff 종료 코드 ${rc}"
     LC_ALL=C sed -e "s#^Files $1/\\(.*\\) and $2/.* differ\$#다름 \\1#" -e "s#^Only in \\([^:]*\\): #한쪽에만 \\1/#" "$W/sm-raw" > "$3" || die sed
@@ -1086,6 +1092,9 @@ fnprev() {
 fnopen() { N=$(LC_ALL=C awk -v h="$FNOPEN" '$0==h{f=1;next} f&&/^## /{exit} f&&/^[|]/{if (!hd) {hd=1; next} if (!sep && $0 ~ /^[|][- :|]+$/) {sep=1; next} if (sep) n++}
     END{if (!hd || !sep) exit 3; print n+0}' "$1"); rc=$?; [ "$rc" -eq 0 ] || [ "$rc" -eq 3 ] || die "awk 종료 코드 ${rc}: fnopen"; return "$rc"; }
 finalmode() { # finalmode <sha>: 푸시 후보 fnS. 범위와 출력 비교는 언제나 PUSH_BASE(fnB) 기준이다
+    # 푸시 라운드(10-07 예외): 비었거나 10-05이면 10-05 판정, gap이면 gap 라운드, 그 밖은 도구 오류
+    fnR=$(ev PUSH_ROUND); case "$fnR" in ''|10-05) fnR=10-05 ;; gap) ;; *) die "EVIDENCE의 PUSH_ROUND가 10-05도 gap도 아니다: ${fnR}" ;; esac
+    printf 'OK 푸시 라운드: %s\n' "$fnR"
     fnS=$(git rev-parse --verify --quiet "${1}^{commit}") || die "푸시 후보 커밋을 찾지 못했다: ${1}"
     fnB=$(ev PUSH_BASE); { [ "${#fnB}" = 40 ] && git cat-file -e "${fnB}^{commit}" 2> /dev/null; } || die 'EVIDENCE에 PUSH_BASE가 없다'
     fnfx=$(awk 'END{print NR}' "$W/fx") && fnfn=$(awk '{n=$2; sub(/.*\//,"",n); printf "%s%s", (NR>1?" ":""), n}' "$W/fxn") || die 'awk: 고정 예외'   # leaks가 남긴 고정 예외(공통 규칙 9)
@@ -1104,11 +1113,21 @@ finalmode() { # finalmode <sha>: 푸시 후보 fnS. 범위와 출력 비교는 �
     git -c core.quotepath=off log --no-renames --format= --name-only "${fnB}..${fnS}" -- . ':(exclude).planning' > "$W/fn-uni0" || die 'git log PUSH_BASE..sha'
     LC_ALL=C awk 'NF' "$W/fn-net0" | LC_ALL=C sort -u > "$W/fn-net" && LC_ALL=C awk 'NF' "$W/fn-uni0" | LC_ALL=C sort -u > "$W/fn-uni" || die 'sort: 바뀐 파일'
     fne=$ERR
-    while IFS= read -r fnf; do rlin "$fnf" "${FNALLOW[@]}" || bad ".planning/ 밖에서 허용 목록 밖 파일이 바뀌었다: ${fnf}"; done < "$W/fn-net"
-    for fnf in "${FNMUST[@]}"; do fnhas "$fnf" "$W/fn-net" || bad ".planning/ 밖에서 바뀌어야 할 ${fnf}가 바뀌지 않았다"; done
+    if [ "$fnR" = gap ]; then
+        # gap 라운드: .planning/ 밖에서 바뀐 파일이 0개다. 음성 대조: 같은 목록의 사본 끝에 index.html 한 줄을 더하면 같은 규칙이 1개로 센다
+        fngapn "$W/fn-net"; fnng=$N
+        if [ "$fnng" -ne 0 ]; then bad "gap 라운드: .planning/ 밖에서 바뀐 파일이 ${fnng}개다 (0이어야 한다)"; sed 's/^/  /' "$W/fn-net"; fi
+        cp "$W/fn-net" "$W/fn-netn" || die '복사: fn-netn'; printf 'index.html\n' >> "$W/fn-netn" || die '쓰기: fn-netn'
+        fngapn "$W/fn-netn"
+        if [ "$N" -eq 1 ] && fnhas index.html "$W/fn-netn"; then :; else bad "gap 라운드 음성 대조: index.html 한 줄을 더한 사본을 1개로 세지 못했다 (${N}개)"; fi
+    else
+        while IFS= read -r fnf; do rlin "$fnf" "${FNALLOW[@]}" || bad ".planning/ 밖에서 허용 목록 밖 파일이 바뀌었다: ${fnf}"; done < "$W/fn-net"
+        for fnf in "${FNMUST[@]}"; do fnhas "$fnf" "$W/fn-net" || bad ".planning/ 밖에서 바뀌어야 할 ${fnf}가 바뀌지 않았다"; done
+    fi
     LC_ALL=C comm -13 "$W/fn-net" "$W/fn-uni" > "$W/fn-extra" || die 'comm: 바뀐 파일'
     while IFS= read -r fnf; do printf 'NOTE 커밋마다 모은 목록에만 있는 파일(두 커밋 차이에는 없음): %s\n' "$fnf"; done < "$W/fn-extra"
-    [ "$ERR" -eq "$fne" ] && printf 'OK .planning/ 밖에서 바뀐 파일 %s개: %s\n' "$(awk 'END{print NR}' "$W/fn-net")" "$(paste -s -d ' ' "$W/fn-net")"
+    if [ "$fnR" = gap ]; then [ "$ERR" -eq "$fne" ] && printf 'OK .planning/ 밖에서 바뀐 파일 0개 (gap 라운드. 음성 대조: index.html 한 줄을 더한 사본은 1개)\n'
+    else [ "$ERR" -eq "$fne" ] && printf 'OK .planning/ 밖에서 바뀐 파일 %s개: %s\n' "$(awk 'END{print NR}' "$W/fn-net")" "$(paste -s -d ' ' "$W/fn-net")"; fi
     # .githooks/pre-push는 그대로이고, sha의 scripts/check-live.sh는 TOOL_SHA의 것과 같다
     git diff --quiet "$fnB" "$fnS" -- .githooks/pre-push; rc=$?
     case "$rc" in 0) ;; 1) bad '.githooks/pre-push가 PUSH_BASE와 sha에서 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
@@ -1118,7 +1137,8 @@ finalmode() { # finalmode <sha>: 푸시 후보 fnS. 범위와 출력 비교는 �
     # 기록 커밋 여섯은 PUSH_BASE..sha 안에 있고 trailer가 한 줄이다. 푸시 후보(이 계획의 기록 커밋)도 같다. 그 밖의 커밋은 trailer가 없으면 적기만 한다
     git rev-list --reverse "${fnB}..${fnS}" > "$W/fn-revs" || die rev-list
     fnrec=" ${fnS} "; fne=$ERR
-    for fnk in "${FNREC[@]}"; do
+    if [ "$fnR" = gap ]; then fnks=("${FNRECGAP[@]}"); else fnks=("${FNREC[@]}"); fi
+    for fnk in "${fnks[@]}"; do
         fnx=$(ev "$fnk"); { [ "${#fnx}" = 40 ] && git cat-file -e "${fnx}^{commit}" 2> /dev/null; } || { bad "EVIDENCE의 ${fnk}가 커밋의 전체 해시가 아니다"; continue; }
         fnhas "$fnx" "$W/fn-revs" || { bad "${fnk} ${fnx:0:12}이(가) PUSH_BASE..sha 안에 없다"; continue; }
         trailer "$fnx"; fnrec="${fnrec}${fnx} "
@@ -1130,7 +1150,7 @@ finalmode() { # finalmode <sha>: 푸시 후보 fnS. 범위와 출력 비교는 �
         git log -1 --format=%B "$fnc" > "$W/fn-m" || die log; count -xF "$FNTRL" "$W/fn-m"
         [ "$N" = 1 ] || { printf 'NOTE trailer 없음: %s %s\n' "${fnc:0:7}" "$(git log -1 --format=%s "$fnc")"; fnu=$((fnu + 1)); }
     done < "$W/fn-revs"
-    [ "$ERR" -eq "$fne" ] && printf 'OK 기록 커밋 %s개와 푸시 후보가 범위 안에 있고 trailer가 한 줄이다 (trailer 없는 다른 커밋 %s개)\n' "${#FNREC[@]}" "$fnu"
+    [ "$ERR" -eq "$fne" ] && printf 'OK 기록 커밋 %s개와 푸시 후보가 범위 안에 있고 trailer가 한 줄이다 (trailer 없는 다른 커밋 %s개)\n' "${#fnks[@]}" "$fnu"
     # 출력 동일 (D-14)
     samemode "$fnS" "$fnB"
     # 앞 모드 일곱을 다시 돈다
