@@ -15,6 +15,10 @@
 #   baseline: 10-02 기준 문서 다섯(절차서·이름 표·09-CONTEXT·결정 목록·ROADMAP). 작업 6 _dmarc 줄(D-12), 작업 13의 D-18 한 줄·단계 17개·4번 줄(PHASE_BASE와 같음),
 #     이름 표 표시명 규칙과 영문 서비스명 행, 09 D-01 줄 보존과 바로잡음 줄, 결정 목록 U13 상태·결정 줄, ROADMAP External Gates U13 행(D-06).
 #     음성 대조 둘(작업 13의 번호 하나를 바꾼 사본, U13 상태 칸을 되돌린 사본), BASELINE_SHA가 있으면 그 커밋의 꼴
+#   checklist [draft]: 10-03 콘솔 제출 체크리스트(.planning/baseline/CONSOLE-CHECKLIST.md). 절 열 개와 콘솔 절 여덟의 순서·이름, 콘솔마다 대조표 머리 하나·행 셋 이상·담당 이메일 행·로고·아이콘 행·게이트 표·상태·읽은 날 줄,
+#     같음/다름 칸의 다섯 말, 모든 주소가 대장 라이브 행이나 그 문서의 고정 앵커(check-site.sh의 check_anchors)인지(「지금 등록된 값」 칸은 다르면 「다름」으로 시작), 답안 대조의 처리방침 앵커·데이터 목록 구간,
+#     남은 제출 셋과 그래픽 목록, 켤 때 할 일·D-21·카카오 네이버 절, 설명 초안 길이, check-site 6번 낱말·SHAPE 없음. 양성 대조 하나와 음성 대조 일곱((가)(가2)(나)(다)(라)(마)(사)), draft가 아니면 (바)와
+#     「읽기 전」 없음·읽은 날 꼴·U9(결정 목록 행·결정 줄·ROADMAP External Gates 행). draft는 「읽기 전」을 받아 준다. CHECKLIST_SHA가 있으면 그 커밋의 꼴
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -469,10 +473,207 @@ baseline() {
         case "$(git log -1 --format=%s "$blsha")" in docs:*) ;; *) bad '기준 문서 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$blsha"
         BLS=${blsha:0:12}
     else BLS=draft; fi; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline\n' >&2; exit 2; }
+# ── 10-03 ── 콘솔 제출 체크리스트(checklist). 임시 파일 이름은 ck-로, 변수는 ck로 시작한다
+CKF=.planning/baseline/CONSOLE-CHECKLIST.md; CKU=.planning/baseline/URLS.md; CKI=.planning/baseline/DATA-INVENTORY.md; CKS=scripts/check-site.sh
+CKD=.planning/baseline/DECISIONS.md; CKR=.planning/ROADMAP.md
+CKFILES=$(printf '%s\n' "$CKF" "$CKD" "$CKR" | LC_ALL=C sort | paste -s -d ' ' -)   # 체크리스트 커밋의 세 파일 (정렬한 순서)
+# ckbad: ckjudge의 실패. 음성 대조(CKQ=1)에서는 bad를 부르지 않고 CKE만 센다. 첫 낱말([코드])은 ck-codes에 모아 음성 대조가 원인을 맞춰 본다
+ckbad() { CKE=$((CKE + 1)); printf '%s\n' "${1%% *}" >> "$W/ck-codes"; if [ "$CKQ" = 1 ]; then printf '  (음성 사본에서 잡음) %s\n' "$*"; else bad "$*"; fi; }
+# ckprep: 정본 목록을 만든다. ck-ok(대장 라이브 행 주소와, 그 뒤에 그 문서의 고정 앵커를 붙인 주소), ck-pp(처리방침 고정 앵커), ck-sec(데이터 목록 구간 글자), CKBAN(check-site 6번 낱말)
+ckprep() {
+    for ckx in "$CKF" "$CKU" "$CKI" "$CKS"; do [ -f "$ckx" ] || die "없다: ${ckx}"; done
+    LC_ALL=C awk -F'|' 'index($0,"| `https://")==1 && NF>=6 {c=$4; gsub(/^ +| +$/,"",c); if (index(c,"라이브")==1) {u=$2; gsub(/[ `]/,"",u); print u}}' "$CKU" > "$W/ck-live" || die 'awk: 대장'
+    [ "$(awk 'END{print NR}' "$W/ck-live")" -ge 6 ] || die '대장의 라이브 행이 여섯보다 적다'
+    LC_ALL=C awk '$1=="check_anchors" && NF>=3 {p=$2; sub(/index[.]html$/,"",p); for (i=3;i<=NF;i++) print "https://runningpencil.com/" p "#" $i}' "$CKS" > "$W/ck-anc" || die "awk: ${CKS}"
+    LC_ALL=C awk '$1=="check_anchors" && $2=="privacy-policy/index.html" {for (i=3;i<=NF;i++) print "#" $i}' "$CKS" > "$W/ck-pp" || die "awk: ${CKS}"
+    [ "$(awk 'END{print NR}' "$W/ck-pp")" -eq 17 ] || die '처리방침 고정 앵커가 17개가 아니다'
+    # 앵커 붙은 주소는 앞부분이 라이브 행일 때만 받는다
+    LC_ALL=C awk 'NR==FNR {live[$0]=1; print; next} {b=$0; sub(/#.*/,"",b); if (b in live) print}' "$W/ck-live" "$W/ck-anc" > "$W/ck-ok" || die 'awk: 주소 목록'
+    LC_ALL=C sed -n 's/^## \([A-J]\)[.] .*/\1/p' "$CKI" > "$W/ck-sec" || die sed
+    [ "$(awk 'END{print NR}' "$W/ck-sec")" -ge 1 ] || die '데이터 목록에 ## A. 꼴 구간이 없다'
+    CKBAN=$(LC_ALL=C sed -n 's/.*u10_hits=$(grep -o -E "([^)]*)?\([^"]*\)".*/\1/p' "$CKS") || die sed
+    [ -n "$CKBAN" ] || die "${CKS}에서 6번 낱말을 읽지 못했다"; }
+# ckjudge <체크리스트 파일> <draft|full>: 절·콘솔 절·표·칸 말·주소·앵커·구간·남은 제출·초안·SHAPE를 본다. 실패는 ckbad로, 실패 수는 CKE에 남는다
+ckjudge() { ckf=$1; CKE=0
+    LC_ALL=C awk -v okf="$W/ck-ok" -v ppf="$W/ck-pp" -v secf="$W/ck-sec" -v mode="$2" -v df="$W/ck-draft" -v ff="$W/ck-full" '
+    function trim(s) { gsub(/^ +| +$/, "", s); return s }
+    function err(c, m) { printf "[%s] %s (%d행)\n", c, m, NR }
+    # 줄 s의 주소(https://runningpencil.com 으로 시작해 URL 글자가 이어지는 데까지, 끝의 . , 는 뺌) 가운데 정본 밖 주소의 수
+    function badurls(s,   u, n) { n = 0
+        while (match(s, /https:\/\/runningpencil[.]com[A-Za-z0-9\/#._~%-]*/)) { u = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH); sub(/[.,]+$/, "", u); if (!(u in ok)) n++ }
+        return n }
+    function strict(s, where) { if (badurls(s) > 0) err("url", where " 주소가 대장 라이브 행이나 그 문서의 고정 앵커가 아니다") }
+    function word4(c) { return (index(c, "같음") == 1 || index(c, "다름 — 고칠 쪽: 콘솔") == 1 || index(c, "다름 — 고칠 쪽: 사이트") == 1 || index(c, "다름 — 콘솔 제약") == 1 || index(c, "해당 없음 — ") == 1) }
+    BEGIN {
+        while ((getline l < okf) > 0) ok[l] = 1; while ((getline l < ppf) > 0) pp[l] = 1; while ((getline l < secf) > 0) sec[l] = 1
+        nS = split("지금 열린 심사|읽는 법|콘솔별 대조표|남은 제출|켤 때 할 일 (Facebook)|넘어온 확인 항목 (D-21)|출시 뒤|카카오·네이버 소개 자료|스토어 설명 문구 초안|개인정보 답안 대조", S, "|")
+        nC = split("카카오|네이버|Google|Apple|Facebook|LINE|App Store Connect|Google Play Console", C, "|")
+        nR = split("App Store 심사 제출|Google Play 프로덕션|Google 브랜드 확인 (선택, 나중에)", RM, "|")
+        H = "| 필드 | 지금 등록된 값 | 사이트 정본 | 같음/다름 |"; G = "| 항목 | 충족 | 근거 |"; P = "| 답안 항목 | 처리방침 앵커 | 데이터 목록 구간 |"
+        nD = split("- **Play 짧은 설명 (80자 이하):** |- **App Store 부제 (30자 이하):** |- **App Store 프로모션 텍스트 (170자 이하):** |- **App Store 키워드 (100바이트 이하, 쉼표로 구분):** ", D, "|")
+        FULL = "### 전체 설명 (Play 전체 설명·App Store 설명 공통, 4000자 이하)"; printf "" > df; printf "" > ff }
+    NR == 1 && $0 != "# 콘솔 제출 체크리스트 (Console Checklist)" { err("head", "제목 줄이 다르다") }
+    !nh && index($0, "**작성일:** 2026-12-06") == 1 { hd1++ }
+    !nh && index($0, "**기준:** SUBMIT-01·SUBMIT-02") == 1 { hd2++ }
+    !nh && index($0, "**읽는 곳:** ") == 1 { hd3++ }
+    !nh && index($0, "> ") == 1 && index($0, "PUBLIC") { pub++ }
+    mode != "draft" && index($0, "읽기 전") { err("pend", "「읽기 전」이 남았다") }
+    /^## / { h2[++nh] = substr($0, 4); s2 = h2[nh]; s3 = ""; tm = ""; next }
+    /^### / { s3 = substr($0, 5); tm = ""
+        if (s2 == "콘솔별 대조표") { cn[++nc] = s3 } else if (s2 == "남은 제출") { rn[++nr] = s3 }
+        else if (s2 == "카카오·네이버 소개 자료") { if (s3 == "낸 것") kn1++; if (s3 == "다시 낼 목록") kn2++ }
+        else if (s2 == "스토어 설명 문구 초안" && $0 == FULL) { full = 1 }
+        next }
+    # 콘솔 절
+    s2 == "콘솔별 대조표" && s3 != "" {
+        k = s3
+        if ($0 == H) { hdr[k]++; tm = "cmp"; next }
+        if ($0 == G) { ghd[k]++; tm = "gate"; next }
+        if ($0 ~ /^\|---/) next
+        if (index($0, "| ") == 1) {
+            n = split($0, a, "|")
+            if (tm == "cmp") {
+                if (n != 6 || $0 !~ /\|$/) { err("cell", k " 대조표 행의 칸이 넷이 아니다"); next }
+                c1 = trim(a[2]); c2 = trim(a[3]); c3 = trim(a[4]); c4 = trim(a[5]); rows[k]++
+                if (index(c1, "담당 이메일") == 1) mail[k]++
+                if (tolower(c1) ~ /로고|아이콘|logo|icon/) logo[k]++
+                if (!word4(c4)) err("word", k " 「같음/다름」 칸이 다섯 말 가운데 하나로 시작하지 않는다")
+                strict(c1 " " c3 " " c4, k " 대조표 행의 필드·정본·같음/다름 칸")
+                if (badurls(c2) > 0 && index(c4, "다름") != 1) err("url2", k " 「지금 등록된 값」의 주소가 정본 꼴이 아닌데 「다름」으로 시작하지 않는다")
+            } else if (tm == "gate") {
+                if (n != 5 || $0 !~ /\|$/) { err("cell", k " 게이트 표 행의 칸이 셋이 아니다"); next }
+                c2 = trim(a[3]); grow[k]++
+                if (!(index(c2, "충족") == 1 || index(c2, "미충족 — ") == 1)) err("gate", k " 게이트 표의 충족 칸이 「충족」이나 「미충족 — 」으로 시작하지 않는다")
+                strict($0, k " 게이트 표")
+            } else err("table", k " 대조표·게이트 표 머리 밖의 표 행")
+            next }
+        tm = ""
+        if (index($0, "상태: ") == 1) st[k]++
+        if (index($0, "읽은 날: ") == 1) { rd[k]++
+            okd = ($0 ~ /^읽은 날: 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9], 읽은 방법: (브라우저 읽기|사용자가 읽어 줌)/)
+            if (!okd && !(mode == "draft" && $0 == "읽은 날: 읽기 전")) err("read", k " 「읽은 날」 줄이 날짜와 읽은 방법을 담지 않는다") }
+        strict($0, k " 절") ; next }
+    # 개인정보 답안 대조
+    s2 == "개인정보 답안 대조" {
+        if (index($0, "https://runningpencil.com/data-deletion/#request")) preq++
+        if ($0 == P) { phd++; tm = "pv"; strict($0, "개인정보 답안 대조"); next }
+        if ($0 ~ /^\|---/) next
+        if (tm == "pv" && index($0, "| ") == 1) {
+            n = split($0, a, "|"); if (n != 5 || $0 !~ /\|$/) { err("cell", "개인정보 답안 대조 표 행의 칸이 셋이 아니다"); next }
+            prow++; c2 = a[3]; c3 = a[4]; m = 0
+            while (match(c2, /#[a-z-]+/)) { t = substr(c2, RSTART, RLENGTH); c2 = substr(c2, RSTART + RLENGTH); m++; if (!(t in pp)) err("anc", "처리방침 앵커 칸의 앵커가 고정 17개 밖이다") }
+            if (!m) err("anc", "처리방침 앵커 칸에 앵커가 없다")
+            m = 0; while (match(c3, /[A-Z]/)) { t = substr(c3, RSTART, 1); c3 = substr(c3, RSTART + 1); m++; if (!(t in sec)) err("sec", "데이터 목록 구간 칸의 글자가 데이터 목록 구간이 아니다") }
+            if (!m) err("sec", "데이터 목록 구간 칸에 글자가 없다")
+            strict($0, "개인정보 답안 대조 표"); next }
+        tm = ""; strict($0, "개인정보 답안 대조"); next }
+    # 그 밖의 절
+    {
+        strict($0, (s2 == "" ? "머리" : s2))
+        if (s2 == "남은 제출" && s3 == "App Store 심사 제출") { if (index($0, "앱 아이콘")) ra1++; if (index($0, "스크린샷")) ra2++ }
+        if (s2 == "남은 제출" && s3 == "Google Play 프로덕션") { if (index($0, "앱 아이콘")) rp1++; if (index($0, "그래픽 이미지")) rp2++; if (index($0, "휴대전화 스크린샷")) rp3++ }
+        if (s2 == "켤 때 할 일 (Facebook)" && index($0, "https://runningpencil.com/data-deletion/#facebook")) fb++
+        if (s2 == "넘어온 확인 항목 (D-21)") { for (i = 1; i <= 6; i++) if (index($0, DW[i])) dw[i]++ }
+        if (s2 == "카카오·네이버 소개 자료") { if (index($0, "developers.kakao.com")) kd1++; if (index($0, "github.com/naver/naver-openapi-guide")) kd2++ }
+        if (s2 == "스토어 설명 문구 초안") {
+            for (i = 1; i <= nD; i++) if (index($0, D[i]) == 1) { dn[i]++; print i "\t" substr($0, length(D[i]) + 1) > df }
+            if (full) print > ff }
+    }
+    BEGIN { split("판매자 상태 선언|약관 동의|판매자 이름|개발자 이름|도메인 소유 확인|2027-02-01", DW, "|") }
+    END {
+        if (hd1 != 1 || hd2 != 1 || hd3 != 1) err("head", "머리 세 줄(작성일·기준·읽는 곳)이 하나씩이 아니다")
+        if (!pub) err("head", "머리의 PUBLIC 인용 블록이 없다")
+        if (nh != nS) err("sec2", "## 절이 " nh "개다 (기대 " nS ")")
+        for (i = 1; i <= nS; i++) if (h2[i] != S[i]) { err("sec2", i "번째 ## 절의 이름이나 순서가 다르다"); break }
+        if (nc != nC) err("con", "콘솔 절이 " nc "개다 (기대 " nC ")")
+        for (i = 1; i <= nC; i++) if (cn[i] != C[i]) { err("con", i "번째 콘솔 절의 이름이나 순서가 다르다"); break }
+        for (i = 1; i <= nC; i++) { k = C[i]
+            if (hdr[k] != 1) err("con", k " 대조표 머리가 " hdr[k] + 0 "개다")
+            if (rows[k] < 3) err("con", k " 대조표 행이 " rows[k] + 0 "개다 (기대 셋 이상)")
+            if (mail[k] != 1) err("con", k " 「담당 이메일」 행이 " mail[k] + 0 "개다")
+            if (logo[k] < 1) err("logo", k " 「필드」 칸에 로고·아이콘이 든 행이 없다")
+            if (ghd[k] != 1 || grow[k] < 1) err("con", k " 게이트 표 머리 " ghd[k] + 0 "개, 행 " grow[k] + 0 "개")
+            if (st[k] < 1) err("con", k " 「상태: 」 줄이 없다")
+            if (rd[k] != 1) err("con", k " 「읽은 날: 」 줄이 " rd[k] + 0 "개다") }
+        if (nr != nR) err("rem", "남은 제출의 ### 절이 " nr "개다 (기대 " nR ")")
+        for (i = 1; i <= nR; i++) if (rn[i] != RM[i]) { err("rem", i "번째 남은 제출 절의 이름이나 순서가 다르다"); break }
+        if (!ra1 || !ra2) err("rem", "App Store 심사 제출에 앱 아이콘·스크린샷이 없다")
+        if (!rp1 || !rp2 || !rp3) err("rem", "Google Play 프로덕션에 앱 아이콘·그래픽 이미지·휴대전화 스크린샷이 없다")
+        if (!fb) err("fb", "켤 때 할 일 (Facebook)에 삭제 안내 #facebook 주소가 없다")
+        for (i = 1; i <= 6; i++) if (!dw[i]) err("d21", "넘어온 확인 항목에 「" DW[i] "」이(가) 없다")
+        if (kn1 != 1 || kn2 != 1 || !kd1 || !kd2) err("kn", "카카오·네이버 절의 ### 낸 것·### 다시 낼 목록이나 두 출처 도메인이 없다")
+        for (i = 1; i <= nD; i++) if (dn[i] != 1) err("draft", "설명 초안 " i "번째 줄이 " dn[i] + 0 "개다")
+        if (!full) err("draft", "전체 설명 ### 절이 없다")
+        if (phd != 1 || prow < 1) err("pv", "개인정보 답안 대조 표 머리 " phd + 0 "개, 행 " prow + 0 "개")
+        if (preq != 1) err("pv", "개인정보 답안 대조 절에 삭제 안내 #request 주소가 든 줄이 " preq + 0 "개다")
+    }' "$ckf" > "$W/ck-e"; rc=$?; [ "$rc" -eq 0 ] || die "awk 종료 코드 ${rc}: ckjudge"
+    while IFS= read -r ckl; do ckbad "$ckl"; done < "$W/ck-e"
+    # 설명 초안의 길이 (UTF-8 글자, 키워드는 바이트)와 전체 설명 4000자
+    ruby -e 'lim = { "1" => [80, :c], "2" => [30, :c], "3" => [170, :c], "4" => [100, :b] }
+        File.read(ARGV[0], encoding: "UTF-8").each_line { |l| i, t = l.chomp.split("\t", 2); t = t.to_s.strip; n, k = lim[i]; next unless n
+            v = k == :b ? t.bytesize : t.length; puts "[len] 설명 초안 #{i}번째 줄이 #{v}#{k == :b ? "바이트" : "자"}다 (한도 #{n})" if v > n || v == 0 }
+        f = File.read(ARGV[1], encoding: "UTF-8").strip; puts "[len] 전체 설명이 #{f.length}자다 (한도 4000)" if f.empty? || f.length > 4000' "$W/ck-draft" "$W/ck-full" > "$W/ck-l" || die 'ruby: 초안 길이'
+    while IFS= read -r ckl; do ckbad "$ckl"; done < "$W/ck-l"
+    # check-site 6번 낱말은 파일 어디에도 없다 (없다고 밝힐 때도 쓰지 않는다)
+    count -E "$CKBAN" "$ckf"; [ "$N" -eq 0 ] || ckbad "[ban] check-site 6번 낱말이 든 줄 ${N}개"
+    # SHAPE (leaks와 별도로 파일 전체)
+    N=$(LC_ALL=C awk -v re="$SHAPE" '$0 ~ re {n++} END{print n+0}' "$ckf") || die 'awk: SHAPE'
+    [ "$N" -eq 0 ] || ckbad "[shape] SHAPE에 맞는 줄 ${N}개"; }
+# ckneg <이름> <기대 코드> <사본> <지운 줄> <더한 줄> <draft|full> <설명>: 사본이 원본과 그만큼만 다르고, ckjudge가 기대 코드로 실패하는지 본다
+ckneg() { lcone "$CKF" "$3" "$4" "$5"; : > "$W/ck-codes"; CKQ=1; ckjudge "$3" "$6"; CKQ=0
+    LC_ALL=C grep -q -x -F -- "[$2]" "$W/ck-codes"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    if [ "$CKE" -ge 1 ] && [ "$rc" -eq 0 ]; then printf 'OK 음성 %s: %s 사본이 %s건으로 실패한다 (원인 [%s])\n' "$1" "$7" "$CKE" "$2"
+    else bad "음성 ${1}: ${7} 사본이 [${2}]로 실패하지 않는다 (${CKE}건)"; fi; }
+# cknth <사본> <awk 식>: 콘솔 대조표의 첫 데이터 행(카카오 첫 행)을 awk 식으로 바꾼 사본을 만든다 ($3 지금 등록된 값, $5 같음/다름)
+cknth() { LC_ALL=C awk -F'|' -v OFS='|' "!d && NF==6 && index(\$0,\"| \")==1 && \$0 !~ /^[|]---/ && \$2 != \" 필드 \" {${2}; d=1} {print}" "$CKF" > "$1" || die 'awk: 사본'; }
+checklist() {
+    ckprep; ckm=$1
+    : > "$W/ck-codes"; CKQ=0; ckjudge "$CKF" "$ckm"
+    [ "$CKE" -eq 0 ] && printf 'OK 체크리스트(%s): 절 열 개·콘솔 여덟 곳의 대조표·담당 이메일·게이트 표·상태·읽은 날·로고 행, 칸 말, 주소(대장 라이브 %s개·고정 앵커), 답안 대조 앵커·구간, 남은 제출, 초안 길이, 6번 낱말·SHAPE 없음\n' "$ckm" "$(awk 'END{print NR}' "$W/ck-live")"
+    # 양성 대조: 「지금 등록된 값」에 끝 슬래시 없는 주소가 있어도 넷째 칸이 「다름 — 고칠 쪽: 콘솔」이면 통과한다
+    cknth "$W/ck-pos" '$3=" `https://runningpencil.com` "; $5=" 다름 — 고칠 쪽: 콘솔 "'; lcone "$CKF" "$W/ck-pos" 1 1
+    : > "$W/ck-codes"; CKQ=1; ckjudge "$W/ck-pos" "$ckm"; CKQ=0
+    [ "$CKE" -eq 0 ] && printf 'OK 양성 대조: 「지금 등록된 값」의 끝 슬래시 없는 주소를 「다름 — 고칠 쪽: 콘솔」로 적은 사본은 통과한다\n' || bad "양성 대조: 끝 슬래시 없는 주소를 「다름」으로 적은 사본이 ${CKE}건으로 실패한다"
+    # 음성 대조
+    LC_ALL=C awk -F'|' -v OFS='|' '!d && NF==6 && index($0,"| ")==1 && $4 ~ /`https:\/\/runningpencil[.]com\/[a-z-]+\/`/ {sub(/\/`/,"`",$4); d=1} {print}' "$CKF" > "$W/ck-n1" || die 'awk: 사본'
+    ckneg 가 url "$W/ck-n1" 1 1 "$ckm" '「사이트 정본」 칸 주소 하나의 끝 슬래시를 지운'
+    cknth "$W/ck-n2" '$3=" `https://runningpencil.com` "; $5=" 같음 "'
+    ckneg 가2 url2 "$W/ck-n2" 1 1 "$ckm" '「지금 등록된 값」에 끝 슬래시 없는 주소를 넣고 넷째 칸을 「같음」으로 둔'
+    cknth "$W/ck-n3" '$5=" 비슷함 "'
+    ckneg 나 word "$W/ck-n3" 1 1 "$ckm" '「같음/다름」 칸을 다섯 말 밖의 글로 바꾼'
+    LC_ALL=C awk '$0=="### Apple"{s=1; n++; next} s && /^##/{s=0} s{n++; next} {print} END{print n > "/dev/stderr"}' "$CKF" > "$W/ck-n4" 2> "$W/ck-n4n" || die 'awk: 사본'
+    ckneg 다 con "$W/ck-n4" "$(cat "$W/ck-n4n")" 0 "$ckm" '콘솔 절(Apple) 하나를 지운'
+    ckw=${CKBAN%%|*}
+    LC_ALL=C awk -v w="$ckw" '!d && index($0,"- **Play 짧은 설명 (80자 이하):** ")==1 {$0=$0 " " w; d=1} {print}' "$CKF" > "$W/ck-n5" || die 'awk: 사본'
+    ckneg 라 ban "$W/ck-n5" 1 1 "$ckm" '설명 초안에 6번 낱말 하나를 넣은'
+    LC_ALL=C awk '$0=="| 답안 항목 | 처리방침 앵커 | 데이터 목록 구간 |"{p=1} p && !d && /^[|] / && $0 !~ /답안 항목/ {sub(/`#[a-z-]+`/,"`#story`"); d=1} {print}' "$CKF" > "$W/ck-n6" || die 'awk: 사본'
+    ckneg 마 anc "$W/ck-n6" 1 1 "$ckm" '개인정보 답안 대조의 처리방침 앵커 칸에 고정 17개 밖 앵커를 넣은'
+    LC_ALL=C awk -F'|' '$0=="### 카카오"{s=1} s && /^##/ && $0!="### 카카오"{s=0} s && NF==6 && $2 != " 필드 " && tolower($2) ~ /로고|아이콘|logo|icon/ {n++; next} {print} END{print n+0 > "/dev/stderr"}' "$CKF" > "$W/ck-n7" 2> "$W/ck-n7n" || die 'awk: 사본'
+    ckneg 사 logo "$W/ck-n7" "$(cat "$W/ck-n7n")" 0 "$ckm" '콘솔 절(카카오)에서 로고·아이콘 행을 지운'
+    if [ "$ckm" != draft ]; then
+        cknth "$W/ck-n8" '$3=" 읽기 전 "'
+        ckneg 바 pend "$W/ck-n8" 1 1 "$ckm" '「지금 등록된 값」 칸 하나를 「읽기 전」으로 되돌린'
+        # U9: 결정 목록 표 행의 상태 칸, 풀이의 결정 줄, ROADMAP External Gates 행
+        ckd=$(LC_ALL=C awk -F'|' 'index($0,"| U9 |")==1 {n++; c=$(NF-1); sub(/^ +/,"",c); if (index(c,"결정됨 (")==1 && index($0,"Phase 10 D-07")) m++} END{printf "%d %d", n, m}' "$CKD") || die 'awk: 결정 목록'
+        [ "$ckd" = '1 1' ] || bad "결정 목록 U9 행의 상태 칸이 「결정됨 (」·Phase 10 D-07이 아니다 (${ckd})"
+        count -F 'Phase 10 D-07' "$CKD"; [ "$N" -ge 2 ] || bad "결정 목록에 Phase 10 D-07이 ${N}곳이다 (기대 둘 이상: U9 행과 결정 줄)"
+        ckr=$(LC_ALL=C awk -F'|' '/^## External Gates/{f=1;next} f&&/^## /{f=0} f && index($0,"| U9 ")==1 {n++; c=$(NF-1); gsub(/^ +| +$/,"",c); if (index($0,"Phase 10 D-07") && c=="없음 (결정됨)") m++} END{printf "%d %d", n, m}' "$CKR") || die 'awk: ROADMAP'
+        [ "$ckr" = '1 1' ] || bad "ROADMAP External Gates의 U9 행이 Phase 10 D-07과 「없음 (결정됨)」으로 닫힌 행 하나가 아니다 (${ckr})"
+    fi
+    # 체크리스트 커밋의 꼴 (CHECKLIST_SHA가 있을 때)
+    cksha=$(ev CHECKLIST_SHA)
+    if [ -n "$cksha" ]; then
+        { [ "${#cksha}" = 40 ] && git cat-file -e "${cksha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 CHECKLIST_SHA가 커밋의 전체 해시가 아니다'
+        eq "체크리스트 커밋이 바꾼 파일: $(files "$cksha")" "$(files "$cksha")" "$CKFILES"
+        case "$(git log -1 --format=%s "$cksha")" in docs:*) ;; *) bad '체크리스트 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$cksha"
+        git diff --quiet "$cksha" -- "$CKF"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 체크리스트가 CHECKLIST_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+        CKR12=${cksha:0:12}
+    elif [ "$ckm" = draft ]; then CKR12=draft; else CKR12=uncommitted; fi; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     leaks|livecheck|paths|inventory|baseline) SHA=HEAD ;;
+    checklist) case "$SUB" in ''|draft) ;; *) usage ;; esac ;;
     docs)
         if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
         case "$SUB" in
@@ -491,6 +692,7 @@ case "$MODE" in
     docs) docsrun "$SUB" "$SHA" ;;
     inventory) inventory; SHA=$IVR ;;
     baseline) baseline; SHA=$BLS ;;
+    checklist) checklist "${SUB:-full}"; SHA=$CKR12 ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
