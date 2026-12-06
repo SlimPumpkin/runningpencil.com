@@ -823,19 +823,25 @@ Authentication-Results: …; spf=pass … smtp.mailfrom=도메인; dkim=pass hea
 | A13 | Search Console에서 확인한 계정이 Cloud 프로젝트에 연결돼 있어야 함(PITFALLS가 [공식]으로 적었으나 이 세션에서 원문 재확인 안 함), Firebase 기본 도메인이 승인 도메인에 있으면 검증이 막힐 수 있음(커뮤니티) | D-06 3 | B·C 신청 때 도메인 확인 실패 |
 | A14 | `699fb87c`가 앱이 알린 확정 커밋인지 | D-17 | 전체 재기준 여부 |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+네 질문 모두 2026-12-06 plan-phase에서 사용자 결정으로 닫혔습니다(`10-CONTEXT.md` D-06·D-23·D-24·D-26).
 
 1. **D-17 기준 커밋을 좁게 고칠까, 전체 재기준할까**
    - What we know: 함수 세 파일만 사실이 바뀌었고 이동표를 만들었습니다. 여덟 파일이 바뀌었고 앱의 새 확정 커밋이 곧 올 수 있습니다(CONTEXT Deferred).
    - What's unclear: `699fb87c`를 기준 커밋으로 삼을 근거(앱이 알린 확정 커밋인지).
    - Recommendation: 좁은 갱신(머리 `1bfa4795` 유지, 변경 기록 문단에 세 파일의 기준 커밋 명시). 전체 재기준은 앱의 다음 확정 커밋 알림 때. CONTEXT D-17 문장과 맞아 묻지 않아도 되지만, 계획이 바꿀 경우 근거를 적습니다.
+   - RESOLVED: D-23 — 좁은 갱신(머리 `1bfa4795` 유지, 함수 세 파일 인용만 `699fb87c` 기준).
 2. **Apple Email Sources에 개별 주소도 등록할까**
    - Recommendation: 성공 기준 5 문장(「그 도메인과 주소」)을 그대로 채우려면 둘 다. 도메인만으로도 문서상 덮임.
+   - RESOLVED: D-24 — 도메인 `runningpencil.com`과 지원 주소(`support_email`) 둘 다 등록.
 3. **D-06 답이 B·C이면 로고를 올릴까**
    - What we know: 로고 규격은 있음, 필수 여부는 문서에 없음. 앱 아이콘 원본은 앱 저장소 `docs/brand/icon-1024.svg`(CLAUDE.md Assets).
    - Recommendation: D-06 질문에 함께 묻거나, B·C일 때 실행 checkpoint로.
+   - RESOLVED: D-06 — A(이름 `러닝펜슬` 유지, 브랜드 확인은 지금 신청하지 않음)로 정해져 로고를 올릴 일이 없음.
 4. **「지금 열린 심사」 칸의 시작 시점**
    - Recommendation: 체크리스트에 칸을 두고, 이 단계의 최종 푸시가 첫 제출보다 먼저 끝나게 계획합니다(이 단계 푸시가 D-14에 걸리지 않게).
+   - RESOLVED: D-26 — 이 단계의 마지막 푸시는 첫 콘솔·스토어 제출 전에 끝냄. 「지금 열린 심사」 칸은 그 뒤 첫 제출부터 채움.
 
 ## Sources
 

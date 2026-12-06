@@ -24,7 +24,7 @@ created: "2026-12-06"
 | **Config file** | none — 판정 스크립트와 기록(`10-EVIDENCE.md`)은 이 단계 폴더에 둡니다(Wave 0) |
 | **Quick run command** | `bash scripts/check-site.sh` / `bash scripts/check-live.sh` |
 | **Full suite command** | `bash .planning/phases/10-submission-readiness/10-verify.sh final <sha>` → 사용자 SHA 승인 → 푸시 → `bash scripts/check-live.sh <sha>`와 `10-verify.sh live <sha>` |
-| **Estimated runtime** | `check-site.sh` 약 30초, `check-live.sh` 라이브가 맞으면 약 10초(Pages 빌드 대기 예산 600초), `final`은 빌드 비교가 들어가 몇 분 |
+| **Estimated runtime** | `check-site.sh` 약 30초, `check-live.sh` 라이브가 맞으면 약 10초(Pages 빌드 대기 420초 + 라이브 재확인 120초. 도구 10분 제한 안에 들도록 계획에서 나눔, 시간 초과면 종료 코드 3으로 다시 돌림), `final`은 빌드 비교가 들어가 몇 분 |
 
 ---
 
