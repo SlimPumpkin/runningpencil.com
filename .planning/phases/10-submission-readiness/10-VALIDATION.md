@@ -7,7 +7,7 @@ status: validated
 nyquist_compliant: true
 wave_0_complete: true
 created: "2026-12-06"
-validated: "2026-12-06"
+validated: "2026-12-07"
 ---
 
 # Phase 10 — Validation Strategy
@@ -40,8 +40,8 @@ validated: "2026-12-06"
 
 ## Per-Task Verification Map
 
-> Status는 2026-12-06 단계 끝 감사에서 다시 돌린 결과입니다(HEAD는 10-05 기록 커밋 뒤, 원격 main은 푸시한 `9707dea`). 모드 열(`leaks`·`livecheck`·`paths`·`docs commit`·`inventory`·`baseline`·`checklist`·`relay`·`relay dns`·`live`)이 모두 종료 코드 0이었고, `final`은 원격 main이 푸시 뒤(`PUSH_SHA`)인 상태에서 통과했습니다. 각 PLAN의 `<automated>bash -c …` 명령 일곱도 그대로 꺼내 돌려 모두 종료 코드 0이었습니다. 「Automated Command」 칸의 모드는 모두 `10-verify.sh`의 모드입니다.
-> SUP-05는 판정이 녹색이어도 요구사항이 채워진 것은 아닙니다. `relay`는 `RELAY_RESULT`가 무엇이든 두 갈래로 판정하고, 이번 결과는 `spam`(반송 없음, 스팸함 도착)이라 성공 기준 5는 미충족입니다. 이 점은 단계 검증이 판정합니다.
+> Status는 2026-12-06 단계 끝 감사에서 다시 돌린 결과입니다(HEAD는 10-05 기록 커밋 뒤, 원격 main은 푸시한 `9707dea`). 10-06·10-07 행은 2026-12-07 갭 계획 뒤 감사에서 더했습니다(HEAD는 10-07 메타데이터 커밋 뒤, 원격 main은 두 번째로 푸시한 `0287ffa`). 그때 `relay drafts`·`baseline`·`relay`·`checklist`·`live`·`final`(푸시 뒤라 인자 없이, `PUSH_SHA` 기준)과 고친 대장의 `check-live`, 두 계획의 `<automated>bash -c …` 명령 셋이 모두 종료 코드 0이었습니다. `final HEAD`는 푸시 뒤에는 원격 main이 HEAD가 아니므로 실패하는 것이 맞습니다. 모드 열(`leaks`·`livecheck`·`paths`·`docs commit`·`inventory`·`baseline`·`checklist`·`relay`·`relay dns`·`live`)이 모두 종료 코드 0이었고, `final`은 원격 main이 푸시 뒤(`PUSH_SHA`)인 상태에서 통과했습니다. 각 PLAN의 `<automated>bash -c …` 명령 일곱도 그대로 꺼내 돌려 모두 종료 코드 0이었습니다. 「Automated Command」 칸의 모드는 모두 `10-verify.sh`의 모드입니다.
+> SUP-05는 판정이 녹색이어도 요구사항이 채워진 것은 아닙니다. `relay`는 `RELAY_RESULT`가 무엇이든 두 갈래로 판정합니다. 10-04 결과는 `spam`(반송 없음, 스팸함 도착)이라 성공 기준 5가 미충족이었고, 10-06 재시험(D-28)의 결과는 `pass`(D-29, 메일함 ①·② 받은편지함, ③ 스팸함은 알려진 한계)입니다. 요구사항 충족 여부는 단계 검증이 판정합니다.
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
@@ -60,7 +60,13 @@ validated: "2026-12-06"
 | 10-05-01 | 05 | 5 | SUBMIT-03 · SITE-04 (D-14·D-26) | T-10-17 · T-10-18 · T-10-19 | 원격 main 빌드와 후보 빌드가 바이트까지 같음(음성 대조 포함), 허용 파일 다섯, pre-push·check-live 그대로, 기록 커밋 trailer, 앞 모드 일곱, 열린 심사 0, check-site | 빌드 비교 · 정적 | `final` (`same` 포함) | ✅ | ✅ green |
 | 10-05-02 | 05 | 5 | SUBMIT-03 · SITE-04 | T-10-17 · T-10-20 | 원격 main이 승인한 SHA, check-live 통과, 3경로 대조, `PUSH_APPROVED`·`LIVE` 기록 | live · 정적 | `live` + `bash -c` (10-05 Task 2) | ✅ | ✅ green |
 | 10-05-03 | 05 | 5 | SITE-04 (D-20) | T-10-20 | VoiceOver 안내 절(표 일곱), 기록 커밋이 EVIDENCE 하나, 커밋 뒤에도 `live` 통과 | live · 정적 | `live` + `bash -c` (10-05 Task 3) | ✅ | ✅ green |
-| (전 과제) | 01~05 | 1~5 | 공개 범위(D-13) | T-10-01 · T-10-07 · T-10-09 · T-10-13 · T-10-18 | 공개될 추가 줄·커밋 메시지에 deny 목록 0건, `_data` 값 순증 0(고정 예외 3줄 따로 셈), 식별자 꼴 0 | grep | `leaks` (모든 모드가 먼저 돎) | ✅ | ✅ green |
+| 10-06-01 | 06 | 6 | SUP-05 (D-27·D-29·D-30·D-34) | T-10-23 · T-10-24 · T-10-26 | 재시험 판정: 두 결과의 초안 양성 여섯이 통과하고 음성 열다섯이 실패, 절차서 `_dmarc` 줄의 D-27 기록 커밋(`DMARC_SHA`, 절차서 하나·제목 docs:·trailer 한 줄), 재시험 기록 전에는 10-04 라운드와 같은 판정 | 음성·양성 · 정적 | `relay drafts` + `baseline` + `relay` + `checklist` | ✅ | ✅ green |
+| 10-06-02 | 06 | 6 | SUP-05 (D-28·D-31·D-34) | T-10-21 · T-10-22 · T-10-23 · T-10-25 | 메일별 기록(`RELAY_MAIL1~3`·`RELAY_AUTH1~3`)이 이름표로만 있고, `RELAY_DATE`·`RELAY_RESULT`·`RELAY_CLEANUP`이 `## 10-06` 절 안에 있음 | 정적 대조 + 사람 확인 | `bash -c` (10-06 Task 2) | ✅ | ✅ green |
+| 10-06-03 | 06 | 6 | SUP-05 (D-29) | T-10-23 · T-10-24 | 결과 `pass`에 맞춘 네 곳(절차서 9번·체크리스트 게이트 행·SUP-05 체크 줄과 추적 표·EVIDENCE), 결과 커밋 `RELAY_SHA`, 체크리스트가 `RELAY_SHA`에 고정 | 정적 · 음성 대조 | `relay` + `checklist` | ✅ | ✅ green |
+| 10-07-01 | 07 | 7 | SUP-05 · SITE-04 (D-32·D-33) | T-10-29 · T-10-30 | gap 푸시 라운드: `.planning/` 밖 변경 0(음성 대조), 기록 커밋 `DMARC_SHA`·`RELAY_SHA`·푸시 후보 trailer 한 줄, 출력 동일, 앞 모드 일곱, 열린 심사 0. 고친 대장으로 check-live 통과 | 빌드 비교 · live | `final` + `bash -c` (고친 대장의 check-live) | ✅ | ✅ green |
+| 10-07-02 | 07 | 7 | SUP-05 (D-32) | T-10-29 · T-10-31 | 푸시 후보가 `.planning/` 안만 바꿈, 앞 단계 기록에는 바로잡음만 붙임, HEAD 사본에서 다시 만든 `.claude/CLAUDE.md`가 커밋된 것과 같음 | 빌드 비교 · cmp | `final` + `bash -c` (10-07 Task 2 재생성 비교) | ✅ | ✅ green |
+| 10-07-03 | 07 | 7 | SUP-05 · SITE-04 (D-26·D-33) | T-10-27 · T-10-28 · T-10-32 | 원격 main이 승인한 SHA, `PUSH_ROUND=gap`, `LIVE` 통과 기록, 푸시 뒤 기록 커밋이 EVIDENCE 하나, check-live·세 경로 대조 통과. 계획을 마친 뒤 `relay`가 SUP-05 두 줄을 결과 갈래와 맞춰 봄 | live · 정적 | `live` + `bash -c` (10-07 Task 3) + `relay` | ✅ | ✅ green |
+| (전 과제) | 01~07 | 1~7 | 공개 범위(D-13·D-31) | T-10-01 · T-10-07 · T-10-09 · T-10-13 · T-10-18 · T-10-21 · T-10-28 | 공개될 추가 줄·커밋 메시지에 deny 목록 0건, `_data` 값 순증 0(고정 예외 줄 따로 셈: 10-05 푸시 때 3줄, 10-07 푸시 때 1줄), 식별자 꼴 0 | grep | `leaks` (모든 모드가 먼저 돎) | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -80,10 +86,10 @@ validated: "2026-12-06"
 |----------|-------------|------------|-------------------|---------------------|
 | 콘솔 8곳에 지금 등록된 값이 사이트 정본과 같은지 | SUBMIT-01 | 로그인한 콘솔 화면이라 스크립트로 읽을 수 없음(D-02) | Claude in Chrome으로 읽기만(먼저 `list_connected_browsers`로 운영 팀 관리자 계정인지 확인), 콘솔 하나씩 사실을 보이고 사용자 확인. 안 열리면 화면·메뉴 경로·답 꼴을 적어 사용자에게 읽어 달라고 함 | 10-03에서 함(체크리스트 「같음·다름」 칸과 EVIDENCE `CONSOLE_READ`) |
 | Apple Email Sources에 도메인과 지원 주소 등록, SPF 통과 표시 | SUP-05 | Apple Developer 콘솔 설정은 사용자가 함 | 사용자가 등록(D-08 2번, D-24) 뒤 표의 표시 문구를 그대로 알려 줌 | 10-04에서 함(`RELAY_SOURCES`·`RELAY_SPF_MARK`) |
-| 릴레이 주소로 보낸 지원 답장이 도착하고 반송 없음, 헤더 판정 | SUP-05 | prod 앱 로그인과 받은편지함 확인이 필요 | D-08 3~5번. 기록은 Return-Path 도메인, SPF 판정, DKIM 판정과 `d=` 도메인을 도메인 이름만으로(D-10·D-24) | 10-04에서 함. 반송 없음, 스팸함 도착(`RELAY_RESULT=spam`), 성공 기준 5 미충족 |
-| 시험 계정을 앱 탈퇴로 정리 | SUP-05 / D-19 | 앱 화면 조작 | 사용자가 prod 앱에서 탈퇴, 정리가 됐는지 확인(콘솔에서 지우지 않음) | 10-04에서 함(`RELAY_CLEANUP`) |
+| 릴레이 주소로 보낸 지원 답장이 도착하고 반송 없음, 헤더 판정 | SUP-05 | prod 앱 로그인과 받은편지함 확인이 필요 | D-08 3~5번. 기록은 Return-Path 도메인, SPF 판정, DKIM 판정과 `d=` 도메인을 도메인 이름만으로(D-10·D-24). 재시험은 전달 대상 셋을 바꿔 가며 한 통씩, 메일함은 이름표 ①②③로만(D-28·D-31) | 10-04에서 함. 반송 없음, 스팸함 도착(`RELAY_RESULT=spam`), 성공 기준 5 미충족. 10-06 재시험에서 다시 함. ①·② 받은편지함, ③ 스팸함, 반송 없음(`RELAY_RESULT=pass`, D-29) |
+| 시험 계정을 앱 탈퇴로 정리 | SUP-05 / D-19 | 앱 화면 조작 | 사용자가 prod 앱에서 탈퇴, 정리가 됐는지 확인(콘솔에서 지우지 않음) | 10-04에서 함(`RELAY_CLEANUP`). 10-06 재시험 계정도 같은 방법으로 정리함 |
 | iPhone Safari VoiceOver로 법적 페이지 표 읽기·가로 밀기·다음 요소 | D-20 | 실기기 보조기술 | 단계 끝 UAT. EVIDENCE `## VoiceOver 확인 안내 (D-20)`의 순서와 표 일곱 | 대기 — 단계 끝 UAT |
-| 푸시 SHA 승인과 공개될 글 전부 읽기 | 공개 범위 | 사람 승인 규칙 | `final` 통과 뒤 공개될 추가 줄·커밋 메시지를 보이고 SHA를 승인받음 | 10-05에서 함(`PUSH_APPROVED`) |
+| 푸시 SHA 승인과 공개될 글 전부 읽기 | 공개 범위 | 사람 승인 규칙 | `final` 통과 뒤 공개될 추가 줄·커밋 메시지를 보이고 SHA를 승인받음. 10-07부터는 비공개 메모의 이름마다 공개 범위의 출현을 세어 받는 메일함·봉투 발신 도메인을 가리키는 줄이 0인지 봄(D-31) | 10-05에서 함(`PUSH_APPROVED`). 10-07에서 다시 함(두 번째 푸시, `PUSH_APPROVED` 덮음) |
 
 ---
 
@@ -96,7 +102,7 @@ validated: "2026-12-06"
 - [x] Feedback latency: 과제 단위 점검 기준. `same`·`final`(빌드 비교)과 `live`(라이브 대기)는 빌드·배포로 확인하는 방식이라 예외
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** validated 2026-12-06
+**Approval:** validated 2026-12-06, 갭 계획 행 더함 2026-12-07
 
 ## Validation Audit 2026-12-06
 
