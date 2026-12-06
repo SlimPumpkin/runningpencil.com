@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 10
 current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
-status: executing
-stopped_at: Completed 10-06-PLAN.md (SUP-05 재시험 pass, D-29). 다음 10-07(문서 고침과 푸시)
-last_updated: "2026-12-06T14:43:06.730Z"
+status: verifying
+stopped_at: Completed 10-07-PLAN.md (Phase 10 계획 7/7, 0287ffa 두 번째 푸시·라이브 통과, SUP-05 Complete). 다음 단계 검증
+last_updated: "2026-12-06T15:20:46.833Z"
 last_activity: 2026-12-06
 last_activity_desc: Phase 10 execution started
-state_head: 147dd4593bc2b79fe6ed6e86de8fa89476df8a4f
+state_head: eb0f248a0ec69e2344fdf1a150bee7e71d0f1648
 progress:
   total_phases: 11
   completed_phases: 9
   total_plans: 110
-  completed_plans: 109
+  completed_plans: 110
   percent: 82
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 
 Phase: 10 (제출 준비와 최종 점검 (Submission Readiness)) — EXECUTING
 Plan: 7 of 7
-Status: Executing Phase 10
+Status: Phase complete — ready for verification
 Last activity: 2026-12-06 — Phase 10 execution started
 
 Progress: [████████░░] 82%
@@ -174,6 +174,7 @@ Progress: [████████░░] 82%
 | Phase 10 P04 | 85 min | 3 tasks | 3 files |
 | Phase 10 P05 | 29 min | 3 tasks | 2 files |
 | Phase 10 P06 | 약 1시간 | 3 tasks | 5 files |
+| Phase 10 P07 | 약 37분 | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -428,6 +429,8 @@ Recent decisions affecting current work:
 - [Phase 10]: 10-05: 사용자가 푸시 승인 (c)에서 권고를 듣고 「push (권고)」를 골라 9707dea 하나만 한 번 푸시(17:30 KST, 아직 어느 콘솔·스토어에도 심사를 내지 않음, D-26). live 통과(URL 10개 200, 404 11개, 세 경로 같음). 실기기 VoiceOver 확인은 단계 끝 UAT로
 - [Phase 10]: 10-06: Apple 릴레이 재시험 결과 pass(D-29). ①·② 받은편지함, ③ 스팸함(알려진 한계), 반송 없음. 절차서 9번은 가리기 주소 계정에도 확인 메일 먼저, 체크리스트 게이트 행 충족 — 알려진 한계, SUP-05 Complete
 - [Phase 10]: 10-06: 전달 대상을 바꾸려고 사용자가 iCloud+를 구독했고, 메일함 ①의 판정 낱말은 「묶음으로 읽음」으로 읽었으며, 시험 뒤 전달 대상은 ②로 두었다(사용자 결정)
+- [Phase 10]: 10-07: 공개 범위 읽기에서 10-06 기록 두 곳에 D-31에 걸리는 글이 있어 묻기 전에 멈췄고, 사용자가 「두 곳만 다시 써서 뺌」(오케스트레이터 권고)을 골라 푸시하지 않은 커밋 여섯을 같은 변환으로 다시 만들었다(공통 규칙 3의 예외, 사용자 승인)
+- [Phase 10]: 10-07: 사용자가 푸시 승인 (c)에서 「push (권고)」를 골라 0287ffa 하나만 한 번 푸시(2026-12-07 00:13:58 KST, 아직 어느 콘솔·스토어에도 심사를 내지 않음, D-26). live 통과(URL 10개 200, 404 11개, 세 경로 같음). SUP-05는 D-29 갈래로 Complete 유지
 
 ### Pending Todos
 
@@ -535,6 +538,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T14:31:16.282Z
-Stopped at: Completed 10-06-PLAN.md (SUP-05 재시험 pass, D-29). 다음 10-07(문서 고침과 푸시)
+Last session: 2026-12-06T15:20:46.389Z
+Stopped at: Completed 10-07-PLAN.md (Phase 10 계획 7/7, 0287ffa 두 번째 푸시·라이브 통과, SUP-05 Complete). 다음 단계 검증
 Resume file: None
