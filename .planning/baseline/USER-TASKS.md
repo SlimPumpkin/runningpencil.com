@@ -214,7 +214,7 @@ Workspace 인증 TXT와 Search Console TXT는 둘 다 `google-site-verification=
 | 호스트 | 유형 | 값 | 용도 |
 |---|---|---|---|
 | `google._domainkey` | TXT | 콘솔에서 복사 (Workspace 관리 콘솔 Authenticate email) | `runningpencil.com` DKIM 서명 확인 (지원 주소로 답장, Apple 릴레이) |
-| `_dmarc` | TXT | 지금은 넣지 않습니다 (Phase 10 D-12, 2026-12-06) | DMARC. 이번 기준은 SPF·DKIM과 Apple 발신처 등록이고 보내는 양이 적습니다. Apple 릴레이 답장 시험(Phase 10)이 반송되거나 스팸함으로 가면 원인을 본 뒤 `p=none`을 검토합니다 |
+| `_dmarc` | TXT | 지금은 넣지 않습니다 (Phase 10 D-12, 2026-12-06) | DMARC. 이번 기준은 SPF·DKIM과 Apple 발신처 등록이고 보내는 양이 적습니다. 2026-12-06 첫 릴레이 답장이 스팸함으로 가서 `p=none`을 검토했고 지금도 넣지 않습니다 (Phase 10 D-27). 마지막 메일함은 Apple이 발신 도메인을 다시 쓴 뒤 그 도메인으로 판정했으므로 우리 도메인의 DMARC가 그 판정을 바꾸는지 확인되지 않았고, Apple 문서는 릴레이에 SPF나 DKIM만 요구합니다. 재시험 결과가 나쁘면 그때 다시 봅니다 |
 
 **변경 전후 dig:**
 
