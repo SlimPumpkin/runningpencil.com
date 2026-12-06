@@ -40,7 +40,7 @@
 - ✓ 출시 시점 앱에 없는 기능(포인트·굿즈·배송지·코스북)을 사이트와 법적 문서에서 모두 지움(랜딩 Phase 4, 삭제 안내 Phase 6, 처리방침 Phase 7, 이용약관 Phase 8. 위치약관에는 처음부터 없음). `scripts/check-site.sh` 6번이 푸시마다 지킴 — Phase 8 (U10)
 - ✓ 법적 문서의 사업자 정보와 연락처를 `_data/company.yml` 한 곳에서 읽음(삭제 안내 Phase 6, 처리방침 Phase 7, 위치약관 Phase 8. 보관본 본문만 예외) — Phase 8 (BIZ-05~07)
 - ✓ 처리방침 세 번째·네 번째 개정(2026-12-04, 2026-12-05 시행)과 삭제 안내 수정: 데이터 목록을 앱 확정 커밋 `1bfa4795`로 재기준하고, 「의견 보내기」의 목적·항목·보유 기간·파기, 보유 기간 공백(둘러보기 계정, 사용자 에이전트, 경로 계산 서버 접속 기록), 위치약관 링크와 기록 중 안내, 기기 안 기록 파일이 남는 경우를 적음. 직전 판은 보관본 넷으로 남기고 변경 전·후 비교 표를 공개함. 점검은 `08.1-verify.sh`와 `scripts/check-site.sh` — Phase 08.1 (PRIV-01~06·08·09·11, DEL-03·05·06)
-- ✓ 모든 페이지 헤더 워드마크와 푸터 로고 묶음에 「러닝펜슬」 아래 영문 서비스명 `RunningPencil`을 화면 글자로 보이고(헤더 홈 링크 접근 이름 「러닝펜슬 RunningPencil 홈」), 푸터 사업자 줄 상호 바로 뒤 괄호에 영문 법인명을 보임(`_data/company.yml`의 `legal_name_en`, 값이 없으면 그리지 않음). 국문 URL·`lang="ko"`·제목·메타·법적 본문은 그대로이고 `/en/`은 없음. Play Console 개발자 이름이 `store_developer_name`과 같고 Play 기본 스토어 등록정보 초안이 기본 언어 한국어·앱 이름 「러닝펜슬」인 것을 확인함(2026-12-06, 제출 때 대조는 Phase 10). `scripts/check-site.sh` 15번이 푸시마다 지킴 — Phase 9 (NAME-01~03)
+- ✓ 모든 페이지 헤더 워드마크와 푸터 로고 묶음에 「러닝펜슬」 아래 영문 서비스명 `RunningPencil`을 화면 글자로 보이고(헤더 홈 링크 접근 이름 「러닝펜슬 RunningPencil 홈」), 푸터 사업자 줄 상호 바로 뒤 괄호에 영문 법인명을 보임(`_data/company.yml`의 `legal_name_en`, 값이 없으면 그리지 않음). 국문 URL·`lang="ko"`·제목·메타·법적 본문은 그대로이고 `/en/`은 없음. Play Console 개발자 이름이 `store_developer_name`과 같은 것을 확인했고, Play 기본 스토어 등록정보는 아직 만들지 않았음(2026-12-06 Phase 10 콘솔 읽기, Phase 10 D-32. 만들 때 기본 언어 한국어·앱 이름 「러닝펜슬」, Phase 9 D-02. 제출 때 대조는 Phase 10 체크리스트). `scripts/check-site.sh` 15번이 푸시마다 지킴 — Phase 9 (NAME-01~03)
 
 ### Active
 

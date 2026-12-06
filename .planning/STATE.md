@@ -497,7 +497,7 @@ Phase 08.1 후속:
 Phase 9 후속:
 - [Phase 09] 원격 main은 `ead9cda`이고 그 뒤 로컬 커밋은 푸시하지 않음. 이 가운데 `.planning` 밖을 바꾼 것은 quick 둘의 `build:`·`docs:` 커밋 넷(`scripts/check-site.sh` 점검 15번 강화와 두 `CLAUDE.md`·원본 맵 문구, 사이트 출력은 그대로)임. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음. `09-verify.sh final`은 `PUSH_SHA`에 묶인 모드라 이 커밋들 때문에 fail을 내는 것이 설계대로임
 - [Phase 09] 코드 리뷰 IN-02 deferred(`09-REVIEW-DISPOSITION.md`): Phase 10에서 콘솔 소유권 확인용 HTML 파일을 더하면 점검 15번 앞에 예외 목록을 두고 주석·문서 범위도 함께 고침 → Phase 10
-- [Phase 09] Play 기본 스토어 등록정보는 초안만 있음(2026-12-06 확인). 게시하고 제출할 때 등록정보의 앱 이름·개발자 이름을 처리방침·삭제 안내 글자와 대조 → Phase 10
+- [Phase 09] Play 기본 스토어 등록정보는 아직 만들지 않음(2026-12-06 Phase 10 콘솔 읽기, D-32). 만들어 게시하고 제출할 때 등록정보의 앱 이름·개발자 이름을 처리방침·삭제 안내 글자와 대조 → Phase 10
 - [Phase 09] UI 감사 19/24, BLOCKER 없음(`09-UI-REVIEW.md`). 제안은 아직 고치지 않음
 
 ### Quick Tasks Completed
