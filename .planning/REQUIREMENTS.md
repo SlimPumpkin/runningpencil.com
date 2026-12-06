@@ -48,7 +48,7 @@
 - [x] **SUP-02**: 외부 주소(Gmail·네이버·iCloud·Outlook)에서 지원 이메일(`runningpencil.com` 도메인 주소)로 보낸 메일이 슬림펌킨 업무 메일에 도착하고, 이를 확인하기 전에는 주소가 사이트에 공개되지 않는다 (메일 라우팅·DNS는 사용자가 함)
 - [x] **SUP-03**: 방문자는 지원 페이지에서 공개 코스를 신고하는 방법(지원 이메일)을 안다
 - [x] **SUP-04**: 방문자는 지원 페이지 FAQ에서 운영 주체, 위치를 수집하는 시점(기록 중에만, 화면이 꺼져도 기록 중이면 수집), 계정 삭제 방법, 공개 코스 신고에 대한 답을 본다
-- [ ] **SUP-05**: Apple로 로그인한 사용자(Private Email Relay 주소)에게 보낸 지원 답장이 반송되지 않는다 (지원 메일 도메인 SPF/DKIM, Apple 발신 도메인 등록)
+- [x] **SUP-05**: Apple로 로그인한 사용자(Private Email Relay 주소)에게 보낸 지원 답장이 반송되지 않는다 (지원 메일 도메인 SPF/DKIM, Apple 발신 도메인 등록)
 
 ### 데이터 삭제 안내 (DEL)
 
@@ -191,7 +191,7 @@
 | SUP-02 | Phase 5 | Complete |
 | SUP-03 | Phase 5 | Complete |
 | SUP-04 | Phase 5 | Complete |
-| SUP-05 | Phase 10 | Pending |
+| SUP-05 | Phase 10 | Complete |
 | DEL-01 | Phase 6 | Complete |
 | DEL-02 | Phase 6 | Complete |
 | DEL-03 | Phase 6 | Complete |

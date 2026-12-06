@@ -123,7 +123,7 @@
 |---|---|---|
 | 지원 주소의 SPF·DKIM 레코드 | 충족 | 2026-12-06 `dig`로 SPF 한 줄과 `google._domainkey` DKIM 레코드를 확인(10-CONTEXT). 10-04가 `dig`로 다시 기록. Email Sources 화면도 「Sender Policy Framework or DKIM standards」를 요구함 |
 | 지원 이메일 게이트 | 충족 | 2026-11-19 통과(이름 표). 주소는 `support_email` 키 |
-| 지원 주소 발신 인증(SPF·DKIM 레코드, Email Sources 등록, 릴레이 답장 시험) | 미충족 — 릴레이 답장 spam, 원인 확인 전 | 10-EVIDENCE `## 10-04` |
+| 지원 주소 발신 인증(SPF·DKIM 레코드, Email Sources 등록, 릴레이 답장 시험) | 충족 — 알려진 한계: 재시험에서 메일함 ③은 스팸함 | 10-EVIDENCE `## 10-04`·`## 10-06` |
 
 읽은 날: 2026-12-06, 읽은 방법: 브라우저 읽기. Email Sources 등록 확인: 2026-12-06(10-04, 브라우저 읽기)
 
