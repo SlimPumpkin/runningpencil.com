@@ -18,6 +18,8 @@
 
 - `main` 푸시가 곧 배포입니다 (CI 없음). 모든 단계는 그대로 라이브에 올라가도 되는 상태로 끝냅니다.
 - 법적 문서와 지원 페이지의 URL 다섯 개 `/privacy-policy/`, `/terms/`, `/data-deletion/`, `/location-terms/`, `/support/`는 경로를 바꾸지 않고 리디렉션도 걸지 않습니다. 배포할 때마다 다섯 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다.
+- 배포한 뒤(`main`에 푸시한 뒤)에는 `scripts/check-live.sh <푸시한 커밋>`을 돌립니다. 그 커밋의 사이트 빌드가 끝나기를 기다린 뒤, URL 대장(`.planning/baseline/URLS.md`)에서 「현재 상태」가 「라이브」인 주소가 모두 리디렉션 없이 200이고, 여섯 경로(`/`와 위 다섯 URL)의 문서 제목이 `scripts/check-site.sh`의 기대값과 같고, 사이트에 올리지 않는 파일이 404인지 봅니다. 실패(종료 코드 1)하면 고치는 커밋을 같은 절차로 다시 올리고, 빌드를 기다리다 시간이 다 되면(종료 코드 3) 다시 돌립니다 (Phase 10 D-15).
+- 콘솔·스토어에 심사를 제출한 때부터 결과가 나올 때까지는 사이트 출력이 바뀌는 푸시를 하지 않습니다. 지금 열린 심사는 콘솔 제출 체크리스트(`.planning/baseline/CONSOLE-CHECKLIST.md`)의 「지금 열린 심사」에 적고, 제출할 때와 결과가 나올 때 고칩니다. 출력이 그대로인 푸시(`.planning`·문서·점검 스크립트)는 원격 `main`과 푸시할 커밋의 production 빌드 출력이 바이트까지 같은지 확인한 뒤 합니다(방법은 루트 `CLAUDE.md`의 「Deploy」). 반려에 대응하는 고침은 묶어서 한 번에 올리고, 올린 뒤 바로 `scripts/check-live.sh`를 돌립니다 (Phase 10 D-14).
 - 리팩터, 시각 변경, 내용 변경을 한 단계나 한 커밋에 섞지 않습니다.
 - 푸시 전에 로컬 Jekyll 3.10.0 빌드가 성공하는지 확인합니다.
 - 사용자가 줄 사실값(사업자 정보, 지원 이메일, 보호책임자)은 추측해서 채우지 않습니다. 값이 없으면 행·문단을 숨깁니다 (render-if-present). 단, 빠지면 안 되는 조항이 있는 페이지는 값이 올 때까지 커밋을 보류합니다 (예: 처리방침의 보호책임자, 위치기반서비스 이용약관의 사업자 상호·주소·연락처).
@@ -28,7 +30,7 @@
 - 처리방침 앵커 17개(`#contents` … `#history`)는 콘솔과 이후 영문판이 쓰므로 바꾸지 않습니다(D-22). 이용약관 앵커 18개와 위치기반서비스 이용약관 앵커 16개도 게시했으므로 바꾸지 않습니다(Phase 8 D-62·D-63).
 - 법적 본문에는 데이터 목록(`.planning/baseline/DATA-INVENTORY.md`)에 있는 사실만 씁니다. 이 규칙의 출처는 `.planning/ROADMAP.md`의 Phase 6·7 성공 기준과 `.planning/PROJECT.md`의 Constraints(Legal drafts)입니다.
 
-마지막 규칙(데이터 목록)과 그 앞 두 규칙(법적 문서 개정·이전 버전 보관, 법적 문서 앵커)을 뺀 나머지 규칙의 원본은 `.planning/ROADMAP.md`의 Ground Rules입니다. 앞 두 규칙의 원본은 `.planning/codebase/CONVENTIONS.md`의 「법적 문서 개정과 이전 버전 보관 (Phase 7)」 절입니다. 기준 문서는 `.planning/baseline/`에 있습니다 (이름 표 `NAMES.md`, URL 대장 `URLS.md`, 데이터 목록 `DATA-INVENTORY.md`, 결정 목록 `DECISIONS.md`, 사용자 작업 절차서 `USER-TASKS.md`).
+마지막 규칙(데이터 목록)과 그 앞 두 규칙(법적 문서 개정·이전 버전 보관, 법적 문서 앵커)을 뺀 나머지 규칙의 원본은 `.planning/ROADMAP.md`의 Ground Rules입니다. 앞 두 규칙의 원본은 `.planning/codebase/CONVENTIONS.md`의 「법적 문서 개정과 이전 버전 보관 (Phase 7)」 절입니다. 기준 문서는 `.planning/baseline/`에 있습니다 (이름 표 `NAMES.md`, URL 대장 `URLS.md`, 데이터 목록 `DATA-INVENTORY.md`, 결정 목록 `DECISIONS.md`, 사용자 작업 절차서 `USER-TASKS.md`, 콘솔 제출 체크리스트 `CONSOLE-CHECKLIST.md`).
 
 <!-- GSD:project-start source:PROJECT.md -->
 
@@ -78,6 +80,8 @@
 - Jekyll (GitHub Pages 내장, 운영 3.10.0, Liquid 4.0.4) - 배포할 때 `_layouts/legal.html`과 `_includes/`로 페이지를 조립한다. 로컬도 `Gemfile`로 같은 버전을 쓴다
 - 린터·포매터·테스트 러너는 없다 (no linter, no formatter, no test runner)
 - 푸시 전 점검: `scripts/check-site.sh`. `.githooks/pre-push`가 `main`으로 가는 푸시마다 부른다
+- 배포 뒤 라이브 확인: `scripts/check-live.sh`. 푸시한 뒤 손으로 부른다 (pre-push 훅과 따로 둔다)
+
 ## Key Dependencies
 - Pretendard Variable `v1.3.9` (dynamic subset) - 모든 페이지 공통 글꼴
 - `jekyll = 3.10.0` - 운영과 같은 버전 고정. github-pages gem은 로컬 Ruby 4.x에 설치되지 않아 쓰지 않는다
@@ -95,6 +99,7 @@
 - `Gemfile` / `Gemfile.lock` - 로컬 빌드용 gem 고정 (위 「로컬 빌드 전용 gem」)
 - `scripts/check-site.sh` - 푸시 전 점검 열다섯 가지 (빌드 성공, `_site`에 내부 파일 없음, 문서 6개(기존 URL 4개와 `/support/`, `/location-terms/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 `tailwind` 글자 없음(대소문자 무관), 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`, `location-terms/index.html`, `terms/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 문의 구간(`#contact`)에 연락처(mailto)가 있음, 삭제 안내(`/data-deletion/`)가 있으면 요청 방법(`#request`)에 요청 경로(mailto)가, 본문에 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 보호책임자 조항(`#officer`)에 개인정보 보호책임자 줄과 이메일(mailto) 줄, 개인위치정보 조항(`#location`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시 없음, 위치약관(`/location-terms/`)이 있으면 사업자 정보 조항(`#operator`)에 상호·주소·이메일(mailto) 줄, 책임자 조항(`#manager`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 권리 조항(`#rights`)에 지원 이메일(mailto) 문단, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시가 없음, 이용약관(`/terms/`)이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(`/location-terms/`, `#앵커`가 붙어도 됨)와 지원 이메일(mailto)이 있고 검색 제외·임시 표시 없음, `_data/company.yml`의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없음(원본 값으로 판정해 로캘과 무관, 메시지에는 키 이름만), 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 `<section id>`로 있음, 보관본(`privacy-policy/20*/`·`terms/20*/`·`location-terms/20*/`)마다 검색 제외(noindex)가 있음, 모든 출력 HTML 페이지의 헤더 홈 링크(`.rp-brand`)에 화면 글자 `RunningPencil`이 있고 영문 줄(`.rp-brand-en`)에 속성·클래스를 더하지 않음, 홈 링크 안에 HTML 주석이 없음, `rp-brand`를 선택자에 쓴 규칙에 숨김 선언(`display: none`·`visibility: hidden`·`font-size: 0`·`opacity: 0`, 대소문자 무관, 0은 단위 없이 쓰거나 `px`·`em`·`rem`·`%`를 붙인 것과 소수 꼴)이 없음(그 밖의 숨김은 잡지 못함), `legal_name_en` 값이 있으면 모든 페이지 푸터 사업자 줄(`.rp-foot-legal`)의 상호 바로 뒤 괄호에 그 값이 있음)
 - `.githooks/pre-push` - `main` 푸시마다 `scripts/check-site.sh`를 부른다. 켜기: `git config core.hooksPath .githooks` (클론마다 한 번)
+- `scripts/check-live.sh` - 배포 뒤 라이브 확인 네 가지 (사이트 빌드가 그 커밋으로 끝나기를 기다린 뒤 URL 대장(`.planning/baseline/URLS.md`)의 라이브 행이 리디렉션 없이 200, 고정 여섯 경로의 제목, 사이트에 올리지 않는 파일 404, 대장의 라이브 행과 그 커밋의 페이지 파일 대조). 대장은 그 커밋의 것을, 기대 제목과 올리지 않는 파일 목록은 같은 커밋 `scripts/check-site.sh`의 `EXPECTED_TITLES`·`FORBIDDEN`을 읽는다(사본 없음). 호스팅에 따른 부분은 `wait_pages_build` 함수 하나다. 종료 코드 0 통과·1 실패·2 도구 오류·3 빌드 대기 시간 초과
 - `CNAME` - `runningpencil.com`
 - `.gitignore` - `prepare/`, `.DS_Store`, `.playwright-mcp/`, `.planning/research/.cache/`(GSD 연구 캐시), `.planning/state.json`·`.planning/ui-reviews/`(GSD 상태 요약·UI 감사 캡처), Jekyll 로컬 빌드 산출물과 gem 위치 `_site/`, `.jekyll-cache/`, `vendor/`, `.bundle/`
 - `favicon/site.webmanifest` - name/short_name `러닝펜슬`, `display: standalone`, `theme_color`/`background_color` `#F2B134`, maskable 192/512 아이콘
@@ -309,6 +314,8 @@
 - 예: `feat: 티저 랜딩 새 디자인 적용, 법적 페이지·파비콘 개편`
 - 예: `feat: RunningPencil 티저 사이트 초기 구성`
 - `main` 푸시가 곧 배포이므로 푸시 전에 `scripts/check-site.sh`가 통과해야 한다 (pre-push 훅이 자동 실행).
+- 푸시한 뒤에는 `scripts/check-live.sh`를 돌린다. 심사가 열려 있으면 사이트 출력이 바뀌는 푸시를 하지 않는다 (Phase 10 D-14·D-15).
+
 <!-- GSD:conventions-end -->
 
 <!-- GSD:architecture-start source:ARCHITECTURE.md -->
@@ -320,6 +327,7 @@
 - 페이지 10개: 티저 랜딩 `index.html` (vanilla CSS + inline JS), 개인정보처리방침 `privacy-policy/index.html`, 처리방침 보관본 넷 `privacy-policy/<시행일>/index.html`(2026-11-30판, 2026-12-01 첫 번째 개정판, 2026-12-01 두 번째 개정판, 2026-12-04 개정판), 이용약관 `terms/index.html`, 위치기반서비스 이용약관 `location-terms/index.html`, 데이터 삭제 안내 `data-deletion/index.html`, 고객 지원 `support/index.html`. 법적 페이지 4종(처리방침·이용약관·위치약관·삭제 안내)과 보관본, 지원 페이지는 같은 법적 레이아웃(`_layouts/legal.html`)으로 그리고, 정적 CSS(`_includes/css/legal.css`) + 「공통」 `.rp-*` CSS를 쓴다.
 - include로 공유: 모든 페이지가 `_includes/head-links.html`(글꼴·파비콘 링크), `_includes/css/common.css`(「공통」 CSS), `_includes/header.html`(랜딩은 `home=true`), `_includes/footer.html`을 부른다. 법적 페이지 4종과 보관본, 지원 페이지는 `_layouts/legal.html` + front matter로 그려지고, 랜딩은 `layout: none`에 include 네 줄을 쓴다.
 - 푸시 전 점검: `scripts/check-site.sh`(열다섯 가지: 빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·랜딩과 법적 페이지 4종에 출시 범위 밖 기능 이름 없음·지원 페이지 연락처·삭제 안내 본문·처리방침 본문·위치약관의 사업자 정보·책임자·권리 조항 이메일·「회사」 소개 문단·이용약관 본문·사실값 글자·자리표시·고정 앵커·보관본 검색 제외·헤더 RunningPencil·푸터 영문 법인명)를 `.githooks/pre-push`가 `main` 푸시마다 부른다.
+- 배포 뒤 라이브 확인: `scripts/check-live.sh [커밋]`(커밋은 원격 `main`). 사이트 빌드가 그 커밋으로 끝나기를 기다린 뒤 URL 대장의 라이브 행이 리디렉션 없이 200인지, 고정 여섯 경로의 제목, 올리지 않는 파일 404, 대장의 라이브 행과 페이지 파일 대조를 본다. 호스팅에 따른 부분은 `wait_pages_build` 하나다.
 - 외부 CDN: Pretendard (jsDelivr)만. 모든 페이지의 CSS는 Tailwind 없이 직접 쓴 CSS를 `<style>`에 인라인한다 (Tailwind Play CDN은 Phase 3에서 제거).
 - 로컬 정적 자산: `favicon/` (svg/ico/png, `site.webmanifest`), `images/app/` (랜딩 「실제 앱 화면」 구간의 앱 화면 캡처 WebP).
 - 위치 표기: `index.html` 안의 위치는 줄 번호 대신 고정점(그 파일에 한 번만 나오는 문자열: include 태그, 구획 머리 주석, 함수 이름 등)으로 적는다. 줄이 밀려도 `grep -n -F '고정점' index.html`로 찾는다. 다른 파일(`_layouts/legal.html`, `_includes/…`)의 줄 번호는 그대로 둔다.
@@ -351,6 +359,8 @@
 | Jekyll 설정 | 사이트 정식 주소 `url`, 저장소 문서·빌드 파일이 사이트에 공개되지 않게 하는 열 항목 `exclude` | `_config.yml` |
 | 사실값 슬롯 | 사업자 정보·연락처 값 한 곳(보관본 본문만 예외로 글자로 고정). 값이 없는 키는 그리지 않음 (`.size > 0`) | `_data/company.yml` |
 | 푸시 전 점검 | 빌드 성공, `_site`에 내부 파일 없음, 문서 6개(기존 URL 4개와 `/support/`, `/location-terms/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 `tailwind` 글자 없음(대소문자 무관), 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 문의 구간(`#contact`)에 연락처(mailto)가 있음, 삭제 안내가 있으면 요청 방법(`#request`)에 요청 경로(mailto)가, 본문에 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침이 있으면 보호책임자 조항(`#officer`)에 개인정보 보호책임자 줄과 이메일(mailto) 줄, 개인위치정보 조항(`#location`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시 없음, 위치약관이 있으면 사업자 정보 조항(`#operator`)에 상호·주소·이메일(mailto) 줄, 책임자 조항(`#manager`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 권리 조항(`#rights`)에 지원 이메일(mailto) 문단, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시가 없음, 이용약관이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(`#앵커`가 붙어도 됨)와 지원 이메일(mailto)이 있고 검색 제외·임시 표시 없음, `_data/company.yml`의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없음(원본 값으로 판정해 로캘과 무관, 메시지에는 키 이름만), 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 `<section id>`로 있음, 보관본(`privacy-policy/20*/`·`terms/20*/`·`location-terms/20*/`)마다 검색 제외(noindex)가 있음, 모든 출력 HTML 페이지의 헤더 홈 링크(`.rp-brand`)에 화면 글자 `RunningPencil`이 있고 영문 줄(`.rp-brand-en`)에 속성·클래스를 더하지 않음, 홈 링크 안에 HTML 주석이 없음, `rp-brand`를 선택자에 쓴 규칙에 숨김 선언(`display: none`·`visibility: hidden`·`font-size: 0`·`opacity: 0`, 대소문자 무관, 0은 단위 없이 쓰거나 `px`·`em`·`rem`·`%`를 붙인 것과 소수 꼴)이 없음(그 밖의 숨김은 잡지 못함), `legal_name_en` 값이 있으면 모든 페이지 푸터 사업자 줄(`.rp-foot-legal`)의 상호 바로 뒤 괄호에 그 값이 있음 (열다섯 가지) | `scripts/check-site.sh` + `.githooks/pre-push` |
+| 배포 뒤 라이브 확인 | 사이트 빌드 대기(`wait_pages_build`, 호스팅에 따른 유일한 부분), URL 대장(`.planning/baseline/URLS.md`)의 라이브 행이 리디렉션 없이 200, 고정 여섯 경로의 제목(`scripts/check-site.sh`의 `EXPECTED_TITLES`), 사이트에 올리지 않는 파일(`FORBIDDEN` 항목마다 첫 추적 파일과 `_data/company.yml`) 404, 대장의 라이브 행과 그 커밋의 페이지 파일 대조. 종료 코드 0 통과·1 실패·2 도구 오류·3 빌드 대기 시간 초과 | `scripts/check-live.sh` |
+
 ## Pattern Overview
 - **Overall:** 빌드 시점 조립(Jekyll include·레이아웃) 정적 멀티 페이지 사이트. 런타임 서버 없음. 페이지별 스크립트·스타일은 여전히 그 HTML 안에 인라인이다
 ### Key Characteristics

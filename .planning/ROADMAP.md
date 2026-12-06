@@ -9,7 +9,9 @@
 모든 단계에 적용합니다.
 
 - `main` 푸시가 곧 배포입니다(CI 없음). 모든 단계는 그대로 라이브에 올라가도 되는 상태로 끝납니다.
-- 법적 문서와 지원 페이지의 URL 다섯 개 `/privacy-policy/`, `/terms/`, `/data-deletion/`, `/location-terms/`, `/support/`는 경로를 바꾸지 않고 리디렉션(redirect)도 걸지 않습니다. 배포할 때마다 다섯 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다. `/location-terms/`와 `/support/`는 2026-12-02 사용자 결정으로 더했습니다(quick 261202-eku). 마일스톤 전체 URL 확인은 Phase 10에서 합니다.
+- 법적 문서와 지원 페이지의 URL 다섯 개 `/privacy-policy/`, `/terms/`, `/data-deletion/`, `/location-terms/`, `/support/`는 경로를 바꾸지 않고 리디렉션(redirect)도 걸지 않습니다. 배포할 때마다 다섯 URL이 200과 같은 문서 제목을 돌려주는지 확인합니다. `/location-terms/`와 `/support/`는 2026-12-02 사용자 결정으로 더했습니다(quick 261202-eku).
+- 배포한 뒤(`main`에 푸시한 뒤)에는 `scripts/check-live.sh <푸시한 커밋>`을 돌립니다. 그 커밋의 사이트 빌드가 끝나기를 기다린 뒤, URL 대장(`.planning/baseline/URLS.md`)에서 「현재 상태」가 「라이브」인 주소가 모두 리디렉션 없이 200이고, 여섯 경로(`/`와 위 다섯 URL)의 문서 제목이 `scripts/check-site.sh`의 기대값과 같고, 사이트에 올리지 않는 파일이 404인지 봅니다. 실패(종료 코드 1)하면 고치는 커밋을 같은 절차로 다시 올리고, 빌드를 기다리다 시간이 다 되면(종료 코드 3) 다시 돌립니다 (Phase 10 D-15).
+- 콘솔·스토어에 심사를 제출한 때부터 결과가 나올 때까지는 사이트 출력이 바뀌는 푸시를 하지 않습니다. 지금 열린 심사는 콘솔 제출 체크리스트(`.planning/baseline/CONSOLE-CHECKLIST.md`)의 「지금 열린 심사」에 적고, 제출할 때와 결과가 나올 때 고칩니다. 출력이 그대로인 푸시(`.planning`·문서·점검 스크립트)는 원격 `main`과 푸시할 커밋의 production 빌드 출력이 바이트까지 같은지 확인한 뒤 합니다(방법은 루트 `CLAUDE.md`의 「Deploy」). 반려에 대응하는 고침은 묶어서 한 번에 올리고, 올린 뒤 바로 `scripts/check-live.sh`를 돌립니다 (Phase 10 D-14).
 - 리팩터·시각 변경·내용 변경을 한 단계나 한 커밋에 섞지 않습니다.
 - Phase 2 이후에는 푸시 전에 로컬 Jekyll 3.10.0 빌드가 성공하는지 확인합니다.
 - 사용자가 줄 사실값(사업자 정보, 지원 이메일, 보호책임자)은 추측해서 채우지 않습니다. 값이 없으면 render-if-present로 행·문단을 숨깁니다. 빠지면 안 되는 조항이 있는 페이지는 값이 올 때까지 커밋을 보류합니다.
@@ -611,6 +613,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 - 위험: 도메인이 같아 심사 콘솔에 등록한 URL은 그대로 유효하다. DNS 전환 때 SSL 인증서 발급을 기다리는 동안 오류가 날 수 있어 TTL을 미리 낮춘다. 메일(MX)은 영향 없음
 - 같이 정할 것: Firebase/GCP 프로젝트를 슬림펌킨 Google Workspace 조직 아래에 둘지, 앱 prod 프로젝트에 둘지 별도 프로젝트로 둘지, 빌드·배포 경로(GitHub Actions에서 Jekyll 빌드 뒤 `firebase deploy`)
 - 이번 마일스톤에서는 하지 않는다 (Constraints: GitHub Pages 정적 호스팅)
+- 이전한 뒤에는 `scripts/check-live.sh`의 `wait_pages_build` 함수만 새 호스팅에 맞게 바꾸고, 스크립트를 다시 돌려 기록을 남긴다 (Phase 10 D-16)
 
 Plans:
 - [ ] TBD (promote with /gsd-review-backlog when ready)

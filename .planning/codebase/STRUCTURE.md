@@ -38,7 +38,8 @@ runningpencil.com/
 ├── images/
 │   └── app/                   # 「실제 앱 화면」 캡처 WebP (564w·846w)
 ├── scripts/
-│   └── check-site.sh          # 푸시 전 점검 열다섯 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·자리표시·고정 앵커·보관본 검색 제외·헤더 RunningPencil·푸터 영문 법인명)
+│   ├── check-site.sh          # 푸시 전 점검 열다섯 가지 (빌드·내부 파일·제목·Liquid 잔여·Tailwind 없음·출시 범위 밖 기능 이름·지원 페이지·삭제 안내·처리방침·위치약관·이용약관·사실값 글자·자리표시·고정 앵커·보관본 검색 제외·헤더 RunningPencil·푸터 영문 법인명)
+│   └── check-live.sh          # 배포 뒤 라이브 확인 (URL 대장의 라이브 행 200·리디렉션 없음·제목·올리지 않는 파일 404·대장과 페이지 대조, 호스팅에 따른 부분은 wait_pages_build)
 ├── .githooks/
 │   └── pre-push               # main 푸시마다 check-site.sh 실행 (git config core.hooksPath .githooks)
 ├── Gemfile                    # 로컬 빌드용 gem (jekyll = 3.10.0 고정)
@@ -105,7 +106,7 @@ runningpencil.com/
 - `:464-619`: 동작 스크립트 (IIFE)
 
 **Testing:**
-- 자동 점검은 `scripts/check-site.sh` 하나 (pre-push 훅이 `main` 푸시마다 실행). 화면 확인은 `bundle exec jekyll serve --livereload`(http://localhost:4000)로 띄워 수동으로 한다.
+- 자동 점검은 둘이다. 푸시 전 점검 `scripts/check-site.sh`(pre-push 훅이 `main` 푸시마다 실행)와 배포 뒤 라이브 확인 `scripts/check-live.sh`(푸시한 뒤 손으로 실행). 화면 확인은 `bundle exec jekyll serve --livereload`(http://localhost:4000)로 띄워 수동으로 한다.
 
 ## Naming Conventions
 

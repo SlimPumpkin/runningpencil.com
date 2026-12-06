@@ -43,6 +43,7 @@ last_mapped_at: 2026-11-14
 - Jekyll (GitHub Pages 내장, 운영 3.10.0, Liquid 4.0.4) - 배포할 때 `_layouts/legal.html`과 `_includes/`로 페이지를 조립한다. 로컬도 `Gemfile`로 같은 버전을 쓴다
 - 린터·포매터·테스트 러너는 없다 (no linter, no formatter, no test runner)
 - 푸시 전 점검: `scripts/check-site.sh`. `.githooks/pre-push`가 `main`으로 가는 푸시마다 부른다
+- 배포 뒤 라이브 확인: `scripts/check-live.sh`. 푸시한 뒤 손으로 부른다 (pre-push 훅과 따로 둔다)
 
 ## Key Dependencies
 
@@ -72,6 +73,7 @@ last_mapped_at: 2026-11-14
 - `Gemfile` / `Gemfile.lock` - 로컬 빌드용 gem 고정 (위 「로컬 빌드 전용 gem」)
 - `scripts/check-site.sh` - 푸시 전 점검 열다섯 가지 (빌드 성공, `_site`에 내부 파일 없음, 문서 6개(기존 URL 4개와 `/support/`, `/location-terms/`)의 제목, 처리되지 않은 Liquid 없음, 출력 HTML에 `tailwind` 글자 없음(대소문자 무관), 랜딩·삭제 안내·처리방침·위치약관·이용약관 출력(`index.html`, `data-deletion/index.html`, `privacy-policy/index.html`, `location-terms/index.html`, `terms/index.html`)에 포인트·굿즈·코스북·배송지·전자상거래 없음, 지원 페이지가 있으면 문의 구간(`#contact`)에 연락처(mailto)가 있음, 삭제 안내(`/data-deletion/`)가 있으면 요청 방법(`#request`)에 요청 경로(mailto)가, 본문에 개발자 이름 소개 문단이 있고 검색 제외·임시 표시 없음, 처리방침(`/privacy-policy/`)이 있으면 보호책임자 조항(`#officer`)에 개인정보 보호책임자 줄과 이메일(mailto) 줄, 개인위치정보 조항(`#location`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시 없음, 위치약관(`/location-terms/`)이 있으면 사업자 정보 조항(`#operator`)에 상호·주소·이메일(mailto) 줄, 책임자 조항(`#manager`)에 위치정보관리책임자 줄과 이메일(mailto) 줄, 권리 조항(`#rights`)에 지원 이메일(mailto) 문단, 본문에 「(이하 "회사")」 소개 문단이 있고 검색 제외·임시 표시가 없음, 이용약관(`/terms/`)이 있으면 본문에 「(이하 "회사")」 소개 문단, 위치약관 링크(`/location-terms/`, `#앵커`가 붙어도 됨)와 지원 이메일(mailto)이 있고 검색 제외·임시 표시 없음, `_data/company.yml`의 값이 비어 있지 않으면 글자나 숫자가 하나 이상 있고 자리표시 낱말(추후·기재·예시·TBD·TODO·placeholder·lorem·example, 대소문자 무관)이 없음(원본 값으로 판정해 로캘과 무관, 메시지에는 키 이름만), 고정 앵커 62개(이용약관 18·위치약관 16·처리방침 17·삭제 안내 8·지원 페이지 3)가 출력의 `<section id>`로 있음, 보관본(`privacy-policy/20*/`·`terms/20*/`·`location-terms/20*/`)마다 검색 제외(noindex)가 있음, 모든 출력 HTML 페이지의 헤더 홈 링크(`.rp-brand`)에 화면 글자 `RunningPencil`이 있고 영문 줄(`.rp-brand-en`)에 속성·클래스를 더하지 않음, 홈 링크 안에 HTML 주석이 없음, `rp-brand`를 선택자에 쓴 규칙에 숨김 선언(`display: none`·`visibility: hidden`·`font-size: 0`·`opacity: 0`, 대소문자 무관, 0은 단위 없이 쓰거나 `px`·`em`·`rem`·`%`를 붙인 것과 소수 꼴)이 없음(그 밖의 숨김은 잡지 못함), `legal_name_en` 값이 있으면 모든 페이지 푸터 사업자 줄(`.rp-foot-legal`)의 상호 바로 뒤 괄호에 그 값이 있음)
 - `.githooks/pre-push` - `main` 푸시마다 `scripts/check-site.sh`를 부른다. 켜기: `git config core.hooksPath .githooks` (클론마다 한 번)
+- `scripts/check-live.sh` - 배포 뒤 라이브 확인 네 가지 (사이트 빌드가 그 커밋으로 끝나기를 기다린 뒤 URL 대장(`.planning/baseline/URLS.md`)의 라이브 행이 리디렉션 없이 200, 고정 여섯 경로의 제목, 사이트에 올리지 않는 파일 404, 대장의 라이브 행과 그 커밋의 페이지 파일 대조). 대장은 그 커밋의 것을, 기대 제목과 올리지 않는 파일 목록은 같은 커밋 `scripts/check-site.sh`의 `EXPECTED_TITLES`·`FORBIDDEN`을 읽는다(사본 없음). 호스팅에 따른 부분은 `wait_pages_build` 함수 하나다. 종료 코드 0 통과·1 실패·2 도구 오류·3 빌드 대기 시간 초과
 - `CNAME` - `runningpencil.com`
 - `.gitignore` - `prepare/`, `.DS_Store`, `.playwright-mcp/`, `.planning/research/.cache/`(GSD 연구 캐시), `.planning/state.json`·`.planning/ui-reviews/`(GSD 상태 요약·UI 감사 캡처), Jekyll 로컬 빌드 산출물과 gem 위치 `_site/`, `.jekyll-cache/`, `vendor/`, `.bundle/`
 - `favicon/site.webmanifest` - name/short_name `러닝펜슬`, `display: standalone`, `theme_color`/`background_color` `#F2B134`, maskable 192/512 아이콘

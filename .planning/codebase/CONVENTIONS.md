@@ -233,6 +233,7 @@ last_mapped_at: 2026-11-14
 - 예: `feat: 티저 랜딩 새 디자인 적용, 법적 페이지·파비콘 개편`
 - 예: `feat: RunningPencil 티저 사이트 초기 구성`
 - `main` 푸시가 곧 배포이므로 푸시 전에 `scripts/check-site.sh`가 통과해야 한다 (pre-push 훅이 자동 실행).
+- 푸시한 뒤에는 `scripts/check-live.sh`를 돌린다. 심사가 열려 있으면 사이트 출력이 바뀌는 푸시를 하지 않는다 (Phase 10 D-14·D-15).
 
 ---
 
