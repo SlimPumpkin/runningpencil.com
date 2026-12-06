@@ -3,6 +3,9 @@
 #   leaks: 유출 점검만 돈다 (모든 모드가 먼저 이것을 돈다. 아래 「유출 점검」)
 #   livecheck: 10-01 라이브 확인 스크립트(scripts/check-live.sh). 시험용 환경 변수 없이 돌려 통과하는지(양성), 원격 main의 대장·check-site.sh로 만든 사본마다
 #     정확히 한 줄만 바꾼 음성 대조에서 종료 코드가 정확히 1이고 그 원인 글이 stderr에 있는지 본다
+#     (N1 끝 슬래시 없는 URL, N2 틀린 기대 제목, N3 대장에만 있는 경로, N4 200을 돌려주는 금지 경로, N5 대장에서 뺀 페이지)
+#   paths: 10-01 마일스톤 시작 커밋(EVIDENCE의 MILESTONE_BASE) 대비 기존 세 경로(처리방침·이용약관·삭제 안내). 세 커밋(MILESTONE_BASE·HEAD·원격 main)에 있고, 그때 원본 제목이 지금 기대 제목과 같고,
+#     MILESTONE_BASE..HEAD에 지우거나 옮긴 커밋이 없고, permalink가 없고, CNAME이 같은지 본다. 음성 대조 둘(지워진 파일, 옮겨진 파일)
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -137,11 +140,61 @@ livecheck() {
     # N1: /terms/ 행의 첫 칸 URL 끝 슬래시만 지운다 → 301
     LC_ALL=C sed 's#^| `https://runningpencil.com/terms/` |#| `https://runningpencil.com/terms` |#' "$W/lc-led" > "$W/lc-n1" || die sed
     lcone "$W/lc-led" "$W/lc-n1" 1 1; lcneg N1 'terms: 301' "CHECK_LIVE_LEDGER=$W/lc-n1"
+    git show "${R}:scripts/check-site.sh" > "$W/lc-cs" || die 'git show check-site.sh'
+    # N2: 기대 제목 블록에서 terms/index.html 줄의 제목 글만 바꾼다 → 제목이 다릅니다
+    LC_ALL=C sed 's#^terms/index.html|.*$#terms/index.html|음성 시험 제목#' "$W/lc-cs" > "$W/lc-n2" || die sed
+    lcone "$W/lc-cs" "$W/lc-n2" 1 1; lcneg N2 '제목이 다릅니다' "CHECK_LIVE_CHECKSITE=$W/lc-n2"
+    # N3: 대장에 없는 경로의 라이브 행 하나를 더한다 → 대장 라이브 행에 페이지 파일이 없다, 그 URL은 404
+    lch=$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n') && [ "${#lch}" = 8 ] || die '시험 경로 16진'
+    LC_ALL=C awk -v h="$lch" '{print} index($0, "| `https://runningpencil.com/location-terms/` |") == 1 {
+        printf "| `https://runningpencil.com/check-live-probe-%s/` | ko | 라이브, 음성 시험 | 음성 시험 | 콘솔 등록 없음 |\n", h}' "$W/lc-led" > "$W/lc-n3" || die awk
+    lcone "$W/lc-led" "$W/lc-n3" 0 1; lcneg N3 '대장 라이브 행에 페이지 파일이 없다' "CHECK_LIVE_LEDGER=$W/lc-n3"
+    LC_ALL=C grep -q -F -- "check-live-probe-${lch}/: 404" "$W/lc-e"; rc=$?
+    case "$rc" in 0) printf 'OK 음성 N3: 시험 경로가 404로도 잡혔다 (대조 문제가 있어도 라이브 점검까지 간다)\n' ;; 1) bad '음성 N3: 시험 경로의 404가 stderr에 없다' ;; *) die "grep 종료 코드 ${rc}" ;; esac
+    # N4: FORBIDDEN 끝에 favicon을 더한다 (라이브에서 200인 폴더) → 404가 아님
+    LC_ALL=C sed "s#^\\(FORBIDDEN='.*\\)'\$#\\1 favicon'#" "$W/lc-cs" > "$W/lc-n4" || die sed
+    lcone "$W/lc-cs" "$W/lc-n4" 1 1; lcneg N4 '404가 아님' "CHECK_LIVE_CHECKSITE=$W/lc-n4"
+    # N5: 대장에서 처리방침 2026-12-04 보관본 행을 지운다 → 대장에 없는 페이지
+    LC_ALL=C grep -v -F '| `https://runningpencil.com/privacy-policy/2026-12-04/` |' "$W/lc-led" > "$W/lc-n5"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    lcone "$W/lc-led" "$W/lc-n5" 1 0; lcneg N5 '대장에 없는 페이지' "CHECK_LIVE_LEDGER=$W/lc-n5"
     [ "$ERR" -eq 0 ] && printf 'OK 양성 통과, 음성 %s개 실패 확인 (원격 main %s)\n' "$LCNEG" "${R:0:12}"; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck\n' >&2; exit 2; }
+# ── 10-01 ── 마일스톤 시작 대비 경로 대조(paths). 임시 파일 이름은 pt-로, 변수는 pt로 시작한다
+PT3=(privacy-policy/index.html terms/index.html data-deletion/index.html)   # 기존 세 경로
+# ptdr <파일>: MILESTONE_BASE..HEAD에서 그 파일을 지우거나 옮긴 커밋 수를 N에 넣는다
+ptdr() { git log -M --diff-filter=DR --format=%H "${ptB}..HEAD" -- "$1" > "$W/pt-log" || die "git log: $1"; N=$(awk 'END{print NR}' "$W/pt-log"); }
+paths() {
+    ptB=$(ev MILESTONE_BASE); [ "${#ptB}" = 40 ] || die 'EVIDENCE에 MILESTONE_BASE가 없다'
+    eq 'MILESTONE_BASE가 3530c42가 아니다' "$ptB" "$(git rev-parse --verify --quiet '3530c42^{commit}')"
+    git merge-base --is-ancestor "$ptB" HEAD; rc=$?
+    case "$rc" in 0) ;; 1) bad 'MILESTONE_BASE가 HEAD의 조상이 아니다' ;; *) die "merge-base 종료 코드 ${rc}" ;; esac
+    eq 'MILESTONE_BASE의 제목이 「docs: 프로젝트 초기화」가 아니다' "$(git log -1 --format=%s "$ptB")" 'docs: 프로젝트 초기화'
+    git show "HEAD:scripts/check-site.sh" > "$W/pt-cs" || die 'git show check-site.sh'
+    aw "$W/pt-t" 'HEAD check-site.sh에 EXPECTED_TITLES가 없다' -v q="'" 'index($0, "EXPECTED_TITLES=" q) == 1 { f = 1; $0 = substr($0, length("EXPECTED_TITLES=" q) + 1) }
+        f { n++; if (substr($0, length($0)) == q) { print substr($0, 1, length($0) - 1); exit } print } END { if (!n) exit 3 }' "$W/pt-cs"
+    for ptf in "${PT3[@]}"; do
+        for ptc in "$ptB" HEAD "$R"; do git cat-file -e "${ptc}:${ptf}" 2> /dev/null || bad "${ptf}이(가) ${ptc:0:12}에 없다"; done
+        ptw=$(awk -F'|' -v p="$ptf" '$1 == p { sub(/^[^|]*[|]/, ""); print; exit }' "$W/pt-t")
+        [ -n "$ptw" ] || bad "HEAD EXPECTED_TITLES에 ${ptf} 줄이 없다"
+        git show "${ptB}:${ptf}" > "$W/pt-f" 2> /dev/null || die "git show MILESTONE_BASE:${ptf}"
+        ptg=$(LC_ALL=C sed -n 's:.*<title>\(.*\)</title>.*:\1:p' "$W/pt-f" | head -n 1)
+        eq "${ptf}: MILESTONE_BASE 원본의 제목이 지금 기대 제목과 다르다" "$ptg" "$ptw"
+        ptdr "$ptf"; eq "${ptf}: MILESTONE_BASE..HEAD에 지우거나 옮긴 커밋 ${N}개" "$N" 0
+        git show "HEAD:${ptf}" > "$W/pt-h" || die "git show HEAD:${ptf}"
+        N=$(awk 'NR==1 && $0 != "---" {exit} NR==1 {f=1; next} f && $0 == "---" {exit} f && /^permalink:/ {n++} END {print n+0}' "$W/pt-h") || die 'awk: front matter'
+        eq "${ptf}: HEAD front matter에 permalink: 줄이 있다" "$N" 0
+    done
+    git show HEAD:_config.yml > "$W/pt-cfg" || die 'git show _config.yml'
+    count -E '^permalink:' "$W/pt-cfg"; eq "HEAD _config.yml에 permalink: 키가 ${N}줄 있다" "$N" 0
+    for ptc in "$ptB" HEAD; do git show "${ptc}:CNAME" > "$W/pt-cn" || die "git show ${ptc}:CNAME"; printf 'runningpencil.com\n' > "$W/pt-cx"; same "CNAME이 ${ptc:0:12}에서 runningpencil.com 한 줄이 아니다" "$W/pt-cn" "$W/pt-cx"; done
+    # 음성 대조: 같은 판정이 지워진 파일과 옮겨진 파일에서는 커밋을 낸다
+    for ptf in .planning/HANDOFF.json .planning/todos/pending/2026-12-02-check-hardening-phase3-7.md; do
+        ptdr "$ptf"; [ "$N" -ge 1 ] && printf 'OK 음성 대조: %s 지우거나 옮긴 커밋 %s개\n' "${ptf##*/}" "$N" || bad "음성 대조: ${ptf##*/}에서 지우거나 옮긴 커밋을 찾지 못했다"
+    done
+    [ "$ERR" -eq 0 ] && printf 'OK 세 경로가 마일스톤 시작 커밋과 같다 (%s, 세 파일, 지우거나 옮긴 커밋 0)\n' "${ptB:0:12}"; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
-    leaks|livecheck) SHA=HEAD ;;
+    leaks|livecheck|paths) SHA=HEAD ;;
     *) usage ;;
 esac
 R=$(git ls-remote origin refs/heads/main) || die ls-remote; R=${R%%[[:space:]]*}; [ "${#R}" = 40 ] || die '원격 main을 읽지 못했다'
@@ -149,6 +202,7 @@ leaks
 case "$MODE" in
     leaks) ;;
     livecheck) livecheck; SHA=${R:0:12} ;;
+    paths) paths; SHA=$(ev MILESTONE_BASE); SHA=${SHA:0:12} ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
