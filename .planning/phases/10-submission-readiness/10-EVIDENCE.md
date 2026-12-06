@@ -54,3 +54,14 @@ BASELINE_SHA=4b26d1566e12a33610ea302554502b385f0828a2
 
 CONSOLE_READ=2026-12-06 8/8
 CHECKLIST_SHA=760688ab0670f2b66218709d8e45030ee10f9bb7
+
+## 10-04 Apple 릴레이
+
+- 2026-12-06(Task 1): `dig +short`(시간 5초, 두 번 시도)로 레코드 넷을 보았다. 값은 적지 않고 있음과 줄 수만 적는다(D-10).
+  - `runningpencil.com` TXT: `v=spf1`로 시작하는 줄 1개이고, 그 줄에 `include:_spf.google.com`이 있다.
+  - `google._domainkey.runningpencil.com` TXT: 레코드가 있고 첫 줄이 `v=DKIM1`로 시작한다. DKIM 공개키 값은 적지 않는다.
+  - `runningpencil.com` MX: 1줄이고 `smtp.google.com`이다.
+  - `_dmarc.runningpencil.com` TXT: 0줄. 지금은 넣지 않는다(D-12).
+- 절차서 작업 6(DKIM)은 끝났다: 2026-12-06 사용자 답으로, 관리 콘솔에서 인증을 시작했고 지원 주소(`support_email`)에서 보낸 메일을 받은 쪽 머리에 `DKIM=pass`가 있었다.
+- 릴레이 주소의 범위: 릴레이 주소는 같은 개발자 팀의 앱 사이에서 같고, Email Sources는 앱이 아니라 팀(계정) 단위다(10-RESEARCH 「릴레이 주소의 범위」). 그래서 prod 앱 시험(D-09)이 증명하는 범위는 그 팀 전체다.
+- `relay dns`가 통과했다. Email Sources 등록, 사전 발신 확인, 가리기 주소 가입과 릴레이 답장 시험, 시험 계정 정리는 Task 2(사람 확인)의 결과를 받아 이 절에 적는다.

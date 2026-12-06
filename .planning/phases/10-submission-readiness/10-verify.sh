@@ -18,12 +18,17 @@
 #   checklist [draft]: 10-03 콘솔 제출 체크리스트(.planning/baseline/CONSOLE-CHECKLIST.md). 절 열 개와 콘솔 절 여덟의 순서·이름, 콘솔마다 대조표 머리 하나·행 셋 이상·담당 이메일 행·로고·아이콘 행·게이트 표·상태·읽은 날 줄,
 #     같음/다름 칸의 다섯 말, 모든 주소가 대장 라이브 행이나 그 문서의 고정 앵커(check-site.sh의 check_anchors)인지(「지금 등록된 값」 칸은 다르면 「다름」으로 시작), 답안 대조의 처리방침 앵커·데이터 목록 구간,
 #     남은 제출 셋과 그래픽 목록, 켤 때 할 일·D-21·카카오 네이버 절, 설명 초안 길이, check-site 6번 낱말·SHAPE 없음. 양성 대조 하나와 음성 대조 일곱((가)(가2)(나)(다)(라)(마)(사)), draft가 아니면 (바)와
-#     「읽기 전」 없음·읽은 날 꼴·U9(결정 목록 행·결정 줄·ROADMAP External Gates 행). draft는 「읽기 전」을 받아 준다. CHECKLIST_SHA가 있으면 그 커밋의 꼴
+#     「읽기 전」 없음·읽은 날 꼴·U9(결정 목록 행·결정 줄·ROADMAP External Gates 행). draft는 「읽기 전」을 받아 준다. CHECKLIST_SHA가 있으면 그 커밋의 꼴과,
+#     작업 트리의 체크리스트가 그 커밋의 것과 ### Apple 절 밖에서 바이트까지 같은지(10-04가 Apple 절을 고치므로. 음성 대조 하나), RELAY_SHA가 있으면 그 커밋의 것과 같은지
+#   relay [dns]: 10-04 Apple 릴레이. dns는 dig 넷(SPF 줄 하나와 Google 포함, google._domainkey DKIM 레코드, MX smtp.google.com 한 줄, _dmarc 줄 수는 찍기만)을 보고 끝난다.
+#     하위 모드가 없으면 이어서 EVIDENCE의 RELAY_* 값 꼴, ## 10-04 절의 SHAPE·메일 머리 원문 없음, 절차서 작업 13 9번의 두 갈래(RELAY_RESULT=pass이면 바뀜, 아니면 PHASE_BASE와 같음)·단계 17개,
+#     삭제 안내 그대로(PHASE_BASE), 체크리스트 Apple 절 Email Sources 두 행 「같음」, RELAY_SHA가 있으면 그 커밋의 꼴, 통과일 때 음성 대조 둘(RELAY_RESULT=bounce, RELAY_SOURCES=domain)
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
 #     이어서 작업 트리의 단계 문서 열 개에 SHAPE에 맞는 줄이 없는지 본다(오탐 시험)
 #   뒤 계획(10-02~05)은 모드를 더하기만 하고, 앞 계획이 만든 모드와 공통부는 고치지 않는다.
+#   예외 하나: 10-04가 checklist의 CHECKLIST_SHA 고정을 「### Apple 절 밖에서 같음」으로 바꿨다(오케스트레이터 결정, 10-04 Task 3이 Apple 절을 고치므로).
 # 종료 코드는 0 통과, 1 점검 실패, 2 도구 오류이고, live만 3(시간 안에 라이브가 맞지 않음)을 더 쓴다.
 # 값은 실행할 때 _data/company.yml·prepare/publish-deny.txt에서 읽고, 키 이름·파일·줄 수만 출력한다.
 set -u; export LC_ALL=en_US.UTF-8
@@ -624,6 +629,8 @@ ckneg() { lcone "$CKF" "$3" "$4" "$5"; : > "$W/ck-codes"; CKQ=1; ckjudge "$3" "$
     LC_ALL=C grep -q -x -F -- "[$2]" "$W/ck-codes"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
     if [ "$CKE" -ge 1 ] && [ "$rc" -eq 0 ]; then printf 'OK 음성 %s: %s 사본이 %s건으로 실패한다 (원인 [%s])\n' "$1" "$7" "$CKE" "$2"
     else bad "음성 ${1}: ${7} 사본이 [${2}]로 실패하지 않는다 (${CKE}건)"; fi; }
+# ckapple <입력> <출력>: 「### Apple」 줄부터 다음 「##」로 시작하는 줄 앞까지를 뺀 나머지를 쓴다
+ckapple() { LC_ALL=C awk '$0=="### Apple"{s=1; next} s && /^##/{s=0} !s{print}' "$1" > "$2" || die 'awk: ckapple'; }
 # cknth <사본> <awk 식>: 콘솔 대조표의 첫 데이터 행(카카오 첫 행)을 awk 식으로 바꾼 사본을 만든다 ($3 지금 등록된 값, $5 같음/다름)
 cknth() { LC_ALL=C awk -F'|' -v OFS='|' "!d && NF==6 && index(\$0,\"| \")==1 && \$0 !~ /^[|]---/ && \$2 != \" 필드 \" {${2}; d=1} {print}" "$CKF" > "$1" || die 'awk: 사본'; }
 checklist() {
@@ -666,14 +673,125 @@ checklist() {
         { [ "${#cksha}" = 40 ] && git cat-file -e "${cksha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 CHECKLIST_SHA가 커밋의 전체 해시가 아니다'
         eq "체크리스트 커밋이 바꾼 파일: $(files "$cksha")" "$(files "$cksha")" "$CKFILES"
         case "$(git log -1 --format=%s "$cksha")" in docs:*) ;; *) bad '체크리스트 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$cksha"
-        git diff --quiet "$cksha" -- "$CKF"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 체크리스트가 CHECKLIST_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+        # 작업 트리의 체크리스트는 CHECKLIST_SHA의 것과 ### Apple 절 밖에서 바이트까지 같다 (10-04가 Apple 절만 고친다. 오케스트레이터 결정)
+        git show "${cksha}:${CKF}" > "$W/ck-c0" || die 'git show CHECKLIST_SHA 체크리스트'
+        ckapple "$W/ck-c0" "$W/ck-c0x"; ckapple "$CKF" "$W/ck-c1x"
+        same '작업 트리의 체크리스트가 CHECKLIST_SHA와 ### Apple 절 밖에서 다르다' "$W/ck-c0x" "$W/ck-c1x"
+        # 음성 대조: Apple 절 밖의 한 줄(카카오 대조표 첫 행)만 바꾼 작업 트리 사본은 이 비교에서 다르다
+        cknth "$W/ck-n9" '$5=" 음성 대조 "'; lcone "$CKF" "$W/ck-n9" 1 1; ckapple "$W/ck-n9" "$W/ck-n9x"
+        cmp -s "$W/ck-c0x" "$W/ck-n9x"; rc=$?
+        case "$rc" in 1) printf 'OK 음성 대조: Apple 절 밖의 한 줄을 바꾼 사본은 CHECKLIST_SHA 고정에서 다르다\n' ;; 0) bad '음성 대조: Apple 절 밖의 한 줄을 바꾼 사본이 CHECKLIST_SHA 고정을 통과했다' ;; *) die "cmp 종료 코드 ${rc}" ;; esac
+        ckrl=$(ev RELAY_SHA)
+        if [ -n "$ckrl" ]; then
+            { [ "${#ckrl}" = 40 ] && git cat-file -e "${ckrl}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 RELAY_SHA가 커밋의 전체 해시가 아니다'
+            git diff --quiet "$ckrl" -- "$CKF"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 체크리스트가 RELAY_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+        fi
         CKR12=${cksha:0:12}
     elif [ "$ckm" = draft ]; then CKR12=draft; else CKR12=uncommitted; fi; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft]\n' >&2; exit 2; }
+# ── 10-04 ── Apple 릴레이(relay). 임시 파일 이름은 rl-로, 변수는 rl로 시작한다
+RLDOM=runningpencil.com; RLDD=data-deletion/index.html; RLHEAD='## 10-04 Apple 릴레이'
+RLHDR='^[[:space:]>*`-]*(received|authentication-results|dkim-signature|return-path):'   # 메일 머리 원문의 줄 머리 (줄을 소문자로 맞춰 본다)
+RLEMS='| Sign in with Apple for Email Communication — Email Sources'   # 체크리스트 Apple 절 Email Sources 행(도메인·주소 둘)의 머리
+# rldig <이름> <유형> <출력>: dig 출력은 임시 파일에만 쓰고 찍지 않는다(DKIM 공개키 값이 든다). 종료 코드가 0이 아니면 도구 오류
+rldig() { dig +short +time=5 +tries=2 "$1" "$2" > "$3"; rc=$?; [ "$rc" -eq 0 ] || die "dig 종료 코드 ${rc}: ${1} ${2}"; }
+# relaydns: dig 넷. 값은 찍지 않고 줄 수와 있음 여부만 찍는다
+relaydns() {
+    command -v dig > /dev/null || die 'dig가 없다'
+    rle=$ERR
+    rldig "$RLDOM" TXT "$W/rl-txt"
+    rls=$(LC_ALL=C awk 'index($0,"\"v=spf1")==1 {n++; if (index($0,"include:_spf.google.com")) m++} END{printf "%d %d", n, m}' "$W/rl-txt") || die 'awk: SPF'
+    [ "$rls" = '1 1' ] || bad "${RLDOM} TXT의 v=spf1 줄이 Google 포함과 함께 하나가 아니다 (v=spf1 줄·Google 포함 줄 ${rls})"
+    rldig "google._domainkey.${RLDOM}" TXT "$W/rl-dk"
+    rlk=$(LC_ALL=C awk 'NF{n++} NR==1 && index($0,"\"v=DKIM1")==1 {f=1} END{printf "%d %d", n, f}' "$W/rl-dk") || die 'awk: DKIM'
+    read -r rlkn rlkf <<< "$rlk"
+    { [ "$rlkn" -ge 1 ] && [ "$rlkf" -eq 1 ]; } || bad "google._domainkey.${RLDOM} TXT가 비었거나 첫 줄이 v=DKIM1로 시작하지 않는다 (줄 ${rlkn})"
+    rldig "$RLDOM" MX "$W/rl-mx"
+    rlm=$(LC_ALL=C awk 'NF{n++; if ($0 ~ /(^| )smtp[.]google[.]com[.]$/) m++} END{printf "%d %d", n, m}' "$W/rl-mx") || die 'awk: MX'
+    [ "$rlm" = '1 1' ] || bad "${RLDOM} MX가 smtp.google.com.으로 끝나는 한 줄이 아니다 (줄·맞는 줄 ${rlm})"
+    rldig "_dmarc.${RLDOM}" TXT "$W/rl-dm"; rld=$(LC_ALL=C awk 'NF{n++} END{print n+0}' "$W/rl-dm") || die 'awk: DMARC'
+    [ "$ERR" -eq "$rle" ] && printf 'OK dig: %s TXT의 v=spf1 줄 1개(include:_spf.google.com 있음), google._domainkey DKIM 레코드 있음(첫 줄 v=DKIM1, 값은 찍지 않음), MX 1줄(smtp.google.com.)\n' "$RLDOM"
+    printf 'OK _dmarc.%s TXT %s줄 (D-12 기록용, 판정하지 않음)\n' "$RLDOM" "$rld"; }
+# rlbad: rljudge의 실패. 음성 대조(RLQ=1)에서는 bad를 부르지 않고 RLE만 센다
+rlbad() { RLE=$((RLE + 1)); if [ "$RLQ" = 1 ]; then printf '  (음성 사본에서 잡음) %s\n' "$*"; else bad "$*"; fi; }
+# rl9 <절차서> <출력>: 작업 13의 9번 블록(「9. 」로 시작하는 줄부터 「10. 」로 시작하는 줄 앞까지)
+rl9() { LC_ALL=C awk '/^## 작업 13/{f=1;next} /^## 작업 14/{f=0} f && /^9[.] /{b=1} f && /^10[.] /{b=0} f && b' "$1" > "$2" || die 'awk: 9번'; }
+# rlin <값> <허용 값…>: 값이 허용 값 가운데 하나이면 0
+rlin() { rlv=$1; shift; for rlx in "$@"; do [ "$rlv" = "$rlx" ] && return 0; done; return 1; }
+# rljudge <EVIDENCE> <절차서>: RELAY_* 값의 꼴(값은 찍지 않음), 9번 두 갈래(기준은 rl-90), 작업 13 단계 17개. 실패는 rlbad로, 실패 수는 RLE에 남는다
+rljudge() { RLE=0; rlev0=$EVI; EVI=$1
+    rlR=$(ev RELAY_RESULT); rlDt=$(ev RELAY_DATE); rlSo=$(ev RELAY_SOURCES); rlSm=$(ev RELAY_SPF_MARK); rlCl=$(ev RELAY_CLEANUP)
+    rlRp=$(ev RELAY_RETURN_PATH); rlSp=$(ev RELAY_SPF); rlDk=$(ev RELAY_DKIM); rlDd=$(ev RELAY_DKIM_D)
+    EVI=$rlev0
+    case "$rlDt" in 20[0-9][0-9]-[01][0-9]-[0-3][0-9]) ;; *) rlbad 'RELAY_DATE가 YYYY-MM-DD 꼴이 아니다' ;; esac
+    [ "$rlSo" = domain+address ] || rlbad 'RELAY_SOURCES가 domain+address가 아니다'
+    [ -n "$rlSm" ] || rlbad 'RELAY_SPF_MARK가 비었다'
+    rlin "$rlR" pass spam bounce none || rlbad 'RELAY_RESULT가 pass·spam·bounce·none 가운데 하나가 아니다'
+    rlin "$rlRp" "$RLDOM" other || rlbad 'RELAY_RETURN_PATH가 runningpencil.com·other 가운데 하나가 아니다'
+    rlin "$rlSp" pass fail softfail neutral none || rlbad 'RELAY_SPF가 pass·fail·softfail·neutral·none 가운데 하나가 아니다'
+    rlin "$rlDk" pass fail none || rlbad 'RELAY_DKIM이 pass·fail·none 가운데 하나가 아니다'
+    rlin "$rlDd" "$RLDOM" other none || rlbad 'RELAY_DKIM_D가 runningpencil.com·other·none 가운데 하나가 아니다'
+    if [ "$rlDk" = none ] || [ "$rlDd" = none ]; then [ "$rlDk" = "$rlDd" ] || rlbad 'RELAY_DKIM과 RELAY_DKIM_D 가운데 하나만 none이다'; fi
+    [ "$rlCl" = app-withdrawal ] || rlbad 'RELAY_CLEANUP이 app-withdrawal이 아니다'
+    # 9번 두 갈래 (D-11): pass이면 바뀌었고 다섯 글자가 있다, 아니면 PHASE_BASE와 바이트까지 같다
+    rl9 "$2" "$W/rl-91"; [ -s "$W/rl-91" ] || rlbad '작업 13의 9번 블록이 없다'
+    cmp -s "$W/rl-90" "$W/rl-91"; rc=$?; [ "$rc" -le 1 ] || die "cmp 종료 코드 ${rc}"
+    if [ "$rlR" = pass ]; then
+        [ "$rc" -eq 1 ] || rlbad '9번이 PHASE_BASE와 같다 (RELAY_RESULT=pass이면 바뀌어야 한다)'
+        for rlw in 'Phase 10 D-11' privaterelay.appleid.com private.icloud.com '확인 메일을 먼저' "${rlDt:-RELAY_DATE 없음}"; do
+            LC_ALL=C grep -q -F -- "$rlw" "$W/rl-91"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+            [ "$rc" -eq 0 ] || rlbad "9번에 「${rlw}」가 없다"
+        done
+    else [ "$rc" -eq 0 ] || rlbad '9번이 PHASE_BASE와 다르다 (RELAY_RESULT가 pass가 아니면 그대로여야 한다)'; fi
+    blstep "$2" "$W/rl-st"; rln=$(awk 'END{print NR}' "$W/rl-st"); [ "$rln" -eq 17 ] || rlbad "작업 13의 번호 붙은 단계가 ${rln}개다 (기대 17)"; }
+relay() {
+    relaydns
+    if [ "$1" = dns ]; then RLR=dns; return 0; fi
+    rlB=$(ev PHASE_BASE); [ "${#rlB}" = 40 ] || die 'EVIDENCE에 PHASE_BASE가 없다'
+    for rlx in "$BLU" "$CKF" "$RLDD"; do [ -f "$rlx" ] || die "없다: ${rlx}"; done
+    git show "${rlB}:${BLU}" > "$W/rl-u0" || die "git show PHASE_BASE:${BLU}"
+    rl9 "$W/rl-u0" "$W/rl-90"; [ -s "$W/rl-90" ] || die 'PHASE_BASE 절차서에 작업 13의 9번 블록이 없다'
+    RLQ=0; rljudge "$EVI" "$BLU"
+    rlres=$(ev RELAY_RESULT)
+    [ "$RLE" -eq 0 ] && printf 'OK RELAY_* 값 꼴, 9번 두 갈래(RELAY_RESULT %s), 작업 13 단계 17개\n' "$rlres"
+    # ## 10-04 절: SHAPE와 메일 머리 원문 꼴의 줄이 없다
+    rle=$ERR
+    LC_ALL=C awk -v h="$RLHEAD" '$0==h{f=1;print;next} f&&/^## /{exit} f' "$EVI" > "$W/rl-sec" || die 'awk: EVIDENCE 절'
+    [ -s "$W/rl-sec" ] || bad "EVIDENCE에 「${RLHEAD}」 절이 없다"
+    N=$(LC_ALL=C awk -v re="$SHAPE" '$0 ~ re {n++} END{print n+0}' "$W/rl-sec") || die 'awk: SHAPE'
+    [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-04 절에 SHAPE에 맞는 줄 ${N}개"
+    N=$(LC_ALL=C awk -v re="$RLHDR" 'tolower($0) ~ re {n++} END{print n+0}' "$W/rl-sec") || die 'awk: 머리 원문'
+    [ "$N" -eq 0 ] || bad "EVIDENCE ## 10-04 절에 메일 머리 원문 꼴의 줄 ${N}개"
+    # 삭제 안내는 PHASE_BASE와 작업 트리에서 같다 (D-11)
+    git diff --quiet "$rlB" -- "$RLDD"; rc=$?
+    case "$rc" in 0) ;; 1) bad "${RLDD}가 PHASE_BASE와 다르다 (D-11)" ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+    # 체크리스트 Apple 절의 Email Sources 행 둘(도메인·주소), 마지막 칸이 모두 「같음」
+    rlc=$(LC_ALL=C awk -F'|' -v p="$RLEMS" '$0=="### Apple"{s=1;next} s&&/^##/{s=0} s && index($0,p)==1 {n++; c=$(NF-1); gsub(/^ +| +$/,"",c); if (c=="같음") m++} END{printf "%d %d", n, m}' "$CKF") || die 'awk: 체크리스트 Apple 절'
+    [ "$rlc" = '2 2' ] || bad "체크리스트 Apple 절의 Email Sources 행이 둘이고 마지막 칸이 모두 「같음」이 아니다 (행·같음 ${rlc})"
+    [ "$ERR" -eq "$rle" ] && printf 'OK ## 10-04 절에 SHAPE·메일 머리 원문 없음, 삭제 안내 그대로, 체크리스트 Email Sources 두 행 「같음」\n'
+    # 릴레이 결과 커밋의 꼴 (RELAY_SHA가 있을 때)
+    rlsha=$(ev RELAY_SHA)
+    if [ -n "$rlsha" ]; then
+        { [ "${#rlsha}" = 40 ] && git cat-file -e "${rlsha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 RELAY_SHA가 커밋의 전체 해시가 아니다'
+        if [ "$rlres" = pass ]; then rlf=$(printf '%s\n' "$CKF" "$BLU" | LC_ALL=C sort | paste -s -d ' ' -); else rlf=$CKF; fi
+        eq "릴레이 결과 커밋이 바꾼 파일: $(files "$rlsha")" "$(files "$rlsha")" "$rlf"
+        case "$(git log -1 --format=%s "$rlsha")" in docs:*) ;; *) bad '릴레이 결과 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$rlsha"
+        RLR=${rlsha:0:12}
+    else RLR=uncommitted; fi
+    # 음성 대조 둘 (통과일 때만): EVIDENCE 사본 끝에 한 줄을 더하면 9번이 바뀐 상태에서 실패한다
+    if [ "$rlres" = pass ]; then
+        for rlneg in RELAY_RESULT=bounce RELAY_SOURCES=domain; do
+            cp "$EVI" "$W/rl-ev" || die 'cp: EVIDENCE 사본'; printf '%s\n' "$rlneg" >> "$W/rl-ev" || die 'EVIDENCE 사본 쓰기'
+            lcone "$EVI" "$W/rl-ev" 0 1
+            RLQ=1; rljudge "$W/rl-ev" "$BLU"; RLQ=0
+            if [ "$RLE" -ge 1 ]; then printf 'OK 음성 대조: EVIDENCE 사본에 %s를 더하면 %s건으로 실패한다\n' "$rlneg" "$RLE"; else bad "음성 대조: ${rlneg}를 더한 EVIDENCE 사본이 통과했다"; fi
+        done
+    fi; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft] | relay [dns]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     leaks|livecheck|paths|inventory|baseline) SHA=HEAD ;;
     checklist) case "$SUB" in ''|draft) ;; *) usage ;; esac ;;
+    relay) case "$SUB" in ''|dns) ;; *) usage ;; esac ;;
     docs)
         if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
         case "$SUB" in
@@ -693,6 +811,7 @@ case "$MODE" in
     inventory) inventory; SHA=$IVR ;;
     baseline) baseline; SHA=$BLS ;;
     checklist) checklist "${SUB:-full}"; SHA=$CKR12 ;;
+    relay) relay "${SUB:-full}"; SHA=$RLR ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
