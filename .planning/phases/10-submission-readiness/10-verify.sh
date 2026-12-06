@@ -23,6 +23,13 @@
 #   relay [dns]: 10-04 Apple 릴레이. dns는 dig 넷(SPF 줄 하나와 Google 포함, google._domainkey DKIM 레코드, MX smtp.google.com 한 줄, _dmarc 줄 수는 찍기만)을 보고 끝난다.
 #     하위 모드가 없으면 이어서 EVIDENCE의 RELAY_* 값 꼴, ## 10-04 절의 SHAPE·메일 머리 원문 없음, 절차서 작업 13 9번의 두 갈래(RELAY_RESULT=pass이면 바뀜, 아니면 PHASE_BASE와 같음)·단계 17개,
 #     삭제 안내 그대로(PHASE_BASE), 체크리스트 Apple 절 Email Sources 두 행 「같음」, RELAY_SHA가 있으면 그 커밋의 꼴, 통과일 때 음성 대조 둘(RELAY_RESULT=bounce, RELAY_SOURCES=domain)
+#   same [대상] [기준]: 10-05 출력 동일(D-14). 대상(기본 EVIDENCE의 PUSH_SHA, 없으면 HEAD)과 기준(기본 지금 원격 main)을 git archive로 꺼내 production 빌드하고 두 출력 폴더의 diff -r가 빈지 본다.
+#     다르면 다른 파일 이름만 찍는다. 음성 대조: 대상 출력 사본의 index.html 끝에 한 줄을 더하면 index.html 하나만 다르다고 나온다
+#   final [sha]: 10-05 푸시 후보(기본 EVIDENCE의 PUSH_SHA). PUSH_BASE가 sha의 조상, 원격 main은 PUSH_BASE(푸시 전)나 sha(푸시 뒤), sha는 HEAD이거나 HEAD의 조상이고 sha 뒤 커밋·커밋하지 않은 변경은 .planning/ 안,
+#     PUSH_BASE..sha의 .planning/ 밖 변경이 허용 다섯 파일 안이고 check-live·두 CLAUDE.md를 포함, pre-push 그대로, check-live가 TOOL_SHA의 것과 같음, 기록 커밋 여섯이 범위 안이고 trailer 한 줄,
+#     same(sha, PUSH_BASE), 앞 모드 일곱(livecheck·paths·docs commit·inventory·baseline·checklist·relay), 체크리스트가 sha에 있고 「지금 열린 심사」 표에 데이터 행 없음, check-site sha.
+#     끝에 공개될 커밋 수·목록과 고정 예외 줄을 찍는다
+#   live [sha]: 10-05 푸시 뒤(기본 EVIDENCE의 PUSH_SHA). 원격 main이 sha가 아니면 실패. scripts/check-live.sh sha의 종료 코드를 그대로 쓰고(3이면 RESULT fail live 시간 초과로 3), 통과하면 paths를 다시 돈다
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -786,12 +793,141 @@ relay() {
             if [ "$RLE" -ge 1 ]; then printf 'OK 음성 대조: EVIDENCE 사본에 %s를 더하면 %s건으로 실패한다\n' "$rlneg" "$RLE"; else bad "음성 대조: ${rlneg}를 더한 EVIDENCE 사본이 통과했다"; fi
         done
     fi; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft] | relay [dns]\n' >&2; exit 2; }
+# ── 10-05 ── 푸시 전 점검(same·final)과 라이브(live). 임시 파일 이름은 sm-·fn-·lv5-로, 변수는 sm·fn·lv5로 시작한다
+FNALLOW=(.claude/CLAUDE.md CLAUDE.md README.md scripts/check-live.sh scripts/check-site.sh)   # PUSH_BASE..sha에서 .planning/ 밖에 바뀌어도 되는 다섯 파일
+FNMUST=(scripts/check-live.sh CLAUDE.md .claude/CLAUDE.md)   # 그 가운데 반드시 바뀐 셋
+FNREC=(TOOL_SHA DOCS_SHA INVENTORY_SHA BASELINE_SHA CHECKLIST_SHA RELAY_SHA)   # PUSH_BASE..sha 안에 있고 trailer가 한 줄이어야 하는 기록 커밋
+FNTRL='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+FNOPEN='## 지금 열린 심사'   # 체크리스트의 열린 심사 절 (D-14·D-26)
+FNPOL='/^## 이번 마일스톤 방침/{f=1;next} f&&(/^## /||/^<!-- GSD/){exit} f'   # 두 CLAUDE.md의 방침 구간
+# fnhas <줄> <파일>: 파일에 그 줄과 똑같은 줄이 있으면 0, 없으면 1. grep 오류는 도구 오류
+fnhas() { LC_ALL=C grep -q -x -F -- "$1" "$2"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; return "$rc"; }
+# smcmp <기준 폴더> <대상 폴더> <출력>: 임시 폴더 안에서 상대 이름으로 diff -rq를 돌려 다른 파일 이름만 출력에 쓴다(본문과 임시 폴더 경로는 쓰지 않는다). 다른 파일 수를 N에 넣는다
+smcmp() { (cd "$W" && diff -rq "$1" "$2") > "$W/sm-raw"; rc=$?; [ "$rc" -le 1 ] || die "diff 종료 코드 ${rc}"
+    LC_ALL=C sed -e "s#^Files $1/\\(.*\\) and $2/.* differ\$#다름 \\1#" -e "s#^Only in \\([^:]*\\): #한쪽에만 \\1/#" "$W/sm-raw" > "$3" || die sed
+    N=$(awk 'END{print NR}' "$3") || die 'awk: smcmp'; }
+# samemode <대상> <기준>: 두 커밋을 git archive로 꺼내 production 빌드하고 두 출력 폴더의 파일 목록과 바이트가 모두 같은지 본다(D-14).
+#   음성 대조: 대상 출력 사본의 index.html 끝에 한 줄을 더하면, 같은 비교(기준 대 사본)가 index.html 하나만 다르다고 낸다
+samemode() {
+    smK=$(git rev-parse --verify --quiet "${1}^{commit}") || die "대상 커밋을 찾지 못했다: ${1}"
+    smB=$(git rev-parse --verify --quiet "${2}^{commit}") || die "기준 커밋을 찾지 못했다: ${2}"
+    rm -rf "$W/sm-ks" "$W/sm-k" "$W/sm-bs" "$W/sm-b" "$W/sm-n" || die 'rm: sm'
+    unpack "$smK" "$W/sm-ks"; build "$W/sm-ks" "$W/sm-k"; unpack "$smB" "$W/sm-bs"; build "$W/sm-bs" "$W/sm-b"
+    smn=$(find "$W/sm-k" -type f | awk 'END{print NR}') || die 'find: 대상 출력'
+    [ "$smn" -ge 1 ] && [ -f "$W/sm-k/index.html" ] || die '대상 출력이 비었거나 index.html이 없다'
+    sme=$ERR
+    smcmp sm-b sm-k "$W/sm-d"
+    if [ "$N" -ne 0 ]; then bad "출력이 다르다: 파일 ${N}개 (대상 ${smK:0:12}, 기준 ${smB:0:12})"; head -n 50 "$W/sm-d"; fi
+    cp -R "$W/sm-k" "$W/sm-n" || die '복사: sm-n'; printf '<!-- same 음성 대조 -->\n' >> "$W/sm-n/index.html" || die '쓰기: sm-n'
+    smcmp sm-b sm-n "$W/sm-nd"; smnn=$N
+    if [ "$smnn" -eq 1 ] && fnhas '다름 index.html' "$W/sm-nd"; then printf 'OK 음성 대조: 대상 출력 사본의 index.html 끝에 한 줄을 더하면 파일 1개(index.html)가 다르다\n'
+    else bad "음성 대조: index.html 끝에 한 줄을 더한 사본이 index.html 하나만 다르다고 나오지 않았다 (다른 파일 ${smnn}개)"; fi
+    [ "$ERR" -eq "$sme" ] && printf 'OK 출력 동일: 파일 %s개 (대상 %s, 기준 %s)\n' "$smn" "${smK:0:12}" "${smB:0:12}"; }
+# fnprev <모드> [하위 모드]: 앞 모드를 따로 된 프로세스로 다시 돈다. 0이면 RESULT 줄을 찍고, 1이면 FAIL·ERROR 줄과 함께 실패로 세고, 그 밖은 도구 오류
+fnprev() {
+    bash "${PH}/10-verify.sh" "$@" > "$W/fn-p" 2>&1; rc=$?
+    fnr=$(awk '/^RESULT /{r=$0} END{print r}' "$W/fn-p") || die 'awk: fnprev'
+    case "$rc" in
+        0) case "$fnr" in "RESULT pass ${1} "*) printf '앞 모드 %s\n' "$fnr" ;; *) bad "앞 모드 $*: 종료 코드 0인데 RESULT pass 줄이 없다" ;; esac ;;
+        1) LC_ALL=C awk '/^(FAIL|ERROR) /' "$W/fn-p"; bad "앞 모드 $*: ${fnr:-RESULT 줄 없음}" ;;
+        *) LC_ALL=C awk '/^(FAIL|ERROR) /' "$W/fn-p" >&2; die "앞 모드 $*: 종료 코드 ${rc}" ;;
+    esac; }
+# fnopen <체크리스트>: 「지금 열린 심사」 절 표의 데이터 행(머리 행과 구분 줄 다음 행) 수를 N에 넣는다. 표가 없으면 3
+fnopen() { N=$(LC_ALL=C awk -v h="$FNOPEN" '$0==h{f=1;next} f&&/^## /{exit} f&&/^[|]/{if (!hd) {hd=1; next} if (!sep && $0 ~ /^[|][- :|]+$/) {sep=1; next} if (sep) n++}
+    END{if (!hd || !sep) exit 3; print n+0}' "$1"); rc=$?; [ "$rc" -eq 0 ] || [ "$rc" -eq 3 ] || die "awk 종료 코드 ${rc}: fnopen"; return "$rc"; }
+finalmode() { # finalmode <sha>: 푸시 후보 fnS. 범위와 출력 비교는 언제나 PUSH_BASE(fnB) 기준이다
+    fnS=$(git rev-parse --verify --quiet "${1}^{commit}") || die "푸시 후보 커밋을 찾지 못했다: ${1}"
+    fnB=$(ev PUSH_BASE); { [ "${#fnB}" = 40 ] && git cat-file -e "${fnB}^{commit}" 2> /dev/null; } || die 'EVIDENCE에 PUSH_BASE가 없다'
+    fnfx=$(awk 'END{print NR}' "$W/fx") && fnfn=$(awk '{n=$2; sub(/.*\//,"",n); printf "%s%s", (NR>1?" ":""), n}' "$W/fxn") || die 'awk: 고정 예외'   # leaks가 남긴 고정 예외(공통 규칙 9)
+    # 원격 main은 푸시 전에는 PUSH_BASE, 푸시 뒤에는 sha. PUSH_BASE는 sha의 조상, sha는 HEAD이거나 HEAD의 조상
+    if [ "$R" = "$fnB" ]; then printf 'OK 원격 main: 푸시 전 (PUSH_BASE %s)\n' "${fnB:0:12}"; elif [ "$R" = "$fnS" ]; then printf 'OK 원격 main: 푸시 뒤 (sha %s)\n' "${fnS:0:12}"; else bad "원격 main ${R:0:12}이 PUSH_BASE도 sha도 아니다"; fi
+    if [ "$fnB" != "$fnS" ] && git merge-base --is-ancestor "$fnB" "$fnS" 2> /dev/null; then :; else bad 'PUSH_BASE가 sha의 조상이 아니다'; fi
+    git merge-base --is-ancestor "$fnS" HEAD 2> /dev/null || bad 'sha가 HEAD도 HEAD의 조상도 아니다'
+    # sha 뒤 커밋과 커밋하지 않은 변경·새 파일은 .planning/ 안에만 있다
+    git -c core.quotepath=off log --no-renames --format= --name-only "${fnS}..HEAD" > "$W/fn-after" || die 'sha 뒤 커밋 목록'
+    git -c core.quotepath=off status --porcelain --no-renames --untracked-files=all > "$W/fn-st" || die 'git status'
+    cut -c4- "$W/fn-st" >> "$W/fn-after" || die 'cut: fn-st'
+    LC_ALL=C awk 'NF && index($0, ".planning/") != 1' "$W/fn-after" > "$W/fn-out" || die 'awk: fn-after'
+    N=$(awk 'END{print NR}' "$W/fn-out"); if [ "$N" -ne 0 ]; then bad "sha 뒤 커밋이나 커밋하지 않은 변경이 .planning/ 밖에 있다 (${N}개)"; sed 's/^/  /' "$W/fn-out"; fi
+    # PUSH_BASE..sha에서 .planning/ 밖에 바뀐 파일: 두 커밋의 차이로 판정하고, 커밋마다 모은 목록에만 있는 파일은 적기만 한다
+    git -c core.quotepath=off diff --no-renames --name-only "$fnB" "$fnS" -- . ':(exclude).planning' > "$W/fn-net0" || die 'git diff PUSH_BASE sha'
+    git -c core.quotepath=off log --no-renames --format= --name-only "${fnB}..${fnS}" -- . ':(exclude).planning' > "$W/fn-uni0" || die 'git log PUSH_BASE..sha'
+    LC_ALL=C awk 'NF' "$W/fn-net0" | LC_ALL=C sort -u > "$W/fn-net" && LC_ALL=C awk 'NF' "$W/fn-uni0" | LC_ALL=C sort -u > "$W/fn-uni" || die 'sort: 바뀐 파일'
+    fne=$ERR
+    while IFS= read -r fnf; do rlin "$fnf" "${FNALLOW[@]}" || bad ".planning/ 밖에서 허용 목록 밖 파일이 바뀌었다: ${fnf}"; done < "$W/fn-net"
+    for fnf in "${FNMUST[@]}"; do fnhas "$fnf" "$W/fn-net" || bad ".planning/ 밖에서 바뀌어야 할 ${fnf}가 바뀌지 않았다"; done
+    LC_ALL=C comm -13 "$W/fn-net" "$W/fn-uni" > "$W/fn-extra" || die 'comm: 바뀐 파일'
+    while IFS= read -r fnf; do printf 'NOTE 커밋마다 모은 목록에만 있는 파일(두 커밋 차이에는 없음): %s\n' "$fnf"; done < "$W/fn-extra"
+    [ "$ERR" -eq "$fne" ] && printf 'OK .planning/ 밖에서 바뀐 파일 %s개: %s\n' "$(awk 'END{print NR}' "$W/fn-net")" "$(paste -s -d ' ' "$W/fn-net")"
+    # .githooks/pre-push는 그대로이고, sha의 scripts/check-live.sh는 TOOL_SHA의 것과 같다
+    git diff --quiet "$fnB" "$fnS" -- .githooks/pre-push; rc=$?
+    case "$rc" in 0) ;; 1) bad '.githooks/pre-push가 PUSH_BASE와 sha에서 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+    fnT=$(ev TOOL_SHA); { [ "${#fnT}" = 40 ] && git cat-file -e "${fnT}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 TOOL_SHA가 커밋의 전체 해시가 아니다'
+    fn1=$(git rev-parse --verify --quiet "${fnS}:scripts/check-live.sh"); fn0=$(git rev-parse --verify --quiet "${fnT}:scripts/check-live.sh")
+    { [ -n "$fn1" ] && [ "$fn1" = "$fn0" ]; } && printf 'OK .githooks/pre-push 그대로, sha의 scripts/check-live.sh가 TOOL_SHA(%s)의 것과 같다\n' "${fnT:0:12}" || bad 'sha의 scripts/check-live.sh가 TOOL_SHA의 것과 다르다'
+    # 기록 커밋 여섯은 PUSH_BASE..sha 안에 있고 trailer가 한 줄이다. 푸시 후보(이 계획의 기록 커밋)도 같다. 그 밖의 커밋은 trailer가 없으면 적기만 한다
+    git rev-list --reverse "${fnB}..${fnS}" > "$W/fn-revs" || die rev-list
+    fnrec=" ${fnS} "; fne=$ERR
+    for fnk in "${FNREC[@]}"; do
+        fnx=$(ev "$fnk"); { [ "${#fnx}" = 40 ] && git cat-file -e "${fnx}^{commit}" 2> /dev/null; } || { bad "EVIDENCE의 ${fnk}가 커밋의 전체 해시가 아니다"; continue; }
+        fnhas "$fnx" "$W/fn-revs" || { bad "${fnk} ${fnx:0:12}이(가) PUSH_BASE..sha 안에 없다"; continue; }
+        trailer "$fnx"; fnrec="${fnrec}${fnx} "
+    done
+    trailer "$fnS"
+    fnu=0
+    while IFS= read -r fnc; do
+        case "$fnrec" in *" ${fnc} "*) continue ;; esac
+        git log -1 --format=%B "$fnc" > "$W/fn-m" || die log; count -xF "$FNTRL" "$W/fn-m"
+        [ "$N" = 1 ] || { printf 'NOTE trailer 없음: %s %s\n' "${fnc:0:7}" "$(git log -1 --format=%s "$fnc")"; fnu=$((fnu + 1)); }
+    done < "$W/fn-revs"
+    [ "$ERR" -eq "$fne" ] && printf 'OK 기록 커밋 %s개와 푸시 후보가 범위 안에 있고 trailer가 한 줄이다 (trailer 없는 다른 커밋 %s개)\n' "${#FNREC[@]}" "$fnu"
+    # 출력 동일 (D-14)
+    samemode "$fnS" "$fnB"
+    # 앞 모드 일곱을 다시 돈다
+    fnprev livecheck; fnprev paths; fnprev docs commit; fnprev inventory; fnprev baseline; fnprev checklist; fnprev relay
+    # 두 CLAUDE.md의 방침 구간이 가리키는 체크리스트가 sha에 있고, 「지금 열린 심사」 표에 데이터 행이 없다 (D-26: 첫 제출보다 먼저 푸시)
+    fne=$ERR
+    for fnx in CLAUDE.md .claude/CLAUDE.md; do
+        git show "${fnS}:${fnx}" > "$W/fn-cm" || die "git show sha:${fnx}"
+        LC_ALL=C awk "$FNPOL" "$W/fn-cm" > "$W/fn-pol" || die 'awk: 방침 구간'
+        count -F "$CKF" "$W/fn-pol"; [ "$N" -ge 1 ] || bad "sha의 ${fnx} 방침 구간이 ${CKF}를 가리키지 않는다"
+    done
+    git show "${fnS}:${CKF}" > "$W/fn-ck" 2> /dev/null || { bad "sha에 ${CKF}가 없다"; : > "$W/fn-ck"; }
+    if fnopen "$W/fn-ck"; then [ "$N" -eq 0 ] || bad "체크리스트 「지금 열린 심사」 표에 데이터 행 ${N}개 (열린 심사가 있으면 푸시하지 않는다, D-14·D-26)"
+    else bad '체크리스트 「지금 열린 심사」 절에 표(머리 행과 구분 줄)가 없다'; fi
+    # 음성 대조: 표 구분 줄 아래에 데이터 행 하나를 더한 사본은 1행으로 센다
+    LC_ALL=C awk -v h="$FNOPEN" '$0==h{f=1} f && !d && /^[|][- :|]+$/ {print; print "| 음성 대조 | 음성 대조 | 2026-12-06 | 대기 | |"; d=1; next} {print}' "$W/fn-ck" > "$W/fn-ckn" || die 'awk: 음성 사본'
+    lcone "$W/fn-ck" "$W/fn-ckn" 0 1
+    if fnopen "$W/fn-ckn" && [ "$N" -eq 1 ]; then :; else bad '음성 대조: 데이터 행 하나를 더한 사본을 1행으로 세지 못했다'; fi
+    [ "$ERR" -eq "$fne" ] && printf 'OK 두 CLAUDE.md 방침 구간이 가리키는 체크리스트가 sha에 있고 「지금 열린 심사」 표에 데이터 행 0개 (음성 대조: 한 행을 더한 사본은 1행)\n'
+    # scripts/check-site.sh <sha>
+    bash scripts/check-site.sh "$fnS" > "$W/fn-cs" 2>&1; rc=$?
+    if [ "$rc" -eq 0 ]; then printf 'OK %s\n' "$(tail -n 1 "$W/fn-cs")"; else tail -n 20 "$W/fn-cs"; bad "scripts/check-site.sh ${fnS:0:12} 실패 (종료 코드 ${rc})"; fi
+    # 공개될 커밋과 고정 예외
+    fncnt=$(git rev-list --count "${fnB}..${fnS}") || die 'rev-list --count'
+    printf '공개될 커밋 %s개 (PUSH_BASE %s..sha %s)\n' "$fncnt" "${fnB:0:12}" "${fnS:0:12}"
+    git log --format='%h %s' "${fnB}..${fnS}" || die 'git log'
+    printf '고정 예외 %s줄 (%s): 공통 규칙 9, 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 이미 있다\n' "$fnfx" "$fnfn"; }
+livemode() { # livemode <sha>: 푸시한 커밋. 푸시한 뒤에만 돌린다. check-live의 종료 코드를 그대로 쓰고(3은 빌드 대기 시간 초과), 통과하면 paths를 다시 돈다
+    lv5S=$(git rev-parse --verify --quiet "${1}^{commit}") || die "푸시한 커밋을 찾지 못했다: ${1}"
+    if [ "$R" != "$lv5S" ]; then bad "원격 main ${R:0:12}이 ${lv5S:0:12}가 아니다"; return 0; fi
+    bash scripts/check-live.sh "$lv5S" > "$W/lv5-o" 2> "$W/lv5-e"; rc=$?
+    case "$rc" in
+        0) ;;
+        1) cat "$W/lv5-e"; bad 'scripts/check-live.sh 실패 (종료 코드 1)'; return 0 ;;
+        3) cat "$W/lv5-e"; printf 'RESULT fail live 시간 초과\n'; exit 3 ;;
+        *) cat "$W/lv5-e" >&2; die "scripts/check-live.sh 종료 코드 ${rc}" ;;
+    esac
+    paths
+    LC_ALL=C grep '^check-live: 통과 ' "$W/lv5-o"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || bad 'check-live 통과 줄이 없다'; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory | baseline | checklist [draft] | relay [dns] | same [대상] [기준] | final [sha] | live [sha]\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
     leaks|livecheck|paths|inventory|baseline) SHA=HEAD ;;
     checklist) case "$SUB" in ''|draft) ;; *) usage ;; esac ;;
     relay) case "$SUB" in ''|dns) ;; *) usage ;; esac ;;
+    same) ;;
+    final|live) [ -z "$SHA" ] || usage ;;
     docs)
         if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
         case "$SUB" in
@@ -812,6 +948,9 @@ case "$MODE" in
     baseline) baseline; SHA=$BLS ;;
     checklist) checklist "${SUB:-full}"; SHA=$CKR12 ;;
     relay) relay "${SUB:-full}"; SHA=$RLR ;;
+    same) smT=$SUB; [ -n "$smT" ] || smT=$(ev PUSH_SHA); [ -n "$smT" ] || smT=HEAD; samemode "$smT" "${SHA:-$R}"; SHA=${smK:0:12} ;;
+    final) fnT=$SUB; [ -n "$fnT" ] || fnT=$(ev PUSH_SHA); [ -n "$fnT" ] || die '푸시 후보를 주거나 EVIDENCE에 PUSH_SHA를 적는다'; finalmode "$fnT"; SHA=$fnS ;;
+    live) lv5T=$SUB; [ -n "$lv5T" ] || lv5T=$(ev PUSH_SHA); [ -n "$lv5T" ] || die '푸시한 커밋을 주거나 EVIDENCE에 PUSH_SHA를 적는다'; livemode "$lv5T"; SHA=$lv5S ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"

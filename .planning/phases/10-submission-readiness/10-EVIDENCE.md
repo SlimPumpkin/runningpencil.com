@@ -86,3 +86,9 @@ RELAY_CLEANUP=app-withdrawal
 - 2026-12-06(Task 3): `RELAY_RESULT=spam`이라 통과(`pass`)가 아니므로 절차서 작업 13의 9번은 한 글자도 고치지 않았다(D-11). 체크리스트 `### Apple` 절만 고쳐 커밋했다: Email Sources 두 행(도메인·주소)을 등록 값과 「같음」으로, 상태 줄과 「읽은 날」 줄에 등록 확인을, 게이트 표에 「지원 주소 발신 인증」 행을 「미충족 — 릴레이 답장 spam, 원인 확인 전」으로 더했다. 삭제 안내는 그대로다. 성공 기준 5는 아직 채워지지 않았고, 원인 조사와 고침(봉투 발신 도메인, DMARC `p=none` 검토, D-12 Deferred)은 이 계획 밖의 결정으로 넘긴다.
 
 RELAY_SHA=85d53a574bf476399e429dca2b1c995109ea04a7
+
+## 10-05 푸시와 라이브
+
+- 2026-12-06(Task 1): 푸시 전 점검 모드 `same`·`final`·`live`를 더했다. 아래는 이 기록 커밋을 만들기 전에 `git ls-remote origin refs/heads/main`으로 읽은 원격 main이다(푸시 범위의 기준). 그 아래 푸시 후보는 이 기록 커밋이고, 그 줄은 커밋한 뒤 적어 커밋하지 않고 둔다. `final`이 출력 동일(`same`), 허용 파일, 기록 커밋, 앞 모드 일곱, 체크리스트 「지금 열린 심사」, `scripts/check-site.sh`를 이 후보로 본다. 아무것도 푸시하지 않았다.
+
+PUSH_BASE=ead9cdaa98f5e9026fdea069476b41cfafe8c2fc
