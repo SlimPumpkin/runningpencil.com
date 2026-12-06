@@ -26,3 +26,9 @@ TOOL_SHA=d742c3ec3a4c6a2af20d68aac2ed7502cef6d18e
 - 2026-12-06(Task 3·4): 배포 뒤 라이브 확인(D-15)과 심사 중 푸시(D-14) 규칙을 열 문서에 넣었다. 두 `CLAUDE.md` 방침 구간 「작업 규칙」은 불릿 11개에서 13개가 됐고(다섯 URL 불릿 바로 뒤 3번째에 D-15, 4번째에 D-14), 같은 두 불릿이 ROADMAP Ground Rules(7개에서 9개)에 글자까지 같게 있다. `.claude/CLAUDE.md` 생성 구간은 원본 맵을 고친 뒤 `generate-claude-md`로 다시 만들었다. `docs draft`가 통과한 뒤 열 문서를 한 커밋으로 올렸다.
 
 DOCS_SHA=9b10d7cbff87da14e169b749fe7ded6d28e849e1
+
+## 10-02 기준 문서
+
+- 2026-12-06(Task 1): 데이터 목록에 탈퇴 정리 트리거 `cleanupUserData`가 공유 정리 뒤에 `identity_index`(`firebaseUid == uid`)와 `users/{uid}` 문서를 지우는 단계를 적었다(D-17). 고친 자리는 구간 A의 `users/{uid}` 행 여섯과 `identity_index` 행, 구간 C의 탈퇴 정리 불릿, 구간 G의 두 행이다. 구간 A에서 `deleteUserAccount`가 든 나머지 세 행(Firebase Auth 사용자 레코드, Storage 프로필 사진, Email/Password 계정)은 트리거가 지우지 않으므로 고치지 않았다. 세 함수 파일의 인용(54곳)은 앱 `699fb87c` 기준이고, 머리의 기준 앱 커밋은 `1bfa4795` 그대로다. `inventory`가 이동표 14개(같은 글 11개는 두 커밋에서 바이트까지 같음, 글이 바뀐 셋은 확인 낱말), 새 인용 셋의 확인 낱말, 옛 인용 0을 보고 통과했고, 새 줄 인용 하나를 옛 범위로 되돌린 음성 사본은 실패했다. 앱 저장소는 `git show`로만 읽었고, 커밋 전에 `699fb87c`와 앱 HEAD 사이에 `functions/`가 바뀌지 않았음을 확인했다.
+
+INVENTORY_SHA=9316d883cdd5853a49391891f88572e4acf7b259

@@ -9,6 +9,9 @@
 #   docs [draft|commit] [sha]: 10-01 규칙 문서. draft는 HEAD(기준)와 HEAD 사본 위에 작업 트리의 열 문서를 덮어쓴 매달린 커밋(대상), commit은 sha(없으면 EVIDENCE의 DOCS_SHA)의 부모(기준)와 sha(대상)를 비교한다.
 #     하위 모드를 주지 않으면 EVIDENCE에 DOCS_SHA가 있을 때 commit, 없을 때 draft로 돈다. 바뀐 파일(열 문서), 두 방침 구간 같음, 「작업 규칙」의 D-15·D-14 불릿 자리와 수·끝 세 불릿,
 #     Ground Rules의 같은 두 불릿과 999.1 Notes, 루트 「Deploy」의 이름, README·원본 맵의 이름, STALE10 없음, skills 구간 이후 그대로, 사본에서 다시 만든 .claude/CLAUDE.md 같음, pre-push·check-site 그대로
+#   inventory: 10-02 데이터 목록(.planning/baseline/DATA-INVENTORY.md)의 세 함수 파일 인용을 앱 저장소 커밋 둘(699fb87c 인용 기준, 1bfa4795 옛 인용)의 git show 결과와 대조한다.
+#     이동표 MOVES(같은 글은 바이트 비교, 글이 바뀐 범위는 확인 낱말), 새 인용 셋의 확인 낱말, 모든 인용 범위가 파일 안, 옛 인용 0, 구간 A·C·G의 고친 자리,
+#     머리 기준 앱 커밋 그대로, 변경 기록 문단 하나, 음성 대조(새 줄 인용 하나를 옛 범위로 되돌린 사본은 실패), INVENTORY_SHA가 있으면 그 커밋의 꼴
 #   유출 점검: 원격 main..HEAD의 커밋마다 낸 diff, 커밋하지 않은 변경과 새 파일, 커밋 메시지에서 facts(_data/company.yml 값), path(로컬 경로 표지),
 #     deny(prepare/publish-deny.txt 낱말, 대소문자 무관), shape(SHAPE: 콘솔 식별자·개인 메일 주소의 값 꼴 일곱 갈래)를 파일마다 순증으로 센다.
 #     facts는 고정 예외 하나(10-CONTEXT·10-RESEARCH·10-VALIDATION에서 list_connected_browsers가 든 추가 줄)를 빼고 센다. 뺀 줄의 값은 원격 main의 _data 밖 추적 파일에 있어야 한다.
@@ -282,10 +285,123 @@ docsrun() { # docsrun <draft|commit> <draft|sha>: 대상 dcK와 기준 dcP를 �
     [ "$ERR" -eq "$dce" ] && printf 'OK 대상 사본에서 다시 만든 .claude/CLAUDE.md가 같다\n'
     if [ "$1" = draft ]; then printf 'OK 문서 원고: 「작업 규칙」 불릿 %s개(기준 %s개), D-15 %s번째·D-14 %s번째\n' "$dcr1" "$dcr0" "${dc15:-?}" "${dc14:-?}"
     else printf 'OK 문서 커밋 %s: 「작업 규칙」 불릿 %s개(기준 %s개), D-15 %s번째·D-14 %s번째\n' "${dcK:0:12}" "$dcr1" "$dcr0" "${dc15:-?}" "${dc14:-?}"; fi; }
-usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha]\n' >&2; exit 2; }
+# ── 10-02 ── 데이터 목록 대조(inventory). 임시 파일 이름은 iv-로, 변수는 iv로 시작한다
+IVD=.planning/baseline/DATA-INVENTORY.md
+IVA="${HOME}/dv/woody/running_pencil"   # 앱 저장소(PRIVATE). 작업 트리를 열지 않고 git show로만 읽는다
+IVN=699fb87c; IVO=1bfa4795   # 세 함수 파일 인용의 기준 커밋, 옛 인용을 대조할 커밋(데이터 목록 머리의 기준 앱 커밋)
+IVP=functions/src/running_pencil
+IVF=(cleanup_user_data.ts user_data_cleanup.ts operator/account_deletion_steps.ts)   # 세 함수 파일 (IVP 아래)
+# MOVES: 파일|옛 범위|새 범위|종류. 종류 same은 IVO의 옛 범위와 IVN의 새 범위 글이 바이트까지 같다는 뜻이고, 그 밖은 새 범위에 모두 있어야 할 확인 낱말(쉼표로 나눔)이다 (10-RESEARCH 줄 번호 이동표)
+MOVES=('cleanup_user_data.ts|31-32|32-33|same'
+    'cleanup_user_data.ts|58-68|72-83|cleanupUserData,deleteRunningPencilUserData'
+    'cleanup_user_data.ts|63-68|78-83|deleteRunningPencilUserData,shouldDeletePrivateCourses'
+    'cleanup_user_data.ts|67|82|same'
+    'cleanup_user_data.ts|70-171|88-189|same'
+    'cleanup_user_data.ts|103-110|121-128|same'
+    'user_data_cleanup.ts|10-24|10-28|recursiveDelete,identity_index'
+    'user_data_cleanup.ts|195-290|199-294|same'
+    'user_data_cleanup.ts|203-212|207-216|same'
+    'user_data_cleanup.ts|221-231|225-235|same'
+    'user_data_cleanup.ts|236-243|240-247|same'
+    'user_data_cleanup.ts|265-273|269-277|same'
+    'operator/account_deletion_steps.ts|85-92|87-94|same'
+    'operator/account_deletion_steps.ts|115-125|117-127|same')
+# IVNEW: 트리거의 새 단계를 적은 새 인용. 파일|범위|확인 낱말
+IVNEW=('cleanup_user_data.ts|84-86|deleteIdentityIndexAndUserDoc'
+    'cleanup_user_data.ts|191-201|identity_index_and_user_doc'
+    'operator/account_deletion_steps.ts|145-172|deleteIdentityIndexAndUserDoc,identity_index,firebaseUid')
+IVPARA='탈퇴 정리 트리거 반영 (Phase 10 D-17'   # 변경 기록 문단의 머리
+# ivfile <커밋> <파일>: 앱 커밋의 그 파일을 꺼낸 임시 파일 경로 (처음 부를 때 꺼낸다)
+ivfile() { ivx="$W/iv-${1}-${2##*/}"; [ -f "$ivx" ] || git -C "$IVA" show "${1}:${IVP}/${2}" > "$ivx" 2> /dev/null || die "앱 커밋 ${1}의 ${2}를 읽지 못했다"; }
+# ivrange <범위>: 시작을 iva, 끝을 ivb에 넣는다 (한 줄 범위는 둘이 같다)
+ivrange() { iva=${1%%-*}; ivb=${1##*-}; }
+# ivslice <커밋> <파일> <범위> <출력>
+ivslice() { ivfile "$1" "$2"; ivrange "$3"; sed -n "${iva},${ivb}p" "$ivx" > "$4" || die sed; }
+# ivwords <파일> <낱말,…>: 낱말이 모두 그 파일에 있는지 본다. 없는 낱말 수를 N에 넣는다
+ivwords() { N=0; ivw=$2,; while [ -n "$ivw" ]; do ivk=${ivw%%,*}; ivw=${ivw#*,}; LC_ALL=C grep -q -F -- "$ivk" "$1"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || N=$((N + 1)); done; }
+# ivbad: ivjudge의 실패. 음성 대조(IVQ=1)에서는 bad를 부르지 않고 IVE만 센다
+ivbad() { IVE=$((IVE + 1)); if [ "$IVQ" = 1 ]; then printf '  (음성 사본에서 잡음) %s\n' "$*"; else bad "$*"; fi; }
+# ivtok <토큰 목록> <토큰>: 목록에서 그 토큰과 정확히 같은 줄 수를 N에 넣는다
+ivtok() { N=$(LC_ALL=C awk -v t="$2" '$0 == t {n++} END{print n+0}' "$1") || die 'awk: ivtok'; }
+# ivcontent: 데이터 목록과 상관없이 앱 커밋 둘에서 이동표와 새 인용의 글을 본다
+ivcontent() {
+    for ivm in "${MOVES[@]}"; do
+        IFS='|' read -r ivf ivo ivn ivk <<< "$ivm"
+        ivfile "$IVO" "$ivf"; ivrange "$ivo"; [ "$ivb" -le "$(awk 'END{print NR}' "$ivx")" ] || bad "이동표 옛 범위가 ${IVO} 파일 밖이다: ${ivf}:${ivo}"
+        ivslice "$IVO" "$ivf" "$ivo" "$W/iv-old"; ivslice "$IVN" "$ivf" "$ivn" "$W/iv-new"
+        if [ "$ivk" = same ]; then same "이동 ${ivf}:${ivo} → ${ivn}의 글이 두 커밋에서 다르다" "$W/iv-old" "$W/iv-new"
+        else ivwords "$W/iv-new" "$ivk"; eq "이동 ${ivf}:${ivn}(${IVN})에 확인 낱말 ${N}개가 없다" "$N" 0; fi
+    done
+    for ivm in "${IVNEW[@]}"; do
+        IFS='|' read -r ivf ivr ivk <<< "$ivm"
+        ivslice "$IVN" "$ivf" "$ivr" "$W/iv-new"; ivwords "$W/iv-new" "$ivk"; eq "새 인용 ${ivf}:${ivr}(${IVN})에 확인 낱말 ${N}개가 없다" "$N" 0
+    done; }
+# ivjudge <데이터 목록 파일>: 세 함수 파일 인용과 고친 자리를 본다. 실패는 ivbad로, 실패 수는 IVE에 남는다
+ivjudge() { ivdoc=$1; IVE=0
+    # 세 함수 파일의 인용은 모두 전체 경로이고, 범위는 IVN 파일 안이다
+    LC_ALL=C grep -o -E '[A-Za-z0-9_./-]*(cleanup_user_data|user_data_cleanup|account_deletion_steps)\.ts:[0-9]+(-[0-9]+)?' "$ivdoc" > "$W/iv-all"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    LC_ALL=C grep -v -E "^${IVP}/((cleanup_user_data|user_data_cleanup)|operator/account_deletion_steps)\\.ts:" "$W/iv-all" > "$W/iv-short"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"
+    ivs=$(awk 'END{print NR}' "$W/iv-short"); [ "$ivs" -eq 0 ] || ivbad "세 함수 파일의 인용 가운데 전체 경로가 아닌 것 ${ivs}개"
+    LC_ALL=C sed "s#^${IVP}/##" "$W/iv-all" > "$W/iv-c" || die sed
+    ivcn=0
+    while IFS= read -r ivt; do
+        ivf=${ivt%%:*}; ivrange "${ivt#*:}"; ivfile "$IVN" "$ivf"; ivcn=$((ivcn + 1))
+        if [ "$iva" -lt 1 ] || [ "$iva" -gt "$ivb" ] || [ "$ivb" -gt "$(awk 'END{print NR}' "$ivx")" ]; then ivbad "인용 ${ivt}이(가) ${IVN} 파일 범위 밖이다"; fi
+    done < "$W/iv-c"
+    # 이동표: 옛 범위 인용은 하나도 없고(음성) 새 범위 인용은 하나 이상
+    for ivm in "${MOVES[@]}"; do
+        IFS='|' read -r ivf ivo ivn ivk <<< "$ivm"
+        ivtok "$W/iv-c" "${ivf}:${ivo}"; [ "$N" -eq 0 ] || ivbad "옛 인용 ${ivf}:${ivo}이(가) ${N}곳 남았다"
+        ivtok "$W/iv-c" "${ivf}:${ivn}"; [ "$N" -ge 1 ] || ivbad "새 줄 인용 ${ivf}:${ivn}이(가) 없다"
+    done
+    for ivm in "${IVNEW[@]}"; do IFS='|' read -r ivf ivr ivk <<< "$ivm"; ivtok "$W/iv-c" "${ivf}:${ivr}"; [ "$N" -ge 1 ] || ivbad "새 인용 ${ivf}:${ivr}이(가) 없다"; done
+    # 고친 자리: 구간 A의 users/{uid} 문서를 지운다고 적은 행과 identity_index 행, 구간 C 탈퇴 정리 불릿, 구간 G 두 행
+    ivc84="${IVP}/cleanup_user_data.ts:84-86"; ivc191="${IVP}/cleanup_user_data.ts:191-201"; ivs145="${IVP}/operator/account_deletion_steps.ts:145-172"
+    ivsec=$(LC_ALL=C awk -v a="$ivc84" -v s="$ivs145" -v c191="$ivc191" '
+        /^## /{sec=substr($0,4,1); if ($0 !~ /^## [A-J][.]/) sec=""}
+        sec=="A" && /^[|]/ && index($0,"`cleanupUserData`") {ac++}
+        sec=="A" && ((index($0,"| `users/{uid}.")==1 && index($0,"`deleteUserAccount`가 `users/{uid}` 문서를 삭제")) || index($0,"| `identity_index/")==1) {an++; if (!(index($0,"`cleanupUserData`") && index($0,a) && index($0,s))) am++}
+        sec=="C" && index($0,"- 탈퇴 정리(`deleteRunningPencilUserData`)")==1 {cn++; if (!(index($0,"`cleanupUserData`") && index($0,a) && index($0,c191) && index($0,"`identity_index_and_user_doc`"))) cm++}
+        sec=="G" && (index($0,"| `identity_index` 중 `firebaseUid == uid` |")==1 || index($0,"| `users/{uid}` 문서 (")==1) {gn++; if (!(index($0,"`cleanupUserData`") && index($0,a) && index($0,s))) gm++}
+        END{printf "%d %d %d %d %d %d %d", ac, an, am, cn, cm, gn, gm}' "$ivdoc") || die 'awk: 구간'
+    read -r ivac ivan ivam ivcc ivcm ivgn ivgm <<< "$ivsec"
+    [ "$ivan" -eq 7 ] && [ "$ivam" -eq 0 ] || ivbad "구간 A: 고칠 행 ${ivan}개(기대 7) 가운데 cleanupUserData·두 새 인용이 없는 행 ${ivam}개"
+    [ "$ivac" -eq 7 ] || ivbad "구간 A: cleanupUserData가 든 행이 ${ivac}개다 (고칠 일곱 행에만 있어야 한다)"
+    [ "$ivcc" -eq 1 ] && [ "$ivcm" -eq 0 ] || ivbad "구간 C: 탈퇴 정리 불릿 ${ivcc}개(기대 1), 트리거 단계·두 인용이 없는 불릿 ${ivcm}개"
+    [ "$ivgn" -eq 2 ] && [ "$ivgm" -eq 0 ] || ivbad "구간 G: 두 행 ${ivgn}개(기대 2) 가운데 cleanupUserData·두 새 인용이 없는 행 ${ivgm}개"
+    # 머리의 기준 앱 커밋과 재확인 규칙은 그대로, 변경 기록 문단은 정확히 하나
+    ivh=$(LC_ALL=C awk -v o="\`${IVO}\`" 'index($0,"**기준 앱 커밋:**")==1 {n++; if (index($0,o)) m++} END{printf "%d %d", n, m}' "$ivdoc") || die 'awk: 머리'
+    [ "$ivh" = '1 1' ] || ivbad "머리 「기준 앱 커밋」 줄이 ${IVO}인 줄 하나가 아니다 (${ivh})"
+    LC_ALL=C grep -q -F "이 목록의 행 번호는 모두 기준 앱 커밋 \`${IVO}\` 기준입니다" "$ivdoc"; rc=$?; [ "$rc" -le 1 ] || die "grep 종료 코드 ${rc}"; [ "$rc" -eq 0 ] || ivbad '재확인 규칙 문단의 기준 앱 커밋 문장이 없다'
+    LC_ALL=C awk -v p="$IVPARA" 'index($0,p)==1' "$ivdoc" > "$W/iv-para" || die 'awk: 문단'
+    ivpn=$(awk 'END{print NR}' "$W/iv-para"); [ "$ivpn" -eq 1 ] || ivbad "변경 기록 문단 「${IVPARA}」이(가) ${ivpn}개다"
+    ivwords "$W/iv-para" "\`${IVN}\`,cleanup_user_data.ts,user_data_cleanup.ts,account_deletion_steps.ts"; [ "$N" -eq 0 ] || ivbad "변경 기록 문단에 ${IVN}·세 파일 이름 가운데 ${N}개가 없다"; }
+inventory() {
+    [ -f "$IVD" ] || die '데이터 목록이 없다'
+    for ivc in "$IVN" "$IVO"; do git -C "$IVA" cat-file -e "${ivc}^{commit}" 2> /dev/null || die "앱 커밋 ${ivc}을(를) 읽지 못했다"; done
+    ive0=$ERR; ivcontent
+    [ "$ERR" -eq "$ive0" ] && printf 'OK 이동표 %s개(같은 글 %s개는 두 커밋에서 바이트까지 같음), 새 인용 %s개의 확인 낱말 (%s·%s)\n' "${#MOVES[@]}" "$(printf '%s\n' "${MOVES[@]}" | grep -c '|same$')" "${#IVNEW[@]}" "$IVN" "$IVO"
+    IVQ=0; ivjudge "$IVD"
+    [ "$IVE" -eq 0 ] && printf 'OK 데이터 목록: 세 함수 파일 인용 %s곳이 %s 안이고 옛 인용 0, 구간 A 일곱 행·C 불릿·G 두 행·머리·변경 기록 문단\n' "$ivcn" "$IVN"
+    # 음성 대조: 새 줄 인용 하나를 이동표의 옛 범위로 되돌린 사본은 실패한다
+    ivfrom="${IVP}/cleanup_user_data.ts:78-83"; ivto="${IVP}/cleanup_user_data.ts:63-68"
+    LC_ALL=C awk -v f="$ivfrom" -v t="$ivto" '!d && (i = index($0, f)) { $0 = substr($0, 1, i - 1) t substr($0, i + length(f)); d = 1 } {print}' "$IVD" > "$W/iv-neg" || die 'awk: 음성 사본'
+    lcone "$IVD" "$W/iv-neg" 1 1
+    IVQ=1; ivjudge "$W/iv-neg"; IVQ=0
+    [ "$IVE" -ge 1 ] && printf 'OK 음성 대조: 새 줄 인용 하나를 옛 범위로 되돌린 사본이 %s건으로 실패한다\n' "$IVE" || bad '음성 대조: 옛 범위로 되돌린 사본이 통과했다'
+    # 데이터 목록 커밋의 꼴 (INVENTORY_SHA가 있을 때)
+    ivsha=$(ev INVENTORY_SHA)
+    if [ -n "$ivsha" ]; then
+        { [ "${#ivsha}" = 40 ] && git cat-file -e "${ivsha}^{commit}" 2> /dev/null; } || die 'EVIDENCE의 INVENTORY_SHA가 커밋의 전체 해시가 아니다'
+        eq "데이터 목록 커밋이 바꾼 파일: $(files "$ivsha")" "$(files "$ivsha")" "$IVD"
+        case "$(git log -1 --format=%s "$ivsha")" in docs:*) ;; *) bad '데이터 목록 커밋의 제목이 docs:로 시작하지 않는다' ;; esac; trailer "$ivsha"
+        git diff --quiet "$ivsha" -- "$IVD"; rc=$?; case "$rc" in 0) ;; 1) bad '작업 트리의 데이터 목록이 INVENTORY_SHA와 다르다' ;; *) die "git diff 종료 코드 ${rc}" ;; esac
+        IVR=${ivsha:0:12}
+    else IVR=draft; fi; }
+usage() { printf '사용법: 10-verify.sh leaks | livecheck | paths | docs [draft|commit] [sha] | inventory\n' >&2; exit 2; }
 MODE=${1:-}; SUB=${2:-}; SHA=${3:-}
 case "$MODE" in
-    leaks|livecheck|paths) SHA=HEAD ;;
+    leaks|livecheck|paths|inventory) SHA=HEAD ;;
     docs)
         if [ -z "$SUB" ]; then if [ -n "$(ev DOCS_SHA)" ]; then SUB=commit; else SUB=draft; fi; fi
         case "$SUB" in
@@ -302,6 +418,7 @@ case "$MODE" in
     livecheck) livecheck; SHA=${R:0:12} ;;
     paths) paths; SHA=$(ev MILESTONE_BASE); SHA=${SHA:0:12} ;;
     docs) docsrun "$SUB" "$SHA" ;;
+    inventory) inventory; SHA=$IVR ;;
 esac
 [ "$ERR" -eq 0 ] || { printf 'RESULT fail %s %s건\n' "$MODE" "$ERR"; exit 1; }
 printf 'RESULT pass %s %s\n' "$MODE" "$SHA"
