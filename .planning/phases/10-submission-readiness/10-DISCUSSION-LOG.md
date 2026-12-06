@@ -7,7 +7,7 @@
 **Phase:** 10-제출 준비와 최종 점검 (Submission Readiness)
 **Areas discussed:** 체크리스트의 꼴, Google 이름·Facebook, Apple 릴레이 답장 시험, 공개 범위와 운영 규칙, 넘어온 작은 일 세 가지
 
-설정 `workflow.research_before_questions`가 켜져 있어 영역마다 짧게 웹 조사를 한 뒤 물었습니다. 모든 질문에 Claude가 권고를 붙였고 「내 의견」이라고 밝혔습니다. 사용자는 모든 질문에서 권고를 골랐습니다.
+설정 `workflow.research_before_questions`가 켜져 있어 영역마다 짧게 웹 조사를 한 뒤 물었습니다. 결정을 묻는 질문에는 Claude가 권고를 붙였고 「내 의견」이라고 밝혔습니다. 사용자는 그 질문들에서 모두 권고를 골랐습니다. 사실을 묻는 질문(작업 6 DKIM 상태)과 영역을 넘길지 묻는 질문에는 권고를 붙이지 않았습니다. CONTEXT에는 묻지 않고 Claude가 정한 결정과 문장도 있고, 그곳에 「묻지 않음」으로 표시했습니다(D-03, D-08 순서, D-10, D-19, D-21, D-22와 D-11·D-14·D-15의 일부 문장, 「담당 이메일」 칸 처리).
 
 질문 전에 보인 사실: 앱 저장소 `docs/kit-fork.md`의 prod 제공자 표(2026-12-04 앱 08-20 결과)에 따르면 카카오·네이버·LINE·Apple·Google은 이미 공개 상태이고, Facebook은 개발 모드에 버튼을 숨겼으며, 스토어는 아직 제출하지 않았습니다. Google 동의 화면 앱 이름이 `러닝펜슬`이라 Phase 9 D-01(`RunningPencil`)과 다르다는 것도 보였습니다.
 
