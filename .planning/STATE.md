@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 10
 current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
 status: executing
-stopped_at: Phase 10 context gathered
-last_updated: "2026-12-06T03:14:40.124Z"
+stopped_at: Completed 10-01-PLAN.md
+last_updated: "2026-12-06T03:37:57.710Z"
 last_activity: 2026-12-06
 last_activity_desc: Phase 10 execution started
-state_head: e07123af5b4f1592c7cb62749d527d31d0f5b082
+state_head: 2c82e960e94790aa3b6eb81906091780b2c1b79d
 progress:
   total_phases: 11
   completed_phases: 9
   total_plans: 108
-  completed_plans: 103
+  completed_plans: 104
   percent: 82
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-06)
 ## Current Position
 
 Phase: 10 (제출 준비와 최종 점검 (Submission Readiness)) — EXECUTING
-Plan: 1 of 5
-Status: Executing Phase 10
+Plan: 2 of 5
+Status: Ready to execute
 Last activity: 2026-12-06 — Phase 10 execution started
 
 Progress: [████████░░] 82%
@@ -168,6 +168,7 @@ Progress: [████████░░] 82%
 | Phase 09 P02 | 24min | 3 tasks | 5 files |
 | Phase 09 P03 | 11min | 3 tasks | 13 files |
 | Phase 09 P04 | 20min | 2 tasks | 3 files |
+| Phase 10 P01 | 18min | 4 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -413,6 +414,8 @@ Recent decisions affecting current work:
 - [Phase 09]: UAT 4/4 통과(2026-12-06, `5c8e231`). 승인·전달 기록은 사용자가 실제와 같다고 확인했고, Play Console을 읽기만 해서 개발자 이름이 `store_developer_name`과 같고 기본 스토어 등록정보 초안이 기본 언어 한국어·앱 이름 「러닝펜슬」임을 확인함(게시 전). 금지 사항 11건은 모두 지켜짐(amend 여부는 reflog로 확인)
 - [Phase 09]: 코드 리뷰 처분은 사용자가 권고를 듣고 받아들임(09-UAT 4). quick 261206-1mq(`193a84c`·`def84a6`)가 WR-01·IN-01·IN-03·IN-04를, 재리뷰(`c77649f`) 뒤 quick 261206-2u9(`fa815ed`·`5a9c959`)가 WR-02·IN-05를 고침. 처분 open 0(fixed 6, IN-02 deferred → Phase 10). 사이트 출력은 바뀌지 않음
 - [Phase 09]: 재검증 passed 25/25(`150bdc8`, Nyquist·보안 재감사 포함, UI 감사는 출력이 그대로라 기존 보고서). 단계 완료 2026-12-06
+- [Phase 10]: 10-01: 배포 뒤 라이브 확인 scripts/check-live.sh는 원격 main만 확인하고, 대장·기대값을 그 커밋에서 읽으며, 호스팅에 따른 부분은 wait_pages_build 하나다
+- [Phase 10]: 10-01: 두 CLAUDE.md 방침 구간과 ROADMAP Ground Rules에 D-15(배포 뒤 라이브 확인)·D-14(심사 중 출력 변경 푸시 금지) 불릿을 다섯 URL 불릿 바로 뒤에 같은 글로 넣음
 
 ### Pending Todos
 
@@ -520,6 +523,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T00:37:45.263Z
-Stopped at: Phase 10 context gathered
-Resume file: .planning/phases/10-submission-readiness/10-CONTEXT.md
+Last session: 2026-12-06T03:37:57.299Z
+Stopped at: Completed 10-01-PLAN.md
+Resume file: None

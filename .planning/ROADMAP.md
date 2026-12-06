@@ -522,10 +522,10 @@ Plans:
   3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관. 이번 마일스톤에서 만들지 않는 `/en/` 예약 행은 뺌)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
   4. 운영자는 배포 후 URL 전체를 확인하는 절차와 「심사 중 푸시 자제」 같은 운영 규칙을 `CLAUDE.md`에서 찾아 따를 수 있다
   5. Apple로 로그인한 사용자의 릴레이(Private Email Relay) 주소로 보낸 지원 답장이 반송되지 않았다는 시험 기록이 있다. 답장을 보내는 도메인의 SPF·DKIM이 `dig`로 확인되고, 그 도메인과 주소가 Apple Developer에 발신처로 등록돼 있다
-**Plans**: 5 plans
+**Plans**: 1/5 plans executed
 Plans:
 **Wave 1**
-- [ ] 10-01-PLAN.md — 배포 뒤 라이브 확인 스크립트(tracer)와 대장·404 대조, 마일스톤 시작 대비 세 경로 대조, 두 CLAUDE.md·Ground Rules·Deploy·원본 맵에 D-14·D-15 규칙 (D-14~D-16·D-22·D-25)
+- [x] 10-01-PLAN.md — 배포 뒤 라이브 확인 스크립트(tracer)와 대장·404 대조, 마일스톤 시작 대비 세 경로 대조, 두 CLAUDE.md·Ground Rules·Deploy·원본 맵에 D-14·D-15 규칙 (D-14~D-16·D-22·D-25)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 10-02-PLAN.md — 데이터 목록 탈퇴 정리 트리거 반영(tracer, 앱 커밋 대조), 절차서 DMARC 보류·Auth 삭제 한 줄, 이름 표·09 D-01·U13 바로잡기 (D-06·D-12·D-17·D-18·D-23)
@@ -598,7 +598,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
-| 10. 제출 준비와 최종 점검 (Submission Readiness) | 0/TBD | Not started | - |
+| 10. 제출 준비와 최종 점검 (Submission Readiness) | 1/5 | In Progress | - |
 
 ## Backlog
 

@@ -190,3 +190,8 @@ status: complete
 ---
 *Phase: 10-submission-readiness*
 *Completed: 2026-12-06*
+
+## Self-Check: PASSED
+
+- 만든 파일 넷(`scripts/check-live.sh`, `10-verify.sh`, `10-EVIDENCE.md`, 이 요약)이 있고, 여섯 커밋(`848463b` `97c3a5b` `d742c3e` `1018d0f` `9b10d7c` `0d6bc38`)이 HEAD의 조상이다.
+- `10-verify.sh` `livecheck`·`paths`·`docs`·`leaks`가 모두 `RESULT pass`, `scripts/check-site.sh`가 커밋마다 통과했다.
