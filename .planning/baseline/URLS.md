@@ -36,7 +36,7 @@
 
 | 값 | 등록할 곳(범주) |
 |---|---|
-| `runningpencil.com` | Google OAuth — 승인된 도메인(Authorized domains) / Facebook — 앱 도메인(App Domains) / 카카오 — Web 플랫폼 사이트 도메인 |
+| `runningpencil.com` | Google OAuth — 승인된 도메인(Authorized domains) / Facebook — 앱 도메인(App Domains) / 카카오 — JavaScript 키의 JavaScript SDK 도메인(옛 이름 「Web 플랫폼 사이트 도메인」. 사이트가 카카오 JavaScript SDK를 쓰지 않아 지금은 등록하지 않음, Phase 10 체크리스트 카카오 절, Phase 10 D-32) |
 
 ---
 *URL ledger for: 러닝펜슬 웹사이트 심사 대응 (BASE-02)*
