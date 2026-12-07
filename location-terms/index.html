@@ -21,7 +21,9 @@ updated: "2026년 12월 1일"
                             <li><a href="#third-party">제7조 (개인위치정보의 제3자 제공과 통보)</a></li>
                             <li><a href="#rights">제8조 (이용자의 권리와 행사 방법)</a></li>
                             <li><a href="#children">제9조 (만 14세 미만 아동과 보호의무자)</a></li>
+{%- if site.data.company.representative.size > 0 %}
                             <li><a href="#manager">제10조 (위치정보관리책임자)</a></li>
+{%- endif %}
                             <li><a href="#damages">제11조 (손해배상)</a></li>
                             <li><a href="#disclaimer">제12조 (면책)</a></li>
                             <li><a href="#disputes">제13조 (분쟁의 조정)</a></li>
@@ -89,21 +91,24 @@ updated: "2026년 12월 1일"
                         <p>지원 이메일: <a href="mailto:{{ site.data.company.support_email | escape }}">{{ site.data.company.support_email | escape }}</a></p>
 {%- endif %}
                         <h3>동의 철회</h3>
-                        <p>위치정보 동의의 전부 또는 일부를 철회할 수 있습니다. 앱에서 뱃지와 기록을 지우거나 회원탈퇴를 하면 되고, 지원 이메일로 「뱃지와 기록 모두 삭제」를 요청해도 됩니다. 자세한 방법은 <a href="/data-deletion/#location">데이터 삭제 안내의 위치정보 동의 철회</a>에, 지원 이메일로 요청하는 방법은 <a href="/data-deletion/#request">데이터 삭제 안내의 삭제 요청 방법</a>에 있습니다.</p>
+                        <p>위치정보 동의의 전부 또는 일부를 철회할 수 있습니다. 앱에서 뱃지와 기록을 지우거나 회원탈퇴를 하면 {% if site.data.company.support_email.size > 0 %}되고, 지원 이메일로 「뱃지와 기록 모두 삭제」를 요청해도 됩니다{% else %}됩니다{% endif %}. 자세한 방법은 <a href="/data-deletion/#location">데이터 삭제 안내의 위치정보 동의 철회</a>에{% if site.data.company.support_email.size > 0 %}, 지원 이메일로 요청하는 방법은 <a href="/data-deletion/#request">데이터 삭제 안내의 삭제 요청 방법</a>에{% endif %} 있습니다.</p>
                         <p>기기의 위치 권한을 끄면 위치정보 수집이 멈추지만, 동의를 철회한 것은 아닙니다. 이미 저장된 기록은 그대로 남습니다.</p>
                         <h3>일시 중지</h3>
-                        <p>개인위치정보의 수집·이용·제공을 일시적으로 중지하도록 요구할 수 있습니다. 기기의 위치 권한을 끄거나 기록을 시작하지 않으면 경로 수집이 멈춥니다. 지원 이메일로도 요구할 수 있고, 요구하면 멈추는 방법을 안내합니다.</p>
+                        <p>개인위치정보의 수집·이용·제공을 일시적으로 중지하도록 요구할 수 있습니다. 기기의 위치 권한을 끄거나 기록을 시작하지 않으면 경로 수집이 멈춥니다.{% if site.data.company.support_email.size > 0 %} 지원 이메일로도 요구할 수 있고, 요구하면 멈추는 방법을 안내합니다.{% endif %}</p>
                         <h3>확인자료의 열람·고지·정정</h3>
-                        <p>본인에 대한 <a href="#records">확인자료</a>의 열람 또는 고지를 요구할 수 있고, 확인자료에 오류가 있으면 정정을 요구할 수 있습니다. 요구는 지원 이메일로 받습니다.</p>
+                        <p>본인에 대한 <a href="#records">확인자료</a>의 열람 또는 고지를 요구할 수 있고, 확인자료에 오류가 있으면 정정을 요구할 수 있습니다.{% if site.data.company.support_email.size > 0 %} 요구는 지원 이메일로 받습니다.{% endif %}</p>
+{%- if site.data.company.support_email.size > 0 %}
                         <p>메일에는 요구하는 내용, 로그인 방식, 계정 이메일을 적어 주세요. 내 계정 화면의 이메일이 「-」이거나 Apple 「이메일 가리기」 주소이면 표시 이름과 가입일도 적어 주세요.</p>
                         <p>본인 확인을 위해 계정 이메일로 확인 메일을 보내고, 답장을 받은 뒤에 처리합니다. 확인 메일을 받을 수 없는 계정은 메일에 적어 주신 내용을 계정 기록과 대조하고 한 가지를 더 여쭌 뒤에 처리합니다.</p>
                         <p>확인자료를 조회한 결과와 정정 요구를 처리한 결과는 답장으로 알려 드립니다. 요구는 본인 확인 뒤 지체 없이, 늦어도 요구를 받은 날부터 10일 안에 처리합니다.</p>
+{%- endif %}
                     </section>
 
                     <section id="children">
                         <h2>제9조 (만 14세 미만 아동과 보호의무자)</h2>
                         <p>만 14세 미만은 가입할 수 없어 법정대리인의 동의로 개인위치정보를 처리하는 경우가 없습니다. 회사는 보호의무자의 동의로 개인위치정보를 처리하는 서비스를 제공하지 않습니다.</p>
                     </section>
+{%- if site.data.company.representative.size > 0 %}
 
                     <section id="manager">
                         <h2>제10조 (위치정보관리책임자)</h2>
@@ -119,6 +124,7 @@ updated: "2026년 12월 1일"
                         </ul>
 {%- endif %}
                     </section>
+{%- endif %}
 
                     <section id="damages">
                         <h2>제11조 (손해배상)</h2>

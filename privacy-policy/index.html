@@ -25,7 +25,9 @@ updated: "2026년 12월 5일"
                             <li><a href="#security">11. 개인정보의 안전성 확보 조치</a></li>
                             <li><a href="#auto-collection">12. 자동 수집 장치의 설치·운영과 거부</a></li>
                             <li><a href="#rights">13. 정보주체의 권리와 행사 방법</a></li>
+{%- if site.data.company.representative.size > 0 %}
                             <li><a href="#officer">14. 개인정보 보호책임자와 고충 처리</a></li>
+{%- endif %}
                             <li><a href="#remedies">15. 권익침해 구제 방법</a></li>
                             <li><a href="#history">16. 개인정보처리방침의 변경</a></li>
                         </ul>
@@ -494,6 +496,7 @@ updated: "2026년 12월 5일"
                         <p>열람·정정·삭제·처리정지 요구는 요청을 받은 날부터 10일 안에 처리하고 결과를 알려 드립니다. 동의 철회는 지체 없이 처리합니다. 요구를 거절하거나 미룰 때는 그 사유와 이의를 제기하는 방법을 함께 알려 {% if site.data.company.support_email.size > 0 %}드리며, 이의는 지원 이메일로 제기할 수 있습니다{% else %}드립니다{% endif %}.</p>
                         <p>{% if site.data.company.representative.size > 0 %}{% if site.data.company.support_email.size > 0 or site.data.company.phone.size > 0 %}열람 청구의 접수와 처리는 <a href="#officer">개인정보 보호책임자와 고충 처리</a>의 연락처에서 맡습니다. {% endif %}{% endif %}회원탈퇴와 삭제 요청의 자세한 방법은 <a href="/data-deletion/#request">데이터 삭제 안내</a>에 있습니다.</p>
                     </section>
+{%- if site.data.company.representative.size > 0 %}
 
                     <section id="officer">
                         <h2>14. 개인정보 보호책임자와 고충 처리</h2>
@@ -509,9 +512,12 @@ updated: "2026년 12월 5일"
                             <li>전화: {{ site.data.company.phone | escape }}</li>
 {%- endif %}
                         </ul>
+{%- if site.data.company.support_email.size > 0 or site.data.company.phone.size > 0 %}
                         <p>개인정보 관련 문의, 고충 처리, 피해 구제와 열람 청구의 접수·처리도 위 연락처에서 맡습니다.</p>
 {%- endif %}
+{%- endif %}
                     </section>
+{%- endif %}
 
                     <section id="remedies">
                         <h2>15. 권익침해 구제 방법</h2>

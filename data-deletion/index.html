@@ -12,7 +12,7 @@ updated: "2026년 12월 5일"
 
                     <section id="request">
                         <h2>삭제 요청 방법</h2>
-                        <h3>① 앱에서 요청하기</h3>
+                        <h3>{% if site.data.company.support_email.size > 0 %}① {% endif %}앱에서 요청하기</h3>
                         <p>로그인한 상태에서 앱의 <strong>설정 → 내 계정 → 회원탈퇴</strong>에서 계정을 삭제할 수 있습니다. 회원탈퇴 메뉴는 내 계정 화면 맨 아래에 있습니다.</p>
                         <p>회원탈퇴는 다시 로그인한 뒤 5분 안에 진행해야 합니다. 탈퇴 전에 로그인에 쓴 서비스와 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다.</p>
 {%- if site.data.company.support_email.size > 0 %}
@@ -153,43 +153,43 @@ updated: "2026년 12월 5일"
                     <section id="google">
                         <h2>Google로 로그인한 경우</h2>
                         <p>Google로 로그인하면 러닝펜슬은 Google 계정의 회원번호, 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Google과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 <a href="https://support.google.com/accounts/answer/13533235?hl=ko">Google 안내</a>에 따라 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Google과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 <a href="https://support.google.com/accounts/answer/13533235?hl=ko">Google 안내</a>에 따라 직접 해제해 주세요.</p>
                     </section>
 
                     <section id="apple">
                         <h2>Apple로 로그인한 경우</h2>
                         <p>Apple로 로그인하면 러닝펜슬은 Apple 계정의 회원번호, 이메일(「이메일 가리기」 주소일 수 있습니다)과 이름을 받습니다(제공에 동의한 경우).</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Apple과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 <a href="https://support.apple.com/ko-kr/102571">Apple 안내</a>에 따라 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Apple과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 <a href="https://support.apple.com/ko-kr/102571">Apple 안내</a>에 따라 직접 해제해 주세요.</p>
                     </section>
 
                     <section id="facebook">
                         <h2>Facebook으로 로그인한 경우</h2>
                         <p>Facebook으로 로그인하면 러닝펜슬은 Facebook 계정의 회원번호, 이메일, 이름, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Facebook과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 <a href="https://www.facebook.com/help/170585223002660">Facebook 안내</a>에 따라 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 Facebook과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 <a href="https://www.facebook.com/help/170585223002660">Facebook 안내</a>에 따라 직접 해제해 주세요.</p>
                     </section>
 
                     <section id="kakao">
                         <h2>카카오로 로그인한 경우</h2>
                         <p>카카오로 로그인하면 러닝펜슬은 카카오계정의 회원번호, 이메일과 인증 여부, 닉네임, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 카카오와 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 카카오계정 설정에서 러닝펜슬 앱의 연결을 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 카카오와 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 카카오계정 설정에서 러닝펜슬 앱의 연결을 직접 해제해 주세요.</p>
                     </section>
 
                     <section id="naver">
                         <h2>네이버로 로그인한 경우</h2>
                         <p>네이버로 로그인하면 러닝펜슬은 네이버 ID의 회원번호, 이메일, 닉네임, 프로필 사진을 받습니다(제공에 동의한 경우).</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 네이버와 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 네이버 ID 설정에서 러닝펜슬 앱의 연결을 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 네이버와 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 네이버 ID 설정에서 러닝펜슬 앱의 연결을 직접 해제해 주세요.</p>
                     </section>
 
                     <section id="line">
                         <h2>LINE으로 로그인한 경우</h2>
                         <p>LINE으로 로그인하면 러닝펜슬은 LINE 계정의 회원번호, 이름, 프로필 사진을 받습니다. 이메일은 러닝펜슬이 LINE의 이메일 권한 승인을 받은 뒤, LINE에서 이메일 제공에 동의한 경우에만 받습니다.</p>
-                        <p>계정과 데이터 삭제는 앱의 회원탈퇴나 지원 이메일로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
-                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 LINE과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었거나 지원 이메일로 삭제를 요청했다면 <a href="https://help.line.me/line/smartphone?lang=ko&amp;contentId=200001131">LINE 안내</a>에 따라 직접 해제해 주세요.</p>
+                        <p>계정과 데이터 삭제는 앱의 회원탈퇴{% if site.data.company.support_email.size > 0 %}나 지원 이메일{% endif %}로 요청할 수 있습니다. 방법은 <a href="#request">삭제 요청 방법</a>에 있습니다.</p>
+                        <p>앱에서 회원탈퇴를 하면 탈퇴 전에 LINE과 러닝펜슬의 연결 해제를 시도하며, 이 단계는 건너뛸 수 있습니다. 이 단계를 건너뛰었{% if site.data.company.support_email.size > 0 %}거나 지원 이메일로 삭제를 요청했{% endif %}다면 <a href="https://help.line.me/line/smartphone?lang=ko&amp;contentId=200001131">LINE 안내</a>에 따라 직접 해제해 주세요.</p>
                     </section>
 {%- if site.data.company.trade_name.size > 0 or site.data.company.support_email.size > 0 or site.data.company.address.size > 0 or site.data.company.phone.size > 0 %}
 
