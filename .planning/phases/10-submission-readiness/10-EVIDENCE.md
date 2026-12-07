@@ -113,13 +113,13 @@ LIVE=2026-12-06 17:31 KST pass
 
 | 페이지 | 표 이름 (`aria-label`) | 이름 읽음 | 가로 밀기 | 다음 요소 |
 |---|---|---|---|---|
-| `/privacy-policy/` | 처리하는 개인정보 항목과 처리 근거 |  |  |  |
-| `/privacy-policy/` | 로그인 제공자별로 받는 정보 |  |  |  |
-| `/privacy-policy/` | 개인정보의 보유 기간 |  |  |  |
-| `/privacy-policy/` | 개인정보 처리의 위탁 |  |  |  |
-| `/privacy-policy/` | 개인정보의 국외 이전 |  |  |  |
-| `/privacy-policy/` | 2026년 12월 5일 개정 전·후 비교 |  |  |  |
-| `/data-deletion/` | 탈퇴 뒤 남는 데이터 |  |  |  |
+| `/privacy-policy/` | 처리하는 개인정보 항목과 처리 근거 | 통과 | 통과 | 통과 |
+| `/privacy-policy/` | 로그인 제공자별로 받는 정보 | 통과 | 통과 | 통과 |
+| `/privacy-policy/` | 개인정보의 보유 기간 | 통과 | 통과 | 통과 |
+| `/privacy-policy/` | 개인정보 처리의 위탁 | 통과 | 통과 | 통과 |
+| `/privacy-policy/` | 개인정보의 국외 이전 | 통과 | 통과 | 통과 |
+| `/privacy-policy/` | 2026년 12월 5일 개정 전·후 비교 | 통과 | 통과 | 통과 |
+| `/data-deletion/` | 탈퇴 뒤 남는 데이터 | 통과 | 통과 | 통과 |
 
 ## 10-06 Apple 릴레이 재시험
 
