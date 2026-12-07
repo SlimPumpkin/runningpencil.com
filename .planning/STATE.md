@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 11
-current_phase_name: 웹 호스팅 이전 (Hosting Migration
+current_phase: "10.1"
+current_phase_name: 업무용 전화번호 반영 (Business Phone Number)
 status: planning
-stopped_at: Phase 11 added (백로그 999.1 승격), ready to discuss
-last_updated: "2026-12-07T03:04:11.635Z"
+stopped_at: Phase 10.1 inserted (업무용 전화번호), ready to discuss
+last_updated: "2026-12-07T03:07:22.075Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 11 added (백로그 999.1 승격)
-state_head: 1d6b75e2daf67c6193fda51b98698f0d89a48e83
+last_activity_desc: Phase 10.1 inserted (업무용 전화번호, Phase 11보다 먼저)
+state_head: 1eaf9dfd6cbc6ba0b4f87b4d85da96172ed4a5e2
 progress:
-  total_phases: 12
+  total_phases: 13
   completed_phases: 11
   total_plans: 110
   completed_plans: 110
-  percent: 92
+  percent: 85
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-07)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 11 — 웹 호스팅 이전 (Hosting Migration). 그 뒤 `phone` 개정, 스토어 제출
+**Current focus:** Phase 10.1 — 업무용 전화번호 반영 (Business Phone Number). 위치약관 공지 기간(7일)에 Phase 11(웹 호스팅 이전)을 함께 하고, 그 뒤 스토어 제출
 
 ## Current Position
 
-Phase: 11 (웹 호스팅 이전 (Hosting Migration))
+Phase: 10.1 (업무용 전화번호 반영 (Business Phone Number))
 Plan: Not started
 Status: Ready to discuss
 Last activity: 2026-12-07 - Completed quick task 261207-g21: 2026-12-07 사용자 결정 둘(정식 법률 검토 안 받음, 업무용 전화번호 가)을 .planning 문서와 CLAUDE.md 생성 구간에 반영
 
-Progress: [████████████████████] 110/110 plans ([█████████░] 92%)
+Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
 ## Performance Metrics
 
@@ -435,8 +435,8 @@ Recent decisions affecting current work:
 - [Phase 10]: UAT 완료(2026-12-07, `e762dca`): 3 통과(실기기 VoiceOver 표 일곱, 스토어 설명 문구 초안, judgment 금지 사항 아홉), 1 미룸(3번 「지금 열린 심사」 운영은 첫 제출 때 따름, 백로그로 올리지 않고 UAT 파일에만 둠), 이슈 0. 금지 사항의 D-31은 비공개 메모의 이름으로 찾아 공개 글 0건(커밋 메시지 34개·바뀐 파일·미푸시 diff). 10-06 실행 중 사용자 결정 둘은 허용 범위로 확인
 - [Phase 10]: UAT 1 뒤 오케스트레이터가 요청받지 않은 EVIDENCE VoiceOver 표 채움(`339f970`)을 커밋해 검증 보고서가 stale이 됨. 사용자가 권고(되돌림)를 골라 `782dd59`로 되돌림. 결과는 10-UAT 1에만 있고 EVIDENCE 표 칸은 비어 있음
 - [Phase 10]: 검증 보고서를 UAT 결과로 passed로 바꿈(human_needed → passed, 사람 확인 넷은 UAT). 단계 완료 2026-12-07
-- [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(문서 반영은 quick 261207-g21: PROJECT 범위 밖 목록·Constraints·Key Decisions, REQUIREMENTS 범위 밖 표, 결정 목록·데이터 목록 머리 주석, 원본 맵 CONCERNS를 고치고 할 일을 completed로 옮김, `.claude/CLAUDE.md` 생성 구간 다시 만듦). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 11 뒤에 따로 둠
-- [Phase 10 뒤]: 사용자 결정(2026-12-07) 업무용 전화번호 (가): 업무용 번호를 새로 만들어 Google Play 「개발자 전화번호」(조직 계정이라 Google Play에 공개됨)와 사이트 `phone`에 같은 번호를 씀. 개인 번호는 공개하지 않음. Phase 8 D-51을 뒤집음(위치약관 연락처를 이메일만으로 둔 결정). 이유는 위치정보법 제19조① 1호 「상호, 주소, 전화번호 그 밖의 연락처」를 글자대로 따르는 것(정식 법률 검토는 받지 않음). 값을 넣는 개정(처리방침 개정과 위치기반서비스 이용약관 첫 개정, 시행 7일 전 공지)은 Phase 11 뒤 따로 된 단계이고 아직 만들지 않음. 문서 반영은 quick 261207-g21(결정 목록 U1, PROJECT Key Decisions, ROADMAP External Gates, 콘솔 제출 체크리스트). 번호 값은 문서·커밋에 적지 않음
+- [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(문서 반영은 quick 261207-g21: PROJECT 범위 밖 목록·Constraints·Key Decisions, REQUIREMENTS 범위 밖 표, 결정 목록·데이터 목록 머리 주석, 원본 맵 CONCERNS를 고치고 할 일을 completed로 옮김, `.claude/CLAUDE.md` 생성 구간 다시 만듦). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 10.1로 끼워 호스팅 이전보다 먼저 함(같은 날 순서를 바꿈, 권고대로)
+- [Phase 10 뒤]: 사용자 결정(2026-12-07) 업무용 전화번호 (가): 업무용 번호를 새로 만들어 Google Play 「개발자 전화번호」(조직 계정이라 Google Play에 공개됨)와 사이트 `phone`에 같은 번호를 씀. 개인 번호는 공개하지 않음. Phase 8 D-51을 뒤집음(위치약관 연락처를 이메일만으로 둔 결정). 이유는 위치정보법 제19조① 1호 「상호, 주소, 전화번호 그 밖의 연락처」를 글자대로 따르는 것(정식 법률 검토는 받지 않음). 값을 넣는 개정(처리방침 개정과 위치기반서비스 이용약관 첫 개정, 시행 7일 전 공지)은 Phase 10.1(호스팅 이전보다 먼저, 같은 날 끼움)에서 함. 문서 반영은 quick 261207-g21(결정 목록 U1, PROJECT Key Decisions, ROADMAP External Gates, 콘솔 제출 체크리스트). 번호 값은 문서·커밋에 적지 않음
 
 ### Pending Todos
 
@@ -511,7 +511,7 @@ Phase 9 후속:
 Phase 10 후속:
 - [Phase 10] 원격 main은 `0287ffa`이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음(단계 검증·UAT·전환 기록). 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
 - [Phase 10] 10-UAT 3 미룬 확인: 첫 제출 때 「지금 열린 심사」에 콘솔마다 한 행을 더하고, 열린 행이 있는 동안 사이트 출력이 바뀌는 푸시를 하지 않음(D-14·D-26)
-- [Phase 10] 어느 심사든 내기 전에 사이트 `phone`(새 업무용 번호, 2026-12-07 결정 (가))을 넣는 처리방침·위치기반서비스 이용약관 개정을 Phase 11 뒤 따로 된 단계에서 올리고 라이브를 확인함(체크리스트 「다름 — 고칠 쪽: 사이트」, D-14). 콘솔 쪽은 Play 개발자 전화번호를 같은 번호로 바꿈(체크리스트 「남은 제출」 Google Play 프로덕션 1번)
+- [Phase 10] 어느 심사든 내기 전에 사이트 `phone`(새 업무용 번호, 2026-12-07 결정 (가))을 넣는 처리방침·위치기반서비스 이용약관 개정을 Phase 10.1에서 올리고 라이브를 확인함(체크리스트 「다름 — 고칠 쪽: 사이트」, D-14). 콘솔 쪽은 Play 개발자 전화번호를 같은 번호로 바꿈(체크리스트 「남은 제출」 Google Play 프로덕션 1번)
 - [Phase 10] `10-verify.sh inventory`(와 그것을 부르는 `final`)는 데이터 목록을 `INVENTORY_SHA`에 바이트로 묶어 두므로, quick 261207-g21이 데이터 목록 머리 주석 한 줄을 고친 뒤로는 그 한 줄(작업 트리의 데이터 목록이 `INVENTORY_SHA`와 다름)로 fail을 내는 것이 설계대로임. 인용·구간 같은 꼴 판정은 통과함
 - [Phase 10] `10-verify.sh checklist`(와 그것을 부르는 `final`)는 체크리스트를 `CHECKLIST_SHA`(### Apple 절 밖)와 `RELAY_SHA`에 바이트로 묶어 두므로, quick 261207-g21이 체크리스트를 고친 뒤로는 그 두 줄로 fail을 내는 것이 설계대로임. 칸 말·주소·절 같은 꼴 판정(「OK 체크리스트(full)」)은 통과함
 - [Phase 10] 코드 리뷰 처분 open 13건(`10-REVIEW-DISPOSITION.md`). UI 감사 19/24, BLOCKER 없음(`10-UI-REVIEW.md`). 제안은 아직 고치지 않음
@@ -542,6 +542,7 @@ Phase 10 후속:
 - Phase 08.1 inserted after Phase 8: 처리방침 개정 — 앱 지인 배포 빌드 기준. 07-UAT 2·3·4(2026-11-30)에서 넘긴 일(의견 보내기, 보유 기간 공백, LINE 칸, Analytics 문장)
 - Phase 11 added (2026-12-07, `/gsd-review-backlog`): 백로그 999.1 「웹 호스팅을 GitHub Pages에서 Firebase Hosting으로 이전」을 「웹 호스팅 이전 (Hosting Migration)」으로 올림. 출시 전 이전이 정해져 이번 마일스톤에 넣음. 999.2(영문판)는 백로그에 그대로 둠
 - Phase 9 범위 축소 (2026-12-05, quick 261205-p11): 「영문판 (English Versions)」을 「영문 이름 표기 (English Names on Korean Pages)」로 바꾸고 요구사항을 NAME-01~03으로 둠. 옛 Phase 9 본문은 백로그 Phase 999.2로, I18N-01~04는 v2로 옮김. 근거 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`
+- Phase 10.1 inserted after Phase 10: 업무용 전화번호 반영 (Business Phone Number): 업무용 번호를 phone에 넣고 처리방침 개정·위치약관 첫 개정(7일 공지). 7일 공지가 호스팅 이전과 겹치도록 Phase 11보다 먼저 (사용자 결정 2026-12-07) (URGENT)
 
 ## Deferred Items
 
@@ -554,5 +555,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-07
-Stopped at: Phase 11 added (백로그 999.1 승격), ready to discuss (`/gsd-discuss-phase 11`)
+Stopped at: Phase 10.1 inserted (업무용 전화번호, Phase 11보다 먼저), ready to discuss (`/gsd-discuss-phase 10.1`)
 Resume file: None

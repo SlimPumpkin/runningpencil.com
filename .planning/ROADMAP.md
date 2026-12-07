@@ -37,6 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
 - [x] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05) (completed 2026-12-06)
 - [x] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검 (completed 2026-12-07)
+- [ ] **Phase 10.1: 업무용 전화번호 반영 (Business Phone Number)** (INSERTED) - 업무용 번호를 `phone`에 넣고 처리방침 개정과 위치약관 첫 개정(시행 7일 전 공지)을 함. 호스팅 이전보다 먼저 (2026-12-07)
 - [ ] **Phase 11: 웹 호스팅 이전 (Hosting Migration)** - 스토어 제출 전에 GitHub Pages에서 새 호스팅으로 옮기고 콘솔에 등록한 URL을 그대로 유지 (백로그 999.1에서 올림, 2026-12-07)
 
 ## Phase Details
@@ -550,6 +551,23 @@ Plans:
 **Research flag**: 예. 언어 요건은 조사를 마쳤습니다(`.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`, 2026-12-05). 남은 것은 콘솔별 실제 필드명, Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지이고, 이 단계에서 확인합니다.
 **Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다. 실기기 iPhone Safari에서 VoiceOver로 법적 페이지의 표(`figure`)를 읽고 가로로 밀어 보는 확인도 이 단계 점검에 넣습니다. Phase 3부터 넘어온 확인이고, 07-UAT 테스트 1(2026-11-30)에서 실기기 확인 없이 통과로 두었습니다.
 
+### Phase 10.1: 업무용 전화번호 반영 (Business Phone Number) (INSERTED)
+**Goal**: 스토어에 심사를 내기 전에 사용자가 만든 업무용 전화번호가 `_data/company.yml`의 `phone`으로 모든 페이지 푸터와 처리방침 `#officer`, 위치기반서비스 이용약관 `#operator`·`#manager`, 지원 페이지, 삭제 안내에 보이고, 처리방침 개정(이전 판 보관·변경 전·후 비교)과 위치기반서비스 이용약관 첫 개정(시행 7일 전 공지)이 개정 규칙대로 시행된다
+**Depends on**: Phase 10
+**Requirements**: TBD
+**Success Criteria** (what must be TRUE): TBD — 논의(`/gsd-discuss-phase 10.1`)에서 정함
+**Plans**: 0 plans
+Plans:
+- [ ] TBD (run /gsd-plan-phase 10.1 to break down)
+
+**UI hint**: no
+**Notes** (2026-12-07):
+- 사용자 결정 (가)(결정 목록 U1, quick 261207-g21): 업무용 번호를 새로 만들어 Google Play 「개발자 전화번호」(공개)와 사이트 `phone`에 같은 번호를 쓴다. 개인 번호는 공개하지 않는다. 위치정보법 제19조① 1호 「상호, 주소, 전화번호 그 밖의 연락처」를 글자대로 따르려는 것이고, Phase 8 D-51(위치약관은 이메일만)을 뒤집는다. 사용자는 번호를 만들었다
+- 순서(사용자, 권고대로): 호스팅 이전(Phase 11)보다 먼저 한다. 7일 공지가 이전 작업과 겹치게 하려는 것이다. 처리방침 개정은 대기 기간이 없으므로, Phase 11에서 처리방침에 더할 것이 나오면 처리방침만 한 번 더 개정한다. Phase 11의 이전은 공지 기간의 출력도 그대로 옮긴다
+- 논의에서 정할 것: 약관 첫 개정이라 게시일과 시행일을 나누는 방법, 사전 게시 URL과 모양, 시행일 뒤 공지를 내리는 방법(Phase 8 D-10). 위치약관 변경 이유와 내용의 공개(위치정보법 제12조①, Phase 8 D-58). 처리방침 보관본 경로(`/privacy-policy/<시행일>/`)와 비교 표, 위치약관 첫 보관본(`/location-terms/<시행일>/`)
+- 번호 값은 커밋 직전에 대화로 받고 `.planning` 문서와 커밋 메시지에 적지 않는다. 지원 페이지·삭제 안내는 안내문이라 보관하지 않는다
+- Play 「개발자 전화번호」는 사용자가 콘솔에서 같은 번호로 바꾸고 일회용 비밀번호로 확인한다(체크리스트 Google Play 프로덕션 1번). 지금 「지금 열린 심사」는 0행이라 출력 변경 푸시를 할 수 있다(D-14)
+
 ### Phase 11: 웹 호스팅 이전 (Hosting Migration)
 **Goal**: 스토어에 심사를 내기 전에 `runningpencil.com`을 GitHub Pages에서 새 호스팅(2026-11-15 논의 안은 Firebase Hosting)으로 옮기고, 콘솔에 등록한 URL이 그대로 열린다
 **Depends on**: Phase 10
@@ -561,13 +579,13 @@ Plans:
 
 **UI hint**: no
 **Notes** (2026-11-15 논의를 999.1에 적었고, 2026-12-07에 이 단계로 올림):
-- 2026-12-07 사용자 결정: 출시 전에 옮긴다. 심사 중에는 사이트 출력이 바뀌는 푸시를 하지 않으므로(D-14) 스토어 제출보다 먼저 한다. 지원 전화(`phone`)를 넣는 처리방침·위치약관 개정은 이 단계 뒤에 따로 둔다
+- 2026-12-07 사용자 결정: 출시 전에 옮긴다. 심사 중에는 사이트 출력이 바뀌는 푸시를 하지 않으므로(D-14) 스토어 제출보다 먼저 한다. 업무용 전화번호(`phone`)를 넣는 처리방침·위치약관 개정은 이 단계보다 먼저 Phase 10.1에서 한다(같은 날 순서를 바꿈). 위치약관 공지 기간 중이면 그 출력도 그대로 옮긴다
 - 이유: 앱이 Flutter + Firebase라 같은 콘솔·결제에서 관리할 수 있다. 배포할 때 CDN 캐시를 비우고, preview channel·콘솔 롤백·헤더·리디렉션·rewrite를 쓸 수 있다. GitHub Pages는 이것들을 할 수 없다(Phase 2 연구에서 CDN 캐시를 통제할 수 없음을 확인)
 - 다음 마일스톤에 필요한 것: 실데이터 페이지(rewrite로 Functions/Cloud Run 연결), 코스 공유 링크와 Universal Links/App Links 파일(`/.well-known/`). Firebase Dynamic Links는 2025년에 종료됨
 - 위험: 도메인이 같아 심사 콘솔에 등록한 URL은 그대로 유효하다. DNS 전환 때 SSL 인증서 발급을 기다리는 동안 오류가 날 수 있어 TTL을 미리 낮춘다. 메일(MX)은 영향 없음
 - 지킬 것: 경로 고정 URL 다섯 개가 리디렉션 없이 200과 같은 제목, 끝 슬래시, `www`에서 apex로 가는 301, 사이트에 올리지 않는 파일 404, `scripts/check-live.sh` 통과
 - 함께 바뀌는 것: 「`main` 푸시가 곧 배포」 규칙, pre-push 훅, Jekyll 빌드 단계, `CNAME`, `scripts/check-live.sh`의 `wait_pages_build`(호스팅에 따른 유일한 부분, Phase 10 D-16), 두 `CLAUDE.md`·Ground Rules·PROJECT Constraints(Hosting). 규칙과 문서는 이 단계 안에서 함께 고친다
-- 이전할 때 사이트 접속 기록 처리를 보고, 고칠 것이 있으면 뒤의 `phone` 개정에 묶는다
+- 이전할 때 사이트 접속 기록 처리를 보고, 고칠 것이 있으면 처리방침을 한 번 더 개정한다(대기 기간 없음)
 - 저장소를 비공개로 바꾸는 것은 DNS 전환이 끝난 뒤에만 한다. 먼저 바꾸면 Pages 사이트가 내려가고 사용자 지정 도메인 탈취 위험이 있다
 - 논의에서 정할 것: 대상 서비스(사용자는 「구글클라우드」라고 함, 999.1 안은 Firebase Hosting), Firebase/GCP 프로젝트를 슬림펌킨 Google Workspace 조직 아래에 둘지, 앱 prod 프로젝트에 둘지 별도 프로젝트로 둘지, 빌드·배포 경로(GitHub Actions에서 Jekyll 빌드 뒤 `firebase deploy` 등), 저장소를 비공개로 바꿀지
 
@@ -597,7 +615,7 @@ Claude가 하지 않고 사용자나 법률 확인이 주는 값·작업입니�
 | U9 Meta 비즈니스 인증 필요 여부. 결정됨(2026-12-06, 지금은 필요 없음 — 개발 모드로 게시하지 않음, 켤 때 콘솔 권한 라벨로 다시 확인, Phase 10 D-07, 근거: 결정 목록 U9) | 사용자(콘솔 확인) | 없음 (결정됨) |
 | U13 Google 브랜드 검증 신청 여부. 결정됨(2026-12-06, 지금은 신청하지 않음, 동의 화면 앱 이름은 `러닝펜슬`, Phase 10 D-06, 근거: 결정 목록 U13) | 사용자 | 없음 (결정됨) |
 
-이미 결정된 항목: U1(전화번호는 이번에 공개하지 않고 칸만 마련. Phase 8 D-51(2026-12-01): 번호를 받지 않고 `phone`은 빈 값으로 두며, 위치약관의 연락처는 `support_email`만 씀. 선택, 확인한 사실, 남은 위험은 결정 목록 U1. 2026-12-07 사용자 결정으로 D-51을 뒤집어, 업무용 번호를 새로 만들어 Play 개발자 전화번호와 `phone`에 같은 번호를 씀. 값을 넣는 개정은 Phase 11 뒤 따로 된 단계), U4(영문 서비스명 RunningPencil), U10(포인트·굿즈·코스북 제거), U12(Google Workspace 사용자 별칭 도메인으로 지원 주소를 받고 그 주소에서 답장), U14(법적 문서 `noindex` 해제, `/en/` 홈페이지 포함. `/en/` 홈페이지는 영문판과 함께 백로그 999.2로 미룸, 2026-12-05), P1(prod 리전: prod를 dev와 같은 서울 리전으로 만든다는 전제로 닫음, Phase 7 D-11. 전제는 데이터 목록 「prod 전제」 절).
+이미 결정된 항목: U1(전화번호는 이번에 공개하지 않고 칸만 마련. Phase 8 D-51(2026-12-01): 번호를 받지 않고 `phone`은 빈 값으로 두며, 위치약관의 연락처는 `support_email`만 씀. 선택, 확인한 사실, 남은 위험은 결정 목록 U1. 2026-12-07 사용자 결정으로 D-51을 뒤집어, 업무용 번호를 새로 만들어 Play 개발자 전화번호와 `phone`에 같은 번호를 씀. 값을 넣는 개정은 Phase 10.1), U4(영문 서비스명 RunningPencil), U10(포인트·굿즈·코스북 제거), U12(Google Workspace 사용자 별칭 도메인으로 지원 주소를 받고 그 주소에서 답장), U14(법적 문서 `noindex` 해제, `/en/` 홈페이지 포함. `/en/` 홈페이지는 영문판과 함께 백로그 999.2로 미룸, 2026-12-05), P1(prod 리전: prod를 dev와 같은 서울 리전으로 만든다는 전제로 닫음, Phase 7 D-11. 전제는 데이터 목록 「prod 전제」 절).
 
 ## Milestone Acceptance
 
@@ -609,11 +627,12 @@ Claude가 하지 않고 사용자나 법률 확인이 주는 값·작업입니�
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 10.1 → 11
 
 - Phase 3과 Phase 4는 둘 다 Phase 2에만 기대므로 순서를 바꿔도 됩니다.
 - Phase 5는 Phase 4에 기대지 않습니다. Phase 4가 앱 화면 캡처를 기다리는 동안 Phase 5를 먼저 진행해도 됩니다.
 - Phase 5의 사용자 DNS·메일 작업은 Phase 1이 끝나면 바로 시작해 Phase 2~4와 병행하는 것이 좋습니다. 이메일 게이트가 Phase 6·7의 임계 경로(critical path)입니다.
+- Phase 10.1의 위치약관 공지 기간(7일)에는 Phase 11을 함께 진행해도 됩니다. 이전은 그때의 출력을 그대로 옮깁니다.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -627,6 +646,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | Complete    | 2026-12-07 |
+| 10.1. 업무용 전화번호 반영 (Business Phone Number) | 0/0 | Not started | - |
 | 11. 웹 호스팅 이전 (Hosting Migration) | 0/0 | Not started | - |
 
 ## Backlog
