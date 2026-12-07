@@ -4,10 +4,10 @@ current_phase: "10.1"
 current_phase_name: 사이트 연락처 바꾸기 (Business Contact Update)
 status: executing
 stopped_at: Completed 10.1-02-PLAN.md
-last_updated: "2026-12-07T10:04:59.652Z"
+last_updated: "2026-12-07T11:41:05.462Z"
 last_activity: 2026-12-07
-last_activity_desc: 10.1-02 완료 (리팩터 78832a4·문서 54bce57·8ba8401·수신 게이트 d675396·기록 89d732c, 미푸시)
-state_head: 89d732cc5668af084089a2aa193ea50fe9279f26
+last_activity_desc: Phase 10.1 Wave 3 실행 시작 (10.1-03 두 약관 공지 원고·임시 키)
+state_head: 7b55913e0cef7354ec33f0a64bea95a62d290985
 progress:
   total_phases: 13
   completed_phases: 11
@@ -29,8 +29,8 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 
 Phase: 10.1 (사이트 연락처 바꾸기 (Business Contact Update)) — EXECUTING
 Plan: 3 of 9
-Status: Ready to execute
-Last activity: 2026-12-07 — 10.1-02 완료: 값이 빌 때의 리팩터(78832a4), 절차서 작업 15~21(54bce57), 공지·사실값 변경 규칙(8ba8401), 새 지원 주소 수신 게이트 통과(d675396), 완료 기록(89d732c). 푸시하지 않음. 다음은 10.1-03
+Status: Executing Phase 10.1
+Last activity: 2026-12-07 — Phase 10.1 Wave 3(10.1-03 두 약관 개정 공지 원고·임시 키·원고 승인) 실행 시작
 
 Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
