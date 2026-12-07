@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "10.1"
 current_phase_name: 사이트 연락처 바꾸기 (Business Contact Update)
 status: executing
-stopped_at: Completed 10.1-01-PLAN.md
-last_updated: "2026-12-07T07:53:01.417Z"
+stopped_at: Completed 10.1-02-PLAN.md
+last_updated: "2026-12-07T10:04:59.652Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 10.1 Wave 2 실행 시작 (10.1-02 리팩터·규칙 문서·수신 게이트)
-state_head: 8bb7abae2c15a1a3b66ef5b5cabfd2b650dcce62
+last_activity_desc: 10.1-02 완료 (리팩터 78832a4·문서 54bce57·8ba8401·수신 게이트 d675396·기록 89d732c, 미푸시)
+state_head: 89d732cc5668af084089a2aa193ea50fe9279f26
 progress:
   total_phases: 13
   completed_phases: 11
   total_plans: 119
-  completed_plans: 111
+  completed_plans: 112
   percent: 85
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 ## Current Position
 
 Phase: 10.1 (사이트 연락처 바꾸기 (Business Contact Update)) — EXECUTING
-Plan: 2 of 9
-Status: Executing Phase 10.1
-Last activity: 2026-12-07 — Phase 10.1 Wave 2(10.1-02 리팩터·공지 전 규칙 문서·수신 게이트) 실행 시작
+Plan: 3 of 9
+Status: Ready to execute
+Last activity: 2026-12-07 — 10.1-02 완료: 값이 빌 때의 리팩터(78832a4), 절차서 작업 15~21(54bce57), 공지·사실값 변경 규칙(8ba8401), 새 지원 주소 수신 게이트 통과(d675396), 완료 기록(89d732c). 푸시하지 않음. 다음은 10.1-03
 
 Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
@@ -177,6 +177,7 @@ Progress: [████████████████████] 110/110
 | Phase 10 P06 | 약 1시간 | 3 tasks | 5 files |
 | Phase 10 P07 | 약 37분 | 3 tasks | 9 files |
 | Phase 10.1 P01 | 22 min | 3 tasks | 2 files |
+| Phase 10.1 P02 | 2h 8m | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -439,6 +440,7 @@ Recent decisions affecting current work:
 - [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(문서 반영은 quick 261207-g21: PROJECT 범위 밖 목록·Constraints·Key Decisions, REQUIREMENTS 범위 밖 표, 결정 목록·데이터 목록 머리 주석, 원본 맵 CONCERNS를 고치고 할 일을 completed로 옮김, `.claude/CLAUDE.md` 생성 구간 다시 만듦). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 10.1로 끼워 호스팅 이전보다 먼저 함(같은 날 순서를 바꿈, 권고대로)
 - [Phase 10 뒤]: 사용자 결정(2026-12-07) 업무용 전화번호 (가): 업무용 번호를 새로 만들어 Google Play 「개발자 전화번호」(조직 계정이라 Google Play에 공개됨)와 사이트 `phone`에 같은 번호를 씀. 개인 번호는 공개하지 않음. Phase 8 D-51을 뒤집음(위치약관 연락처를 이메일만으로 둔 결정). 이유는 위치정보법 제19조① 1호 「상호, 주소, 전화번호 그 밖의 연락처」를 글자대로 따르는 것(정식 법률 검토는 받지 않음). 값을 넣는 개정(처리방침 개정과 위치기반서비스 이용약관 첫 개정, 시행 7일 전 공지)은 Phase 10.1(호스팅 이전보다 먼저, 같은 날 끼움)에서 함. 문서 반영은 quick 261207-g21(결정 목록 U1, PROJECT Key Decisions, ROADMAP External Gates, 콘솔 제출 체크리스트). 번호 값은 문서·커밋에 적지 않음
 - [Phase 10.1]: 10.1-01: notice·effective 본문 비교는 앞의 빈 줄만 맞추고 나머지는 바이트로 비교한다(공지 <p> 뒤 {%- if가 본문 첫 빈 줄을 지우므로)
+- [Phase 10.1]: 10.1-02: 약관 공지 날짜 규칙에 「시행일만 늦추는 고침은 바뀌는 내용이 같으면 새로 7일을 기다리지 않는다」를 넣음(D-05). 작업 15에서 운영자 계정을 그룹 구성원이면서 Owner로 둠(작업 18 보내기 설정에 필요, T-10.1-06과 맞음)
 
 ### Pending Todos
 
@@ -556,6 +558,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-07T07:48:48.237Z
-Stopped at: Completed 10.1-01-PLAN.md
+Last session: 2026-12-07T10:04:49.651Z
+Stopped at: Completed 10.1-02-PLAN.md
 Resume file: None
