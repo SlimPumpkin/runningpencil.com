@@ -158,7 +158,7 @@
 | Cloudflare로 네임서버 이전 | 심사 기간에 DNS 전체를 옮기는 위험. 가비아 DNS 유지 |
 | Jekyll i18n 플러그인 (`jekyll-polyglot` 등), `.nojekyll`, 전역 `permalink` | GitHub Pages 허용 목록 밖이거나 내부 파일 공개 위험 |
 | Apple 웹 도메인 검증 파일 (이번 마일스톤) | Android Apple 로그인은 Firebase 핸들러 도메인을 쓰므로 `runningpencil.com`이 필요 없을 가능성이 높음 (SITE-07로 v2 보관) |
-| 법률 자문 확정 | 이번 결과물은 앱 동작에 근거한 초안. 법률 검토는 스토어 정식 공개 전에 따로 받음 |
+| 법률 자문 확정 | 이번 결과물은 앱 동작에 근거한 초안. 정식 법률 검토는 받지 않음 (2026-12-07 사용자 결정) |
 
 ## Traceability
 
@@ -231,4 +231,4 @@
 
 ---
 *Requirements defined: 2026-11-14*
-*Last updated: 2026-12-05 after quick 261205-p11 (Phase 9 범위 축소: I18N-01~04를 v2로 옮기고 NAME-01~03을 더함)*
+*Last updated: 2026-12-07 after quick 261207-g21 (정식 법률 검토를 받지 않기로 한 결정)*

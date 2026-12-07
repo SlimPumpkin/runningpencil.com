@@ -434,7 +434,7 @@ Recent decisions affecting current work:
 - [Phase 10]: UAT 완료(2026-12-07, `e762dca`): 3 통과(실기기 VoiceOver 표 일곱, 스토어 설명 문구 초안, judgment 금지 사항 아홉), 1 미룸(3번 「지금 열린 심사」 운영은 첫 제출 때 따름, 백로그로 올리지 않고 UAT 파일에만 둠), 이슈 0. 금지 사항의 D-31은 비공개 메모의 이름으로 찾아 공개 글 0건(커밋 메시지 34개·바뀐 파일·미푸시 diff). 10-06 실행 중 사용자 결정 둘은 허용 범위로 확인
 - [Phase 10]: UAT 1 뒤 오케스트레이터가 요청받지 않은 EVIDENCE VoiceOver 표 채움(`339f970`)을 커밋해 검증 보고서가 stale이 됨. 사용자가 권고(되돌림)를 골라 `782dd59`로 되돌림. 결과는 10-UAT 1에만 있고 EVIDENCE 표 칸은 비어 있음
 - [Phase 10]: 검증 보고서를 UAT 결과로 passed로 바꿈(human_needed → passed, 사람 확인 넷은 UAT). 단계 완료 2026-12-07
-- [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(저장소 문서 반영은 아직). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 11 뒤에 따로 둠
+- [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(문서 반영은 quick 261207-g21: PROJECT 범위 밖 목록·Constraints·Key Decisions, REQUIREMENTS 범위 밖 표, 결정 목록·데이터 목록 머리 주석, 원본 맵 CONCERNS를 고치고 할 일을 completed로 옮김, `.claude/CLAUDE.md` 생성 구간 다시 만듦). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 11 뒤에 따로 둠
 
 ### Pending Todos
 
@@ -510,6 +510,7 @@ Phase 10 후속:
 - [Phase 10] 원격 main은 `0287ffa`이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음(단계 검증·UAT·전환 기록). 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
 - [Phase 10] 10-UAT 3 미룬 확인: 첫 제출 때 「지금 열린 심사」에 콘솔마다 한 행을 더하고, 열린 행이 있는 동안 사이트 출력이 바뀌는 푸시를 하지 않음(D-14·D-26)
 - [Phase 10] 어느 심사든 내기 전에 사이트 `phone`(Play 공개 전화에 맞춤) 커밋을 따로 올리고 라이브를 확인함(체크리스트 「다름 — 고칠 쪽: 사이트」, D-14)
+- [Phase 10] `10-verify.sh inventory`(와 그것을 부르는 `final`)는 데이터 목록을 `INVENTORY_SHA`에 바이트로 묶어 두므로, quick 261207-g21이 데이터 목록 머리 주석 한 줄을 고친 뒤로는 그 한 줄(작업 트리의 데이터 목록이 `INVENTORY_SHA`와 다름)로 fail을 내는 것이 설계대로임. 인용·구간 같은 꼴 판정은 통과함
 - [Phase 10] 코드 리뷰 처분 open 13건(`10-REVIEW-DISPOSITION.md`). UI 감사 19/24, BLOCKER 없음(`10-UI-REVIEW.md`). 제안은 아직 고치지 않음
 
 ### Quick Tasks Completed
