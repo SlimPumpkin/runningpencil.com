@@ -563,14 +563,31 @@ Plans:
   5. 콘솔 공개 칸(Play 개발자 이메일, Google 동의 화면 사용자 지원 이메일)이 새 주소이고(Play 스토어 연락처는 제출 때), 이름 표·결정 목록·체크리스트·작업 규칙이 새 사실에 맞으며, 옛 주소로 보낸 메일도 도착한다
 **Plans**: 9 plans
 Plans:
+**Wave 1**
 - [ ] 10.1-01-PLAN.md — 단계 점검 스크립트(모드 열 개)와 EVIDENCE 뼈대 (Wave 0)
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 10.1-02-PLAN.md — 값이 빌 때의 리팩터(D-17·D-20), 공지·값 변경 규칙과 절차서, 새 주소 수신 게이트
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 10.1-03-PLAN.md — 두 약관 공지 원고, 새 번호·주소 값 받기, 원고 승인과 커밋
+
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 10.1-04-PLAN.md — 공지 푸시(보관본 기준 커밋 기록, SHA 승인, 라이브 확인, 공지일·시행일 확정)
+
+**Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 10.1-05-PLAN.md — 공지 기간 발신 준비(DKIM, 보내기 주소, Apple Email Sources, 릴레이 재시험)와 앱 질문
+
+**Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 10.1-06-PLAN.md — 시행일 원고(보관본 셋, 세 문서 시행, `_data` 값 옮김, URL 대장·이름 표) 승인과 커밋
+
+**Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 10.1-07-PLAN.md — 시행일 기준 문서(요구사항·결정·데이터 목록·절차서)와 리뷰 처분 다섯
+
+**Wave 8** *(blocked on Wave 7 completion)*
 - [ ] 10.1-08-PLAN.md — 시행일 규칙 문서(두 CLAUDE.md·PROJECT·원본 맵)와 두 문서 커밋 판정
+
+**Wave 9** *(blocked on Wave 8 completion)*
 - [ ] 10.1-09-PLAN.md — 시행일 푸시와 라이브 확인, 콘솔 공개 칸, 체크리스트, 앱 알림
 
 **UI hint**: no
