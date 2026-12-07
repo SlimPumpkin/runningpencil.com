@@ -4,10 +4,10 @@ current_phase: "10.1"
 current_phase_name: 사이트 연락처 바꾸기 (Business Contact Update)
 status: executing
 stopped_at: Completed 10.1-03-PLAN.md
-last_updated: "2026-12-07T11:56:47.449Z"
-last_activity: 2026-12-07
-last_activity_desc: 10.1-03 완료 (공지 원고 내용 커밋 1ad3d4a·기록 43c86f6·19448f9, 미푸시)
-state_head: 19448f948faa6de2b83f6c549e2e8f416774b640
+last_updated: "2026-12-07T15:00:34.093Z"
+last_activity: 2026-12-08
+last_activity_desc: Phase 10.1 Wave 4 실행 시작 (10.1-04 두 약관 개정 공지 푸시)
+state_head: 42b2eace6c8eebac9ff2476956b72160a09fa7d8
 progress:
   total_phases: 13
   completed_phases: 11
@@ -29,8 +29,8 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 
 Phase: 10.1 (사이트 연락처 바꾸기 (Business Contact Update)) — EXECUTING
 Plan: 4 of 9
-Status: Ready to execute
-Last activity: 2026-12-07 — 10.1-03 완료: 두 약관 개정 공지 원고와 임시 키 두 개를 사용자 승인대로 내용 커밋(1ad3d4a), notice commit 통과 기록(43c86f6), 완료 기록(19448f9). 공지 예정일은 다음 날로 옮김(EVIDENCE 마지막 NOTICE_PLAN). 푸시하지 않음. 다음은 10.1-04
+Status: Executing Phase 10.1
+Last activity: 2026-12-08 — Phase 10.1 Wave 4(10.1-04 두 약관 개정 공지 푸시·라이브 확인) 실행 시작
 
 Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
