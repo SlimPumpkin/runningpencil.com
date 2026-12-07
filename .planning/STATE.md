@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 10
-status: completed
-stopped_at: Phase 10 complete — milestone ready to close
+current_phase: 11
+status: planning
+stopped_at: Phase 11 added (백로그 999.1 승격), ready to discuss
 last_updated: "2026-12-07T01:54:28.481Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 10 complete
+last_activity_desc: Phase 11 added (백로그 999.1 승격)
 state_head: 782dd5929a6c1d067d709ecd3a187e5dc78ec90c
 progress:
-  total_phases: 11
+  total_phases: 12
   completed_phases: 11
   total_plans: 110
   completed_plans: 110
-  percent: 100
+  percent: 92
 ---
 
 # Project State
@@ -22,14 +22,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-07)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** 마일스톤 마무리 (Phase 1~10 완료, `/gsd-complete-milestone`)
+**Current focus:** Phase 11 — 웹 호스팅 이전 (Hosting Migration). 그 뒤 `phone` 개정, 스토어 제출
 
 ## Current Position
 
-Phase: 10
+Phase: 11 (웹 호스팅 이전 (Hosting Migration))
 Plan: Not started
-Status: All phases complete
-Last activity: 2026-12-07 — Phase 10 complete
+Status: Ready to discuss
+Last activity: 2026-12-07 — Phase 10 complete, Phase 11 added (백로그 999.1 승격)
 
 Progress: [████████████████████] 110/110 plans (100%)
 
@@ -433,7 +433,8 @@ Recent decisions affecting current work:
 - [Phase 10]: 10-07: 사용자가 푸시 승인 (c)에서 「push (권고)」를 골라 0287ffa 하나만 한 번 푸시(2026-12-07 00:13:58 KST, 아직 어느 콘솔·스토어에도 심사를 내지 않음, D-26). live 통과(URL 10개 200, 404 11개, 세 경로 같음). SUP-05는 D-29 갈래로 Complete 유지
 - [Phase 10]: UAT 완료(2026-12-07, `e762dca`): 3 통과(실기기 VoiceOver 표 일곱, 스토어 설명 문구 초안, judgment 금지 사항 아홉), 1 미룸(3번 「지금 열린 심사」 운영은 첫 제출 때 따름, 백로그로 올리지 않고 UAT 파일에만 둠), 이슈 0. 금지 사항의 D-31은 비공개 메모의 이름으로 찾아 공개 글 0건(커밋 메시지 34개·바뀐 파일·미푸시 diff). 10-06 실행 중 사용자 결정 둘은 허용 범위로 확인
 - [Phase 10]: UAT 1 뒤 오케스트레이터가 요청받지 않은 EVIDENCE VoiceOver 표 채움(`339f970`)을 커밋해 검증 보고서가 stale이 됨. 사용자가 권고(되돌림)를 골라 `782dd59`로 되돌림. 결과는 10-UAT 1에만 있고 EVIDENCE 표 칸은 비어 있음
-- [Phase 10]: 검증 보고서를 UAT 결과로 passed로 바꿈(human_needed → passed, 사람 확인 넷은 UAT). 단계 완료 2026-12-07. 마지막 단계라 다음은 마일스톤 마무리
+- [Phase 10]: 검증 보고서를 UAT 결과로 passed로 바꿈(human_needed → passed, 사람 확인 넷은 UAT). 단계 완료 2026-12-07
+- [Phase 10 뒤]: 사용자 결정(2026-12-07): 정식 법률 검토는 받지 않음(저장소 문서 반영은 아직). 호스팅은 출시 전(스토어 제출 전)에 옮기고, 백로그 999.1을 이번 마일스톤 Phase 11로 올림(권고대로). `phone` 개정은 Phase 11 뒤에 따로 둠
 
 ### Pending Todos
 
@@ -534,6 +535,7 @@ Phase 10 후속:
 ### Roadmap Evolution
 
 - Phase 08.1 inserted after Phase 8: 처리방침 개정 — 앱 지인 배포 빌드 기준. 07-UAT 2·3·4(2026-11-30)에서 넘긴 일(의견 보내기, 보유 기간 공백, LINE 칸, Analytics 문장)
+- Phase 11 added (2026-12-07, `/gsd-review-backlog`): 백로그 999.1 「웹 호스팅을 GitHub Pages에서 Firebase Hosting으로 이전」을 「웹 호스팅 이전 (Hosting Migration)」으로 올림. 출시 전 이전이 정해져 이번 마일스톤에 넣음. 999.2(영문판)는 백로그에 그대로 둠
 - Phase 9 범위 축소 (2026-12-05, quick 261205-p11): 「영문판 (English Versions)」을 「영문 이름 표기 (English Names on Korean Pages)」로 바꾸고 요구사항을 NAME-01~03으로 둠. 옛 Phase 9 본문은 백로그 Phase 999.2로, I18N-01~04는 v2로 옮김. 근거 `.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`
 
 ## Deferred Items
@@ -547,5 +549,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-07
-Stopped at: Phase 10 complete, milestone ready to close (`/gsd-complete-milestone`)
+Stopped at: Phase 11 added (백로그 999.1 승격), ready to discuss (`/gsd-discuss-phase 11`)
 Resume file: None

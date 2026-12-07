@@ -37,6 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
 - [x] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05) (completed 2026-12-06)
 - [x] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검 (completed 2026-12-07)
+- [ ] **Phase 11: 웹 호스팅 이전 (Hosting Migration)** - 스토어 제출 전에 GitHub Pages에서 새 호스팅으로 옮기고 콘솔에 등록한 URL을 그대로 유지 (백로그 999.1에서 올림, 2026-12-07)
 
 ## Phase Details
 
@@ -549,6 +550,27 @@ Plans:
 **Research flag**: 예. 언어 요건은 조사를 마쳤습니다(`.planning/research/SITE-LANGUAGE-REQUIREMENTS.md`, 2026-12-05). 남은 것은 콘솔별 실제 필드명, Meta Data Deletion Instructions 기준, Meta Advanced Access와 비즈니스 인증의 관계, Google 브랜드 검증을 생략할 때 동의 화면이 어떻게 보이는지이고, 이 단계에서 확인합니다.
 **Notes**: `CLAUDE.md` 최종 갱신(공통 블록 방식, `{% raw %}` 규칙, 로컬 미리보기, 운영 규칙)을 이 단계에서 마무리합니다. SUP-05(Apple 릴레이 답장)는 Apple 콘솔 설정과 함께 확인하는 항목이라 Phase 5가 아니라 이 단계에 둡니다. 연구 SUMMARY도 이 확인을 마지막 단계에 두었습니다. 실기기 iPhone Safari에서 VoiceOver로 법적 페이지의 표(`figure`)를 읽고 가로로 밀어 보는 확인도 이 단계 점검에 넣습니다. Phase 3부터 넘어온 확인이고, 07-UAT 테스트 1(2026-11-30)에서 실기기 확인 없이 통과로 두었습니다.
 
+### Phase 11: 웹 호스팅 이전 (Hosting Migration)
+**Goal**: 스토어에 심사를 내기 전에 `runningpencil.com`을 GitHub Pages에서 새 호스팅(2026-11-15 논의 안은 Firebase Hosting)으로 옮기고, 콘솔에 등록한 URL이 그대로 열린다
+**Depends on**: Phase 10
+**Requirements**: TBD
+**Success Criteria** (what must be TRUE): TBD — 논의(`/gsd-discuss-phase 11`)에서 정함
+**Plans**: 0 plans
+Plans:
+- [ ] TBD (run /gsd-plan-phase 11 to break down)
+
+**UI hint**: no
+**Notes** (2026-11-15 논의를 999.1에 적었고, 2026-12-07에 이 단계로 올림):
+- 2026-12-07 사용자 결정: 출시 전에 옮긴다. 심사 중에는 사이트 출력이 바뀌는 푸시를 하지 않으므로(D-14) 스토어 제출보다 먼저 한다. 지원 전화(`phone`)를 넣는 처리방침·위치약관 개정은 이 단계 뒤에 따로 둔다
+- 이유: 앱이 Flutter + Firebase라 같은 콘솔·결제에서 관리할 수 있다. 배포할 때 CDN 캐시를 비우고, preview channel·콘솔 롤백·헤더·리디렉션·rewrite를 쓸 수 있다. GitHub Pages는 이것들을 할 수 없다(Phase 2 연구에서 CDN 캐시를 통제할 수 없음을 확인)
+- 다음 마일스톤에 필요한 것: 실데이터 페이지(rewrite로 Functions/Cloud Run 연결), 코스 공유 링크와 Universal Links/App Links 파일(`/.well-known/`). Firebase Dynamic Links는 2025년에 종료됨
+- 위험: 도메인이 같아 심사 콘솔에 등록한 URL은 그대로 유효하다. DNS 전환 때 SSL 인증서 발급을 기다리는 동안 오류가 날 수 있어 TTL을 미리 낮춘다. 메일(MX)은 영향 없음
+- 지킬 것: 경로 고정 URL 다섯 개가 리디렉션 없이 200과 같은 제목, 끝 슬래시, `www`에서 apex로 가는 301, 사이트에 올리지 않는 파일 404, `scripts/check-live.sh` 통과
+- 함께 바뀌는 것: 「`main` 푸시가 곧 배포」 규칙, pre-push 훅, Jekyll 빌드 단계, `CNAME`, `scripts/check-live.sh`의 `wait_pages_build`(호스팅에 따른 유일한 부분, Phase 10 D-16), 두 `CLAUDE.md`·Ground Rules·PROJECT Constraints(Hosting). 규칙과 문서는 이 단계 안에서 함께 고친다
+- 이전할 때 사이트 접속 기록 처리를 보고, 고칠 것이 있으면 뒤의 `phone` 개정에 묶는다
+- 저장소를 비공개로 바꾸는 것은 DNS 전환이 끝난 뒤에만 한다. 먼저 바꾸면 Pages 사이트가 내려가고 사용자 지정 도메인 탈취 위험이 있다
+- 논의에서 정할 것: 대상 서비스(사용자는 「구글클라우드」라고 함, 999.1 안은 Firebase Hosting), Firebase/GCP 프로젝트를 슬림펌킨 Google Workspace 조직 아래에 둘지, 앱 prod 프로젝트에 둘지 별도 프로젝트로 둘지, 빌드·배포 경로(GitHub Actions에서 Jekyll 빌드 뒤 `firebase deploy` 등), 저장소를 비공개로 바꿀지
+
 ## External Gates
 
 Claude가 하지 않고 사용자나 법률 확인이 주는 값·작업입니다. 해당 단계는 구조를 먼저 배포할 수 있지만, 아래 값이 들어오기 전에는 완료할 수 없습니다.
@@ -587,7 +609,7 @@ Claude가 하지 않고 사용자나 법률 확인이 주는 값·작업입니�
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11
 
 - Phase 3과 Phase 4는 둘 다 Phase 2에만 기대므로 순서를 바꿔도 됩니다.
 - Phase 5는 Phase 4에 기대지 않습니다. Phase 4가 앱 화면 캡처를 기다리는 동안 Phase 5를 먼저 진행해도 됩니다.
@@ -605,24 +627,9 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | Complete    | 2026-12-07 |
+| 11. 웹 호스팅 이전 (Hosting Migration) | 0/0 | Not started | - |
 
 ## Backlog
-
-### Phase 999.1: 웹 호스팅을 GitHub Pages에서 Firebase Hosting으로 이전 (BACKLOG)
-
-**Goal:** [Captured for future planning] 다음 마일스톤(실데이터 웹사이트)을 시작할 때 `runningpencil.com`의 호스팅을 Firebase Hosting으로 옮긴다
-**Requirements:** TBD
-**Plans:** 0 plans
-**Notes (2026-11-15 논의):**
-- 이유: 앱이 Flutter + Firebase라 같은 콘솔·결제에서 관리할 수 있다. 배포할 때 CDN 캐시를 비우고, preview channel·콘솔 롤백·헤더·리디렉션·rewrite를 쓸 수 있다. GitHub Pages는 이것들을 할 수 없다(Phase 2 연구에서 CDN 캐시를 통제할 수 없음을 확인)
-- 다음 마일스톤에 필요한 것: 실데이터 페이지(rewrite로 Functions/Cloud Run 연결), 코스 공유 링크와 Universal Links/App Links 파일(`/.well-known/`). Firebase Dynamic Links는 2025년에 종료됨
-- 위험: 도메인이 같아 심사 콘솔에 등록한 URL은 그대로 유효하다. DNS 전환 때 SSL 인증서 발급을 기다리는 동안 오류가 날 수 있어 TTL을 미리 낮춘다. 메일(MX)은 영향 없음
-- 같이 정할 것: Firebase/GCP 프로젝트를 슬림펌킨 Google Workspace 조직 아래에 둘지, 앱 prod 프로젝트에 둘지 별도 프로젝트로 둘지, 빌드·배포 경로(GitHub Actions에서 Jekyll 빌드 뒤 `firebase deploy`)
-- 이번 마일스톤에서는 하지 않는다 (Constraints: GitHub Pages 정적 호스팅)
-- 이전한 뒤에는 `scripts/check-live.sh`의 `wait_pages_build` 함수만 새 호스팅에 맞게 바꾸고, 스크립트를 다시 돌려 기록을 남긴다 (Phase 10 D-16)
-
-Plans:
-- [ ] TBD (promote with /gsd-review-backlog when ready)
 
 ### Phase 999.2: 영문판 (English Versions) (BACKLOG)
 
