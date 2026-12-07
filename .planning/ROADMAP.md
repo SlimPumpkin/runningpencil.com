@@ -660,7 +660,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | Complete    | 2026-12-07 |
-| 10.1. 사이트 연락처 바꾸기 (Business Contact Update) | 0/8 | Planned | - |
+| 10.1. 사이트 연락처 바꾸기 (Business Contact Update) | 0/0 | Not started | - |
 | 11. 웹 호스팅 이전 (Hosting Migration) | 0/0 | Not started | - |
 
 ## Backlog
