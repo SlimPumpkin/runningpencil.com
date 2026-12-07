@@ -29,7 +29,7 @@
 - [x] **SITE-01**: 심사자는 홈페이지의 소개 문구·메타 설명·OG에서 출시 시점 앱에 없는 기능(포인트·기념 굿즈·코스북)을 보지 않는다
 - [x] **SITE-02**: 심사자는 홈페이지 푸터에서 처리방침(Google 동의 화면에 등록하는 URL과 같은 문자열)·이용약관·데이터 삭제 안내·지원·위치기반서비스 이용약관으로 이동할 수 있고, 모두 `runningpencil.com` 한 도메인 안에 있다
 - [x] **SITE-03**: Google은 Search Console에서 `runningpencil.com`의 도메인 소유권(도메인 속성, DNS TXT)을 확인된 상태로 본다 (가비아 DNS 작업은 사용자가 함)
-- [ ] **SITE-04**: 콘솔에 이미 등록된 기존 URL(`/privacy-policy/`, `/terms/`, `/data-deletion/`)과 새 URL(`/support/`, 위치약관)이 모두 200으로 열리고, 이번 마일스톤 동안 경로가 바뀌지 않는다
+- [x] **SITE-04**: 콘솔에 이미 등록된 기존 URL(`/privacy-policy/`, `/terms/`, `/data-deletion/`)과 새 URL(`/support/`, 위치약관)이 모두 200으로 열리고, 이번 마일스톤 동안 경로가 바뀌지 않는다
 - [x] **SITE-05**: 심사자는 법적 페이지에서 「임시 게시본」 같은 미완성 표시를 보지 않고, 법적 페이지는 검색에 노출된다 (`noindex` 해제, `robots.txt`로 막지 않음)
 - [x] **SITE-06**: 심사자는 홈페이지에서 실제 앱 화면(스크린샷)과 출시 전임을 알리는 표시(현재 「출시 준비 중」)를 보고, 출시 전이어도 서비스 내용을 확인할 수 있다
 
@@ -95,9 +95,9 @@
 
 ### 제출 준비 (SUBMIT)
 
-- [ ] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
-- [ ] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
-- [ ] **SUBMIT-03**: 운영자는 배포 후 URL 대장의 모든 URL이 200으로 열리는지 확인하는 절차와, 심사 중 푸시 자제 같은 운영 규칙을 따른다
+- [x] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
+- [x] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
+- [x] **SUBMIT-03**: 운영자는 배포 후 URL 대장의 모든 URL이 200으로 열리는지 확인하는 절차와, 심사 중 푸시 자제 같은 운영 규칙을 따른다
 
 ## 마일스톤 인수 항목 (사용자 확인)
 
@@ -178,7 +178,7 @@
 | SITE-01 | Phase 4 | Complete |
 | SITE-02 | Phase 8 | Complete |
 | SITE-03 | Phase 5 | Complete |
-| SITE-04 | Phase 10 | Gaps Found |
+| SITE-04 | Phase 10 | Complete |
 | SITE-05 | Phase 8 | Complete |
 | SITE-06 | Phase 4 | Complete |
 | BIZ-01 | Phase 5 | Complete |
@@ -220,9 +220,9 @@
 | NAME-01 | Phase 9 | Complete |
 | NAME-02 | Phase 9 | Complete |
 | NAME-03 | Phase 9 | Complete |
-| SUBMIT-01 | Phase 10 | Gaps Found |
-| SUBMIT-02 | Phase 10 | Gaps Found |
-| SUBMIT-03 | Phase 10 | Gaps Found |
+| SUBMIT-01 | Phase 10 | Complete |
+| SUBMIT-02 | Phase 10 | Complete |
+| SUBMIT-03 | Phase 10 | Complete |
 
 **Coverage:**
 - v1 requirements: 57 total

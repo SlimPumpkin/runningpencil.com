@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 8: 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms)** - 약관 재작성, 위치약관 신설, 법적 페이지 정식 게시 (completed 2026-12-02)
 - [x] **Phase 08.1: 처리방침 개정 — 앱 지인 배포 빌드 기준 (Privacy Policy Revision)** (INSERTED) - 「의견 보내기」 반영, 데이터 목록 재기준, 보유 기간 공백 정리 (completed 2026-12-05)
 - [x] **Phase 9: 영문 이름 표기 (English Names on Korean Pages)** - 국문 페이지에 영문 서비스명 RunningPencil과 영문 법인명 표기 (영문판 4종은 백로그 999.2로 미룸, 2026-12-05) (completed 2026-12-06)
-- [ ] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검
+- [x] **Phase 10: 제출 준비와 최종 점검 (Submission Readiness)** - 콘솔별 제출 체크리스트와 전체 URL 점검 (completed 2026-12-07)
 
 ## Phase Details
 
@@ -522,7 +522,7 @@ Plans:
   3. URL 대장의 모든 URL(홈, 기존 3개, `/support/`, 위치약관. 이번 마일스톤에서 만들지 않는 `/en/` 예약 행은 뺌)이 라이브에서 200으로 열리고, 기존 3개 경로가 마일스톤 시작 때와 같다는 확인 기록이 있다
   4. 운영자는 배포 후 URL 전체를 확인하는 절차와 「심사 중 푸시 자제」 같은 운영 규칙을 `CLAUDE.md`에서 찾아 따를 수 있다
   5. Apple로 로그인한 사용자의 릴레이(Private Email Relay) 주소로 보낸 지원 답장이 반송되지 않았다는 시험 기록이 있다. 답장을 보내는 도메인의 SPF·DKIM이 `dig`로 확인되고, 그 도메인과 주소가 Apple Developer에 발신처로 등록돼 있다
-**Plans**: 7/7 plans executed
+**Plans**: 7/7 plans complete
 Plans:
 **Wave 1**
 - [x] 10-01-PLAN.md — 배포 뒤 라이브 확인 스크립트(tracer)와 대장·404 대조, 마일스톤 시작 대비 세 경로 대조, 두 CLAUDE.md·Ground Rules·Deploy·원본 맵에 D-14·D-15 규칙 (D-14~D-16·D-22·D-25)
@@ -604,7 +604,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 7. 개인정보처리방침 재작성 (Privacy Policy Rewrite) | 14/14 | Complete    | 2026-11-30 |
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
-| 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | In Progress | - |
+| 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | Complete    | 2026-12-07 |
 
 ## Backlog
 

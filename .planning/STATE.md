@@ -1,43 +1,42 @@
 ---
 gsd_state_version: "1.0"
 current_phase: 10
-current_phase_name: 제출 준비와 최종 점검 (Submission Readiness)
-status: verifying
-stopped_at: Completed 10-07-PLAN.md (Phase 10 계획 7/7, 0287ffa 두 번째 푸시·라이브 통과, SUP-05 Complete). 다음 단계 검증
-last_updated: "2026-12-06T15:20:46.833Z"
-last_activity: 2026-12-06
-last_activity_desc: Phase 10 execution started
-state_head: eb0f248a0ec69e2344fdf1a150bee7e71d0f1648
+status: completed
+stopped_at: Phase 10 complete — milestone ready to close
+last_updated: "2026-12-07T01:54:28.481Z"
+last_activity: 2026-12-07
+last_activity_desc: Phase 10 complete
+state_head: 782dd5929a6c1d067d709ecd3a187e5dc78ec90c
 progress:
   total_phases: 11
-  completed_phases: 9
+  completed_phases: 11
   total_plans: 110
   completed_plans: 110
-  percent: 82
+  percent: 100
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-06)
+See: .planning/PROJECT.md (updated 2026-12-07)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 10 — 제출 준비와 최종 점검 (Submission Readiness)
+**Current focus:** 마일스톤 마무리 (Phase 1~10 완료, `/gsd-complete-milestone`)
 
 ## Current Position
 
-Phase: 10 (제출 준비와 최종 점검 (Submission Readiness)) — EXECUTING
-Plan: 7 of 7
-Status: Phase complete — ready for verification
-Last activity: 2026-12-06 — Phase 10 execution started
+Phase: 10
+Plan: Not started
+Status: All phases complete
+Last activity: 2026-12-07 — Phase 10 complete
 
-Progress: [████████░░] 82%
+Progress: [████████████████████] 110/110 plans (100%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 103
+- Total plans completed: 110
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -55,6 +54,7 @@ Progress: [████████░░] 82%
 | 08 | 7 | - | - |
 | 08.1 | 8 | - | - |
 | 09 | 4 | - | - |
+| 10 | 7 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -431,6 +431,9 @@ Recent decisions affecting current work:
 - [Phase 10]: 10-06: 전달 대상을 바꾸려고 사용자가 iCloud+를 구독했고, 메일함 ①의 판정 낱말은 「묶음으로 읽음」으로 읽었으며, 시험 뒤 전달 대상은 ②로 두었다(사용자 결정)
 - [Phase 10]: 10-07: 공개 범위 읽기에서 10-06 기록 두 곳에 D-31에 걸리는 글이 있어 묻기 전에 멈췄고, 사용자가 「두 곳만 다시 써서 뺌」(오케스트레이터 권고)을 골라 푸시하지 않은 커밋 여섯을 같은 변환으로 다시 만들었다(공통 규칙 3의 예외, 사용자 승인)
 - [Phase 10]: 10-07: 사용자가 푸시 승인 (c)에서 「push (권고)」를 골라 0287ffa 하나만 한 번 푸시(2026-12-07 00:13:58 KST, 아직 어느 콘솔·스토어에도 심사를 내지 않음, D-26). live 통과(URL 10개 200, 404 11개, 세 경로 같음). SUP-05는 D-29 갈래로 Complete 유지
+- [Phase 10]: UAT 완료(2026-12-07, `e762dca`): 3 통과(실기기 VoiceOver 표 일곱, 스토어 설명 문구 초안, judgment 금지 사항 아홉), 1 미룸(3번 「지금 열린 심사」 운영은 첫 제출 때 따름, 백로그로 올리지 않고 UAT 파일에만 둠), 이슈 0. 금지 사항의 D-31은 비공개 메모의 이름으로 찾아 공개 글 0건(커밋 메시지 34개·바뀐 파일·미푸시 diff). 10-06 실행 중 사용자 결정 둘은 허용 범위로 확인
+- [Phase 10]: UAT 1 뒤 오케스트레이터가 요청받지 않은 EVIDENCE VoiceOver 표 채움(`339f970`)을 커밋해 검증 보고서가 stale이 됨. 사용자가 권고(되돌림)를 골라 `782dd59`로 되돌림. 결과는 10-UAT 1에만 있고 EVIDENCE 표 칸은 비어 있음
+- [Phase 10]: 검증 보고서를 UAT 결과로 passed로 바꿈(human_needed → passed, 사람 확인 넷은 UAT). 단계 완료 2026-12-07. 마지막 단계라 다음은 마일스톤 마무리
 
 ### Pending Todos
 
@@ -447,20 +450,19 @@ Recent decisions affecting current work:
 ### Blockers/Concerns
 
 사용자 외부 작업(단계를 막음):
-- 가비아 DNS 2차 방문(DKIM, 절차는 `.planning/baseline/USER-TASKS.md` 작업 6. 작업 시점은 Phase 5 무렵) → Phase 10 (Apple 릴레이 답장의 전제. 이메일 게이트는 DKIM을 기다리지 않음)
-- Apple Developer에 지원 메일 발신 도메인 등록, 릴레이 답장 시험 → Phase 10
+- 없음. 가비아 DNS 2차 방문(DKIM)과 Apple Developer 발신처 등록·릴레이 답장 시험은 Phase 10에서 끝남(10-04, 10-06 재시험 pass, SUP-05 Complete)
 
 사용자·법률 결정(Phase 1에서 결정 목록으로 넘김):
 - U11 영문 법인명은 결정됨(Phase 9, `legal_name_en`, 푸터 상호 바로 뒤 괄호). 국문 사업자 값은 Phase 5에서 받아 `_data/company.yml`에 있음 (U12는 결정됨: Google Workspace 사용자 별칭 도메인, 지원 주소에서 답장. `.planning/baseline/DECISIONS.md`)
 - U3 보호책임자는 대표자로 결정(Phase 7 D-01), 소상공인 사실 대조는 Phase 7에서 끝남(U3_SMALL=yes) / U5 Email/Password 노출은 결정됨(D-05, 막지 않음) / U6 탈퇴 후 코스 처리는 결정됨(Phase 6에서 U6-가·U6-나 반영, 이용약관도 그대로 씀. 막지 않음)
 - U7 14세 미만 정책(앱 반영됨 `e30e1727`)과 U8 네이버 지도 고지(D-53, 2026-12-01)는 결정됨(막지 않음) / U2는 결정 목록대로 초안으로 진행했고, 신고는 2026-12-01에 수리됨(ACPT-02, 막지 않음)
-- U9 Meta 비즈니스 인증, U13 Google 브랜드 검증 → Phase 10
+- U9 Meta 비즈니스 인증은 지금은 필요 없음으로 닫음(Phase 10 D-07). U13 Google 동의 화면 이름은 「러닝펜슬」 유지, 브랜드 확인은 지금 신청하지 않음(Phase 10 D-06 A)
 
-연구 필요(계획 단계에서 확인): Phase 10 콘솔별 필드명
+연구 필요: 없음. Phase 10 콘솔별 필드명은 체크리스트(`CONSOLE-CHECKLIST.md`)에 화면 라벨로 적음
 
 Phase 3에서 넘어온 것:
 - [Phase 03] 코드 리뷰 open 5건 (`03-REVIEW-DISPOSITION.md`): IN-01·02·03·05·06. WR-02(5번이 `@tailwindcss/browser`·`text/tailwindcss`를 못 잡음)는 fixed(`aee69f06913a`, 출력의 「tailwind」 글자 전체를 대소문자 무관으로 막음), IN-04(4·5번 grep 오류가 통과로 처리됨)는 fixed(`410f2a86e092`), 둘 다 quick 261202-jr6. 남은 Info 가운데 IN-01(`th` nowrap이 `tbody`의 행 머리에도 걸림)은 Phase 7 처리 위탁 표를 쓸 때 다시 봄
-- [Phase 03] 실기기 iOS Safari와 VoiceOver 음성으로 표 읽기·Tab 도달·스크롤 그림자 확인 → Phase 10 점검으로 옮김 (07-UAT 1에서 실기기 확인 없이 통과로 둠, ROADMAP Phase 10 Notes)
+- [Phase 03] 실기기 iOS Safari와 VoiceOver 확인은 10-UAT 1에서 통과함(2026-12-07, 처리방침 표 여섯과 삭제 안내 표 하나)
 
 Phase 4 후속:
 - [Phase 04] 04-09 사용자 예외(D-20): 랜딩 ③ 완주 결과 캡처는 원본에서 앱의 뱃지 창이 NAVER 로고를 덮은 채로 04-10·04-11에서 공개될 예정(SDK 가이드 위험은 사용자가 받아들임). 앱에서 로고 위치(logoAlign·logoMargin)나 뱃지 창 위치를 고치면 ③만 다시 찍어 교체 (단계를 막지 않는 후속)
@@ -474,7 +476,7 @@ Phase 5 후속:
 - [Phase 06] 06-13이 넘긴 것(단계를 막지 않음. `06-13-SUMMARY.md` 「사용자가 읽어 볼 것」): 06-07은 끝났음(아래 줄). 남는 데이터 표는 일곱 행이고, 더해진 두 행(Cloud Functions 로그 「최대 30일」, 지운 프로필 사진의 소프트 삭제 사본 「삭제 뒤 최대 7일」)은 prod 사실이 아니라 약속임(06-07 원고 승인 자료에 표와 함께 보였고 사용자가 approve로 답함). prod를 만들 때 볼 것은 데이터 목록 「prod 전제 (Phase 6 D-42)」의 번호 다섯과 D-33 ② 추가 전제 다섯. 계획이 글자로 주지 않아 실행자가 proposal 글자대로 쓴 문장 둘(`fcmTokens` 행, prod 추가 전제 글머리)은 사용자가 한 번 읽어 봄. 06-06이 연 항목 셋(prod의 `mail` 대기열 발송, App Check 토큰·기기 안 설정·installation ID의 Phase 7 처리, D-26과 앱 문서의 익명 자동 정리 어긋남)은 그대로 열려 있음. 문서 커밋(`a789cf9679ba` 등)은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
 - [Phase 06] 06-07이 넘긴 것(단계를 막지 않음. `06-07-SUMMARY.md` 「열린 항목」·「뒤 계획이 알아야 할 것」): `06-EVIDENCE.md`의 `DRAFT_APPROVED`·`DRAFT_BLOB`과 스크래치 ref `refs/p6-scratch/draft`는 그대로 있음. 원고 승인은 푸시 승인이 아님. Phase 7에서 다시 볼 것 셋(사용자 결정이 아니고 승인한 원고는 그대로) — 「공개하지 않은 코스(비공개·검수 대기 등)」의 「검수 대기」(목록 구간 G에 같은 낱말, D-39는 앞으로 생길 상태라고 적음), Google·Apple·Facebook 받는 항목의 회원번호(목록 구간 B 세 행에 없고 구간 A `linkedProviders` 행에는 있음. 고치려면 구간 B가 먼저이고 PRIV-10이 같은 표를 씀. 앱 코드는 이번에 확인하지 않음), 카카오·네이버 연결 해제 안내에 공식 도움말 링크가 없고 실제 메뉴 이름을 확인하지 못함. 승인한 원고의 모양으로 남은 것 — `#location` 「(2~4번)」은 지원 이메일 값이 없는 빌드에서만 번호가 어긋남, 낱말 「둘러보기」와 앱 화면 「게스트로 이용 중」이 다름, 375 폭에서 남는 데이터 표가 `figure` 안에서 가로로 밀림. 위치정보 조항은 법률 확인 전 초안으로 승인됨(D-36). 답이 나온 과정(오케스트레이터가 묻지 않은 권고를 덧붙였고 사용자가 그 뒤 approve로 답함)은 `06-EVIDENCE.md` 「06-07 승인」에 있음. 스크래치(저장소 옆 `-p6-scratch` 폴더)와 `refs/p6-scratch/draft`는 단계 검증 뒤 사용자가 지울 때까지 둠. 문서 커밋 `0255b12b7814` 등은 푸시하지 않았고 06-09 첫 푸시에 함께 나감
 - [Phase 06] 단계 완료(UAT 6/6, 2026-11-27) 뒤에도 열린 것: 코드 리뷰 WR-04 open(`06-REVIEW-DISPOSITION.md`, `support_email` 빈 값일 때 「2~4번」 참조). WR-01(점검 8번 본문 추출 fail-open)과 WR-02(mailto를 `#request` 안에서 보지 않음)는 fixed(`410f2a86e092`, quick 261202-jr6). WR-03(고정 앵커 점검 없음)은 fixed(`2b98f6521303`, quick 261202-eku). 앱 HEAD가 2026-11-27에 `a7aa8ef9`까지 나아갔지만 삭제 관련 경로의 `92e986c3..HEAD` 차이는 0. 앱 저장소 문서 `docs/operator-delete-tool.md`의 `records` 「사이트 이름」 칸이 옛 이름 「위치 기록만」이고 라이브는 「뱃지와 기록 모두 삭제」(앱 저장소 일). 스크래치 폴더(`-p6-scratch`)와 `refs/p6-scratch/*`는 사용자가 지움(원격에는 없음)
-- [Phase 06] Phase 10 콘솔 체크리스트 때 볼 것(사용자 콘솔 작업): Play Console 「판매자 상태 선언」 조치 요청(2027년 2월 기한), App Store Connect 이용약관 동의 대기. 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
+- [Phase 06] Play Console 「판매자 상태 선언」(2027-02-01 기한)과 App Store Connect 약관 동의 대기는 체크리스트 「넘어온 확인 항목 (D-21)」로 옮김(Phase 10). 출시 뒤 두 스토어 공개 페이지의 개발자·판매자 이름을 삭제 안내 소개 문단과 다시 대조
 
 Phase 7 후속:
 - [Phase 07] 코드 리뷰 처분 open 0건 (`07-REVIEW-DISPOSITION.md`): Phase 08.1에서 IN-02(`2f9d021`, D-08)·IN-03(`071eac7`, D-12)은 fixed, WR-04는 deferred(`representative`가 빌 때의 `#officer`, 다음에 처리방침을 고칠 때). WR-01(9번 본문 추출 fail-open)과 WR-02(9번이 `#officer`·`#location`이 아니라 본문 아무 곳으로 통과)는 fixed(`410f2a86e092`), WR-05(「회사」 소개 문단 점검 없음)는 fixed(`aee69f06913a`), 모두 quick 261202-jr6. WR-06(LINE 이메일)은 fixed (`428812b7a726`, quick 261130-qiy). WR-07(보관 규칙)은 fixed (`a86d8931435e`, quick 261130-ot8). WR-03(고정 앵커 17개)과 IN-01(Liquid 주석 빈 줄 설명)은 fixed (`2b98f6521303`·`28ff95215a9b`, quick 261202-eku)
@@ -485,7 +487,7 @@ Phase 8 후속:
 - [Phase 08] 푸시 뒤 `/privacy-policy/`가 한 번 503이었음(2026-12-01 22:40 KST, 세 번째 `live 2`). 원인은 모름. 이어서 여섯 페이지를 연 72번은 모두 200이고 `live 2`도 세 번 모두 통과함. 08-07의 `live 2`(23:18:57 KST, 한 번 실행)는 통과함. 단계 끝 확인과 UAT(2026-12-02)에서는 나오지 않음. 다시 나오면 멈추고 응답 헤더와 본문을 남김 (`08-EVIDENCE.md` 「08-06 둘째 푸시와 라이브 확인」)
 - [Phase 08] 사이트에서 공지를 올릴 자리를 정하지 않음. 약관 변경의 공지를 올릴 곳은 첫 개정 때 정하고(D-10), 서비스의 변경과 중단을 알릴 곳은 정한 것이 없음
 - [Phase 08] 공개 코스에 만든 사람의 이름이나 사진을 보이게 하려면 먼저 이용약관을 개정해야 함
-- [Phase 08] Apple 「이메일 가리기」 주소로 보내는 메일은 Phase 10의 설정을 마칠 때까지 닿지 않을 수 있음 → Phase 10
+- [Phase 08] Apple 「이메일 가리기」 주소로 보내는 메일은 Phase 10 재시험에서 반송 없이 닿음(10-06 pass). 메일함 ③은 스팸함(알려진 한계)
 - [Phase 08] Phase 7 `deferred-items.md`의 항목은 08-07 계획대로 `status: done`이었으나, GSD의 미룬 일 점검은 `status: resolved`(또는 `complete`)만 끝난 것으로 보므로 `resolved`로 바꿈(quick 261202-im9, `836f30f`). 이제 `audit-open`에 미룬 일(Deferred Items)이 나오지 않음
 - [Phase 08] 코드 리뷰 처분 open 0건 (`08-REVIEW-DISPOSITION.md`, quick 261202-eku, 2026-12-02): fixed 9건(점검 12·13·14번 추가, 10·11번 확장, 7·10번의 겹치는 조건 삭제, 경로 고정 URL 다섯 개, 규칙 설명 두 곳), deferred 2건(WR-03은 `_data` 값을 처음 바꾸기 전, IN-02는 위치약관 다음 개정 때). 사이트 출력은 바뀌지 않음
 - [Phase 08] UI 감사 16/24, BLOCKER 없음 (`08-UI-REVIEW.md`). 제안 9건은 아직 고치지 않음. `h3` 위 간격과 앵커 위 여백처럼 여러 페이지의 출력이 바뀌는 제안은 시각 변경으로 따로 정하고, 약관 파일을 바꾸는 제안은 다음 개정 때 봄
@@ -498,10 +500,16 @@ Phase 08.1 후속:
 - [Phase 08.1] 원격 main은 `3425f35`(네 번째 개정)이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
 
 Phase 9 후속:
-- [Phase 09] 원격 main은 `ead9cda`이고 그 뒤 로컬 커밋은 푸시하지 않음. 이 가운데 `.planning` 밖을 바꾼 것은 quick 둘의 `build:`·`docs:` 커밋 넷(`scripts/check-site.sh` 점검 15번 강화와 두 `CLAUDE.md`·원본 맵 문구, 사이트 출력은 그대로)임. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음. `09-verify.sh final`은 `PUSH_SHA`에 묶인 모드라 이 커밋들 때문에 fail을 내는 것이 설계대로임
-- [Phase 09] 코드 리뷰 IN-02 deferred(`09-REVIEW-DISPOSITION.md`): Phase 10에서 콘솔 소유권 확인용 HTML 파일을 더하면 점검 15번 앞에 예외 목록을 두고 주석·문서 범위도 함께 고침 → Phase 10
-- [Phase 09] Play 기본 스토어 등록정보는 아직 만들지 않음(2026-12-06 Phase 10 콘솔 읽기, D-32). 만들어 게시하고 제출할 때 등록정보의 앱 이름·개발자 이름을 처리방침·삭제 안내 글자와 대조 → Phase 10
+- [Phase 09] (Phase 10에서 `9707dea`·`0287ffa`로 푸시해 끝남) 원격 main은 `ead9cda`이고 그 뒤 로컬 커밋은 푸시하지 않음. 이 가운데 `.planning` 밖을 바꾼 것은 quick 둘의 `build:`·`docs:` 커밋 넷(`scripts/check-site.sh` 점검 15번 강화와 두 `CLAUDE.md`·원본 맵 문구, 사이트 출력은 그대로)임. 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음. `09-verify.sh final`은 `PUSH_SHA`에 묶인 모드라 이 커밋들 때문에 fail을 내는 것이 설계대로임
+- [Phase 09] 코드 리뷰 IN-02 deferred(`09-REVIEW-DISPOSITION.md`): Phase 10에서 콘솔 소유권 확인용 HTML 파일을 더하면 점검 15번 앞에 예외 목록을 두고 주석·문서 범위도 함께 고침. Phase 10은 HTML 확인 파일을 더하지 않았고(Google·Apple은 파일 불필요), 다른 콘솔이 요구하면 그때 함(10-CONTEXT)
+- [Phase 09] Play 기본 스토어 등록정보는 아직 만들지 않음(2026-12-06 Phase 10 콘솔 읽기, D-32). 만들어 게시하고 제출할 때 등록정보의 앱 이름·개발자 이름을 처리방침·삭제 안내 글자와 대조(체크리스트 Google Play 절)
 - [Phase 09] UI 감사 19/24, BLOCKER 없음(`09-UI-REVIEW.md`). 제안은 아직 고치지 않음
+
+Phase 10 후속:
+- [Phase 10] 원격 main은 `0287ffa`이고, 그 뒤 커밋은 모두 `.planning` 문서이며 로컬에만 있음(단계 검증·UAT·전환 기록). 다음 푸시 때 공개될 글을 전부 읽고 SHA를 승인받음
+- [Phase 10] 10-UAT 3 미룬 확인: 첫 제출 때 「지금 열린 심사」에 콘솔마다 한 행을 더하고, 열린 행이 있는 동안 사이트 출력이 바뀌는 푸시를 하지 않음(D-14·D-26)
+- [Phase 10] 어느 심사든 내기 전에 사이트 `phone`(Play 공개 전화에 맞춤) 커밋을 따로 올리고 라이브를 확인함(체크리스트 「다름 — 고칠 쪽: 사이트」, D-14)
+- [Phase 10] 코드 리뷰 처분 open 13건(`10-REVIEW-DISPOSITION.md`). UI 감사 19/24, BLOCKER 없음(`10-UI-REVIEW.md`). 제안은 아직 고치지 않음
 
 ### Quick Tasks Completed
 
@@ -538,6 +546,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T15:20:46.389Z
-Stopped at: Completed 10-07-PLAN.md (Phase 10 계획 7/7, 0287ffa 두 번째 푸시·라이브 통과, SUP-05 Complete). 다음 단계 검증
+Last session: 2026-12-07
+Stopped at: Phase 10 complete, milestone ready to close (`/gsd-complete-milestone`)
 Resume file: None
