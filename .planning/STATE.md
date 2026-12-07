@@ -1,13 +1,13 @@
 ---
 gsd_state_version: "1.0"
 current_phase: "10.1"
-current_phase_name: 업무용 전화번호 반영 (Business Phone Number)
+current_phase_name: 사이트 연락처 바꾸기 (Business Contact Update)
 status: planning
-stopped_at: Phase 10.1 inserted (업무용 전화번호), ready to discuss
-last_updated: "2026-12-07T03:07:22.075Z"
+stopped_at: Phase 10.1 context gathered
+last_updated: "2026-12-07T03:56:18.011Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 10.1 inserted (업무용 전화번호, Phase 11보다 먼저)
-state_head: 1eaf9dfd6cbc6ba0b4f87b4d85da96172ed4a5e2
+last_activity_desc: Phase 10.1 context gathered (지원 주소 변경을 묶음, 이름을 사이트 연락처 바꾸기로)
+state_head: ec2214445092ec6cdc58a9e4899af0b1209e6350
 progress:
   total_phases: 13
   completed_phases: 11
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-07)
 
 **Core value:** 소셜 로그인 제공자와 스토어 심사자가 이 사이트만 보고 서비스·운영 주체·개인정보 처리·연락과 삭제 방법을 확인할 수 있어, 심사가 웹사이트 때문에 반려되지 않는다
-**Current focus:** Phase 10.1 — 업무용 전화번호 반영 (Business Phone Number). 위치약관 공지 기간(7일)에 Phase 11(웹 호스팅 이전)을 함께 하고, 그 뒤 스토어 제출
+**Current focus:** Phase 10.1 — 사이트 연락처 바꾸기 (Business Contact Update). 업무용 전화번호와 조직 도메인 지원 주소를 넣는 처리방침 개정과 두 약관 첫 개정. 두 약관 공지 기간(7일)에 Phase 11(웹 호스팅 이전)을 함께 하고, 그 뒤 스토어 제출
 
 ## Current Position
 
-Phase: 10.1 (업무용 전화번호 반영 (Business Phone Number))
+Phase: 10.1 (사이트 연락처 바꾸기 (Business Contact Update))
 Plan: Not started
-Status: Ready to discuss
-Last activity: 2026-12-07 - Completed quick task 261207-g21: 2026-12-07 사용자 결정 둘(정식 법률 검토 안 받음, 업무용 전화번호 가)을 .planning 문서와 CLAUDE.md 생성 구간에 반영
+Status: Ready to plan
+Last activity: 2026-12-07 - Phase 10.1 논의 끝남(`ec22144`): 지원 주소를 조직 도메인 Google 그룹으로 바꾸는 일을 묶고 이름을 고침, 개정 공지 방식 D-01~D-21
 
 Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
@@ -554,6 +554,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-07
-Stopped at: Phase 10.1 inserted (업무용 전화번호, Phase 11보다 먼저), ready to discuss (`/gsd-discuss-phase 10.1`)
-Resume file: None
+Last session: 2026-12-07T03:56:17.374Z
+Stopped at: Phase 10.1 context gathered
+Resume file: .planning/phases/10.1-business-phone-number/10.1-CONTEXT.md
