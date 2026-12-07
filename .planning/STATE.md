@@ -1,12 +1,13 @@
 ---
 gsd_state_version: "1.0"
 current_phase: 11
+current_phase_name: 웹 호스팅 이전 (Hosting Migration
 status: planning
 stopped_at: Phase 11 added (백로그 999.1 승격), ready to discuss
-last_updated: "2026-12-07T01:54:28.481Z"
+last_updated: "2026-12-07T03:04:11.635Z"
 last_activity: 2026-12-07
 last_activity_desc: Phase 11 added (백로그 999.1 승격)
-state_head: 782dd5929a6c1d067d709ecd3a187e5dc78ec90c
+state_head: 1d6b75e2daf67c6193fda51b98698f0d89a48e83
 progress:
   total_phases: 12
   completed_phases: 11
@@ -29,9 +30,9 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 Phase: 11 (웹 호스팅 이전 (Hosting Migration))
 Plan: Not started
 Status: Ready to discuss
-Last activity: 2026-12-07 — Phase 10 complete, Phase 11 added (백로그 999.1 승격)
+Last activity: 2026-12-07 - Completed quick task 261207-g21: 2026-12-07 사용자 결정 둘(정식 법률 검토 안 받음, 업무용 전화번호 가)을 .planning 문서와 CLAUDE.md 생성 구간에 반영
 
-Progress: [████████████████████] 110/110 plans (100%)
+Progress: [████████████████████] 110/110 plans ([█████████░] 92%)
 
 ## Performance Metrics
 
@@ -534,6 +535,7 @@ Phase 10 후속:
 | 261205-p11 | Phase 9 범위 축소 반영: 영문판 4종(I18N-01~04)을 v2·백로그 999.2로 미루고 Phase 9를 「국문 페이지에 영문 서비스명 RunningPencil·영문 법인명 표기」(NAME-01~03)로 바꿈. 두 CLAUDE.md, PROJECT, ROADMAP, REQUIREMENTS, URL 대장 등 11개 문서와 조사 요약(.planning/research/SITE-LANGUAGE-REQUIREMENTS.md) | 2026-12-05 | 5fda317 | verify.sh post 79건·check-site 통과 (verifier 미실행) | [261205-p11-phase9-english-names-scope](./quick/261205-p11-phase9-english-names-scope/) |
 | 261206-1mq | Phase 9 리뷰 처분 실행: check-site 점검 15번이 영문 span 꼴·0 크기·투명도 숨김을 막고 ②는 상호 괄호로 묶음(WR-01·IN-01·IN-03·IN-04 fixed, IN-02 미룸), 문서 15번 범위 문구 맞춤 (푸시 안 함) | 2026-12-06 | 31e9156 | check-site·check15·buildc 통과, 망가뜨린 사본 여섯 각 10건 | [261206-1mq-phase9-review-check15-hardening](./quick/261206-1mq-phase9-review-check15-hardening/) |
 | 261206-2u9 | Phase 9 재리뷰 WR-02·IN-05 고침: 점검 15번이 홈 링크 안 HTML 주석과 대문자·!important·단위 붙은 0 숨김까지 막음, 문서 15번 문구 맞춤, 처분 fixed (푸시 안 함) | 2026-12-06 | d63f8ce | check-site·check15·buildc 통과, 망가뜨린 사본 여섯 각 10건·거짓 실패 0 | [261206-2u9-phase9-rereview-wr02-in05-check15](./quick/261206-2u9-phase9-rereview-wr02-in05-check15/) |
+| 261207-g21 | 2026-12-07 사용자 결정 둘(정식 법률 검토 안 받음, 업무용 전화번호 가)을 .planning 문서와 CLAUDE.md 생성 구간에 반영 | 2026-12-07 | 1d6b75e | — | [261207-g21-2026-12-07-planning-claude-md](./quick/261207-g21-2026-12-07-planning-claude-md/) |
 
 ### Roadmap Evolution
 
