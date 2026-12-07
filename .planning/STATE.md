@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: "10.1"
 current_phase_name: 사이트 연락처 바꾸기 (Business Contact Update)
 status: executing
-stopped_at: Completed 10.1-02-PLAN.md
-last_updated: "2026-12-07T11:41:05.462Z"
+stopped_at: Completed 10.1-03-PLAN.md
+last_updated: "2026-12-07T11:56:47.449Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 10.1 Wave 3 실행 시작 (10.1-03 두 약관 공지 원고·임시 키)
-state_head: 7b55913e0cef7354ec33f0a64bea95a62d290985
+last_activity_desc: 10.1-03 완료 (공지 원고 내용 커밋 1ad3d4a·기록 43c86f6·19448f9, 미푸시)
+state_head: 19448f948faa6de2b83f6c549e2e8f416774b640
 progress:
   total_phases: 13
   completed_phases: 11
   total_plans: 119
-  completed_plans: 112
+  completed_plans: 113
   percent: 85
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 ## Current Position
 
 Phase: 10.1 (사이트 연락처 바꾸기 (Business Contact Update)) — EXECUTING
-Plan: 3 of 9
-Status: Executing Phase 10.1
-Last activity: 2026-12-07 — Phase 10.1 Wave 3(10.1-03 두 약관 개정 공지 원고·임시 키·원고 승인) 실행 시작
+Plan: 4 of 9
+Status: Ready to execute
+Last activity: 2026-12-07 — 10.1-03 완료: 두 약관 개정 공지 원고와 임시 키 두 개를 사용자 승인대로 내용 커밋(1ad3d4a), notice commit 통과 기록(43c86f6), 완료 기록(19448f9). 공지 예정일은 다음 날로 옮김(EVIDENCE 마지막 NOTICE_PLAN). 푸시하지 않음. 다음은 10.1-04
 
 Progress: [████████████████████] 110/110 plans ([█████████░] 85%)
 
@@ -178,6 +178,7 @@ Progress: [████████████████████] 110/110
 | Phase 10 P07 | 약 37분 | 3 tasks | 9 files |
 | Phase 10.1 P01 | 22 min | 3 tasks | 2 files |
 | Phase 10.1 P02 | 2h 8m | 3 tasks | 9 files |
+| Phase 10.1 P03 | 15min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -441,6 +442,7 @@ Recent decisions affecting current work:
 - [Phase 10 뒤]: 사용자 결정(2026-12-07) 업무용 전화번호 (가): 업무용 번호를 새로 만들어 Google Play 「개발자 전화번호」(조직 계정이라 Google Play에 공개됨)와 사이트 `phone`에 같은 번호를 씀. 개인 번호는 공개하지 않음. Phase 8 D-51을 뒤집음(위치약관 연락처를 이메일만으로 둔 결정). 이유는 위치정보법 제19조① 1호 「상호, 주소, 전화번호 그 밖의 연락처」를 글자대로 따르는 것(정식 법률 검토는 받지 않음). 값을 넣는 개정(처리방침 개정과 위치기반서비스 이용약관 첫 개정, 시행 7일 전 공지)은 Phase 10.1(호스팅 이전보다 먼저, 같은 날 끼움)에서 함. 문서 반영은 quick 261207-g21(결정 목록 U1, PROJECT Key Decisions, ROADMAP External Gates, 콘솔 제출 체크리스트). 번호 값은 문서·커밋에 적지 않음
 - [Phase 10.1]: 10.1-01: notice·effective 본문 비교는 앞의 빈 줄만 맞추고 나머지는 바이트로 비교한다(공지 <p> 뒤 {%- if가 본문 첫 빈 줄을 지우므로)
 - [Phase 10.1]: 10.1-02: 약관 공지 날짜 규칙에 「시행일만 늦추는 고침은 바뀌는 내용이 같으면 새로 7일을 기다리지 않는다」를 넣음(D-05). 작업 15에서 운영자 계정을 그룹 구성원이면서 Owner로 둠(작업 18 보내기 설정에 필요, T-10.1-06과 맞음)
+- [Phase 10.1]: 10.1-03: 공지 예정일을 원고 만든 날에서 다음 날로 옮기고 시행일도 하루 늦춤(KST 21시 전 푸시 규칙을 그날 지킬 수 없음, Claude 권고·사용자 선택). 변경 이유는 D-08 초안 그대로, 375px 비교 표 항목 칸 접힘은 내용 커밋에서 고치지 않음
 
 ### Pending Todos
 
@@ -558,6 +560,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-07T10:04:49.651Z
-Stopped at: Completed 10.1-02-PLAN.md
+Last session: 2026-12-07T11:56:32.947Z
+Stopped at: Completed 10.1-03-PLAN.md
 Resume file: None

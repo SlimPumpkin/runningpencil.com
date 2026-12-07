@@ -561,7 +561,7 @@ Plans:
   3. 시행일에 `phone`과 `support_email`이 새 값이고, 모든 페이지 푸터·지원 페이지·삭제 안내·처리방침·이용약관·위치약관에 새 값이 보이며, 공지 문단과 임시 키가 남아 있지 않다
   4. 처리방침 개정과 두 약관 첫 개정이 개정 규칙대로 시행됐다. 보관본(처리방침은 시행일 직전 현행본, 지금 기준 `/privacy-policy/2026-12-05/`, 그리고 `/terms/2026-12-01/`·`/location-terms/2026-12-01/`)이 검색 제외와 이전 버전 안내를 갖고, 현행본 `#history`에 비교 표와 이전 버전 링크가 있으며, `scripts/check-live.sh`가 통과한다
   5. 콘솔 공개 칸(Play 개발자 이메일, Google 동의 화면 사용자 지원 이메일)이 새 주소이고(Play 스토어 연락처는 제출 때), 이름 표·결정 목록·체크리스트·작업 규칙이 새 사실에 맞으며, 옛 주소로 보낸 메일도 도착한다
-**Plans**: 2/9 plans executed
+**Plans**: 3/9 plans executed
 Plans:
 **Wave 1**
 - [x] 10.1-01-PLAN.md — 단계 점검 스크립트(모드 열 개)와 EVIDENCE 뼈대 (Wave 0)
@@ -570,7 +570,7 @@ Plans:
 - [x] 10.1-02-PLAN.md — 값이 빌 때의 리팩터(D-17·D-20), 공지·값 변경 규칙과 절차서, 새 주소 수신 게이트
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 10.1-03-PLAN.md — 두 약관 공지 원고, 새 번호·주소 값 받기, 원고 승인과 커밋
+- [x] 10.1-03-PLAN.md — 두 약관 공지 원고, 새 번호·주소 값 받기, 원고 승인과 커밋
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 10.1-04-PLAN.md — 공지 푸시(보관본 기준 커밋 기록, SHA 승인, 라이브 확인, 공지일·시행일 확정)
@@ -679,7 +679,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 8. 이용약관과 위치기반서비스 이용약관 (Terms & Location Terms) | 7/7 | Complete    | 2026-12-02 |
 | 9. 영문 이름 표기 (English Names on Korean Pages) | 4/4 | Complete    | 2026-12-06 |
 | 10. 제출 준비와 최종 점검 (Submission Readiness) | 7/7 | Complete    | 2026-12-07 |
-| 10.1. 사이트 연락처 바꾸기 (Business Contact Update) | 2/9 | In Progress | - |
+| 10.1. 사이트 연락처 바꾸기 (Business Contact Update) | 3/9 | In Progress | - |
 | 11. 웹 호스팅 이전 (Hosting Migration) | 0/0 | Not started | - |
 
 ## Backlog
