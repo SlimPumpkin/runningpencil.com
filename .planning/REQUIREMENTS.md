@@ -41,6 +41,7 @@
 - [x] **BIZ-05**: 삭제 안내에 나오는 사업자 정보와 연락처는 `_data` 한 곳에서 읽어, 운영자가 그 파일만 고치면 반영되고 본문에 값을 다시 쓰지 않는다. 값이 없는 선택 항목(전화 등)은 자리표시 없이 표시되지 않는다
 - [x] **BIZ-06**: 처리방침에 나오는 사업자 정보와 보호책임자 연락처는 `_data` 한 곳에서 읽어, 운영자가 그 파일만 고치면 반영되고 본문에 값을 다시 쓰지 않는다. 전화번호를 넣으면 보호책임자 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
 - [x] **BIZ-07**: 위치약관의 사업자 상호·주소·연락처는 `_data` 한 곳에서 읽어, 운영자가 그 파일만 고치면 반영되고 본문에 값을 다시 쓰지 않는다. 전화번호를 넣으면 연락처에 바로 나타나고, 비어 있으면 그 줄이 표시되지 않는다
+- [ ] **BIZ-08**: 방문자는 모든 페이지 푸터, 지원 페이지 `#contact`, 삭제 안내 문의처, 처리방침 `#officer`·`#location`, 위치약관 `#operator`·`#manager`에서 업무용 전화번호를 본다. 값은 `_data/company.yml`의 `phone` 한 곳에 있다 (U1, Phase 10.1)
 
 ### 지원 (SUP)
 
@@ -49,6 +50,8 @@
 - [x] **SUP-03**: 방문자는 지원 페이지에서 공개 코스를 신고하는 방법(지원 이메일)을 안다
 - [x] **SUP-04**: 방문자는 지원 페이지 FAQ에서 운영 주체, 위치를 수집하는 시점(기록 중에만, 화면이 꺼져도 기록 중이면 수집), 계정 삭제 방법, 공개 코스 신고에 대한 답을 본다
 - [x] **SUP-05**: Apple로 로그인한 사용자(Private Email Relay 주소)에게 보낸 지원 답장이 반송되지 않는다 (지원 메일 도메인 SPF/DKIM, Apple 발신 도메인 등록)
+- [ ] **SUP-06**: 새 지원 주소(조직 도메인 Google 그룹)는 외부 4곳 수신 시험을 통과한 뒤에 공개되고, 옛 지원 주소로 보낸 메일도 계속 운영자 메일함에 도착한다 (U12, Phase 10.1)
+- [ ] **SUP-07**: Apple로 로그인한 사용자(Private Email Relay 주소)에게 새 지원 주소에서 보낸 답장이 반송되지 않는다 (조직 도메인 DKIM, Apple Email Sources 등록, 릴레이 답장 재시험. 통과 기준은 Phase 10 D-29)
 
 ### 데이터 삭제 안내 (DEL)
 
@@ -79,6 +82,7 @@
 - [x] **TERM-01**: 이용약관이 앱의 실제 범위를 다룬다: 포인트·굿즈 조항 삭제, 코스 공개와 공개 후 수정 불가, 탈퇴 후 공개 코스 유지, 사용자 콘텐츠 신고
 - [x] **TERM-02**: 이용약관이 지도·경로 데이터 출처(OpenStreetMap)와 제3자 지도 SDK 이용(네이버 지도) 고지를 담는다 (U8 확인 반영)
 - [x] **TERM-03**: 이용약관에 시행일과 변경 이력이 있다
+- [ ] **TERM-05**: 이용약관을 바꿀 때는 시행 7일 전부터 약관 페이지에 공지하고(맨 앞 공지 문단, `#history`의 개정 예정 줄과 비교 표), 시행일에 이전 버전을 `/terms/<시행일>/`에 보관한다 (Phase 10.1 D-06)
 
 ### 위치기반서비스 이용약관 (LOC)
 
@@ -86,6 +90,7 @@
 - [x] **LOC-02**: 위치약관이 위치정보법 제19조①의 필수 사항(사업자 상호·주소·연락처, 권리와 행사 방법, 서비스 내용, 확인자료 보유 근거·기간, 개인위치정보 보유 목적·기간)을 담는다
 - [x] **LOC-03**: 사용자는 위치약관에서 동의 철회, 수집·이용 일시 중지 요구, 확인자료 열람·고지·정정 요구 방법을 안다
 - [x] **LOC-04**: 위치약관에 시행일과 변경 이력이 있다
+- [ ] **LOC-07**: 위치약관을 바꿀 때는 시행 7일 전부터 변경 이유와 내용을 약관 페이지에 공지하고, 시행일에 이전 버전을 `/location-terms/<시행일>/`에 보관한다 (위치정보법 제12조①, Phase 10.1 D-06)
 
 ### 영문 이름 표기 (NAME)
 
@@ -98,6 +103,7 @@
 - [x] **SUBMIT-01**: 운영자는 제공자 6곳(카카오·네이버·Google·Apple·Facebook·LINE)과 스토어 2곳(App Store·Google Play)의 콘솔별 입력값 체크리스트(필드·URL·이름·로고·설명 문구·담당 이메일·도메인 인증 절차)를 따라 제출할 수 있다
 - [x] **SUBMIT-02**: 운영자는 카카오·네이버가 출시 전 서비스에 요청하는 서비스 소개 자료의 목록을 받는다
 - [x] **SUBMIT-03**: 운영자는 배포 후 URL 대장의 모든 URL이 200으로 열리는지 확인하는 절차와, 심사 중 푸시 자제 같은 운영 규칙을 따른다
+- [ ] **SUBMIT-04**: 콘솔의 공개 연락처 칸(Play 개발자 이메일, Google 동의 화면 사용자 지원 이메일)이 사이트 지원 주소와 같다 (Phase 10.1 D-11)
 
 ## 마일스톤 인수 항목 (사용자 확인)
 
@@ -187,11 +193,14 @@
 | BIZ-05 | Phase 6 | Complete |
 | BIZ-06 | Phase 7 | Complete |
 | BIZ-07 | Phase 8 | Complete |
+| BIZ-08 | Phase 10.1 | Pending |
 | SUP-01 | Phase 5 | Complete |
 | SUP-02 | Phase 5 | Complete |
 | SUP-03 | Phase 5 | Complete |
 | SUP-04 | Phase 5 | Complete |
 | SUP-05 | Phase 10 | Complete |
+| SUP-06 | Phase 10.1 | Pending |
+| SUP-07 | Phase 10.1 | Pending |
 | DEL-01 | Phase 6 | Complete |
 | DEL-02 | Phase 6 | Complete |
 | DEL-03 | Phase 6 | Complete |
@@ -213,22 +222,25 @@
 | TERM-01 | Phase 8 | Complete |
 | TERM-02 | Phase 8 | Complete |
 | TERM-03 | Phase 8 | Complete |
+| TERM-05 | Phase 10.1 | Pending |
 | LOC-01 | Phase 8 | Complete |
 | LOC-02 | Phase 8 | Complete |
 | LOC-03 | Phase 8 | Complete |
 | LOC-04 | Phase 8 | Complete |
+| LOC-07 | Phase 10.1 | Pending |
 | NAME-01 | Phase 9 | Complete |
 | NAME-02 | Phase 9 | Complete |
 | NAME-03 | Phase 9 | Complete |
 | SUBMIT-01 | Phase 10 | Complete |
 | SUBMIT-02 | Phase 10 | Complete |
 | SUBMIT-03 | Phase 10 | Complete |
+| SUBMIT-04 | Phase 10.1 | Pending |
 
 **Coverage:**
-- v1 requirements: 57 total
-- Mapped to phases: 57
+- v1 requirements: 63 total
+- Mapped to phases: 63
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-14*
-*Last updated: 2026-12-07 after quick 261207-g21 (정식 법률 검토를 받지 않기로 한 결정)*
+*Last updated: 2026-12-07 after Phase 10.1 계획 전 결정 (요구사항 여섯 개 추가)*
